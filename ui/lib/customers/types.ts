@@ -5,6 +5,7 @@ import type { CustomerDrawerTarget } from "@/lib/navigation/drawer-contract";
 export type CustomerTrackingState = "Healthy" | "Degraded" | "Interference Likely" | "Incomplete" | "Unknown";
 export type CustomerScope = MockRepositoryScope;
 export type ProductionCustomerScope = {
+  readMode?: "business_context" | "legacy_organization";
   authenticated: boolean;
   workspaceId: string;
   organizationId: string | null;

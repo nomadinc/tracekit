@@ -1,4 +1,4 @@
-import { assertExplorerReadBody } from "../identity/explorer-read-scope";
+import { assertExplorerReadBody, explorerClientReadScope, explorerClientParams, withExplorerReadMode } from "../identity/explorer-read-scope";
 import { readJourneyPages } from "@/lib/reporting/journey-pages";
 import { observedAmount } from "@/lib/reporting/observed-money";
 import { exactRelatedOrder } from "@/lib/reporting/order-relationship";
@@ -11,6 +11,7 @@ import { normalizeOrderDeepLink, orderDeepLinkHref } from "./deep-link";
 import { withDevelopmentIdentity } from "@/lib/identity/development-state";
 
 type ProductionScope = {
+  readMode?: "business_context" | "legacy_organization";
   authenticated: boolean;
   workspaceId: string;
   organizationId: string | null;
@@ -29,7 +30,7 @@ async function get(path: string) {
   return readJson(await fetch(path, { method: "GET", cache: "no-store", headers: { accept: "application/json" } }));
 }
 const qs = (scope: ProductionScope, extra: Record<string, unknown> = {}) => {
-  const p = new URLSearchParams({ organization_id: scope.organizationId || "", business_context_id: scope.businessContextId || "", workspace_id: scope.workspaceId });
+  const p = explorerClientParams(scope);
   for (const [k,v] of Object.entries(extra)) if (v !== null && v !== undefined && v !== "") p.set(k, String(v));
   return p.toString();
 };
@@ -48,7 +49,7 @@ function status(v: unknown): OrderSummary["status"] {
 function orderId(row: any) { return String(row?.platform_order_id || row?.order_id || row?.id || ""); }
 function summary(row: any, customer: any, scope: ProductionScope): OrderSummary {
   if (row?.organization_id !== scope.organizationId
-    || row?.workspace_id !== scope.workspaceId || row?.business_context_id !== scope.businessContextId) {
+    || row?.workspace_id !== (scope.readMode === "legacy_organization" ? scope.organizationId : scope.workspaceId) || row?.business_context_id !== (scope.readMode === "legacy_organization" ? null : scope.businessContextId)) {
     throw new Error("Order scope is unavailable.");
   }
   const id = orderId(row);
@@ -76,7 +77,7 @@ function summary(row: any, customer: any, scope: ProductionScope): OrderSummary 
   };
 }
 async function customerDetail(scope: ProductionScope, customerId: string) {
-  return get(`/api/customers/${encodeURIComponent(customerId)}?${qs(scope)}`).then(body => assertExplorerReadBody(body, { organizationId: scope.organizationId!, businessContextId: scope.businessContextId! }));
+  return get(`/api/customers/${encodeURIComponent(customerId)}?${qs(scope)}`).then(body => assertExplorerReadBody(body, explorerClientReadScope(scope)));
 }
 function event(row: any, order: OrderSummary, sourceOrder: any, credits: any[] = []): OrderTimelineEvent {
   const tech = row?.technical_evidence || row?.technical || {};
@@ -128,7 +129,7 @@ export class ProductionOrderRepository {
     let rows: OrderSummary[] = [];
     while (offset !== null) {
       const page = await get(`/api/customer-orders?${qs(scope,{limit:100,offset})}`);
-      assertExplorerReadBody(page, { organizationId: scope.organizationId!, businessContextId: scope.businessContextId! });
+      assertExplorerReadBody(page, explorerClientReadScope(scope));
       if (!Array.isArray(page.orders)) throw new Error("Order list is unavailable.");
       rows.push(...page.orders.map((entry:any)=>summary(entry.order,entry.customer,scope)));
       if (page.next_offset !== null && (!Number.isInteger(page.next_offset) || page.next_offset <= offset)) throw new Error("Order pagination is unavailable.");
@@ -141,11 +142,11 @@ export class ProductionOrderRepository {
   async resolveOrder(scope: ProductionScope, id: string) {
     const rows = await this.listOrders(scope,{});
     const r = rows.find(x=>x.id===id || x.number===id);
-    return r ? { organizationId:r.organizationId, businessContextId:r.offerId || scope.businessContextId || "", orderId:r.id } : null;
+    return r ? { organizationId:r.organizationId, businessContextId:scope.readMode === "legacy_organization" ? null : r.offerId || scope.businessContextId || "", orderId:r.id } : null;
   }
   async loadWorkspace(scope: ProductionScope, id: string): Promise<OrderWorkspaceSnapshot|null> {
     const result = await get(`/api/customer-orders?${qs(scope,{order_id:id,limit:1})}`);
-    assertExplorerReadBody(result, { organizationId: scope.organizationId!, businessContextId: scope.businessContextId! });
+    assertExplorerReadBody(result, explorerClientReadScope(scope));
     const entry = result.orders?.[0];
     const raw:any=entry?.order;
     let detail:any=raw ? {customer:entry.customer,orders:[raw],journeys:[]} : null;
@@ -200,7 +201,7 @@ export class ProductionOrderRepository {
     return null;
   }
   async search(scope: ProductionScope,query:string):Promise<OrderSearchResult[]>{
-    const rows=await this.listOrders(scope,{query}); return rows.slice(0,12).map(r=>({id:`order:${r.id}`,type:"Order",title:r.number,subtitle:r.customerName,value:r.id,href:withDevelopmentIdentity(orderDeepLinkHref({orderId:r.id,customerId:r.customerId}),scope.session.identity.id)}));
+    const rows=await this.listOrders(scope,{query}); return rows.slice(0,12).map(r=>({id:`order:${r.id}`,type:"Order",title:r.number,subtitle:r.customerName,value:r.id,href:withDevelopmentIdentity(withExplorerReadMode(orderDeepLinkHref({orderId:r.id,customerId:r.customerId}),scope.readMode),scope.session.identity.id)}));
   }
   async resolveDeepLink(scope: ProductionScope,state:OrderDeepLinkState){
     const list=await this.listOrders(scope,{offerId:state.offerId,customerId:state.customerId});

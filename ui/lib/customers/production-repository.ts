@@ -1,4 +1,4 @@
-import { assertExplorerReadBody } from "../identity/explorer-read-scope";
+import { assertExplorerReadBody, explorerClientReadScope, explorerClientParams, withExplorerReadMode } from "../identity/explorer-read-scope";
 import { readJourneyPages } from "@/lib/reporting/journey-pages";
 import { observedAmount, formatObservedMoney } from "@/lib/reporting/observed-money";
 import { exactRelatedOrder } from "@/lib/reporting/order-relationship";
@@ -25,13 +25,14 @@ function coreBase(){return String(process.env.TRACEKIT_API_BASE_URL||process.env
 function coreSecret(){return String(process.env.TK_SECRET_KEY||process.env.TRACEKIT_TK_SECRET||"").trim();}
 function coreFailure(status:number){return new Error(`customer_repository_core_http_${status}`);}
 async function get(path:string,scope?:ProductionCustomerScope){
-  if(typeof window!=="undefined")return assertExplorerReadBody(await readJson(await fetch(path,{method:"GET",cache:"no-store",headers:{accept:"application/json"}})), {organizationId:scope!.organizationId!,businessContextId:scope!.businessContextId!});
+  if(typeof window!=="undefined")return assertExplorerReadBody(await readJson(await fetch(path,{method:"GET",cache:"no-store",headers:{accept:"application/json"}})), explorerClientReadScope(scope!));
   if(!scope?.authenticated||!scope.organizationId||!scope.businessContextId)throw new Error("customer_repository_scope_unavailable");
   const secret=coreSecret();if(!secret)throw new Error("customer_repository_core_auth_unavailable");
   const incoming=new URL(path,"http://tracekit.internal"),params=new URLSearchParams(incoming.searchParams);
+  if(scope.readMode === "legacy_organization")throw new Error("Legacy organization reads require the authenticated application proxy");
   params.set("organization_id",scope.organizationId);params.set("business_context_id",scope.businessContextId);params.set("workspace_id",scope.businessContextId);
   const internalPath=incoming.pathname.replace(/^\/api\/customers/,"/v1/customers");
-  let res:Response;try{res=await fetch(`${coreBase()}${internalPath}?${params.toString()}`,{method:"GET",cache:"no-store",headers:{accept:"application/json","x-tk-secret":secret}});}catch{throw new Error("customer_repository_core_fetch_failed");}if(!res.ok)throw coreFailure(res.status);return assertExplorerReadBody(await readJson(res),{organizationId:scope.organizationId,businessContextId:scope.businessContextId});
+  let res:Response;try{res=await fetch(`${coreBase()}${internalPath}?${params.toString()}`,{method:"GET",cache:"no-store",headers:{accept:"application/json","x-tk-secret":secret}});}catch{throw new Error("customer_repository_core_fetch_failed");}if(!res.ok)throw coreFailure(res.status);return assertExplorerReadBody(await readJson(res),explorerClientReadScope(scope));
 }
 const n = (value: unknown) => {
   const parsed = Number(value);
@@ -45,7 +46,7 @@ const when = (value: unknown) => {
 };
 const eventName = (value: unknown) => String(value || "event").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 const qs = (scope: ProductionCustomerScope, extra: Record<string, unknown> = {}) => {
-  const params = new URLSearchParams({ organization_id: scope.organizationId || "", business_context_id: scope.businessContextId || "", workspace_id: scope.workspaceId });
+  const params = explorerClientParams(scope);
   for (const [key, value] of Object.entries(extra)) if (value !== null && value !== undefined && value !== "") params.set(key, String(value));
   return params.toString();
 };
@@ -184,7 +185,7 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
     if (!scope.authenticated || !customerId) return null;
     try {
       await get(`/api/customers/${encodeURIComponent(customerId)}?${qs(scope)}`,scope);
-      return { organizationId: scope.organizationId || "", businessContextId: scope.businessContextId, customerId };
+      return { organizationId: scope.organizationId || "", businessContextId: scope.readMode === "legacy_organization" ? null : scope.businessContextId, customerId };
     } catch { return null; }
   }
   async loadWorkspace(scope: ProductionCustomerScope, customerId: string): Promise<CustomerWorkspaceSnapshot | null> {
@@ -295,7 +296,7 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
   }
   async search(scope: ProductionCustomerScope, query: string): Promise<CustomerSearchResult[]> {
     const rows = await this.listCustomers(scope, { query });
-    return rows.map((row: CustomerSummary) => ({ id: row.id, type: "customer", title: row.name, subtitle: row.journeyPreview, value: row.id, href: `/customers?v=1&customer_id=${encodeURIComponent(row.id)}` }));
+    return rows.map((row: CustomerSummary) => ({ id: row.id, type: "customer", title: row.name, subtitle: row.journeyPreview, value: row.id, href: withExplorerReadMode(`/customers?v=1&customer_id=${encodeURIComponent(row.id)}`,scope.readMode) }));
   }
   async resolveDeepLink(_scope: ProductionCustomerScope, state: CustomerDeepLinkState) { return state; }
 }

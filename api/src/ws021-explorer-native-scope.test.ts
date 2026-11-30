@@ -12,8 +12,8 @@ function fixture(failed:string[]=[]){
  const orders=Array.from({length:9},(_,i)=>({id:i,workspace_id:ctx,business_context_id:ctx,organization_id:org,person_id:`p${i%7}`,resolved_person_id:`p${i%7}`,platform:'next29',platform_order_id:`order-${i}`,order_ts:stamp,status:'paid',gross_amount:'25.00',currency:'USD',evidence_id:'e'}));
  const tables:any={people:[...people,{...people[0],id:'foreign',organization_id:'other-org'},{...people[0],id:'other-context',workspace_id:'ctx-b'}],tracekit_customer_order_read_model:[...orders,{...orders[0],platform_order_id:'foreign-order',organization_id:'other-org'},{...orders[0],platform_order_id:'other-context-order',workspace_id:'ctx-b',business_context_id:'ctx-b'}],tracekit_business_contexts:[{id:ctx,organization_id:org,status:'active'}]};
  const calls:any[]=[];
- const db={from(table:string){let predicates:((r:any)=>boolean)[]=[],sorts:any[]=[],limit=Infinity,start=0,end=Infinity;const filters:any[]=[];const q:any={select(){return q},eq(k:string,v:any){filters.push([k,v]);predicates.push(r=>r[k]===v);return q},in(k:string,vs:any[]){predicates.push(r=>vs.includes(r[k]));return q},not(k:string,op:string,v:any){predicates.push(r=>op==='is'?r[k]!=v:r[k]!==v);return q},gt(k:string,v:any){predicates.push(r=>Number(r[k])>v);return q},gte(k:string,v:any){predicates.push(r=>r[k]>=v);return q},lt(k:string,v:any){predicates.push(r=>r[k]<v);return q},or(expr:string){predicates.push(r=>split(expr).some(x=>matches(r,x)));return q},order(k:string,o:any){sorts.push([k,o?.ascending!==false]);return q},limit(n:number){limit=n;return q},range(a:number,b:number){start=a;end=b;return q},maybeSingle(){return execute().then(x=>({...x,data:x.data?.[0]||null}))},then(a:any,b:any){return execute().then(a,b)}};
- async function execute(){calls.push({table,filters});if(failed.includes(table))return {data:null,error:{code:'42501',message:'permission denied'}};let data=(tables[table]||[]).filter((r:any)=>predicates.every(f=>f(r)));data.sort((a:any,b:any)=>{for(const [k,asc] of sorts){if(a[k]!==b[k])return (a[k]<b[k]?-1:1)*(asc?1:-1)}return 0});return {data:data.slice(start,Math.min(end+1,start+limit)),error:null};}return q;}};
+ const db={from(table:string){let predicates:((r:any)=>boolean)[]=[],sorts:any[]=[],limit=Infinity,start=0,end=Infinity;const filters:any[]=[];let selection="";const q:any={select(columns:string){selection=columns;return q},is(k:string,v:any){filters.push([k,v]);predicates.push(r=>r[k]===v);return q},eq(k:string,v:any){filters.push([k,v]);predicates.push(r=>r[k]===v);return q},in(k:string,vs:any[]){predicates.push(r=>vs.includes(r[k]));return q},not(k:string,op:string,v:any){predicates.push(r=>op==='is'?r[k]!=v:r[k]!==v);return q},gt(k:string,v:any){predicates.push(r=>Number(r[k])>v);return q},gte(k:string,v:any){predicates.push(r=>r[k]>=v);return q},lt(k:string,v:any){predicates.push(r=>r[k]<v);return q},or(expr:string){predicates.push(r=>split(expr).some(x=>matches(r,x)));return q},order(k:string,o:any){sorts.push([k,o?.ascending!==false]);return q},limit(n:number){limit=n;return q},range(a:number,b:number){start=a;end=b;return q},maybeSingle(){return execute().then(x=>({...x,data:x.data?.[0]||null}))},then(a:any,b:any){return execute().then(a,b)}};
+ async function execute(){calls.push({table,filters});if(failed.includes(table))return {data:null,error:{code:'42501',message:'permission denied'}};let data=(tables[table]||[]).filter((r:any)=>predicates.every(f=>f(r)));data.sort((a:any,b:any)=>{for(const [k,asc] of sorts){if(a[k]!==b[k])return (a[k]<b[k]?-1:1)*(asc?1:-1)}return 0});return {data:data.slice(start,Math.min(end+1,start+limit)).map((r:any)=>selection.includes("person_id:resolved_person_id")?{...r,person_id:r.resolved_person_id}:r),error:null};}return q;}};
  return {db,calls,people,orders,tables};
 }
 const params=(extra:any={})=>normalizeCustomerListParams({organization_id:org,workspace_id:ctx,...extra});
@@ -52,3 +52,49 @@ test('microsecond transaction timestamps remain lossless across customer cursors
 });
 
 test('missing authoritative organization never aliases a context',async()=>{await assert.rejects(()=>listCustomerOrders(fixture().db,{workspace_id:ctx,offset:0,limit:4} as any),/scope unavailable/);});
+
+// Synthetic reproduction of Stem Labs 103104: legacy organization workspace,
+// linked person, and SQL NULL context. No production records are installed.
+function legacyFixture() {
+ const f=fixture(denied), stamp='2026-11-01T00:00:00.000123Z';
+ const person={id:'legacy-person',workspace_id:org,organization_id:org,display_name:'Synthetic legacy customer',created_at:stamp,updated_at:stamp};
+ const order={...f.orders[0],platform_order_id:'103104',order_id:'103104',workspace_id:org,business_context_id:null,person_id:null,resolved_person_id:person.id,identity_resolution:'exact_provider_identity'};
+ f.tables.people.push(person);f.tables.tracekit_customer_order_read_model.push(order);
+ f.tables.tracekit_users=[{id:'legacy-user',status:'active'}];
+ f.tables.tracekit_roles=[{id:'legacy-role',role_key:'client-read-only'}];
+ f.tables.tracekit_memberships=[{id:'legacy-member',user_id:'legacy-user',organization_id:org,account_id:null,role_id:'legacy-role',status:'active',effective_from:'2020-01-01T00:00:00Z',effective_until:null}];
+ f.tables.tracekit_permission_overrides=[];f.tables.tracekit_organizations=[{id:org,status:'active'}];
+ return {...f,person,order};
+}
+const legacyParams=()=>new URLSearchParams({organization_id:org,workspace_id:org,scope_mode:'legacy_organization',scope_membership_id:'legacy-member',scope_user_id:'legacy-user'});
+test('legacy 103104 retains its organization workspace and NULL context; Selected Workspace excludes it',async()=>{
+ const f=legacyFixture(),scope=await resolveExplorerCoreScope(f.db,legacyParams(),'orders.view');
+ assert.equal(scope.business_context_id,null);const page=await listCustomerOrders(f.db,{...scope,offset:0,limit:10});assertExplorerCoreResult(page,scope);
+ assert.deepEqual(page.orders.map((r:any)=>r.order.platform_order_id),['103104']);assert.equal(page.orders[0].order.business_context_id,null);
+ const selected=await listCustomerOrders(f.db,{organization_id:org,workspace_id:ctx,offset:0,limit:50});assert.equal(selected.orders.length,9);assert.ok(selected.orders.every((r:any)=>r.order.platform_order_id!=='103104'));
+ await assert.rejects(()=>getCustomerDetail(f.db,{organization_id:org,workspace_id:ctx,person_id:f.person.id}),(e:any)=>e.status===404);
+ const detail=await getCustomerDetail(f.db,{...scope,person_id:f.person.id});assertExplorerCoreResult(detail,scope);assert.equal(detail.orders[0].platform_order_id,'103104');assert.equal(detail.enrichment.attribution.state,'unavailable');assert.equal(detail.customer_360,null);
+ const customers=await listCustomers(f.db,normalizeCustomerListParams({...scope,search:'Synthetic legacy',has_purchase:'true'}));assertExplorerCoreResult(customers,scope);assert.equal(customers.customers.length,1);assert.equal(customers.customers[0].order_count,1);
+ const next=await listCustomerOrders(f.db,{...scope,offset:1,limit:1});assert.equal(next.orders.length,0);assert.equal(next.next_offset,null);
+});
+test('legacy Core authorization cannot be derived from context access or caller claims',async()=>{
+ for(const mutation of [
+  (f:any)=>{f.tables.tracekit_memberships[0].organization_id='other-org'},
+  (f:any)=>{f.tables.tracekit_memberships[0].organization_id=null},
+  (f:any)=>{f.tables.tracekit_memberships[0].status='removed'},
+  (f:any)=>{f.tables.tracekit_users[0].status='disabled'},
+  (f:any)=>{f.tables.tracekit_memberships[0].effective_until='2020-01-01T00:00:00Z'},
+  (f:any)=>{f.tables.tracekit_permission_overrides.push({membership_id:'legacy-member',organization_id:org,capability:'orders.view',effect:'deny',resource_type:null,resource_id:null})},
+  (f:any)=>{f.tables.tracekit_permission_overrides.push({membership_id:'legacy-member',organization_id:org,capability:'orders.view',effect:'allow',resource_type:'business_context',resource_id:ctx})},
+ ]){const f=legacyFixture();mutation(f);await assert.rejects(()=>resolveExplorerCoreScope(f.db,legacyParams(),'orders.view'),/scope unavailable/);}
+ for(const changes of [{organization_id:'foreign'},{workspace_id:ctx},{business_context_id:ctx},{scope_user_id:'foreign'},{scope_membership_id:'foreign'}]){const p=legacyParams();for(const [k,v] of Object.entries(changes))p.set(k,v);await assert.rejects(()=>resolveExplorerCoreScope(legacyFixture().db,p,'orders.view'),/scope unavailable/);}
+ const p=legacyParams();p.append('scope_mode','legacy_organization');await assert.rejects(()=>resolveExplorerCoreScope(legacyFixture().db,p),/scope unavailable/);
+});
+test('legacy returned rows must preserve exact organization workspace and genuine NULL context',async()=>{
+ const f=legacyFixture(),scope=await resolveExplorerCoreScope(f.db,legacyParams(),'orders.view');const result=await listCustomerOrders(f.db,{...scope,offset:0,limit:10});
+ for(const changes of [{organization_id:'foreign'},{workspace_id:ctx},{business_context_id:ctx},{business_context_id:undefined}]){
+  const bad=structuredClone(result);Object.assign(bad.orders[0].order,changes);assert.throws(()=>assertExplorerCoreResult(bad,scope),/scope unavailable/);
+ }
+ assert.throws(()=>assertExplorerCoreResult({...result,business_context_id:ctx},scope),/scope unavailable/);
+ assert.throws(()=>assertExplorerCoreResult({...result,scope_mode:'business_context'},scope),/scope unavailable/);
+});

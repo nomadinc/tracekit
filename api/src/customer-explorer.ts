@@ -1,3 +1,4 @@
+import type { ExplorerReadMode } from "../../shared/explorer-read-scope.ts";
 import { cleanText } from "./identity-normalization.ts";
 import { normalizeJourneyMetadata, normalizeJourneyTimestamp } from "./journey-events.ts";
 import { aggregateJourneyAttributionEvidence, JOURNEY_EVIDENCE_MAX_EVENTS } from "./journey-attribution-evidence.ts";
@@ -237,6 +238,7 @@ export type JourneyEventCursor = {
 
 export type CustomerListParams = {
   organization_id: string;
+  scope_mode?: ExplorerReadMode;
   workspace_id: string;
   search: string | null;
   limit: number;
@@ -254,6 +256,7 @@ export type CustomerListParams = {
 
 export type CustomerJourneyDetailParams = {
   organization_id: string;
+  scope_mode?: ExplorerReadMode;
   workspace_id: string;
   person_id: string;
   journey_id: string;
@@ -441,6 +444,7 @@ export function normalizeCustomerListParams(args: Record<string, unknown>): Cust
   }
   return {
     organization_id: cleanText(args.organization_id || args.organizationId),
+    scope_mode: args.scope_mode === "legacy_organization" ? "legacy_organization" : "business_context",
     workspace_id: cleanText(args.workspace_id || args.workspaceId) || "default",
     search: nullableText(args.search || args.q),
     limit: normalizeLimit(args.limit),
@@ -463,6 +467,7 @@ export function normalizeCustomerJourneyDetailParams(args: Record<string, unknow
   if (!personId || !journeyId) throw Object.assign(new Error("person_id and journey_id are required."), { status: 400, code: "bad_request" });
   return {
     organization_id: cleanText(args.organization_id || args.organizationId),
+    scope_mode: args.scope_mode === "legacy_organization" ? "legacy_organization" : "business_context",
     workspace_id: cleanText(args.workspace_id || args.workspaceId) || "default",
     person_id: personId,
     journey_id: journeyId,
@@ -1356,7 +1361,7 @@ async function findPersonIdsBySearch(supabase: any, params: CustomerListParams) 
     supabase
       .from("tracekit_customer_order_read_model")
       .select("person_id:resolved_person_id,platform_order_id,order_id,transaction_id,everflow_transaction_id,commerce_reference,affiliate_id,customer_email_normalized")
-      .eq("organization_id", params.organization_id).eq("business_context_id", params.workspace_id)
+      .eq("organization_id", params.organization_id)[params.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", params.scope_mode === "legacy_organization" ? null : params.workspace_id)
       .eq("workspace_id", params.workspace_id)
       .not("resolved_person_id", "is", null)
       .or(orderOrParts.join(","))
@@ -1403,7 +1408,7 @@ async function findPersonIdsByFilters(supabase: any, params: CustomerListParams,
     let query = supabase
       .from("tracekit_customer_order_read_model")
       .select("person_id:resolved_person_id")
-      .eq("workspace_id", params.workspace_id).eq("organization_id", params.organization_id).eq("business_context_id", params.workspace_id)
+      .eq("workspace_id", params.workspace_id).eq("organization_id", params.organization_id)[params.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", params.scope_mode === "legacy_organization" ? null : params.workspace_id)
       .not("resolved_person_id", "is", null)
       .order("order_ts", { ascending: false })
       .limit(1000);
@@ -1520,7 +1525,7 @@ async function queryCustomerPeople(supabase: any, params: CustomerListParams, ca
   return rows;
 }
 
-async function loadCustomerSummaryRows(supabase: any, workspaceId: string, personIds: string[], organizationId: string, enrichment: EnrichmentCoverage = {}) {
+async function loadCustomerSummaryRows(supabase: any, workspaceId: string, personIds: string[], organizationId: string, enrichment: EnrichmentCoverage = {}, scopeMode?: ExplorerReadMode) {
   const ids = unique(personIds.map(cleanText));
   if (!ids.length) return { identifiers: [], journeys: [], orders: [], credits: [], commissions: [] };
   const [identifiers, journeys, orders, credits, commissions] = await Promise.all([
@@ -1533,7 +1538,7 @@ async function loadCustomerSummaryRows(supabase: any, workspaceId: string, perso
       "Customer journey summary lookup", enrichment, "journeys",
     ),
     supabaseRows(
-      supabase.from("tracekit_customer_order_read_model").select(PLATFORM_ORDER_SELECT).eq("workspace_id", workspaceId).eq("organization_id", organizationId).eq("business_context_id", workspaceId).in("resolved_person_id", ids).order("order_ts", { ascending: false }).limit(2000),
+      supabase.from("tracekit_customer_order_read_model").select(PLATFORM_ORDER_SELECT).eq("workspace_id", workspaceId).eq("organization_id", organizationId)[scopeMode === "legacy_organization" ? "is" : "eq"]("business_context_id", scopeMode === "legacy_organization" ? null : workspaceId).in("resolved_person_id", ids).order("order_ts", { ascending: false }).limit(2000),
       "Customer order summary lookup",
     ),
     optionalRows(
@@ -1600,8 +1605,8 @@ function primaryIdentifier(person: any, identifiers: any[]) {
   return primary ? { type: primary.identifier_type, value: primary.normalized_value || primary.raw_value } : null;
 }
 
-function requireExplorerArguments(scope: {organization_id: string; workspace_id: string}) {
-  if (!scope.organization_id || !scope.workspace_id) throw Object.assign(new Error("Explorer scope unavailable"), {status: 404});
+function requireExplorerArguments(scope: {organization_id: string; workspace_id: string; scope_mode?: ExplorerReadMode}) {
+  if (!scope.organization_id || !scope.workspace_id || (scope.scope_mode === "legacy_organization" && scope.workspace_id !== scope.organization_id)) throw Object.assign(new Error("Explorer scope unavailable"), {status: 404});
 }
 
 export async function listCustomers(supabase: any, params: CustomerListParams) {
@@ -1616,7 +1621,7 @@ export async function listCustomers(supabase: any, params: CustomerListParams) {
   const rows = await queryCustomerPeople(supabase, params, candidateIds, enrichment);
   const page = rows.slice(0, params.limit);
   const ids = page.map((row: any) => cleanText(row.id));
-  const summaryRows = await loadCustomerSummaryRows(supabase, params.workspace_id, ids, params.organization_id, enrichment);
+  const summaryRows = await loadCustomerSummaryRows(supabase, params.workspace_id, ids, params.organization_id, enrichment, params.scope_mode);
   const identifiersByPerson = groupBy(summaryRows.identifiers, (row: any) => cleanText(row.person_id));
   const journeysByPerson = groupBy(summaryRows.journeys, (row: any) => cleanText(row.person_id));
   const ordersByPerson = groupBy(summaryRows.orders, (row: any) => cleanText(row.resolved_person_id || row.person_id));
@@ -1638,7 +1643,7 @@ export async function listCustomers(supabase: any, params: CustomerListParams) {
     ok: true,
     workspace_id: params.workspace_id,
     organization_id: params.organization_id,
-    business_context_id: params.workspace_id,
+    business_context_id: params.scope_mode === "legacy_organization" ? null : params.workspace_id, scope_mode: params.scope_mode || "business_context",
     enrichment,
     customers,
     next_cursor: rows.length > params.limit && last ? encodeCustomerListCursor({ updated_at: customerCursorTimestamp(last.updated_at || last.created_at)!, id: cleanText(last.id) }) : null,
@@ -1667,7 +1672,7 @@ async function getPersonOrThrow(supabase: any, workspaceId: string, personId: st
   return person;
 }
 
-export async function getCustomerDetail(supabase: any, args: { workspace_id: string; organization_id: string; person_id: string }) {
+export async function getCustomerDetail(supabase: any, args: { workspace_id: string; organization_id: string; scope_mode?: ExplorerReadMode; person_id: string }) {
   requireExplorerArguments(args);
   const enrichment: EnrichmentCoverage = {};
   const person = await getPersonOrThrow(supabase, args.workspace_id, args.person_id, args.organization_id);
@@ -1685,7 +1690,7 @@ export async function getCustomerDetail(supabase: any, args: { workspace_id: str
       "Customer journeys lookup", enrichment, "journeys",
     ),
     supabaseRows(
-      supabase.from("tracekit_customer_order_read_model").select(PLATFORM_ORDER_SELECT).eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id).eq("business_context_id", args.workspace_id).eq("resolved_person_id", args.person_id).order("order_ts", { ascending: false }).limit(500),
+      supabase.from("tracekit_customer_order_read_model").select(PLATFORM_ORDER_SELECT).eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id)[args.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", args.scope_mode === "legacy_organization" ? null : args.workspace_id).eq("resolved_person_id", args.person_id).order("order_ts", { ascending: false }).limit(500),
       "Customer orders lookup",
     ),
     optionalRows(
@@ -1714,7 +1719,7 @@ export async function getCustomerDetail(supabase: any, args: { workspace_id: str
     ok: true,
     workspace_id: args.workspace_id,
     organization_id: args.organization_id,
-    business_context_id: args.workspace_id,
+    business_context_id: args.scope_mode === "legacy_organization" ? null : args.workspace_id, scope_mode: args.scope_mode || "business_context",
     enrichment,
     customer: compactPerson(person, identifiers),
     identifiers: compactIdentifiers,
@@ -1815,7 +1820,7 @@ export async function getCustomerJourneyDetail(supabase: any, params: CustomerJo
     .from("tracekit_customer_order_read_model")
     .select(PLATFORM_ORDER_SELECT)
     .eq("workspace_id", params.workspace_id)
-    .eq("organization_id", params.organization_id).eq("business_context_id", params.workspace_id).eq("resolved_person_id", params.person_id)
+    .eq("organization_id", params.organization_id)[params.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", params.scope_mode === "legacy_organization" ? null : params.workspace_id).eq("resolved_person_id", params.person_id)
     .order("order_ts", { ascending: true })
     .limit(100);
   if (journey.started_at) orderQuery = orderQuery.gte("order_ts", journey.started_at);
@@ -1865,7 +1870,7 @@ export async function getCustomerJourneyDetail(supabase: any, params: CustomerJo
     ok: true,
     workspace_id: params.workspace_id,
     organization_id: params.organization_id,
-    business_context_id: params.workspace_id,
+    business_context_id: params.scope_mode === "legacy_organization" ? null : params.workspace_id, scope_mode: params.scope_mode || "business_context",
     customer: compactPerson(person, identifiers),
     journey: {
       ...compactJourney(journey),
@@ -1899,17 +1904,17 @@ export async function getCustomerJourneyDetail(supabase: any, params: CustomerJo
 
 // Commerce evidence belongs to a tenant even while person resolution is pending.
 // Do not manufacture people or attach orders using name/email similarity.
-export async function listCustomerOrders(supabase: any, args: { workspace_id: string; organization_id: string; offset: number; limit: number; order_id?: string; person_id?: string }) {
+export async function listCustomerOrders(supabase: any, args: { workspace_id: string; organization_id: string; scope_mode?: ExplorerReadMode; offset: number; limit: number; order_id?: string; person_id?: string }) {
   requireExplorerArguments(args);
   const limit = Math.max(1, Math.min(100, Math.floor(args.limit || 50)));
   const offset = Math.max(0, Math.floor(args.offset || 0));
   let query = supabase.from("tracekit_customer_order_read_model")
     .select("workspace_id,organization_id,business_context_id,person_id,resolved_person_id,identity_resolution,platform,platform_order_id,order_id,order_ts,status,status_norm,gross_amount,currency,evidence_id")
-    .eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id).eq("business_context_id", args.workspace_id);
+    .eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id)[args.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", args.scope_mode === "legacy_organization" ? null : args.workspace_id);
   if (args.order_id) query = query.eq("platform_order_id", args.order_id);
   if (args.person_id) query = query.eq("resolved_person_id", args.person_id);
   const { data, error } = await query.order("order_ts", { ascending: false }).order("platform_order_id", { ascending: false }).range(offset, offset + limit);
   if (error) throw new Error("Customer order evidence is unavailable.");
   const rows = (data || []).slice(0, limit);
-  return { ok: true, organization_id: args.organization_id, business_context_id: args.workspace_id, workspace_id: args.workspace_id, orders: rows.map((order: any) => ({ order, customer: order.resolved_person_id ? { id: order.resolved_person_id } : null, identity_state: order.identity_resolution || "unresolved" })), next_offset: (data || []).length > limit ? offset + limit : null };
+  return { ok: true, organization_id: args.organization_id, business_context_id: args.scope_mode === "legacy_organization" ? null : args.workspace_id, scope_mode: args.scope_mode || "business_context", workspace_id: args.workspace_id, orders: rows.map((order: any) => ({ order, customer: order.resolved_person_id ? { id: order.resolved_person_id } : null, identity_state: order.identity_resolution || "unresolved" })), next_offset: (data || []).length > limit ? offset + limit : null };
 }

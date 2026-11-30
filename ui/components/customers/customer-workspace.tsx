@@ -1,4 +1,5 @@
 "use client";
+import { withExplorerReadMode } from "@/lib/identity/explorer-read-scope";
 import * as React from "react";
 import { formatObservedMoney } from "@/lib/reporting/observed-money";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -43,7 +44,7 @@ export function CustomerWorkspace() {
   const params = useSearchParams();
   const owner = JSON.stringify([session.authenticated, session.identity.id,
     session.activeOrganizationId, session.activeBusinessContextId,
-    params.get("customer_id")]);
+    params.get("customer_id"), params.get("scope_mode")]);
   return (
     <AccessBoundary permission="customers.view" variants={["client", "agency"]}>
       <CustomerWorkspaceContent key={owner} />
@@ -58,10 +59,11 @@ function CustomerWorkspaceContent() {
     useIdentity();
   const activeOrganization = organizations.find((organization) => organization.id === session.activeOrganizationId) || organizations[0] || null;
   const { authenticated, activeOrganizationId, activeBusinessContextId } = session;
+  const readMode = params.get("scope_mode") === "legacy_organization" ? "legacy_organization" as const : "business_context" as const;
   const scope = React.useMemo(() => ({
-    authenticated, workspaceId: activeBusinessContextId || "",
-    organizationId: activeOrganizationId, businessContextId: activeBusinessContextId, session,
-  }), [session, authenticated, activeOrganizationId, activeBusinessContextId]);
+    authenticated, readMode, workspaceId: readMode === "legacy_organization" ? activeOrganizationId || "" : activeBusinessContextId || "",
+    organizationId: activeOrganizationId, businessContextId: readMode === "legacy_organization" ? null : activeBusinessContextId, session,
+  }), [session, authenticated, activeOrganizationId, activeBusinessContextId, readMode]);
   const mounted = React.useRef(true);
   const inspectionRequest = React.useRef(0);
   React.useEffect(() => {
@@ -108,12 +110,12 @@ function CustomerWorkspaceContent() {
     (next: Partial<CustomerDeepLinkState>) =>
       router.push(
         withDevelopmentIdentity(
-          customerDeepLinkHref({ ...normalized, ...next }),
+          withExplorerReadMode(customerDeepLinkHref({ ...normalized, ...next }), readMode),
           session.identity.id,
         ),
         { scroll: false },
       ),
-    [normalized, router, session.identity.id],
+    [normalized, router, session.identity.id, readMode],
   );
   React.useEffect(() => {
     let on = true;
@@ -269,6 +271,7 @@ function CustomerWorkspaceContent() {
         close={() => setListOpen(false)}
       />
       <main className="min-w-0 flex-1 overflow-y-auto">
+        {readMode === "legacy_organization" && <p role="status" className="border-b p-3 text-sm">Legacy organization records · Business Context unassigned</p>}
         {!snapshot ? (
           <div className="p-8 text-sm text-slate-500">No customer is selected. Refine or clear the search to continue.</div>
         ) : (
@@ -466,7 +469,7 @@ function CustomerWorkspaceContent() {
             <button
               onClick={() =>
                 router.push(
-                  withDevelopmentIdentity(PRODUCTION_ROUTES.orders({ orderId: snapshot.orders[0]?.id || null, customerId: snapshot.customer.id, focus: "timeline" }), session.identity.id),
+                  withDevelopmentIdentity(withExplorerReadMode(PRODUCTION_ROUTES.orders({ orderId: snapshot.orders[0]?.id || null, customerId: snapshot.customer.id, focus: "timeline" }), readMode), session.identity.id),
                 )
               }
               className="p-4 text-xs font-semibold"

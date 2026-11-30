@@ -57,10 +57,10 @@ async function scopedCoreGet(
   if (!scope) return unavailable();
 
   const explorer = /^\/v1\/(customers(?:\/|$)|customer-orders$)/.test(upstreamPath);
-  const context = explorer ? sessionExplorerScope(scope.session) : null;
-  if (explorer && !context) return unavailable();
   const incoming = new URL(requestUrl);
   const params = new URLSearchParams(incoming.searchParams);
+  const context = explorer ? sessionExplorerScope(scope.session, params, typeof permission === "string" ? [permission] : permission) : null;
+  if (explorer && !context) return unavailable();
   if (context ? !explorerHintsMatch(params, context) : !queryMatchesScope(params, scope.workspaceId)) return unavailable();
   if (context && ACTOR_HINT_KEYS.some(key => params.getAll(key).length > 1 || params.getAll(key).some(value => value !== scope.session.user.id))) return unavailable();
   if (context) for (const key of ACTOR_HINT_KEYS) params.delete(key);
@@ -70,9 +70,13 @@ async function scopedCoreGet(
   if (context) {
     for (const key of ["business_context_id", "businessContextId", "context_id", "contextId"]) params.delete(key);
     params.set("organization_id", context.organizationId);
-    params.set("business_context_id", context.businessContextId);
+    if (context.mode === "legacy_organization") {
+      params.set("scope_mode", "legacy_organization");
+      params.set("scope_membership_id", scope.session.membership.id);
+      params.set("scope_user_id", scope.session.user.id);
+    } else params.set("business_context_id", context.businessContextId!);
   }
-  params.set("workspace_id", context?.businessContextId || scope.workspaceId);
+  params.set("workspace_id", context?.mode === "legacy_organization" ? context.organizationId : context?.businessContextId || scope.workspaceId);
   const query = params.toString();
 
   if (preflight) await preflight(scope.session);

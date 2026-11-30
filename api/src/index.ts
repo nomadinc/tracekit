@@ -17027,7 +17027,7 @@ async function router(req: Request, env: Env): Promise<Response> {
   let explorerScope: Awaited<ReturnType<typeof resolveExplorerCoreScope>> | undefined;
   if (customerExplorerRoute) {
     const auth = adminAuthError(req, env); if (auth) return auth;
-    try { explorerScope = await resolveExplorerCoreScope(getSupabase(env), url.searchParams); }
+    try { explorerScope = await resolveExplorerCoreScope(getSupabase(env), url.searchParams, customerExplorerRoute.kind === "customer_orders" ? "orders.view" : "customers.view"); }
     catch { return json({ error: "The requested resource is unavailable." }, 404); }
   }
   if (customerExplorerRoute?.kind === "customer_orders") {
