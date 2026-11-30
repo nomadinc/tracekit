@@ -1,3 +1,4 @@
+import { completeProfitCoverage, coverageType, disjointProfitPrincipal, readCoverageBatch, type CoverageBatch } from './commerce-profit-coverage';
 import { commerceProfitDigest, profitInputs, qualifiedCommerceProfit, type ProfitInputs, type ProfitReceipt } from './commerce-profit';
 import {canonicalReportingComposition} from './canonical-reporting-composition';
 import { everflowObligations } from './everflow-obligations';
@@ -28,7 +29,7 @@ export function exactAverage(amount:string,count:number):string|null {
   const n=(numerator+denominator/BigInt(2))/denominator;
   return (n/BigInt(1000000)).toString()+'.'+(n%BigInt(1000000)).toString().padStart(6,'0');
 }
-export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {commerceProfitReceipts?:readonly ProfitReceipt[];evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
+export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
   const { organization, context, full } = requireMissionControlFinancialAccess(session,options.mode);
   const aggregateOnly = !full;
   const start=Date.parse(options.from),end=Date.parse(options.to),duration=end-start;
@@ -173,6 +174,23 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     const ruleRows=rules.map(r=>({id:r.id,organizationId:r.organization_id,platform:r.platform==='29next'?'next29':r.platform,sku:r.sku,productName:r.product_name,packageQuantity:integer(r.package_quantity),packageCost:money(r.package_cost)?r.package_cost:null,shippingCost:money(r.shipping_cost)?r.shipping_cost:null,currency:r.currency,active:r.is_active===true,allowUnitFallback:r.allow_unit_fallback===true,shippingBasis:r.shipping_basis==='per_order'?('per_order' as const):null}));
     for(const o of cohort){const ls=projectedLines.filter(l=>l.canonical_order_id===o.canonical_order_id);costs.set(o.canonical_order_id,projectOrderCosts({...scope,from:prior},{id:o.canonical_order_id,organizationId:org,businessContextId:o.business_context_id,connectionId:o.connection_id,providerAccountId:o.provider_account_id,platform:o.platform,occurredAt:o.order_ts,gross:money(o.gross_amount)?o.gross_amount:null,currency:o.currency},ls.map(l=>({id:l.id,orderId:l.canonical_order_id,organizationId:l.organization_id,connectionId:l.connection_id,providerAccountId:l.provider_account_id,productId:l.provider_product_id,quantity:integer(l.quantity),evidenceId:l.evidence_id,currency:l.currency})),productRows,ruleRows,retainedLineCoverage(o,ls)));}
   } catch { costs=new Map(); } }
+  const dispute = (row:Row) => row.ledger_type === 'chargeback' || row.ledger_type === 'chargeback_reversal';
+  const coverageBatches: CoverageBatch[] = [];
+  if (!aggregateOnly && options.canonicalReporting && db.evidenceStore && session.effectivePermissions.includes('product_costs.view')) {
+    try {
+      const store = db.evidenceStore;
+      const rows = await all(`commerce_evidence_records?${of}&source_object_type=eq.${coverageType}&deleted_at=is.null&select=id,organization_id,connection_id,provider_account_id,payload_hash,storage_reference,deleted_at`);
+      if (rows.length <= 128 && rows.every(row => bound(row) && row.deleted_at === null &&
+          row.storage_reference === `commerce-evidence/${org}/${row.connection_id}/${row.provider_account_id}/${coverageType}/${row.payload_hash}`)) {
+        for (const row of rows) {
+          const bytes = await store.getAuthorized({organizationId:org,storageReference:row.storage_reference});
+          const batch = bytes && readCoverageBatch(bytes,row.payload_hash,org,String(row.id));
+          if (!batch) { coverageBatches.length = 0; break; }
+          coverageBatches.push(batch);
+        }
+      }
+    } catch { coverageBatches.length = 0; }
+  }
   const currencies=['USD','GBP','EUR'];
   function metrics(a:number,b:number,currency:string):Record<MetricId,Metric>{
     const inWindow=(r:Row,key:string)=>r.currency===currency&&Date.parse(r[key])>=a&&Date.parse(r[key])<b;
@@ -217,38 +235,56 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
       if(unresolvedCanceledLedger.some(e=>inWindow(e,'occurred_at')&&feeEvent(e)))withhold(['merchant_fees'],'canceled_order_financial_evidence_unverified');
       if(unresolvedCanceledLedger.some(e=>inWindow(e,'occurred_at')&&disputeEvent(e)))withhold(['chargeback_amount','chargeback_count'],'canceled_order_financial_evidence_unverified');
     }
-    // Ledger expenses and accrual payouts are signed cash-direction values.
-    const expenseSign = (value:string|null) => value === null ? null : value.startsWith('-') ? value.slice(1) : '-' + value;
-    const qualified = !aggregateOnly && options.canonicalReporting && refundReadAvailable && ledgerReadAvailable &&
-      commissionRows !== null && session.effectivePermissions.includes('product_costs.view') && !excluded.unresolved && db.commerceProfitReceipts?.length &&
+    const profitScope = {organizationId:org,businessContextId:scope.businessContextId,mode:options.mode,platform:sourcePlatform,currency,
+      from:new Date(a).toISOString(),to:new Date(b).toISOString()};
+    const digest = (lo:number,hi:number) => {
+      const within = (row:Row,key:string) => row.currency===currency && Date.parse(row[key])>=lo && Date.parse(row[key])<hi;
+      return commerceProfitDigest([
+        os.filter(row => within(row,'order_ts')).map(row => [row.canonical_order_id,row.connection_id,row.provider_account_id,row.evidence_id,row.source_mapping_id,
+          row.order_ts,row.gross_amount,costs.get(row.canonical_order_id)?.cogs.amount,costs.get(row.canonical_order_id)?.shipping.amount,costs.get(row.canonical_order_id)?.ruleIds]),
+        rs.filter(row => within(row,'occurred_at')).map(row => [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.provider_refund_id,row.occurred_at,row.amount]),
+        ls.filter(row => within(row,'occurred_at') && (feeEvent(row) || dispute(row))).map(row =>
+          [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.ledger_type,row.source_event_id,row.parent_transaction_id,row.occurred_at,row.amount]),
+        (commissions ?? []).filter(row => within(row,'occurred_at')).map(row => [row.amount,row.currency,row.occurred_at,row.attributed]),
+        (commissionEvents ?? []).filter(row => within(row,'conversion_at'))
+          .map(row => [row.id,row.source_identity,row.payload_hash,row.evidence_id,row.connection_id,row.provider_account_id]),
+      ]);
+    };
+    const expense = (value:string|null) => value === null ? null : value.startsWith('-') ? value.slice(1) : '-' + value;
+    // Ignore operations positively identified as belonging to an excluded platform.
+    // An unknown owner stays in the gap check.
+    const mayAffectScope = (row:Row) => {
+      const order = canonical.get(row.canonical_order_id);
+      if (order && reportedIds && !reportedIds.has(order.canonical_order_id))
+        return unresolvedShopifyIds.has(order.canonical_order_id) || canceledShopifyIds.has(order.canonical_order_id) ||
+          !!composition?.fulfillmentOrderIds.has(order.canonical_order_id);
+      if (order || sourcePlatform !== 'next29') return true;
+      const provider = connections.find(connection => connection.id === row.connection_id)?.provider;
+      return provider !== 'shopify' && provider !== 'wowboost' && provider !== 'checkoutchamp' && provider !== 'commas';
+    };
+    const empty = new Set<'refund_amount'|'chargeback_amount'>();
+    if (!refunds.some(row => inWindow(row,'occurred_at') && mayAffectScope(row))) empty.add('refund_amount');
+    if (!ledger.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && dispute(row))) empty.add('chargeback_amount');
+    const complete = coverageBatches.length > 0 && !aggregateOnly && refundReadAvailable && ledgerReadAvailable &&
+      commissionRows !== null && session.effectivePermissions.includes('product_costs.view') && !excluded.unresolved &&
       sourceCoverage.every(source => source.unqualifiedOrders === 0) &&
-      // Existing merchant_fees may additionally contain bank and dispute fees.
-      !ls.some(row => row.ledger_type === 'bank_fee' || row.ledger_type === 'chargeback_fee')
-      ? qualifiedCommerceProfit(
-        {organizationId:org,businessContextId:scope.businessContextId,mode:options.mode,platform:sourcePlatform,currency,
-          from:new Date(a).toISOString(),to:new Date(b).toISOString()},
-        Object.fromEntries(profitInputs.map(key => [key,
-          key === 'merchant_fees' || key === 'affiliate_commission_obligations' || key === 'chargeback_amount'
-            ? expenseSign(result[key].value) : result[key].value])) as ProfitInputs,
-        db.commerceProfitReceipts.filter(receipt => receipt?.feeBasis === 'actual'),
-        commerceProfitDigest([
-          os.map(row => [row.canonical_order_id,row.connection_id,row.provider_account_id,row.evidence_id,row.source_mapping_id,
-            row.order_ts,row.gross_amount,costs.get(row.canonical_order_id)?.cogs.amount,costs.get(row.canonical_order_id)?.shipping.amount]),
-          rs.map(row => [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.occurred_at,row.amount]),
-          ls.filter(row => feeEvent(row) || ['chargeback','chargeback_reversal'].includes(row.ledger_type))
-            .map(row => [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.ledger_type,row.source_event_id,row.occurred_at,row.amount]),
-          (commissions ?? []).map(row => [row.amount,row.currency,row.occurred_at,row.attributed]),
-          (commissionEvents ?? []).filter(row => row.currency===currency && Date.parse(row.conversion_at)>=a && Date.parse(row.conversion_at)<b)
-            .map(row => [row.id,row.source_identity,row.payload_hash,row.evidence_id,row.connection_id,row.provider_account_id]),
-        ]),
-        new Set([
-          ...(result.chargeback_amount.reasons.includes('no_qualified_observations') &&
-            !ledger.some(row => inWindow(row,'occurred_at') && ['chargeback','chargeback_reversal'].includes(row.ledger_type))
-            ? ['chargeback_amount' as const] : []),
-          ...(result.refund_amount.reasons.includes('no_qualified_observations') &&
-            !refunds.some(row => inWindow(row,'occurred_at')) ? ['refund_amount' as const] : []),
-        ]),
-      ) : null;
+      !ledger.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && (feeEvent(row) || dispute(row)) &&
+        !nonExpenseFee(row) && !qualifiedLedger.includes(row)) &&
+      !refunds.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && !qualifiedRefunds.includes(row)) &&
+      disjointProfitPrincipal(refundRows,ls.filter(dispute),ledgerRows.filter(dispute)) &&
+      completeProfitCoverage(profitScope,coverageBatches,now,digest);
+    const profitFacts = Object.fromEntries(profitInputs.map(key => [key,
+      key === 'merchant_fees' ? (result.merchant_fees.value === null ? null :
+        expense(addAmounts(ls.filter(row => row.ledger_type === 'processor_fee').map(row => row.amount)))) :
+      key === 'affiliate_commission_obligations' || key === 'chargeback_amount' ? expense(result[key].value) : result[key].value])) as ProfitInputs;
+    const cohortSha256 = complete ? digest(a,b) : '';
+    const proof: ProfitReceipt = {
+      scope:profitScope,basis:'gross_before_adjustments',coverage:'complete',principal:'non_overlapping',feeBasis:'actual',
+      provenanceSha256:commerceProfitDigest([coverageBatches.map(batch => [batch.provenanceSha256])]),
+      cohortSha256,inputs:Object.fromEntries(profitInputs.map(key => [key,profitFacts[key] ?? (empty.has(key as 'refund_amount'|'chargeback_amount') ? '0' : null)])) as ProfitReceipt['inputs'],
+      certifiedEmpty:[...empty],
+    };
+    const qualified = complete ? qualifiedCommerceProfit(profitScope,profitFacts,[proof],cohortSha256,empty) : null;
     const profitMetric = (value:string):Metric => ({
       value,state:'qualified',coverage:'qualified_complete_period',basis:'gross_before_adjustments_less_qualified_commerce_expenses',
       reasons:[],qualification:qualified!.qualification,

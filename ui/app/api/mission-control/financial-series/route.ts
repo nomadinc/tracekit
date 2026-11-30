@@ -39,15 +39,8 @@ export async function GET(request:Request){
       evidenceStore:{getAuthorized:(input:Parameters<typeof store.getAuthorized>[0])=>timing.measure('retained_storage_sum',()=>store.getAuthorized(input))},
       measureStage:<T,>(name:string,read:()=>Promise<T>)=>timing.measure(name,read),
     };
-    const receiptConfig = process.env.TRACEKIT_COMMERCE_PROFIT_RECEIPTS;
-    const financePersistence = receiptConfig ? {
-      ...persistence,
-      commerceProfitReceipts: (await import('@/lib/mission-control/commerce-profit')).configuredCommerceProfitReceipts(
-        receiptConfig, process.env.TRACEKIT_COMMERCE_PROFIT_RECEIPTS_SHA256,
-      ),
-    } : persistence;
     const portfolio=mode==='authorized_organization_portfolio' ? missionControlPortfolioSnapshot(resolved.session) : null;
-    const result=await timing.measure('report_wall',()=>readFinancialSeries(resolved.session,{from:p.get('from')!,to:p.get('to')!,mode,granularity,platform,canonicalReporting:true},financePersistence));
+    const result=await timing.measure('report_wall',()=>readFinancialSeries(resolved.session,{from:p.get('from')!,to:p.get('to')!,mode,granularity,platform,canonicalReporting:true},persistence));
     if(portfolio!==null)await timing.measure('revalidation_wall',()=>revalidateMissionControlPortfolio(portfolio,resolveApplicationSession,persistence));
     return Response.json({ok:true,ownerKey,requestId:p.get('request_id'),result},{headers:{'Cache-Control':'no-store','Server-Timing':timing.header()}});
   }catch(error){
