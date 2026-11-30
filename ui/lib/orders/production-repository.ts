@@ -1,3 +1,4 @@
+import { assertExplorerReadBody } from "../identity/explorer-read-scope";
 import { readJourneyPages } from "@/lib/reporting/journey-pages";
 import { observedAmount } from "@/lib/reporting/observed-money";
 import { exactRelatedOrder } from "@/lib/reporting/order-relationship";
@@ -28,7 +29,7 @@ async function get(path: string) {
   return readJson(await fetch(path, { method: "GET", cache: "no-store", headers: { accept: "application/json" } }));
 }
 const qs = (scope: ProductionScope, extra: Record<string, unknown> = {}) => {
-  const p = new URLSearchParams({ workspace_id: scope.workspaceId });
+  const p = new URLSearchParams({ organization_id: scope.organizationId || "", business_context_id: scope.businessContextId || "", workspace_id: scope.workspaceId });
   for (const [k,v] of Object.entries(extra)) if (v !== null && v !== undefined && v !== "") p.set(k, String(v));
   return p.toString();
 };
@@ -46,8 +47,8 @@ function status(v: unknown): OrderSummary["status"] {
 }
 function orderId(row: any) { return String(row?.platform_order_id || row?.order_id || row?.id || ""); }
 function summary(row: any, customer: any, scope: ProductionScope): OrderSummary {
-  if ((row?.organization_id !== undefined && row.organization_id !== scope.organizationId)
-    || (row?.workspace_id !== undefined && row.workspace_id !== scope.workspaceId)) {
+  if (row?.organization_id !== scope.organizationId
+    || row?.workspace_id !== scope.workspaceId || row?.business_context_id !== scope.businessContextId) {
     throw new Error("Order scope is unavailable.");
   }
   const id = orderId(row);
@@ -75,7 +76,7 @@ function summary(row: any, customer: any, scope: ProductionScope): OrderSummary 
   };
 }
 async function customerDetail(scope: ProductionScope, customerId: string) {
-  return get(`/api/customers/${encodeURIComponent(customerId)}?${qs(scope)}`);
+  return get(`/api/customers/${encodeURIComponent(customerId)}?${qs(scope)}`).then(body => assertExplorerReadBody(body, { organizationId: scope.organizationId!, businessContextId: scope.businessContextId! }));
 }
 function event(row: any, order: OrderSummary, sourceOrder: any, credits: any[] = []): OrderTimelineEvent {
   const tech = row?.technical_evidence || row?.technical || {};
@@ -127,6 +128,7 @@ export class ProductionOrderRepository {
     let rows: OrderSummary[] = [];
     while (offset !== null) {
       const page = await get(`/api/customer-orders?${qs(scope,{limit:100,offset})}`);
+      assertExplorerReadBody(page, { organizationId: scope.organizationId!, businessContextId: scope.businessContextId! });
       if (!Array.isArray(page.orders)) throw new Error("Order list is unavailable.");
       rows.push(...page.orders.map((entry:any)=>summary(entry.order,entry.customer,scope)));
       if (page.next_offset !== null && (!Number.isInteger(page.next_offset) || page.next_offset <= offset)) throw new Error("Order pagination is unavailable.");
@@ -143,12 +145,14 @@ export class ProductionOrderRepository {
   }
   async loadWorkspace(scope: ProductionScope, id: string): Promise<OrderWorkspaceSnapshot|null> {
     const result = await get(`/api/customer-orders?${qs(scope,{order_id:id,limit:1})}`);
+    assertExplorerReadBody(result, { organizationId: scope.organizationId!, businessContextId: scope.businessContextId! });
     const entry = result.orders?.[0];
     const raw:any=entry?.order;
     let detail:any=raw ? {customer:entry.customer,orders:[raw],journeys:[]} : null;
     if (entry?.customer?.id) detail=await customerDetail(scope,entry.customer.id);
     if(!detail||!raw) return null;
     const o=summary(raw,detail.customer,scope);
+    const enrichmentUnavailable = Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
     const journeys=Array.isArray(detail.journeys)?detail.journeys:[];
     let jd:any=null;
     if(journeys[0]?.id) jd=await readJourneyPages((cursor) => get(`/api/customers/${encodeURIComponent(o.customerId)}/journeys/${encodeURIComponent(journeys[0].id)}?${qs(scope,{limit:100,cursor})}`));
@@ -179,7 +183,7 @@ export class ProductionOrderRepository {
       timeline, identifiers:timeline.flatMap(x=>x.identifiers),
       relatedCustomer:{id:o.customerId,name:o.customerName},
       relatedOffer:{id:String(credit?.offer_id||""),name:offer},
-      trackingExplanation: timeline.length ? "Retained production Journey evidence is available." : "No canonical Journey evidence was returned for this Order.",
+      trackingExplanation: enrichmentUnavailable ? "Journey, attribution or commission evidence is unavailable. The retained order and customer records remain accessible." : timeline.length ? "Retained production Journey evidence is available." : "No canonical Journey evidence was returned for this Order.",
       waitingOn:[], intelligence:[],
     };
   }

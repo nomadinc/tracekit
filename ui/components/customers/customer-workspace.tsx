@@ -59,7 +59,7 @@ function CustomerWorkspaceContent() {
   const activeOrganization = organizations.find((organization) => organization.id === session.activeOrganizationId) || organizations[0] || null;
   const { authenticated, activeOrganizationId, activeBusinessContextId } = session;
   const scope = React.useMemo(() => ({
-    authenticated, workspaceId: activeOrganizationId || "",
+    authenticated, workspaceId: activeBusinessContextId || "",
     organizationId: activeOrganizationId, businessContextId: activeBusinessContextId, session,
   }), [session, authenticated, activeOrganizationId, activeBusinessContextId]);
   const mounted = React.useRef(true);

@@ -8,11 +8,11 @@ import type { TraceKitSessionContext } from "../lib/identity/persistent-types";
 
 function session():TraceKitSessionContext {
  const membership:any={id:"m",userId:"u",accountId:"a",organizationId:"stem",role:"client-read-only",status:"active",effectiveFrom:"2020-01-01T00:00:00Z"};
- return {user:{id:"u",status:"active"},membership,activeOrganization:{id:"stem",name:"Stem"},availableOrganizations:[{id:"stem",name:"Stem"}],effectivePermissions:[...resolveEffectivePermissions(membership,[])],activeAccount:{id:"a"}} as TraceKitSessionContext;
+ return {user:{id:"u",status:"active"},membership,activeOrganization:{id:"stem",name:"Stem"},availableOrganizations:[{id:"stem",name:"Stem"}],effectivePermissions:[...resolveEffectivePermissions(membership,[])],activeAccount:{id:"a"},activeBusinessContextId:"stem",accessibleBusinessContexts:[{id:"stem",organizationId:"stem"}]} as TraceKitSessionContext;
 }
 function proxy(resolution:any = {kind:"authenticated",session:session()}) {
  const calls:any[]=[];
- const gateway=createScopedCoreProxy({resolveSession:async()=>resolution,apiBaseUrl:()=>"https://core.example.test",adminSecret:()=>"synthetic-local-test",fetch:async(url:any,init:any)=>{calls.push({url:String(url),init});return Response.json({orders:[{id:"o",gross_amount:0,customer_email:"private@example.test"}]});}});
+ const gateway=createScopedCoreProxy({resolveSession:async()=>resolution,apiBaseUrl:()=>"https://core.example.test",adminSecret:()=>"synthetic-local-test",fetch:async(url:any,init:any)=>{calls.push({url:String(url),init});return Response.json({organization_id:"stem",business_context_id:"stem",workspace_id:"stem",orders:[{id:"o",organization_id:"stem",business_context_id:"stem",workspace_id:"stem",gross_amount:0,customer_email:"private@example.test"}]});}});
  return {gateway,calls};
 }
 test("private read gateway denies unauthenticated, inactive, and foreign scope before Core transport",async()=>{
@@ -26,7 +26,7 @@ test("private read gateway denies unauthenticated, inactive, and foreign scope b
 });
 test("read gateway injects canonical tenant, retains pagination and projects restricted details",async()=>{
  const x=proxy();const result:any=await x.gateway.scopedCoreGet("/v1/customer-orders","https://ui.example.test/api/customer-orders?offset=17","orders.view",projectCoreCustomerRead);
- assert.equal(result.status,200);assert.deepEqual(result.body,{orders:[{id:"o"}]});
+ assert.equal(result.status,200);assert.deepEqual(result.body,{organization_id:"stem",business_context_id:"stem",workspace_id:"stem",orders:[{id:"o",organization_id:"stem",business_context_id:"stem",workspace_id:"stem"}]});
  const url=new URL(x.calls[0].url);assert.equal(url.searchParams.get("workspace_id"),"stem");assert.equal(url.searchParams.get("offset"),"17");
  assert.equal(x.calls[0].init.headers["x-tk-secret"],"synthetic-local-test");
 });

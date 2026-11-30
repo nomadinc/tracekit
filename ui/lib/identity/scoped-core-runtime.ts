@@ -1,3 +1,4 @@
+import { sessionExplorerScope, explorerHintsMatch, assertExplorerReadBody } from "./explorer-read-scope";
 import { requireResourceScope } from "./authorization-gateway";
 import type { Permission } from "./permissions";
 import type { TraceKitSessionContext } from "./persistent-types";
@@ -55,13 +56,23 @@ async function scopedCoreGet(
   const scope = await authorizedScope(permission);
   if (!scope) return unavailable();
 
+  const explorer = /^\/v1\/(customers(?:\/|$)|customer-orders$)/.test(upstreamPath);
+  const context = explorer ? sessionExplorerScope(scope.session) : null;
+  if (explorer && !context) return unavailable();
   const incoming = new URL(requestUrl);
   const params = new URLSearchParams(incoming.searchParams);
-  if (!queryMatchesScope(params, scope.workspaceId)) return unavailable();
+  if (context ? !explorerHintsMatch(params, context) : !queryMatchesScope(params, scope.workspaceId)) return unavailable();
+  if (context && ACTOR_HINT_KEYS.some(key => params.getAll(key).length > 1 || params.getAll(key).some(value => value !== scope.session.user.id))) return unavailable();
+  if (context) for (const key of ACTOR_HINT_KEYS) params.delete(key);
   // Tenant scope is authoritative from the authenticated TraceKit session.
   // Browser-supplied workspace_id is never forwarded.
   for (const key of TENANT_HINT_KEYS) params.delete(key);
-  params.set("workspace_id", scope.workspaceId);
+  if (context) {
+    for (const key of ["business_context_id", "businessContextId", "context_id", "contextId"]) params.delete(key);
+    params.set("organization_id", context.organizationId);
+    params.set("business_context_id", context.businessContextId);
+  }
+  params.set("workspace_id", context?.businessContextId || scope.workspaceId);
   const query = params.toString();
 
   if (preflight) await preflight(scope.session);
@@ -77,8 +88,18 @@ async function scopedCoreGet(
     headers: { accept: "application/json", "x-tk-secret": secret },
   });
   } catch { return { status: 503, body: { error: "The requested data is unavailable." } }; }
-  if (!res.ok) return { status: res.status, body: { error: "The requested resource is unavailable." } };
+  if (!res.ok) {
+    if (context && res.status === 503) {
+      const failure = await readJsonSafe(res);
+      if (failure.error === "enrichment_filter_unavailable") return { status: 503, body: { error: "enrichment_filter_unavailable", message: "The selected enrichment filter is unavailable." } };
+    }
+    return { status: res.status, body: { error: "The requested resource is unavailable." } };
+  }
   const body = await readJsonSafe(res);
+  if (context) {
+    try { assertExplorerReadBody(body, context); }
+    catch { return { status: 503, body: { error: "The requested data is unavailable." } }; }
+  }
   return { status: res.status, body: res.ok && project ? project(body, scope.session) : body };
 }
 

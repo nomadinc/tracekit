@@ -1,3 +1,4 @@
+import { resolveExplorerCoreScope, assertExplorerCoreResult } from "./customer-explorer-scope.ts";
 // src/index.ts
 // TraceKit API Worker (Cloudflare Workers + Supabase)
 // Integrations: CheckoutChamp/Konnektive + WOWSuite (WowBoost + WowPay umbrella)
@@ -17023,14 +17024,19 @@ async function router(req: Request, env: Env): Promise<Response> {
     }, 405, { Allow: customerExplorerRoute.allowed_methods.join(", ") });
   }
 
+  let explorerScope: Awaited<ReturnType<typeof resolveExplorerCoreScope>> | undefined;
+  if (customerExplorerRoute) {
+    const auth = adminAuthError(req, env); if (auth) return auth;
+    try { explorerScope = await resolveExplorerCoreScope(getSupabase(env), url.searchParams); }
+    catch { return json({ error: "The requested resource is unavailable." }, 404); }
+  }
   if (customerExplorerRoute?.kind === "customer_orders") {
     const auth = adminAuthError(req, env);
     if (auth) return auth;
     try {
-      const workspaceId = identityWorkspace(url.searchParams.get("workspace_id"));
-      if (!url.searchParams.get("workspace_id")) return json({ error: "Workspace required." }, 400);
-      const result = await listCustomerOrders(getSupabase(env), { workspace_id: workspaceId, offset: Number(url.searchParams.get("offset") || 0), limit: Number(url.searchParams.get("limit") || 50), order_id: url.searchParams.get("order_id") || undefined, person_id: url.searchParams.get("person_id") || undefined });
-      return json(result);
+      const workspaceId = explorerScope!.workspace_id;
+      const result = await listCustomerOrders(getSupabase(env), { ...explorerScope!, workspace_id: workspaceId, offset: Number(url.searchParams.get("offset") || 0), limit: Number(url.searchParams.get("limit") || 50), order_id: url.searchParams.get("order_id") || undefined, person_id: url.searchParams.get("person_id") || undefined });
+      return json(assertExplorerCoreResult(result, explorerScope!));
     } catch { return json({ error: "Customer order evidence is unavailable." }, 503); }
   }
 
@@ -17038,9 +17044,9 @@ async function router(req: Request, env: Env): Promise<Response> {
     const auth = adminAuthError(req, env);
     if (auth) return auth;
     try {
-      const params = normalizeCustomerListParams(Object.fromEntries(url.searchParams.entries()));
+      const params = normalizeCustomerListParams({ ...Object.fromEntries(url.searchParams.entries()), ...explorerScope! });
       const result = await listCustomers(getSupabase(env), params);
-      return json(result);
+      return json(assertExplorerCoreResult(result, explorerScope!));
     } catch (e: any) {
       return json({ ok: false, error: e?.code || "customer_explorer_failed", message: e?.message || String(e) }, e?.status || 500);
     }
@@ -17050,12 +17056,12 @@ async function router(req: Request, env: Env): Promise<Response> {
     const auth = adminAuthError(req, env);
     if (auth) return auth;
     try {
-      const workspaceId = identityWorkspace(url.searchParams.get("workspace_id"));
-      const result = await getCustomerDetail(getSupabase(env), {
+      const workspaceId = explorerScope!.workspace_id;
+      const result = await getCustomerDetail(getSupabase(env), { ...explorerScope!,
         workspace_id: workspaceId,
         person_id: customerExplorerRoute.person_id,
       });
-      return json(result);
+      return json(assertExplorerCoreResult(result, explorerScope!));
     } catch (e: any) {
       return json({ ok: false, error: e?.code || "customer_detail_failed", message: e?.message || String(e) }, e?.status || 500);
     }
@@ -17065,7 +17071,7 @@ async function router(req: Request, env: Env): Promise<Response> {
     const auth = adminAuthError(req, env);
     if (auth) return auth;
     try {
-      const params = normalizeCustomerJourneyDetailParams({
+      const params = normalizeCustomerJourneyDetailParams({ ...explorerScope!,
         workspace_id: url.searchParams.get("workspace_id"),
         person_id: customerExplorerRoute.person_id,
         journey_id: customerExplorerRoute.journey_id,
@@ -17073,7 +17079,7 @@ async function router(req: Request, env: Env): Promise<Response> {
         cursor: url.searchParams.get("cursor"),
       });
       const result = await getCustomerJourneyDetail(getSupabase(env), params);
-      return json(result);
+      return json(assertExplorerCoreResult(result, explorerScope!));
     } catch (e: any) {
       return json({ ok: false, error: e?.code || "customer_journey_detail_failed", message: e?.message || String(e) }, e?.status || 500);
     }

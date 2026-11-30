@@ -2,20 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { ProductionOrderRepository } from "../lib/orders/production-repository";
 
-const scope: any = { authenticated: true, workspaceId: "tenant", organizationId: "tenant", businessContextId: "context", session: {} };
-const orderA = { organization_id: "tenant", workspace_id: "tenant", platform: "shopify", connection_id: "connection-a", provider_account_id: "account-a", platform_order_id: "shopify:connection-a:account-a:101", order_id: "101", gross_amount: 42, currency: "USD" };
+const scope: any = { authenticated: true, workspaceId: "context", organizationId: "tenant", businessContextId: "context", session: {} };
+const orderA = { organization_id: "tenant", workspace_id: "context", business_context_id: "context", platform: "shopify", connection_id: "connection-a", provider_account_id: "account-a", platform_order_id: "shopify:connection-a:account-a:101", order_id: "101", gross_amount: 42, currency: "USD" };
 const orderB = { ...orderA, connection_id: "connection-b", provider_account_id: "account-b", platform_order_id: "shopify:connection-b:account-b:101" };
 
 async function workspace(purchase: Record<string, unknown>, selectedOrder = orderA) {
   const previousFetch = globalThis.fetch;
   globalThis.fetch = async (input) => {
     const url = new URL(String(input), "https://ui.test");
-    assert.equal(url.searchParams.get("workspace_id"), "tenant");
+    assert.equal(url.searchParams.get("workspace_id"), "context");
     if (url.pathname === "/api/customer-orders") {
       assert.equal(url.searchParams.get("order_id"), selectedOrder.platform_order_id);
-      return Response.json({ orders: [{ order: selectedOrder, customer: { id: "customer" } }], next_offset: null });
+      return Response.json({organization_id:"tenant",business_context_id:"context",workspace_id:"context", orders: [{ order: selectedOrder, customer: { id: "customer" } }], next_offset: null });
     }
-    if (!url.pathname.includes("/journeys/")) return Response.json({ customer: { id: "customer" }, journeys: [{ id: "journey" }], orders: [orderA, orderB] });
+    if (!url.pathname.includes("/journeys/")) return Response.json({organization_id:"tenant",business_context_id:"context",workspace_id:"context", customer: { id: "customer",organization_id:"tenant",workspace_id:"context" }, journeys: [{ id: "journey" }], orders: [orderA, orderB] });
     return Response.json({ events: [
       { id: "click", event_type: "click", event_time: "2026-11-04T12:00:00Z" },
       { id: "purchase", event_type: "purchase", event_time: "2026-11-04T12:01:00Z", source_platform: "shopify", order_id: "101", ...purchase },

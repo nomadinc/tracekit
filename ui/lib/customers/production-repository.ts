@@ -1,3 +1,4 @@
+import { assertExplorerReadBody } from "../identity/explorer-read-scope";
 import { readJourneyPages } from "@/lib/reporting/journey-pages";
 import { observedAmount, formatObservedMoney } from "@/lib/reporting/observed-money";
 import { exactRelatedOrder } from "@/lib/reporting/order-relationship";
@@ -24,13 +25,13 @@ function coreBase(){return String(process.env.TRACEKIT_API_BASE_URL||process.env
 function coreSecret(){return String(process.env.TK_SECRET_KEY||process.env.TRACEKIT_TK_SECRET||"").trim();}
 function coreFailure(status:number){return new Error(`customer_repository_core_http_${status}`);}
 async function get(path:string,scope?:ProductionCustomerScope){
-  if(typeof window!=="undefined")return readJson(await fetch(path,{method:"GET",cache:"no-store",headers:{accept:"application/json"}}));
-  if(!scope?.authenticated||!scope.organizationId)throw new Error("customer_repository_scope_unavailable");
+  if(typeof window!=="undefined")return assertExplorerReadBody(await readJson(await fetch(path,{method:"GET",cache:"no-store",headers:{accept:"application/json"}})), {organizationId:scope!.organizationId!,businessContextId:scope!.businessContextId!});
+  if(!scope?.authenticated||!scope.organizationId||!scope.businessContextId)throw new Error("customer_repository_scope_unavailable");
   const secret=coreSecret();if(!secret)throw new Error("customer_repository_core_auth_unavailable");
   const incoming=new URL(path,"http://tracekit.internal"),params=new URLSearchParams(incoming.searchParams);
-  params.set("workspace_id",scope.organizationId);
+  params.set("organization_id",scope.organizationId);params.set("business_context_id",scope.businessContextId);params.set("workspace_id",scope.businessContextId);
   const internalPath=incoming.pathname.replace(/^\/api\/customers/,"/v1/customers");
-  let res:Response;try{res=await fetch(`${coreBase()}${internalPath}?${params.toString()}`,{method:"GET",cache:"no-store",headers:{accept:"application/json","x-tk-secret":secret}});}catch{throw new Error("customer_repository_core_fetch_failed");}if(!res.ok)throw coreFailure(res.status);return readJson(res);
+  let res:Response;try{res=await fetch(`${coreBase()}${internalPath}?${params.toString()}`,{method:"GET",cache:"no-store",headers:{accept:"application/json","x-tk-secret":secret}});}catch{throw new Error("customer_repository_core_fetch_failed");}if(!res.ok)throw coreFailure(res.status);return assertExplorerReadBody(await readJson(res),{organizationId:scope.organizationId,businessContextId:scope.businessContextId});
 }
 const n = (value: unknown) => {
   const parsed = Number(value);
@@ -44,12 +45,13 @@ const when = (value: unknown) => {
 };
 const eventName = (value: unknown) => String(value || "event").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 const qs = (scope: ProductionCustomerScope, extra: Record<string, unknown> = {}) => {
-  const params = new URLSearchParams({ workspace_id: scope.workspaceId });
+  const params = new URLSearchParams({ organization_id: scope.organizationId || "", business_context_id: scope.businessContextId || "", workspace_id: scope.workspaceId });
   for (const [key, value] of Object.entries(extra)) if (value !== null && value !== undefined && value !== "") params.set(key, String(value));
   return params.toString();
 };
 function summary(row: any, scope: ProductionCustomerScope): CustomerSummary {
   const c = row?.customer || {};
+  const unavailable = Object.values(row?.enrichment || {}).some((value: any) => value.state === "unavailable");
   const source = row?.attributed_source?.affiliate_id ? `Affiliate ${row.attributed_source.affiliate_id}` : row?.attributed_source?.source || row?.source_systems?.[0] || "No retained acquisition source";
   return {
     id: String(c.id || ""),
@@ -64,11 +66,11 @@ function summary(row: any, scope: ProductionCustomerScope): CustomerSummary {
     profitAvailable: false,
     lastActivity: when(row?.last_activity_at),
     status: String(row?.identity_status || c.status || "Unknown"),
-    trackingHealth: row?.has_attribution ? "Healthy" : "Incomplete",
+    trackingHealth: row?.has_attribution == null ? "Unknown" : row.has_attribution ? "Healthy" : "Incomplete",
     repeat: Number(row?.order_count || 0) > 1,
     refunded: false,
     interferenceLikely: false,
-    journeyPreview: `${Number(row?.journey_count || 0)} journey(s) · ${Number(row?.order_count || 0)} order(s) · ${source}`,
+    journeyPreview: `${row?.journey_count == null ? "Journey evidence unavailable" : `${Number(row.journey_count)} journey(s)`} · ${Number(row?.order_count || 0)} order(s) · ${unavailable ? "Optional enrichment unavailable" : source}`,
   };
 }
 function mapEvent(row: any, identity: any, credits: any[] = [], orders: any[] = []): CustomerJourneyEvent {
@@ -162,7 +164,7 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
       const body = await get(`/api/customers?${qs(scope, { search: filter.query, limit: 50, cursor })}`,scope);
       if (body.ok === false || !Array.isArray(body.customers)) throw new Error("Customer list is unavailable.");
       for (const row of body.customers) {
-        const customer = summary(row, scope);
+        const customer = summary({ ...row, enrichment: body.enrichment }, scope);
         if (!customer.id) throw new Error("Customer list is unavailable.");
         if (!customers.has(customer.id)) customers.set(customer.id, customer);
       }
@@ -194,14 +196,16 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
     if (selectedJourney?.id) journeyDetail = await readJourneyPages((cursor) => get(`/api/customers/${encodeURIComponent(customerId)}/journeys/${encodeURIComponent(selectedJourney.id)}?${qs(scope, { limit: 100, cursor })}`,scope));
     const listLike = {
       customer: detail.customer,
+      enrichment: detail.enrichment,
       last_activity_at: detail.summary?.last_seen_at,
       journey_count: detail.summary?.total_journeys,
       order_count: detail.summary?.total_orders,
-      has_attribution: Array.isArray(detail.attribution) && detail.attribution.some((credit: any) => credit?.status === "attributed"),
+      has_attribution: detail.enrichment?.attribution?.state === "unavailable" ? null : Array.isArray(detail.attribution) && detail.attribution.some((credit: any) => credit?.status === "attributed"),
       identity_status: detail.customer?.id && (detail.customer?.primary_email || detail.customer?.primary_phone) ? (Number(detail.summary?.identity_link_count || 0) > 0 ? "Resolved" : "Known · limited identity evidence") : detail.summary?.identity_status,
       source_systems: detail.summary?.source_systems || [],
     };
     const customer = summary(listLike, scope);
+    const unavailable = Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
     const activity = Array.isArray(journeyDetail?.activity) ? journeyDetail.activity : Array.isArray(journeyDetail?.events) ? journeyDetail.events : [];
     const timeline = Array.isArray(journeyDetail?.events) ? journeyDetail.events : [];
     const rawOrders = Array.isArray(detail.orders) ? detail.orders : [];
@@ -224,14 +228,14 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
         && new Set(rawOrders.map((row: any) => row.currency)).size === 1,
       revenueCurrency: rawOrders[0]?.currency || null,
       customerSince: when(detail.summary?.first_seen_at),
-      firstTouch: firstSource ? (firstCredit?.affiliate_id && !firstCredit?.source ? `Affiliate ${firstCredit.affiliate_id}${firstCredit.offer_id ? ` · Offer ${firstCredit.offer_id}` : ""}` : String(firstSource)) : "No retained attribution conclusion",
+      firstTouch: detail.enrichment?.attribution?.state === "unavailable" ? "Attribution evidence unavailable" : firstSource ? (firstCredit?.affiliate_id && !firstCredit?.source ? `Affiliate ${firstCredit.affiliate_id}${firstCredit.offer_id ? ` · Offer ${firstCredit.offer_id}` : ""}` : String(firstSource)) : "No retained attribution conclusion",
       lastPurchase: orders[0]?.date || "No linked purchase",
-      journeyId: String(selectedJourney?.id || "No canonical journey"),
+      journeyId: detail.enrichment?.journeys?.state === "unavailable" ? "Journey evidence unavailable" : String(selectedJourney?.id || "No canonical journey"),
       journey: story,
       orders: enrichedOrders,
       offers: attributedOffer ? [{ id: attributedOffer, name: `Offer ${attributedOffer}`, firstTouch: firstCredit?.affiliate_id ? `Affiliate ${firstCredit.affiliate_id}` : "Attributed Journey" }] : [],
       privacySignals: [],
-      trackingExplanation: detail.customer_360?.evidence_limits?.length
+      trackingExplanation: unavailable ? "Journey, attribution or commission evidence is unavailable. Retained customer and order records remain accessible." : detail.customer_360?.evidence_limits?.length
         ? String(detail.customer_360.evidence_limits.join(" "))
         : story.length ? "Production Journey evidence is available. Inspect an event to review retained evidence." : "No canonical Journey events are available for this customer.",
     };
