@@ -1,3 +1,4 @@
+import { commerceProfitDigest, profitInputs, qualifiedCommerceProfit, type ProfitInputs, type ProfitReceipt } from './commerce-profit';
 import {canonicalReportingComposition} from './canonical-reporting-composition';
 import { everflowObligations } from './everflow-obligations';
 import { requireMissionControlFinancialAccess, requireMissionControlPortfolio } from './persistent-context';
@@ -7,9 +8,9 @@ import { qualifyCostProducts, exactRatioPercent } from './financial-coverage';
 import { retainedLineCoverage, type ProfitabilityPersistence } from '../product-costs/order-profitability';
 
 type Row = Record<string, any>;
-export const FINANCIAL_METRICS = ['observed_order_value','order_count','average_order_value','product_cogs','shipping_costs','gross_contribution','refund_amount','refund_count','affiliate_payouts','chargeback_amount','chargeback_count','merchant_fees','affiliate_commission_obligations','affiliate_cash_paid','contribution_margin','net_profit'] as const;
+export const FINANCIAL_METRICS = ['observed_order_value','order_count','average_order_value','product_cogs','shipping_costs','gross_contribution','refund_amount','refund_count','affiliate_payouts','chargeback_amount','chargeback_count','merchant_fees','affiliate_commission_obligations','affiliate_cash_paid','contribution_margin','net_profit','commerce_profit','commerce_profit_margin'] as const;
 export type MetricId = typeof FINANCIAL_METRICS[number];
-export type Metric = { value: string | null; observedValue?: string | null; qualifiedRecords?:number; eligibleRecords?:number; state: 'partial' | 'unavailable' | 'restricted'; basis: string; reasons: string[]; coverage: 'observed_records_only' };
+export type Metric = { value: string | null; observedValue?: string | null; qualifiedRecords?:number; eligibleRecords?:number; state: 'partial' | 'unavailable' | 'restricted' | 'qualified'; basis: string; reasons: string[]; coverage: 'observed_records_only' | 'qualified_complete_period'; qualification?: 'estimated' | 'reconciled_commerce_scope' };
 export type FinancialSeries = { scope: Scope; sourcePlatform: 'next29' | 'shopify' | 'all'; sourcePlatforms: string[]; sourceCoverage: Array<{platform:string;canonicalOrders:number;unqualifiedOrders:number|null;basis:'retained_inventory_not_period_coverage'}>; unsupportedCurrencies:string[]; evidenceCoverage: {refunds:{readAvailable:boolean;retained:number|null;qualified:number|null};ledger:{readAvailable:boolean;retained:number|null;qualified:number|null}}; timezone: 'UTC'; granularity: 'day' | 'hour'; generatedAt: string; consistency: 'independent_reads';
   currencies: string[]; totals: Record<string,Record<MetricId,Metric>>; points: Array<{date:string;currency:string;metrics:Record<MetricId,Metric>}>;
   previous: {from:string;to:string;totals:Record<string,Record<MetricId,Metric>>}; comparison: {state:'unavailable';reason:string}; excluded: {test:number;cancelled:number;unresolved:number} };
@@ -27,7 +28,7 @@ export function exactAverage(amount:string,count:number):string|null {
   const n=(numerator+denominator/BigInt(2))/denominator;
   return (n/BigInt(1000000)).toString()+'.'+(n%BigInt(1000000)).toString().padStart(6,'0');
 }
-export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
+export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {commerceProfitReceipts?:readonly ProfitReceipt[];evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
   const { organization, context, full } = requireMissionControlFinancialAccess(session,options.mode);
   const aggregateOnly = !full;
   const start=Date.parse(options.from),end=Date.parse(options.to),duration=end-start;
@@ -216,6 +217,46 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
       if(unresolvedCanceledLedger.some(e=>inWindow(e,'occurred_at')&&feeEvent(e)))withhold(['merchant_fees'],'canceled_order_financial_evidence_unverified');
       if(unresolvedCanceledLedger.some(e=>inWindow(e,'occurred_at')&&disputeEvent(e)))withhold(['chargeback_amount','chargeback_count'],'canceled_order_financial_evidence_unverified');
     }
+    // Ledger expenses and accrual payouts are signed cash-direction values.
+    const expenseSign = (value:string|null) => value === null ? null : value.startsWith('-') ? value.slice(1) : '-' + value;
+    const qualified = !aggregateOnly && options.canonicalReporting && refundReadAvailable && ledgerReadAvailable &&
+      commissionRows !== null && session.effectivePermissions.includes('product_costs.view') && !excluded.unresolved && db.commerceProfitReceipts?.length &&
+      sourceCoverage.every(source => source.unqualifiedOrders === 0) &&
+      // Existing merchant_fees may additionally contain bank and dispute fees.
+      !ls.some(row => row.ledger_type === 'bank_fee' || row.ledger_type === 'chargeback_fee')
+      ? qualifiedCommerceProfit(
+        {organizationId:org,businessContextId:scope.businessContextId,mode:options.mode,platform:sourcePlatform,currency,
+          from:new Date(a).toISOString(),to:new Date(b).toISOString()},
+        Object.fromEntries(profitInputs.map(key => [key,
+          key === 'merchant_fees' || key === 'affiliate_commission_obligations' || key === 'chargeback_amount'
+            ? expenseSign(result[key].value) : result[key].value])) as ProfitInputs,
+        db.commerceProfitReceipts.filter(receipt => receipt?.feeBasis === 'actual'),
+        commerceProfitDigest([
+          os.map(row => [row.canonical_order_id,row.connection_id,row.provider_account_id,row.evidence_id,row.source_mapping_id,
+            row.order_ts,row.gross_amount,costs.get(row.canonical_order_id)?.cogs.amount,costs.get(row.canonical_order_id)?.shipping.amount]),
+          rs.map(row => [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.occurred_at,row.amount]),
+          ls.filter(row => feeEvent(row) || ['chargeback','chargeback_reversal'].includes(row.ledger_type))
+            .map(row => [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.ledger_type,row.source_event_id,row.occurred_at,row.amount]),
+          (commissions ?? []).map(row => [row.amount,row.currency,row.occurred_at,row.attributed]),
+          (commissionEvents ?? []).filter(row => row.currency===currency && Date.parse(row.conversion_at)>=a && Date.parse(row.conversion_at)<b)
+            .map(row => [row.id,row.source_identity,row.payload_hash,row.evidence_id,row.connection_id,row.provider_account_id]),
+        ]),
+        new Set([
+          ...(result.chargeback_amount.reasons.includes('no_qualified_observations') &&
+            !ledger.some(row => inWindow(row,'occurred_at') && ['chargeback','chargeback_reversal'].includes(row.ledger_type))
+            ? ['chargeback_amount' as const] : []),
+          ...(result.refund_amount.reasons.includes('no_qualified_observations') &&
+            !refunds.some(row => inWindow(row,'occurred_at')) ? ['refund_amount' as const] : []),
+        ]),
+      ) : null;
+    const profitMetric = (value:string):Metric => ({
+      value,state:'qualified',coverage:'qualified_complete_period',basis:'gross_before_adjustments_less_qualified_commerce_expenses',
+      reasons:[],qualification:qualified!.qualification,
+    });
+    const missingProfit = aggregateOnly ? 'aggregate_disclosure_unverified' : 'commerce_profit_qualification_unavailable';
+    result.commerce_profit=qualified ? profitMetric(qualified.amount) : unavailable(missingProfit);
+    result.commerce_profit_margin=qualified?.margin != null ? profitMetric(qualified.margin) :
+      unavailable(qualified ? 'zero_or_unavailable_gross_sales' : missingProfit);
     result.net_profit=unavailable('complete_financial_coverage_not_established');return result;
   }
   const totals=Object.fromEntries(currencies.map(c=>[c,metrics(start,end,c)])),previous=Object.fromEntries(currencies.map(c=>[c,metrics(start-duration,start,c)]));
