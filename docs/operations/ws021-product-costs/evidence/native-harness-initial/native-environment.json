@@ -1,0 +1,11 @@
+{
+  "server": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+  "plpgsqlVariableConflict": "error",
+  "database": "ws021_product_cost_acceptance",
+  "runtimeRole": "service_role",
+  "installerSHA256": "1b7b8f9b1b034a12770389e78beade53aaa5f567f2d661df34fb4f9c6e652ad3",
+  "identityFixture": "actual R1 038; only optional pgcrypto extension omitted; builtin gen_random_uuid used",
+  "adminDependency": "actual R1 20261007055158",
+  "commerceFixture": "representative typed dependencies; not complete production migration chain",
+  "productionAccess": false
+}
