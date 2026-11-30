@@ -1,5 +1,12 @@
-import { requirePermission, requireOrganizationAccess } from "../identity/authorization-gateway";
+import { AuthorizationDeniedError, requirePermission, requireOrganizationAccess } from "../identity/authorization-gateway";
 import type { TraceKitSessionContext } from "../identity/persistent-types";
+
+export class MissionControlScopeDeniedError extends Error {
+  constructor(message:string){super(message);Object.setPrototypeOf(this,new.target.prototype);}
+}
+export function isMissionControlScopeDenied(error:unknown){
+  return error instanceof MissionControlScopeDeniedError || error instanceof AuthorizationDeniedError;
+}
 
 export function authorizedMissionControlContext(session: TraceKitSessionContext) {
   requirePermission(session, "organizations.view");
@@ -19,7 +26,7 @@ export function requireMissionControlFinancialAccess(
   const access = authorizedMissionControlContext(session);
   if (!access || access.organization.accountId !== session.activeAccount.id ||
       session.membership.accountId !== null && session.membership.accountId !== session.activeAccount.id) {
-    throw Error("Scope unavailable");
+    throw new MissionControlScopeDeniedError("Scope unavailable");
   }
   const { organization, context } = access;
   const capabilities = ["financials.view", "orders.view_financials", "orders.view"] as const;
@@ -30,11 +37,11 @@ export function requireMissionControlFinancialAccess(
     override.effect === "deny" && capabilities.some(capability => capability === override.capability) &&
     !(mode === "business_context" && override.resourceType === "business_context" &&
       override.resourceId != null && override.resourceId !== context.id)
-  )) throw Error("Scope unavailable");
+  )) throw new MissionControlScopeDeniedError("Scope unavailable");
   if (mode === "authorized_organization_portfolio" &&
       (session.membership.organizationId !== organization.id ||
         applicable.some(override => override.resourceType != null || override.resourceId != null))) {
-    throw Error("Portfolio unavailable");
+    throw new MissionControlScopeDeniedError("Portfolio unavailable");
   }
   const full = capabilities.every(capability => session.effectivePermissions.includes(capability)) &&
     !applicable.some(override => capabilities.some(capability => capability === override.capability) &&
@@ -55,11 +62,12 @@ export async function requireMissionControlPortfolio(
     .filter(context => context.organizationId === organizationId).map(context => context.id));
   const path = `tracekit_business_contexts?organization_id=eq.${encodeURIComponent(organizationId)}&status=eq.active&select=id,organization_id,status`;
   const total = await persistence.count(path);
-  if (!contexts.size || total !== contexts.size || total > 1000) throw Error("Portfolio unavailable");
+  if (!Number.isSafeInteger(total) || total < 0 || total > 1000) throw Error("Portfolio authorization unavailable");
+  if (!contexts.size || total !== contexts.size) throw new MissionControlScopeDeniedError("Portfolio unavailable");
   const rows = await persistence.request(path + "&order=id.asc&limit=1000");
-  if (rows.length !== total || new Set(rows.map(row => row.id)).size !== total ||
-      rows.some(row => typeof row.id !== "string" || !contexts.has(row.id) ||
-        row.organization_id !== organizationId || row.status !== "active")) throw Error("Portfolio unavailable");
+  if (rows.length !== total || new Set(rows.map(row => row.id)).size !== total) throw Error("Portfolio authorization unavailable");
+  if (rows.some(row => typeof row.id !== "string" || !contexts.has(row.id) ||
+        row.organization_id !== organizationId || row.status !== "active")) throw new MissionControlScopeDeniedError("Portfolio unavailable");
 }
 
 /** Bind a portfolio result to the authorization under which its read started. */
@@ -82,6 +90,6 @@ export async function revalidateMissionControlPortfolio(
 ) {
   const current = await resolve();
   if (current.kind !== "authenticated" || !current.session ||
-      missionControlPortfolioSnapshot(current.session) !== initialSnapshot) throw Error("Portfolio unavailable");
+      missionControlPortfolioSnapshot(current.session) !== initialSnapshot) throw new MissionControlScopeDeniedError("Portfolio unavailable");
   await requireMissionControlPortfolio(current.session, current.session.activeOrganization!.id, persistence);
 }

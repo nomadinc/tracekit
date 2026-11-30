@@ -37,7 +37,10 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
   const {session}=useIdentity(),key=profitabilityOwnerKey(session);
   const shellMatches = (!shellOrganizationId || shellOrganizationId === session.activeOrganizationId) &&
     (!shellBusinessContextId || shellBusinessContextId === session.activeBusinessContextId);
-  const portfolioAllowed=!!key&&shellMatches&&portfolioOwnerKey===key;
+  const [scopeDenial,setScopeDenial]=useState<{key:string;workspace:boolean;portfolio:boolean}|null>(null);
+  const decision=scopeDenial?.key===key?scopeDenial:null;
+  const portfolioAllowed=!!key&&shellMatches&&portfolioOwnerKey===key&&decision?.portfolio!==false;
+  const accessDenied=decision?.workspace===false;
   const [days,setDays]=useState('30'),[currency,setCurrency]=useState('USD');
   const [scopeChoice,setScopeChoice]=useState<{key:string|null;mode:'business_context'|'authorized_organization_portfolio'}|null>(null);
   const mode=scopeChoice?.key===key&&(scopeChoice.mode==='business_context'||portfolioAllowed)?scopeChoice.mode:portfolioAllowed?'authorized_organization_portfolio':'business_context';
@@ -49,23 +52,32 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
   const [platform,setPlatform]=useState<FinancialSeries['sourcePlatform']>('next29');
   const [owner,setOwner]=useState({session,key,shellMatches,generation:0});
   const changed=owner.session!==session||owner.key!==key||owner.shellMatches!==shellMatches;if(changed)setOwner({session,key,shellMatches,generation:owner.generation+1});
-  const selection=JSON.stringify([key,owner.generation,days,mode,platform,retry]);
+  const selection=JSON.stringify([key,owner.generation,days,mode,platform,retry,decision]);
   const [snapshot,setSnapshot]=useState<{selection:string;requestId:string;result:FinancialSeries}|null>(null);
   const current=useRef<string|null>(null);
   useEffect(()=>{
-    if(changed||!key||!shellMatches)return;
+    if(changed||!key||!shellMatches||accessDenied)return;
     const controller=new AbortController(),requestId=crypto.randomUUID();let active=true;current.current=requestId;
     const {from,to}=missionControlAggregateWindow(new Date(),Number(days));
     const params=new URLSearchParams({from,to,mode,platform,granularity:Number(days)<=2?'hour':'day',request_id:requestId});
     const timer=setTimeout(()=>controller.abort(),20000);
     void fetch(`/api/mission-control/financial-series?${params}`,{cache:'no-store',signal:controller.signal}).then(async r=>{
+      if(r.status===403){
+        const body=await r.json();
+        if(body.code!=='financial_scope_denied'||body.ownerKey!==key||body.requestId!==requestId||typeof body.authorization?.workspace!=='boolean'||typeof body.authorization?.portfolio!=='boolean'||body.authorization[mode==='business_context'?'workspace':'portfolio']!==false)throw Error('Unavailable');
+        if(active&&!controller.signal.aborted&&current.current===requestId){
+          current.current=null;setSnapshot(null);
+          setScopeDenial({key,workspace:body.authorization.workspace,portfolio:body.authorization.portfolio});
+        }
+        return;
+      }
       if(!r.ok)throw Error('Unavailable');const body=await r.json();
       if(!body.ok||body.ownerKey!==key||body.requestId!==requestId||body.result?.sourcePlatform!==platform||body.result?.scope?.from!==from||body.result?.scope?.to!==to||body.result?.scope?.organizationId!==session.activeOrganizationId||body.result?.scope?.mode!==mode||mode==='business_context'&&body.result?.scope?.businessContextId!==session.activeBusinessContextId||!Array.isArray(body.result?.points)||!body.result?.totals)throw Error('Ownership mismatch');
       if(active&&!controller.signal.aborted&&current.current===requestId)setSnapshot({selection,requestId,result:body.result});
     }).catch(()=>{if(active&&current.current===requestId){setSnapshot(null);setFailure({selection,kind:controller.signal.aborted?'canceled':'failed'});}}).finally(()=>clearTimeout(timer));
     return()=>{active=false;controller.abort();clearTimeout(timer);if(current.current===requestId)current.current=null;};
-  },[key,owner.generation,changed,session,days,mode,platform,selection,shellMatches]);
-  const result=!changed&&shellMatches&&key&&snapshot?.selection===selection&&snapshot.requestId===current.current?snapshot.result:null;
+  },[key,owner.generation,changed,session,days,mode,platform,selection,shellMatches,accessDenied]);
+  const result=!changed&&!accessDenied&&shellMatches&&key&&snapshot?.selection===selection&&snapshot.requestId===current.current?snapshot.result:null;
   const requestFailure=!changed&&shellMatches&&failure?.selection===selection?failure.kind:null;
   const emptyWorkspace=result&&mode==='business_context'&&Array.isArray(result.sourceCoverage)&&result.sourceCoverage.length>0&&result.sourceCoverage.every(source=>source.canonicalOrders===0&&source.unqualifiedOrders===0);
   const totals=result?.totals[currency];
@@ -127,7 +139,7 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
         })}
       </div>
       <div className="h-64 min-w-0 sm:h-80">
-        {!result ? requestFailure ? <div role="alert" className="grid h-full place-content-center gap-3 text-center text-sm text-slate-400"><p>{requestFailure==='canceled'?'The financial request timed out or was canceled.':'The financial request failed.'} No financial result was loaded.</p><button type="button" className={filterClass} onClick={()=>setRetry(value=>value+1)}>Retry financial report</button></div> : <p role="status" className="grid h-full place-items-center text-center text-sm text-slate-400">Loading financial evidence…</p> :
+        {!result ? accessDenied ? <p role="alert" className="grid h-full place-items-center text-center text-sm text-slate-400">Financial reporting access is no longer available for this workspace.</p> : requestFailure ? <div role="alert" className="grid h-full place-content-center gap-3 text-center text-sm text-slate-400"><p>{requestFailure==='canceled'?'The financial request timed out or was canceled.':'The financial request failed.'} No financial result was loaded.</p><button type="button" className={filterClass} onClick={()=>setRetry(value=>value+1)}>Retry financial report</button></div> : <p role="status" className="grid h-full place-items-center text-center text-sm text-slate-400">Loading financial evidence…</p> :
          emptyWorkspace ? <div role="status" className="grid h-full place-content-center gap-3 text-center text-sm text-slate-400"><p>No canonical orders are assigned to this workspace. Unassigned orders are excluded.</p>{portfolioAllowed?<button type="button" className={filterClass} onClick={()=>setMode('authorized_organization_portfolio')}>View Entire Business</button>:<p>Ask your administrator about workspace reporting access.</p>}</div> :
          !rows.some(row => activeMetrics.some(([id]) => row[id] != null)) ? <p role="status" className="grid h-full place-items-center text-center text-sm text-slate-400">{!rows.some(row=>chartMetrics.some(([id])=>row[id]!=null)) ? 'Financial metrics are unavailable for this selection. Review financial coverage and methodology below.' : activeMetrics.length ? 'No qualified values for the selected series.' : 'Select a series to display.'}</p> :
           <ResponsiveContainer width="100%" height="100%"><ComposedChart data={rows} margin={{top:12,right:18,bottom:8,left:0}}>
