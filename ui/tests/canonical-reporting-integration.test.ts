@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {readFinancialSeries} from '../lib/mission-control/financial-series';
+import {canonicalReportingComposition} from '../lib/mission-control/canonical-reporting-composition';
 import {persistNext29Order} from '../lib/commerce/next29-financial-persistence';
 type Row=Record<string,any>;
 function fixture(){
@@ -179,4 +180,33 @@ test('reserve classification applies existing non-expense movement rules to both
   }
 
   assert.deepEqual((await f.run()).totals.USD.merchant_fees, expected);
+});
+
+test('bounded proof reads overlap at most six and preserve input order despite completion order',async()=>{
+ const f=fixture();
+ for(let i=0;i<12;i++){
+  const body={...structuredClone(f.s.raw_json),id:`gid://shopify/Order/native-${i}`,sourceName:'web',app:{id:'gid://shopify/App/580111',name:'Online Store'}};
+  body.lineItems.nodes[0].customAttributes=[];
+  const copy={...f.s,id:`native-${i}`,canonical_order_id:`native-c-${i}`,provider_order_id:body.id,evidence_id:`native-e-${i}`,source_mapping_id:`native-m-${i}`,raw_json:body};
+  f.d.platform_orders.push(copy);f.retain(copy,body);
+ }
+ let active=0,max=0;const complete:string[]=[];
+ const db={...f.db,evidenceStore:{getAuthorized:async(input:{storageReference:string})=>{
+  active++;max=Math.max(max,active);
+  await new Promise(resolve=>setTimeout(resolve,input.storageReference===f.d.commerce_evidence_records.find(e=>e.id==='native-e-0')?.storage_reference?25:2));
+  const bytes=await f.db.evidenceStore.getAuthorized(input);active--;complete.push(input.storageReference);return bytes;
+ }}};
+ const result=await canonicalReportingComposition({...f.opts,organizationId:'org',accountId:'account',businessContextId:null},f.d.platform_orders,f.d.commerce_source_mappings,db,'all');
+ assert(max>1);assert(max<=6);assert.equal(active,0);
+ assert.deepEqual(result.sourceOnly.map(o=>o.id),Array.from({length:12},(_,i)=>`native-${i}`));
+ assert.equal(result.proofs.length,1);assert.equal(result.unresolved.length,0);
+ assert.equal(f.paths.filter(p=>p.startsWith('commerce_evidence_records?')&&p.includes('id=eq.ne&')).length,1);
+});
+test('concurrent duplicate fulfillment proofs invalidate the entire origin group and share origin reads',async()=>{
+ const f=fixture();const copy={...f.s,id:'s2',canonical_order_id:'sc2',provider_order_id:'gid://shopify/Order/201',evidence_id:'se2',source_mapping_id:'sm2',raw_json:{...structuredClone(f.s.raw_json),id:'gid://shopify/Order/201'}};
+ f.d.platform_orders.push(copy);f.retain(copy,copy.raw_json);
+ const result=await canonicalReportingComposition({...f.opts,organizationId:'org',accountId:'account',businessContextId:null},f.d.platform_orders,f.d.commerce_source_mappings,f.db,'all');
+ assert.equal(result.proofs.length,0);assert.deepEqual(result.unresolved.map(o=>o.id),['s2','s']);
+ assert.equal(f.paths.filter(p=>p.startsWith('commerce_evidence_records?')&&p.includes('id=eq.ne&')).length,1);
+ assert.equal((await f.run()).totals.USD.observed_order_value.value,null);
 });

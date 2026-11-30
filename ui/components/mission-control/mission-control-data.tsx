@@ -31,7 +31,7 @@ function State({ result }: { result: Result | null }) {
   return !result ? <p role="status">Loading…</p> : result.error ? <p role="alert">{result.error}</p> : !result.rows.length ? <p>No records returned by this source.</p> : null;
 }
 const count = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? value : null;
-export function MissionControlData({ organizationId, businessContextId }: { organizationId: string; businessContextId?: string }) {
+export function MissionControlData({ organizationId, businessContextId, portfolioOwnerKey }: { organizationId: string; businessContextId?: string; portfolioOwnerKey?:string|null }) {
   const { session } = useIdentity();
   const org = session.activeOrganizationId || organizationId;
   const scope = `${org}:${session.activeBusinessContextId || ""}`;
@@ -99,7 +99,7 @@ export function MissionControlData({ organizationId, businessContextId }: { orga
       <div className="mt-3 text-sm text-slate-400"><State result={offers} /><ul className="flex flex-wrap gap-2">{offers?.rows.map(row => <li key={row.id}><Link href="/offers" className="inline-block rounded-lg border border-slate-800 px-3 py-1.5 hover:text-white">{row.name} · {row.status}</Link></li>)}</ul></div>
     </section>
   </div>;
-  return <FinancialPeriodDashboard operations={operations} activity={activity} shellOrganizationId={organizationId} shellBusinessContextId={businessContextId} />;
+  return <FinancialPeriodDashboard operations={operations} activity={activity} shellOrganizationId={organizationId} shellBusinessContextId={businessContextId} portfolioOwnerKey={portfolioOwnerKey} />;
 }
 
 function ActivityPanel({ title, href, result, children }: {

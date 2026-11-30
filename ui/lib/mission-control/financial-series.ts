@@ -27,7 +27,7 @@ export function exactAverage(amount:string,count:number):string|null {
   const n=(numerator+denominator/BigInt(2))/denominator;
   return (n/BigInt(1000000)).toString()+'.'+(n%BigInt(1000000)).toString().padStart(6,'0');
 }
-export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>},now=Date.now()):Promise<FinancialSeries> {
+export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
   const { organization, context, full } = requireMissionControlFinancialAccess(session,options.mode);
   const aggregateOnly = !full;
   const start=Date.parse(options.from),end=Date.parse(options.to),duration=end-start;
@@ -91,7 +91,8 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   for(const event of commissionEvents??[])for(const o of orders){const raw=o.raw_json??o.raw;
     if(o.provider_order_id===event.order_id&&o.currency===event.currency&&(raw?.attribution?.metadata?.everflow_transaction_id??o.everflow_transaction_id)===event.transaction_id)eventOrderIds.add(o.canonical_order_id);
   }
-  const composition=options.canonicalReporting&&sourcePlatform!=='next29'?await canonicalReportingComposition({...scope,from:prior,accountId:session.activeAccount.id},orders,mappings,db,sourcePlatform,eventOrderIds):null;
+  const compose=()=>canonicalReportingComposition({...scope,from:prior,accountId:session.activeAccount.id},orders,mappings,db,sourcePlatform as 'all'|'shopify',eventOrderIds);
+  const composition=options.canonicalReporting&&sourcePlatform!=='next29'?await (db.measureStage?db.measureStage('canonical_proof_wall',compose):compose()):null;
   if(composition)cohort=composition.orders.filter(o=>{const t=Date.parse(o.order_ts);return t>=start-duration&&t<end;}).filter(eligible);
   const reportedIds=composition?new Set(composition.orders.map(o=>o.canonical_order_id)):null;
   const mapped=(e:Row)=>mappings.filter(m=>m.id===e.source_mapping_id&&bound(m)&&m.organization_id===e.organization_id&&m.connection_id===e.connection_id&&m.provider_account_id===e.provider_account_id&&m.canonical_object_type==='order'&&m.canonical_object_id===e.canonical_order_id).length===1;

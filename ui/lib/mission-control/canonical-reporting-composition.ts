@@ -43,20 +43,32 @@ export async function canonicalReportingComposition(scope:Scope&{accountId:strin
  const copies=orders.filter(o=>o.platform==='shopify'&&o.raw_json?.is_test!==true&&o.raw_json?.test!==true&&(!/cancel|void/i.test(o.status??'')||financialCopy(o))&&relevant(o));
  if(copies.length>500)throw Error('Canonical proof read bound exceeded');
  const sourceOnly:Row[]=[];
- for(const copy of copies){try{
+ // Bound independent retained-byte reads; reduce in input order so duplicate
+ // origins and conflicts have exactly the same treatment as the serial reader.
+ type Resolution={copy:Row;proof?:QualifiedMirror;native?:true};
+ const resolved:Resolution[]=new Array(copies.length);let next=0;
+ async function resolve(copy:Row):Promise<Resolution>{try{
   if(!sourceIdentity(copy))throw Error('Incomplete source identity');
   const sc=await source(copy),body=sc.body;
   // Positive provider origin, not merely absence of an external reference.
-  if(body.id===copy.provider_order_id&&body.test===false&&body.sourceName==='web'&&(body.currencyCode??body.currentTotalPriceSet?.shopMoney?.currencyCode)===copy.currency&&body.app?.name==='Online Store'&&typeof body.app.id==='string'&&body.lineItems?.pageInfo?.hasNextPage===false&&Array.isArray(body.lineItems.nodes)&&body.lineItems.nodes.every((l:Row)=>Array.isArray(l.customAttributes)&&!l.customAttributes.some((a:Row)=>a.key==='_external_reference'))){sourceOnly.push(copy);continue;}
+  if(body.id===copy.provider_order_id&&body.test===false&&body.sourceName==='web'&&(body.currencyCode??body.currentTotalPriceSet?.shopMoney?.currencyCode)===copy.currency&&body.app?.name==='Online Store'&&typeof body.app.id==='string'&&body.lineItems?.pageInfo?.hasNextPage===false&&Array.isArray(body.lineItems.nodes)&&body.lineItems.nodes.every((l:Row)=>Array.isArray(l.customAttributes)&&!l.customAttributes.some((a:Row)=>a.key==='_external_reference')))return{copy,native:true};
   if(body.id!==copy.provider_order_id||body.test!==false||body.app?.name!=='29Next'||!body.app?.id||body.sourceName!==String(body.app.id).split('/').pop())throw Error('Unverified mirror source');
   const refs=body.lineItems?.nodes?.flatMap((l:Row)=>l.customAttributes?.filter((a:Row)=>a.key==='_external_reference').map((a:Row)=>a.value)??[]);
   if(!Array.isArray(refs)||!refs.length)throw Error('Missing original lines');
   const candidates=origins.filter(o=>Array.isArray(o.raw_json?.lines)&&refs.every((ref:string)=>o.raw_json.lines.some((l:Row)=>String(l.id)===ref)));
   if(candidates.length!==1)throw Error('Missing or ambiguous origin');
   const origin=candidates[0],nc=await source(origin),proof=qualifyNext29ShopifyMirror(scope,order(origin),order(copy),nc.e,sc.e);
-  if(pairs.has(origin.canonical_order_id)){conflictedOrigins.add(origin.canonical_order_id);throw Error('Multiple fulfillment representations');}
-  pairs.set(origin.canonical_order_id,proof);proofs.push(proof);
- }catch{unresolved.push(copy);}}
+  return{copy,proof};
+ }catch{return{copy};}}
+ await Promise.all(Array.from({length:Math.min(6,copies.length)},async()=>{
+  while(next<copies.length){const index=next++;resolved[index]=await resolve(copies[index]);}
+ }));
+ for(const {copy,proof,native} of resolved){
+  if(native){sourceOnly.push(copy);continue;}
+  if(!proof){unresolved.push(copy);continue;}
+  if(pairs.has(proof.origin.id)){conflictedOrigins.add(proof.origin.id);unresolved.push(copy);continue;}
+  pairs.set(proof.origin.id,proof);proofs.push(proof);
+ }
  // A second copy makes the entire origin/copy set unresolved; do not silently take first.
  for(const p of [...proofs])if(conflictedOrigins.has(p.origin.id)){unresolved.push(copies.find(o=>o.canonical_order_id===p.fulfillment.id)!);pairs.delete(p.origin.id);proofs.splice(proofs.indexOf(p),1);}
  const matchedOrigins=new Set(proofs.map(p=>p.origin.id));

@@ -5,8 +5,11 @@ import { commercePersistenceRequest, commercePersistenceCount } from '@/lib/comm
 import { readFinancialSeries } from '@/lib/mission-control/financial-series';
 import { missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, revalidateMissionControlPortfolio } from '@/lib/mission-control/persistent-context';
 import { missionControlAggregateWindow } from '@/lib/mission-control/aggregate-window';
+import { ReportingTiming } from '@/lib/mission-control/reporting-timing';
+import { SupabaseCommerceEvidenceStore } from '@/lib/commerce/supabase-evidence-store-core';
 
 export async function GET(request:Request){
+  const timing=new ReportingTiming();
   const hidden=()=>Response.json({error:'The requested resource is unavailable.'},{status:404,headers:{'Cache-Control':'no-store'}});
   const url=new URL(request.url),p=url.searchParams;
   const keys=['from','to','mode','granularity','platform','request_id'];
@@ -15,7 +18,7 @@ export async function GET(request:Request){
   const platform=p.get('platform');
   if((mode!=='business_context'&&mode!=='authorized_organization_portfolio')||(granularity!=='day'&&granularity!=='hour')||(platform!=='next29'&&platform!=='shopify'&&platform!=='all'))return hidden();
   try{
-    const resolved=await resolveApplicationSession();if(resolved.kind!=='authenticated')return hidden();
+    const resolved=await timing.measure('session_wall',resolveApplicationSession);if(resolved.kind!=='authenticated')return hidden();
     const ownerKey=profitabilityOwnerKey(resolved.legacySession);if(!ownerKey)return hidden();
     if(!requireMissionControlFinancialAccess(resolved.session,mode).full){
       const now=Date.now(), end=Date.parse(p.get('to')!);
@@ -25,10 +28,18 @@ export async function GET(request:Request){
         return window.from===p.get('from') && window.to===p.get('to') && granularity===(days===1?'hour':'day');
       }))return hidden();
     }
-    const persistence={request:commercePersistenceRequest,count:commercePersistenceCount};
+    const tables=new Set(['tracekit_business_contexts','commerce_provider_connections','commerce_provider_accounts','platform_orders','commerce_refund_events','conversions','commerce_source_mappings','everflow_conversion_events','commerce_evidence_records','commerce_order_lines','commerce_provider_products','tracekit_product_cost_rules']);
+    const stage=(path:string)=>{const table=path.split('?')[0];return tables.has(table)?table:'other';};
+    const store=new SupabaseCommerceEvidenceStore();
+    const persistence={
+      request:(path:string,init?:RequestInit)=>timing.measure(`db_${stage(path)}`,()=>commercePersistenceRequest(path,init)),
+      count:(path:string)=>timing.measure(`count_${stage(path)}`,()=>commercePersistenceCount(path)),
+      evidenceStore:{getAuthorized:(input:Parameters<typeof store.getAuthorized>[0])=>timing.measure('retained_storage_sum',()=>store.getAuthorized(input))},
+      measureStage:<T,>(name:string,read:()=>Promise<T>)=>timing.measure(name,read),
+    };
     const portfolio=mode==='authorized_organization_portfolio' ? missionControlPortfolioSnapshot(resolved.session) : null;
-    const result=await readFinancialSeries(resolved.session,{from:p.get('from')!,to:p.get('to')!,mode,granularity,platform,canonicalReporting:true},persistence);
-    if(portfolio!==null)await revalidateMissionControlPortfolio(portfolio,resolveApplicationSession,persistence);
-    return Response.json({ok:true,ownerKey,requestId:p.get('request_id'),result},{headers:{'Cache-Control':'no-store'}});
+    const result=await timing.measure('report_wall',()=>readFinancialSeries(resolved.session,{from:p.get('from')!,to:p.get('to')!,mode,granularity,platform,canonicalReporting:true},persistence));
+    if(portfolio!==null)await timing.measure('revalidation_wall',()=>revalidateMissionControlPortfolio(portfolio,resolveApplicationSession,persistence));
+    return Response.json({ok:true,ownerKey,requestId:p.get('request_id'),result},{headers:{'Cache-Control':'no-store','Server-Timing':timing.header()}});
   }catch{return hidden();}
 }

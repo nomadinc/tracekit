@@ -33,17 +33,23 @@ const descriptions: Partial<Record<MetricId, string>> = {
 const filterClass = 'w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400';
 const panel = 'min-w-0 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-6';
 
-export function FinancialPeriodDashboard({ operations, activity, shellOrganizationId, shellBusinessContextId }: { operations?: ReactNode; activity?: ReactNode; shellOrganizationId?: string; shellBusinessContextId?: string }){
+export function FinancialPeriodDashboard({ operations, activity, shellOrganizationId, shellBusinessContextId, portfolioOwnerKey }: { operations?: ReactNode; activity?: ReactNode; shellOrganizationId?: string; shellBusinessContextId?: string; portfolioOwnerKey?:string|null }){
   const {session}=useIdentity(),key=profitabilityOwnerKey(session);
   const shellMatches = (!shellOrganizationId || shellOrganizationId === session.activeOrganizationId) &&
     (!shellBusinessContextId || shellBusinessContextId === session.activeBusinessContextId);
-  const [days,setDays]=useState('30'),[currency,setCurrency]=useState('USD'),[mode,setMode]=useState<'business_context'|'authorized_organization_portfolio'>('business_context');
+  const portfolioAllowed=!!key&&shellMatches&&portfolioOwnerKey===key;
+  const [days,setDays]=useState('30'),[currency,setCurrency]=useState('USD');
+  const [scopeChoice,setScopeChoice]=useState<{key:string|null;mode:'business_context'|'authorized_organization_portfolio'}|null>(null);
+  const mode=scopeChoice?.key===key&&(scopeChoice.mode==='business_context'||portfolioAllowed)?scopeChoice.mode:portfolioAllowed?'authorized_organization_portfolio':'business_context';
+  const setMode=(mode:'business_context'|'authorized_organization_portfolio')=>setScopeChoice({key,mode});
+  const [retry,setRetry]=useState(0);
+  const [failure,setFailure]=useState<{selection:string;kind:'failed'|'canceled'}|null>(null);
   const [enabled,setEnabled]=useState<MetricId[] | null>(null);
   const salesGradient = useId();
   const [platform,setPlatform]=useState<FinancialSeries['sourcePlatform']>('next29');
   const [owner,setOwner]=useState({session,key,shellMatches,generation:0});
   const changed=owner.session!==session||owner.key!==key||owner.shellMatches!==shellMatches;if(changed)setOwner({session,key,shellMatches,generation:owner.generation+1});
-  const selection=JSON.stringify([key,owner.generation,days,mode,platform]);
+  const selection=JSON.stringify([key,owner.generation,days,mode,platform,retry]);
   const [snapshot,setSnapshot]=useState<{selection:string;requestId:string;result:FinancialSeries}|null>(null);
   const current=useRef<string|null>(null);
   useEffect(()=>{
@@ -56,10 +62,12 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
       if(!r.ok)throw Error('Unavailable');const body=await r.json();
       if(!body.ok||body.ownerKey!==key||body.requestId!==requestId||body.result?.sourcePlatform!==platform||body.result?.scope?.from!==from||body.result?.scope?.to!==to||body.result?.scope?.organizationId!==session.activeOrganizationId||body.result?.scope?.mode!==mode||mode==='business_context'&&body.result?.scope?.businessContextId!==session.activeBusinessContextId||!Array.isArray(body.result?.points)||!body.result?.totals)throw Error('Ownership mismatch');
       if(active&&!controller.signal.aborted&&current.current===requestId)setSnapshot({selection,requestId,result:body.result});
-    }).catch(()=>{if(active&&current.current===requestId)setSnapshot(null);}).finally(()=>clearTimeout(timer));
+    }).catch(()=>{if(active&&current.current===requestId){setSnapshot(null);setFailure({selection,kind:controller.signal.aborted?'canceled':'failed'});}}).finally(()=>clearTimeout(timer));
     return()=>{active=false;controller.abort();clearTimeout(timer);if(current.current===requestId)current.current=null;};
   },[key,owner.generation,changed,session,days,mode,platform,selection,shellMatches]);
   const result=!changed&&shellMatches&&key&&snapshot?.selection===selection&&snapshot.requestId===current.current?snapshot.result:null;
+  const requestFailure=!changed&&shellMatches&&failure?.selection===selection?failure.kind:null;
+  const emptyWorkspace=result&&mode==='business_context'&&Array.isArray(result.sourceCoverage)&&result.sourceCoverage.length>0&&result.sourceCoverage.every(source=>source.canonicalOrders===0&&source.unqualifiedOrders===0);
   const totals=result?.totals[currency];
   const rows: Array<{ date: string; exact: FinancialSeries['points'][number]['metrics'] } & Partial<Record<MetricId, number | null>>> = result?.points.filter(p=>p.currency===currency).map(p=>({date:p.date,exact:p.metrics,...Object.fromEntries(chartMetrics.map(([id])=>{const v=p.metrics[id]?.value;const n=v==null?NaN:Number(v);return [id,Number.isFinite(n)&&Math.abs(n)<=Number.MAX_SAFE_INTEGER?n:null];}))}))||[];
   const format = (id: MetricId, amount: string | null | undefined) =>
@@ -76,7 +84,7 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
       <label className="space-y-1.5 text-xs text-slate-400">Date range<select className={filterClass} aria-label="Financial period" value={days} onChange={e=>setDays(e.target.value)}>{[['1','Today'],['7','7 days'],['30','30 days'],['90','90 days']].map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
       <label className="space-y-1.5 text-xs text-slate-400">Currency<select className={filterClass} aria-label="Financial currency" value={currency} onChange={e=>setCurrency(e.target.value)}>{['USD','GBP','EUR'].map(c=><option key={c}>{c}</option>)}</select></label>
       <label className="space-y-1.5 text-xs text-slate-400">Platform<select className={filterClass} aria-label="Commerce source" value={platform} onChange={e=>setPlatform(e.target.value as typeof platform)}><option value="next29">29Next</option><option value="shopify">Shopify</option><option value="all">All Platforms</option></select></label>
-      <label className="space-y-1.5 text-xs text-slate-400">Reporting scope<select className={filterClass} aria-label="Financial reporting scope" value={mode} onChange={e=>setMode(e.target.value as typeof mode)}><option value="business_context">Selected Workspace</option><option value="authorized_organization_portfolio">Entire Business</option></select></label>
+      <label className="space-y-1.5 text-xs text-slate-400">Reporting scope<select className={filterClass} aria-label="Financial reporting scope" value={mode} onChange={e=>setMode(e.target.value as typeof mode)}><option value="business_context">Selected Workspace</option>{portfolioAllowed&&<option value="authorized_organization_portfolio">Entire Business</option>}</select></label>
     </div>
 
     {[headlineCards, secondaryCards].map((group, index) => <div key={index} aria-label={index === 0 ? 'Headline financial KPIs' : 'Additional period KPIs'} className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -119,8 +127,9 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
         })}
       </div>
       <div className="h-64 min-w-0 sm:h-80">
-        {!result ? <p role="status" className="grid h-full place-items-center text-center text-sm text-slate-400">Loading financial evidence or no data for this selection.</p> :
-         !rows.some(row => activeMetrics.some(([id]) => row[id] != null)) ? <p className="grid h-full place-items-center text-center text-sm text-slate-400">{activeMetrics.length ? 'No qualified values for the selected series.' : 'Select a series to display.'}</p> :
+        {!result ? requestFailure ? <div role="alert" className="grid h-full place-content-center gap-3 text-center text-sm text-slate-400"><p>{requestFailure==='canceled'?'The financial request timed out or was canceled.':'The financial request failed.'} No financial result was loaded.</p><button type="button" className={filterClass} onClick={()=>setRetry(value=>value+1)}>Retry financial report</button></div> : <p role="status" className="grid h-full place-items-center text-center text-sm text-slate-400">Loading financial evidence…</p> :
+         emptyWorkspace ? <div role="status" className="grid h-full place-content-center gap-3 text-center text-sm text-slate-400"><p>No canonical orders are assigned to this workspace. Unassigned orders are excluded.</p>{portfolioAllowed?<button type="button" className={filterClass} onClick={()=>setMode('authorized_organization_portfolio')}>View Entire Business</button>:<p>Ask your administrator about workspace reporting access.</p>}</div> :
+         !rows.some(row => activeMetrics.some(([id]) => row[id] != null)) ? <p role="status" className="grid h-full place-items-center text-center text-sm text-slate-400">{!rows.some(row=>chartMetrics.some(([id])=>row[id]!=null)) ? 'Financial metrics are unavailable for this selection. Review financial coverage and methodology below.' : activeMetrics.length ? 'No qualified values for the selected series.' : 'Select a series to display.'}</p> :
           <ResponsiveContainer width="100%" height="100%"><ComposedChart data={rows} margin={{top:12,right:18,bottom:8,left:0}}>
             <defs><linearGradient id={salesGradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={sales[2]} stopOpacity={0.22}/><stop offset="100%" stopColor={sales[2]} stopOpacity={0.02}/></linearGradient></defs>
             <CartesianGrid stroke="#233044" vertical={false}/>
