@@ -7,7 +7,7 @@ function setup({portfolio=false}={}){let session={authenticated:true,identity:{i
  const approvedOwnerKey=portfolio?owner.profitabilityOwnerKey(session):null;const tree=()=>React.createElement('div',null,React.createElement('p',null,'Operational metrics independent'),React.createElement(Component,{portfolioOwnerKey:approvedOwnerKey,operations:React.createElement('p',null,'Operational sample'),activity:React.createElement('p',null,'Recent activity table')}));
  async function flush(fn=()=>{}){await Renderer.act(async()=>{fn();await Promise.resolve();await Promise.resolve();});}
  const body=(r,value='987.654321')=>({ok:true,ownerKey:r.ownerKey,requestId:new URL(r.url,'https://example.invalid').searchParams.get('request_id'),result:{sourcePlatform:new URL(r.url,'https://example.invalid').searchParams.get('platform'),scope:{from:new URL(r.url,'https://example.invalid').searchParams.get('from'),to:new URL(r.url,'https://example.invalid').searchParams.get('to'),organizationId:r.session.activeOrganizationId,businessContextId:r.session.activeBusinessContextId,mode:new URL(r.url,'https://example.invalid').searchParams.get('mode')},sourceCoverage:[{canonicalOrders:1,unqualifiedOrders:0}],totals:{USD:{observed_order_value:{value,state:'partial'}}},points:[],previous:{totals:{USD:{}}},comparison:{reason:'Coverage unavailable'}}});
- return {requests,body,timeout:()=>flush(()=>timers[timers.length-1]()),get session(){return session},get text(){return JSON.stringify(renderer.toJSON())},selectPlatform:value=>flush(()=>renderer.root.findAllByType('select').find(select=>select.props['aria-label']==='Commerce source').props.onChange({target:{value}})),toggle:label=>flush(()=>renderer.root.findAllByType('button').find(button=>button.children.includes(label)).props.onClick()),mount:()=>flush(()=>{renderer=Renderer.create(tree())}),change:next=>flush(()=>{session=next;renderer.update(tree())}),immediate:next=>{session=next;renderer.update(tree());return JSON.stringify(renderer.toJSON());},headers:(r,promise)=>flush(()=>r.resolve({ok:true,status:200,json:()=>promise})),settle:(r,b=body(r),ok=true,status=ok?200:503)=>flush(()=>r.resolve({ok,status,json:async()=>b})),dispose:()=>flush(()=>renderer.unmount()),flush};
+ return {requests,body,timeout:()=>flush(()=>timers[timers.length-1]()),get session(){return session},get text(){return JSON.stringify(renderer.toJSON())},selectCurrency:value=>flush(()=>renderer.root.findAllByType('select').find(select=>select.props['aria-label']==='Financial currency').props.onChange({target:{value}})),selectPlatform:value=>flush(()=>renderer.root.findAllByType('select').find(select=>select.props['aria-label']==='Commerce source').props.onChange({target:{value}})),toggle:label=>flush(()=>renderer.root.findAllByType('button').find(button=>button.children.includes(label)).props.onClick()),mount:()=>flush(()=>{renderer=Renderer.create(tree())}),change:next=>flush(()=>{session=next;renderer.update(tree())}),immediate:next=>{session=next;renderer.update(tree());return JSON.stringify(renderer.toJSON());},headers:(r,promise)=>flush(()=>r.resolve({ok:true,status:200,json:()=>promise})),settle:(r,b=body(r),ok=true,status=ok?200:503)=>flush(()=>r.resolve({ok,status,json:async()=>b})),dispose:()=>flush(()=>renderer.unmount()),flush};
 }
 test('approved portfolio defaults to Entire Business and stale approval cannot follow an organization switch',async()=>{const h=setup({portfolio:true});await h.mount();assert.match(h.requests[0].url,/mode=authorized_organization_portfolio/);await h.change({...h.session,activeOrganizationId:'nh'});assert.match(h.requests.at(-1).url,/mode=business_context/);assert.doesNotMatch(h.text,/>Entire Business</);await h.dispose();});
 test('no approved portfolio retains restricted workspace default and hides portfolio option',async()=>{const h=setup();await h.mount();assert.match(h.requests[0].url,/mode=business_context/);assert.doesNotMatch(h.text,/"value":"authorized_organization_portfolio"/);await h.dispose();});
@@ -121,4 +121,46 @@ for(const status of [503,404])test('transient or unclassified '+status+' preserv
 for(const field of ['ownerKey','requestId'])test('uncorrelated scope denial '+field+' cannot revoke current approval',async()=>{
  const h=setup({portfolio:true});await h.mount();const r=h.requests[0],body=scopeDenial(r);body[field]='foreign';await h.settle(r,body,false,403);
  assert.match(h.text,/Retry financial report/);assert.match(h.text,/\"value\":\"authorized_organization_portfolio\"/);await h.toggle('Retry financial report');assert.match(h.requests[1].url,/mode=authorized_organization_portfolio/);await h.dispose();
+});
+
+test('Commerce Profit and Profit Margin render qualified and prior values independently of Net Profit',async()=>{
+  const h=setup();await h.mount();
+  const request=h.requests[0],response=h.body(request);
+  response.result.totals.USD.commerce_profit={value:'1486.34',state:'qualified'};
+  response.result.totals.USD.commerce_profit_margin={value:'47.5392',state:'qualified'};
+  response.result.previous.totals.USD={
+    commerce_profit:{value:'-123.455',state:'qualified'},
+    commerce_profit_margin:{value:'-3.125',state:'qualified'}
+  };
+  await h.settle(request,response);
+  for(const value of ['$1,486.34','47.54%','−$123.46','−3.13%','Net Profit unavailable','Affiliate Cash Paid unavailable'])assert.ok(h.text.includes(value),value);
+  await h.selectPlatform('shopify');
+  assert.doesNotMatch(h.text,/1,486\.34|47\.54%/);
+  const next=h.requests.at(-1),zero=h.body(next);
+  zero.result.totals.USD.commerce_profit={value:'0',state:'qualified'};
+  zero.result.totals.USD.commerce_profit_margin={value:'0',state:'qualified'};
+  await h.settle(next,zero);
+  assert.ok(h.text.includes('$0.00'));
+  assert.ok(h.text.includes('0.00%'));
+  await h.dispose();
+});
+
+test('Commerce Profit and margin preserve response qualifications across currencies',async()=>{
+  const h=setup();await h.mount();
+  const request=h.requests[0],response=h.body(request);
+  response.result.totals.USD.commerce_profit={value:null,state:'restricted',reasons:['aggregate_disclosure_unverified']};
+  response.result.totals.USD.commerce_profit_margin={value:null,state:'unavailable',reasons:['zero_or_unavailable_gross_sales']};
+  response.result.totals.EUR={
+    commerce_profit:{value:'-45.5',state:'qualified'},
+    commerce_profit_margin:{value:'-2.5',state:'qualified'}
+  };
+  await h.settle(request,response);
+  assert.match(h.text,/Financial access or disclosure requirements/);
+  assert.match(h.text,/Profit Margin requires qualified, nonzero sales/);
+  assert.doesNotMatch(h.text,/\$0\.00|0\.00%/);
+  await h.selectCurrency('EUR');
+  assert.ok(h.text.includes('−€45.50'));
+  assert.ok(h.text.includes('−2.50%'));
+  assert.equal(h.requests.length,1);
+  await h.dispose();
 });

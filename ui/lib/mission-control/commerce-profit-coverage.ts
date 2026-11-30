@@ -1,62 +1,91 @@
-import { createHash } from 'node:crypto';
-import type { ProfitScope } from './commerce-profit';
+import { addAmounts } from '../../../shared/product-cost-profitability';
 
-export const coverageType = 'commerce_profit_source_closure_v1';
-export type CoverageBatch = Omit<ProfitScope, 'from' | 'to'> & {
+export type ProfitStream = 'sales' | 'processing_fees' | 'affiliate_obligations' | 'refunds' | 'disputes';
+export type SourceWindow = {
+  stream: ProfitStream;
+  connectionId: string;
+  providerAccountId: string;
+  currency: string;
   from: string;
   to: string;
   freshUntil: string;
-  cohortSha256: string;
-  provenanceSha256: string;
-  evidenceId: string;
-  basis: 'gross_before_adjustments';
-  streams: string[];
+  principalHistoryFrom?: string;
 };
-const streams = ['sales','product_cogs','shipping','processing_fees','affiliate_obligations','refunds','disputes'];
-const hash = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
-const timestamp = (value: unknown): value is string => typeof value === 'string' &&
-  Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
+export type StreamSource = Pick<SourceWindow,'stream'|'connectionId'|'providerAccountId'>;
 
-export function completeProfitCoverage(scope: ProfitScope, batches: readonly CoverageBatch[], now: number,
-  digest: (from: number, to: number) => string): boolean {
-  const matches = batches.filter(batch => batch.organizationId === scope.organizationId &&
-    batch.businessContextId === scope.businessContextId && batch.mode === scope.mode &&
-    batch.platform === scope.platform && batch.currency === scope.currency &&
-    batch.from < scope.to && batch.to > scope.from).sort((a,b) => a.from.localeCompare(b.from));
-  let next = scope.from;
-  for (const batch of matches) {
-    if (batch.from !== next || batch.to > scope.to || batch.to <= batch.from || Date.parse(batch.freshUntil) <= now ||
-        batch.cohortSha256 !== digest(Date.parse(batch.from),Date.parse(batch.to))) return false;
-    next = batch.to;
+const validTime = (value: unknown): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value));
+export const sourceWindow = (row: Record<string, any>): SourceWindow | null => {
+  const marker = row.metadata?.financial_source_window_v1;
+  const bases: Record<ProfitStream, string> = {sales:'gross_before_adjustments',processing_fees:'reconciled_actual',
+    affiliate_obligations:'approved_accrual',refunds:'recognized_refund_principal',disputes:'signed_dispute_principal'};
+  if (row.status !== 'completed' || (row.records_failed !== 0 && row.records_failed !== '0') || !validTime(row.completed_at) ||
+      !marker || !Object.hasOwn(bases,marker.stream) || marker.basis !== bases[marker.stream as ProfitStream] ||
+      marker.complete !== true || !validTime(marker.from) || !validTime(marker.to) || !validTime(marker.freshUntil) ||
+      Date.parse(marker.from) >= Date.parse(marker.to) || Date.parse(marker.to) > Date.parse(row.completed_at) ||
+      Date.parse(marker.freshUntil) <= Date.parse(row.completed_at) ||
+      !['USD','GBP','EUR'].includes(marker.currency)) return null;
+  return {stream:marker.stream,connectionId:row.connection_id,providerAccountId:row.provider_account_id,
+    currency:marker.currency,from:marker.from,to:marker.to,freshUntil:marker.freshUntil,
+    principalHistoryFrom:validTime(marker.principalHistoryFrom) ? marker.principalHistoryFrom : undefined};
+};
+
+export function coversProfitWindow(windows: readonly SourceWindow[], source: StreamSource, currency: string,
+  from: number, to: number, now: number, principalFrom?: number) {
+  const bounded = windows.filter(window => window.stream === source.stream && window.currency === currency &&
+    window.connectionId === source.connectionId && window.providerAccountId === source.providerAccountId &&
+    Date.parse(window.freshUntil) > now && Date.parse(window.to) > from && Date.parse(window.from) < to &&
+    (principalFrom === undefined || window.principalHistoryFrom !== undefined &&
+      Date.parse(window.principalHistoryFrom) <= principalFrom));
+  let covered = from;
+  for (const window of bounded.sort((a,b) => Date.parse(a.from) - Date.parse(b.from))) {
+    if (Date.parse(window.from) > covered) return false;
+    covered = Math.max(covered,Date.parse(window.to));
+    if (covered >= to) return true;
   }
-  return next === scope.to && matches.length > 0;
+  return false;
 }
 
-type Manifest = Omit<CoverageBatch,'evidenceId'|'provenanceSha256'>;
-export function readCoverageBatch(bytes: Uint8Array, expectedHash: string, organizationId: string,
-  evidenceId: string): CoverageBatch | null {
-  if (bytes.byteLength > 64_000 || !hash(expectedHash) ||
-      createHash('sha256').update(bytes).digest('hex') !== expectedHash) return null;
-  try {
-    const row = JSON.parse(new TextDecoder().decode(bytes)) as Manifest;
-    if (row.organizationId !== organizationId || row.basis !== 'gross_before_adjustments' ||
-        !timestamp(row.from) || !timestamp(row.to) || !timestamp(row.freshUntil) || row.from >= row.to ||
-        row.to >= row.freshUntil || !hash(row.cohortSha256) ||
-        !Array.isArray(row.streams) || row.streams.length !== streams.length ||
-        !streams.every(stream => row.streams.includes(stream))) return null;
-    return {...row,evidenceId,provenanceSha256:expectedHash};
-  } catch { return null; }
-}
+export type PrincipalRow = {
+  canonical_order_id: string; connection_id: string; provider_account_id: string; currency: string;
+  occurred_at: string; amount: string; operation: string; parent?: string | null;
+  kind: 'capture' | 'refund' | 'dispute' | 'reversal';
+};
+const negate = (value: string) => value.startsWith('-') ? value.slice(1) : '-' + value;
 
-type Refund = {canonical_order_id: string; provider_refund_id: string};
-type Dispute = {canonical_order_id: string; source_event_id: string; ledger_type: string; parent_transaction_id?: string | null};
-/** Distinct sales prove disjoint principal. Shared-sale principal needs a stronger
- * capture allocation proof, so hold it. Accept reversals only with a linked dispute. */
-export function disjointProfitPrincipal(refunds: readonly Refund[], disputes: readonly Dispute[], lineage: readonly Dispute[]) {
-  const refundSales = new Set(refunds.map(row => row.canonical_order_id));
-  const refundOperations = new Set(refunds.map(row => row.provider_refund_id));
-  return disputes.every(row => !refundSales.has(row.canonical_order_id) && !refundOperations.has(row.source_event_id) &&
-    (row.ledger_type !== 'chargeback_reversal' || !!row.parent_transaction_id &&
-      lineage.filter(parent => parent.ledger_type === 'chargeback' && parent.canonical_order_id === row.canonical_order_id &&
-        parent.source_event_id === row.parent_transaction_id).length === 1));
+export function verifyPrincipalHistory(rows: readonly PrincipalRow[]): number | null {
+  const keyed = new Map<string,PrincipalRow>();
+  const key = (row: PrincipalRow, operation = row.operation) =>
+    JSON.stringify([row.canonical_order_id,row.connection_id,row.provider_account_id,row.currency,operation]);
+  for (const row of rows) {
+    if (!row.operation || !validTime(row.occurred_at) || addAmounts([row.amount]) === null ||
+        addAmounts([row.amount])!.startsWith('-') || keyed.has(key(row))) return null;
+    keyed.set(key(row),row);
+  }
+  // Source timestamps must establish the order of adjustments on a capture.
+  // A reversal sharing a timestamp with its parent is rejected below.
+  let oldest = Infinity;
+  const balances = new Map<string,string>();
+  for (const row of [...rows].sort((a,b) => Date.parse(a.occurred_at)-Date.parse(b.occurred_at))) {
+    if (row.kind === 'capture') continue;
+    if (!row.parent) return null;
+    const parent = keyed.get(key(row,row.parent));
+    if (!parent || Date.parse(parent.occurred_at) >= Date.parse(row.occurred_at)) return null;
+    const capture = row.kind === 'reversal' && parent.kind === 'dispute' && parent.parent ?
+      keyed.get(key(row,parent.parent)) : row.kind !== 'reversal' ? parent : undefined;
+    if (!capture || capture.kind !== 'capture' || Date.parse(capture.occurred_at) >= Date.parse(parent.occurred_at) && parent !== capture)
+      return null;
+    oldest = Math.min(oldest,Date.parse(capture.occurred_at));
+    const captureKey = key(capture);
+    if (row.kind === 'reversal') {
+      const disputeKey = key(parent);
+      const remaining = addAmounts([balances.get(disputeKey) ?? '0',negate(row.amount)]);
+      if (remaining === null || remaining.startsWith('-')) return null;
+      balances.set(disputeKey,remaining);
+    } else if (row.kind === 'dispute') balances.set(key(row),row.amount);
+    const remaining = addAmounts([balances.get(captureKey) ?? capture.amount,
+      row.kind === 'reversal' ? row.amount : negate(row.amount)]);
+    if (remaining === null || remaining.startsWith('-')) return null;
+    balances.set(captureKey,remaining);
+  }
+  return oldest;
 }

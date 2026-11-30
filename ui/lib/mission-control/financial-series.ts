@@ -1,4 +1,4 @@
-import { completeProfitCoverage, coverageType, disjointProfitPrincipal, readCoverageBatch, type CoverageBatch } from './commerce-profit-coverage';
+import { coversProfitWindow, sourceWindow, verifyPrincipalHistory, type SourceWindow, type PrincipalRow, type ProfitStream } from './commerce-profit-coverage';
 import { commerceProfitDigest, profitInputs, qualifiedCommerceProfit, type ProfitInputs, type ProfitReceipt } from './commerce-profit';
 import {canonicalReportingComposition} from './canonical-reporting-composition';
 import { everflowObligations } from './everflow-obligations';
@@ -72,7 +72,7 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   }
   const canonical=new Map<string,Row>();for(const o of orders){if(!o.canonical_order_id)continue;if(canonical.has(o.canonical_order_id))throw Error('Ambiguous canonical identity');canonical.set(o.canonical_order_id,o);}
   let refundReadAvailable=true,ledgerReadAvailable=true;
-  const refunds=await all(`commerce_refund_events?${of}&occurred_at=gte.${encodeURIComponent(prior)}&occurred_at=lt.${encodeURIComponent(to)}&select=id,organization_id,connection_id,provider_account_id,canonical_order_id,evidence_id,source_mapping_id,provider_refund_id,amount::text,currency,occurred_at`).catch(()=>{refundReadAvailable=false;return [] as Row[];});
+  const refunds=await all(`commerce_refund_events?${of}&occurred_at=gte.${encodeURIComponent(prior)}&occurred_at=lt.${encodeURIComponent(to)}&select=id,organization_id,connection_id,provider_account_id,canonical_order_id,evidence_id,source_mapping_id,provider_refund_id,provider_payment_id,amount::text,currency,occurred_at`).catch(()=>{refundReadAvailable=false;return [] as Row[];});
   const ledger=await all(`conversions?${of}&occurred_at=gte.${encodeURIComponent(prior)}&occurred_at=lt.${encodeURIComponent(to)}&ledger_type=in.(sale,chargeback,chargeback_reversal,chargeback_fee,processor_fee,bank_fee)&select=id,organization_id,connection_id,provider_account_id,canonical_order_id,evidence_id,source_mapping_id,source_event_id,parent_transaction_id,fee_type,idempotency_key,ledger_type,event_source,amount::text,currency,occurred_at,reconciliation_state,data_quality_state,meta`).catch(()=>{ledgerReadAvailable=false;return [] as Row[];});
   const excluded={test:0,cancelled:0,unresolved:0};
   function eligible(o:Row){if(!o.canonical_order_id||!o.evidence_id||!o.source_mapping_id||!loadPlatforms.includes(o.platform)){excluded.unresolved++;return false;}
@@ -175,21 +175,51 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     for(const o of cohort){const ls=projectedLines.filter(l=>l.canonical_order_id===o.canonical_order_id);costs.set(o.canonical_order_id,projectOrderCosts({...scope,from:prior},{id:o.canonical_order_id,organizationId:org,businessContextId:o.business_context_id,connectionId:o.connection_id,providerAccountId:o.provider_account_id,platform:o.platform,occurredAt:o.order_ts,gross:money(o.gross_amount)?o.gross_amount:null,currency:o.currency},ls.map(l=>({id:l.id,orderId:l.canonical_order_id,organizationId:l.organization_id,connectionId:l.connection_id,providerAccountId:l.provider_account_id,productId:l.provider_product_id,quantity:integer(l.quantity),evidenceId:l.evidence_id,currency:l.currency})),productRows,ruleRows,retainedLineCoverage(o,ls)));}
   } catch { costs=new Map(); } }
   const dispute = (row:Row) => row.ledger_type === 'chargeback' || row.ledger_type === 'chargeback_reversal';
-  const coverageBatches: CoverageBatch[] = [];
-  if (!aggregateOnly && options.canonicalReporting && db.evidenceStore && session.effectivePermissions.includes('product_costs.view')) {
+  const sourceWindows: SourceWindow[] = [];
+  const principalHistory = new Map<string, PrincipalRow[]>();
+  if (!aggregateOnly && options.canonicalReporting && session.effectivePermissions.includes('product_costs.view')) {
     try {
-      const store = db.evidenceStore;
-      const rows = await all(`commerce_evidence_records?${of}&source_object_type=eq.${coverageType}&deleted_at=is.null&select=id,organization_id,connection_id,provider_account_id,payload_hash,storage_reference,deleted_at`);
-      if (rows.length <= 128 && rows.every(row => bound(row) && row.deleted_at === null &&
-          row.storage_reference === `commerce-evidence/${org}/${row.connection_id}/${row.provider_account_id}/${coverageType}/${row.payload_hash}`)) {
-        for (const row of rows) {
-          const bytes = await store.getAuthorized({organizationId:org,storageReference:row.storage_reference});
-          const batch = bytes && readCoverageBatch(bytes,row.payload_hash,org,String(row.id));
-          if (!batch) { coverageBatches.length = 0; break; }
-          coverageBatches.push(batch);
+      const relevantConnections = connections.filter(connection => loadPlatforms.includes(connection.provider) || connection.provider === 'everflow' ||
+        ledger.some(row => row.connection_id === connection.id));
+      if (relevantConnections.length && relevantConnections.every(connection => /^[a-f0-9-]{36}$/i.test(connection.id))) {
+        const windows = await all(`commerce_sync_runs?${of}&connection_id=in.(${relevantConnections.map(row => row.id).join(',')})&status=eq.completed&metadata->financial_source_window_v1=not.is.null&metadata->financial_source_window_v1->>from=lt.${encodeURIComponent(to)}&metadata->financial_source_window_v1->>to=gt.${encodeURIComponent(prior)}&select=id,organization_id,connection_id,provider_account_id,status,records_failed,completed_at,metadata`);
+        for (const row of windows) {
+          const window = bound(row) ? sourceWindow(row) : null;
+          if (window) sourceWindows.push(window);
         }
       }
-    } catch { coverageBatches.length = 0; }
+      if (sourceWindows.length) {
+        const targets = new Set([...refundRows,...ledgerRows.filter(dispute)].map(row => row.canonical_order_id));
+        for (const id of targets) {
+          if (!/^[a-f0-9-]{36}$/i.test(id)) continue;
+          const target = canonical.get(id);
+          if (!target) continue;
+          const filter = `${of}&canonical_order_id=eq.${id}&occurred_at=lt.${encodeURIComponent(to)}&currency=eq.${encodeURIComponent(target.currency)}`;
+          const [adjustments, events] = await Promise.all([
+            all(`commerce_refund_events?${filter}&select=id,organization_id,canonical_order_id,connection_id,provider_account_id,currency,occurred_at,provider_refund_id,provider_payment_id,source_mapping_id,evidence_id,amount::text`),
+            all(`conversions?${filter}&ledger_type=in.(sale,chargeback,chargeback_reversal)&select=id,organization_id,canonical_order_id,connection_id,provider_account_id,currency,occurred_at,source_event_id,parent_transaction_id,source_mapping_id,evidence_id,ledger_type,reconciliation_state,data_quality_state,idempotency_key,amount::text`),
+          ]);
+          const references = [...new Set([...adjustments,...events].map(row => row.evidence_id))];
+          if (!references.every(id => typeof id === 'string' && /^[a-f0-9-]{36}$/i.test(id))) continue;
+          const proofs = references.length ? await all(`commerce_evidence_records?${of}&id=in.(${references.join(',')})&deleted_at=is.null&select=id,organization_id,connection_id,provider_account_id,payload_hash`) : [];
+          const proven = (row:Row) => mapped(row) && proofs.some(proof => proof.id === row.evidence_id && bound(proof) &&
+            proof.connection_id === row.connection_id && proof.provider_account_id === row.provider_account_id &&
+            /^[a-f0-9]{64}$/i.test(proof.payload_hash));
+          if (adjustments.some(row => !validEvent(row) || !positive(row.amount) || !proven(row)) ||
+              events.some(row => !bound(row) || !proven(row) || row.reconciliation_state !== 'reconciled' ||
+                row.data_quality_state !== 'verified' || !row.idempotency_key || !money(row.amount) ||
+                (row.ledger_type === 'chargeback' ? !row.amount.startsWith('-') : row.amount.startsWith('-')))) continue;
+          const identity = (row:Row) => ({canonical_order_id:id,connection_id:row.connection_id,provider_account_id:row.provider_account_id,
+            currency:row.currency,occurred_at:row.occurred_at});
+          principalHistory.set(id, [
+            ...adjustments.map(row => ({...identity(row),operation:row.provider_refund_id,parent:row.provider_payment_id,kind:'refund' as const,amount:row.amount})),
+            ...events.map(row => ({...identity(row),operation:row.source_event_id,parent:row.parent_transaction_id,
+              kind:row.ledger_type === 'sale' ? 'capture' as const : row.ledger_type === 'chargeback' ? 'dispute' as const : 'reversal' as const,
+              amount:row.amount.startsWith('-') ? row.amount.slice(1) : row.amount})),
+          ]);
+        }
+      }
+    } catch { sourceWindows.length = 0; }
   }
   const currencies=['USD','GBP','EUR'];
   function metrics(a:number,b:number,currency:string):Record<MetricId,Metric>{
@@ -237,19 +267,6 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     }
     const profitScope = {organizationId:org,businessContextId:scope.businessContextId,mode:options.mode,platform:sourcePlatform,currency,
       from:new Date(a).toISOString(),to:new Date(b).toISOString()};
-    const digest = (lo:number,hi:number) => {
-      const within = (row:Row,key:string) => row.currency===currency && Date.parse(row[key])>=lo && Date.parse(row[key])<hi;
-      return commerceProfitDigest([
-        os.filter(row => within(row,'order_ts')).map(row => [row.canonical_order_id,row.connection_id,row.provider_account_id,row.evidence_id,row.source_mapping_id,
-          row.order_ts,row.gross_amount,costs.get(row.canonical_order_id)?.cogs.amount,costs.get(row.canonical_order_id)?.shipping.amount,costs.get(row.canonical_order_id)?.ruleIds]),
-        rs.filter(row => within(row,'occurred_at')).map(row => [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.provider_refund_id,row.occurred_at,row.amount]),
-        ls.filter(row => within(row,'occurred_at') && (feeEvent(row) || dispute(row))).map(row =>
-          [row.id,row.canonical_order_id,row.evidence_id,row.source_mapping_id,row.ledger_type,row.source_event_id,row.parent_transaction_id,row.occurred_at,row.amount]),
-        (commissions ?? []).filter(row => within(row,'occurred_at')).map(row => [row.amount,row.currency,row.occurred_at,row.attributed]),
-        (commissionEvents ?? []).filter(row => within(row,'conversion_at'))
-          .map(row => [row.id,row.source_identity,row.payload_hash,row.evidence_id,row.connection_id,row.provider_account_id]),
-      ]);
-    };
     const expense = (value:string|null) => value === null ? null : value.startsWith('-') ? value.slice(1) : '-' + value;
     // Ignore operations positively identified as belonging to an excluded platform.
     // An unknown owner stays in the gap check.
@@ -265,22 +282,48 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     const empty = new Set<'refund_amount'|'chargeback_amount'>();
     if (!refunds.some(row => inWindow(row,'occurred_at') && mayAffectScope(row))) empty.add('refund_amount');
     if (!ledger.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && dispute(row))) empty.add('chargeback_amount');
-    const complete = coverageBatches.length > 0 && !aggregateOnly && refundReadAvailable && ledgerReadAvailable &&
+    const affected = new Set([...rs,...ls.filter(dispute)].map(row => row.canonical_order_id));
+    let principalFrom = Infinity;
+    for (const id of affected) {
+      const history = principalHistory.get(id);
+      const basis = history && history.some(row => row.kind !== 'capture') ? verifyPrincipalHistory(history) : null;
+      if (basis === null || [...rs,...ls.filter(dispute)].some(row => row.canonical_order_id === id &&
+        !history?.some(operation => operation.operation === (row.provider_refund_id ?? row.source_event_id) &&
+          operation.connection_id === row.connection_id && operation.provider_account_id === row.provider_account_id &&
+          Date.parse(operation.occurred_at) === Date.parse(row.occurred_at) &&
+          addAmounts([operation.amount]) === addAmounts([String(row.amount).replace(/^-/,'')]) &&
+          operation.kind === (row.provider_refund_id ? 'refund' : row.ledger_type === 'chargeback' ? 'dispute' : 'reversal')))) {
+        principalFrom = NaN; break;
+      }
+      principalFrom = Math.min(principalFrom,basis);
+    }
+    const accountsFor = (provider:(value:string)=>boolean) => accounts.filter(account =>
+      connections.some(connection => connection.id === account.connection_id && provider(connection.provider)));
+    const commerce = accountsFor(provider => loadPlatforms.includes(provider));
+    const affiliates = accountsFor(provider => provider === 'everflow');
+    const streamCovered = (stream:ProfitStream, sources:Row[]) => sources.length > 0 && sources.every(account =>
+      coversProfitWindow(sourceWindows,{stream,connectionId:account.connection_id,providerAccountId:account.id},currency,a,b,now,
+        (stream === 'refunds' || stream === 'disputes') && Number.isFinite(principalFrom) ? principalFrom : undefined));
+    const moneySources = [...commerce,...accounts.filter(account => ls.some(row => row.connection_id === account.connection_id && row.provider_account_id === account.id))];
+    const complete = sourceWindows.length > 0 && !aggregateOnly && refundReadAvailable && ledgerReadAvailable &&
       commissionRows !== null && session.effectivePermissions.includes('product_costs.view') && !excluded.unresolved &&
-      sourceCoverage.every(source => source.unqualifiedOrders === 0) &&
+      sourceCoverage.every(source => source.unqualifiedOrders === 0) && !Number.isNaN(principalFrom) &&
       !ledger.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && (feeEvent(row) || dispute(row)) &&
         !nonExpenseFee(row) && !qualifiedLedger.includes(row)) &&
       !refunds.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && !qualifiedRefunds.includes(row)) &&
-      disjointProfitPrincipal(refundRows,ls.filter(dispute),ledgerRows.filter(dispute)) &&
-      completeProfitCoverage(profitScope,coverageBatches,now,digest);
+      streamCovered('sales',commerce) && streamCovered('refunds',commerce) && streamCovered('disputes',moneySources) &&
+      streamCovered('processing_fees',moneySources) && streamCovered('affiliate_obligations',affiliates);
     const profitFacts = Object.fromEntries(profitInputs.map(key => [key,
-      key === 'merchant_fees' ? (result.merchant_fees.value === null ? null :
-        expense(addAmounts(ls.filter(row => row.ledger_type === 'processor_fee').map(row => row.amount)))) :
+      key === 'merchant_fees' ?
+        (result.merchant_fees.reasons.includes('no_qualified_observations') && complete ? '0' :
+          result.merchant_fees.value === null ? null :
+          expense(addAmounts(ls.filter(row => row.ledger_type === 'processor_fee').map(row => row.amount)))) :
+      key === 'affiliate_commission_obligations' && complete && commissions?.length === 0 ? '0' :
       key === 'affiliate_commission_obligations' || key === 'chargeback_amount' ? expense(result[key].value) : result[key].value])) as ProfitInputs;
-    const cohortSha256 = complete ? digest(a,b) : '';
+    const cohortSha256 = complete ? commerceProfitDigest([[...os], [...rs], [...ls]]) : '';
     const proof: ProfitReceipt = {
       scope:profitScope,basis:'gross_before_adjustments',coverage:'complete',principal:'non_overlapping',feeBasis:'actual',
-      provenanceSha256:commerceProfitDigest([coverageBatches.map(batch => [batch.provenanceSha256])]),
+      provenanceSha256:commerceProfitDigest([sourceWindows.map(window => [window])]),
       cohortSha256,inputs:Object.fromEntries(profitInputs.map(key => [key,profitFacts[key] ?? (empty.has(key as 'refund_amount'|'chargeback_amount') ? '0' : null)])) as ProfitReceipt['inputs'],
       certifiedEmpty:[...empty],
     };

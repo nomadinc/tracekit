@@ -32,6 +32,30 @@ const descriptions: Partial<Record<MetricId, string>> = {
 };
 const filterClass = 'w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400';
 const panel = 'min-w-0 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-6';
+const commerceProfitCards = [
+  { id: 'commerce_profit', label: 'Commerce Profit', description: 'Qualified profit for the commerce reporting scope. Full accounting Net Profit is reported separately.' },
+  { id: 'commerce_profit_margin', label: 'Profit Margin', description: 'Commerce Profit as a share of qualified sales for the same reporting scope.' },
+] as const;
+type CommerceProfitId = typeof commerceProfitCards[number]['id'];
+type CommerceProfitMetric = { value: string | null; state: string; reasons?: readonly string[] };
+type PeriodTotals = NonNullable<FinancialSeries['totals'][string]> & Partial<Record<CommerceProfitId, CommerceProfitMetric>>;
+
+function commerceProfitExplanation(metric?: CommerceProfitMetric) {
+  if (metric?.state === 'restricted' || metric?.reasons?.includes('aggregate_disclosure_unverified')) {
+    return 'Financial access or disclosure requirements are not met for this selection.';
+  }
+  if (metric?.reasons?.includes('zero_or_unavailable_gross_sales')) {
+    return 'Profit Margin requires qualified, nonzero sales.';
+  }
+  return 'Qualified commerce profit evidence is required for this selection.';
+}
+
+function commerceProfitValue(id: CommerceProfitId, metric: CommerceProfitMetric | undefined, currency: string) {
+  if (metric?.state !== 'qualified' || metric.value == null) return '—';
+  if (id === 'commerce_profit') return displayMoney(metric.value, currency);
+  const decimal = displayMoney(metric.value, '').replace(/ /g, '');
+  return decimal === '—' ? decimal : `${decimal}%`;
+}
 
 export function FinancialPeriodDashboard({ operations, activity, shellOrganizationId, shellBusinessContextId, portfolioOwnerKey }: { operations?: ReactNode; activity?: ReactNode; shellOrganizationId?: string; shellBusinessContextId?: string; portfolioOwnerKey?:string|null }){
   const {session}=useIdentity(),key=profitabilityOwnerKey(session);
@@ -80,7 +104,8 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
   const result=!changed&&!accessDenied&&shellMatches&&key&&snapshot?.selection===selection&&snapshot.requestId===current.current?snapshot.result:null;
   const requestFailure=!changed&&shellMatches&&failure?.selection===selection?failure.kind:null;
   const emptyWorkspace=result&&mode==='business_context'&&Array.isArray(result.sourceCoverage)&&result.sourceCoverage.length>0&&result.sourceCoverage.every(source=>source.canonicalOrders===0&&source.unqualifiedOrders===0);
-  const totals=result?.totals[currency];
+  const totals: PeriodTotals | undefined = result?.totals[currency];
+  const previousTotals: PeriodTotals | undefined = result?.previous?.totals[currency];
   const rows: Array<{ date: string; exact: FinancialSeries['points'][number]['metrics'] } & Partial<Record<MetricId, number | null>>> = result?.points.filter(p=>p.currency===currency).map(p=>({date:p.date,exact:p.metrics,...Object.fromEntries(chartMetrics.map(([id])=>{const v=p.metrics[id]?.value;const n=v==null?NaN:Number(v);return [id,Number.isFinite(n)&&Math.abs(n)<=Number.MAX_SAFE_INTEGER?n:null];}))}))||[];
   const format = (id: MetricId, amount: string | null | undefined) =>
     id === 'order_count' ? amount ?? '—' : id === 'contribution_margin' ? (amount == null ? '—' : `${displayMoney(amount, '').replace(/ /g, '')}%`) : displayMoney(amount, currency);
@@ -97,6 +122,25 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
       <label className="space-y-1.5 text-xs text-slate-400">Currency<select className={filterClass} aria-label="Financial currency" value={currency} onChange={e=>setCurrency(e.target.value)}>{['USD','GBP','EUR'].map(c=><option key={c}>{c}</option>)}</select></label>
       <label className="space-y-1.5 text-xs text-slate-400">Platform<select className={filterClass} aria-label="Commerce source" value={platform} onChange={e=>setPlatform(e.target.value as typeof platform)}><option value="next29">29Next</option><option value="shopify">Shopify</option><option value="all">All Platforms</option></select></label>
       <label className="space-y-1.5 text-xs text-slate-400">Reporting scope<select className={filterClass} aria-label="Financial reporting scope" value={mode} onChange={e=>setMode(e.target.value as typeof mode)}><option value="business_context">Selected Workspace</option>{portfolioAllowed&&<option value="authorized_organization_portfolio">Entire Business</option>}</select></label>
+    </div>
+
+    <div aria-label="Commerce profitability KPIs" className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2">
+      {commerceProfitCards.map(({ id, label, description }) => {
+        const metric = totals?.[id];
+        const previous = previousTotals?.[id];
+        const value = commerceProfitValue(id, metric, currency);
+        const priorValue = commerceProfitValue(id, previous, currency);
+        return <article key={id} className="min-w-0 rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-950 p-4 2xl:p-5">
+          <h3 className="text-xs font-medium text-slate-400">{label}</h3>
+          <p className="mt-2 break-words text-[clamp(1.4rem,1.9vw,2.35rem)] font-semibold tracking-tight tabular-nums text-teal-300">
+            {value === '—' ? <span className="text-slate-500"><span aria-hidden>—</span><span className="sr-only">{label} unavailable</span></span> : value}
+          </p>
+          <p className="mt-1 text-xs text-slate-400">{value === '—' && result ? commerceProfitExplanation(metric) : description}</p>
+          <p className="mt-2 text-[11px] text-slate-400">Prior period <span className="ml-1 text-slate-300" title={priorValue === '—' && result ? commerceProfitExplanation(previous) : undefined}>
+            {priorValue === '—' ? <><span aria-hidden>—</span><span className="sr-only">Prior-period {label} unavailable{result ? `: ${commerceProfitExplanation(previous)}` : ''}</span></> : priorValue}
+          </span></p>
+        </article>;
+      })}
     </div>
 
     {[headlineCards, secondaryCards].map((group, index) => <div key={index} aria-label={index === 0 ? 'Headline financial KPIs' : 'Additional period KPIs'} className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
