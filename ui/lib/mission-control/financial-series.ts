@@ -1,4 +1,6 @@
 import { coversProfitWindow, sourceWindow, verifyPrincipalHistory, type SourceWindow, type PrincipalRow, type ProfitStream } from './commerce-profit-coverage';
+import { financialSourceAccounts } from './financial-source-applicability';
+import { readRetainedFinancialReconciliation, linkedPrincipalHistory } from './retained-financial-reconciliation';
 import { commerceProfitDigest, profitInputs, qualifiedCommerceProfit, type ProfitInputs, type ProfitReceipt } from './commerce-profit';
 import {canonicalReportingComposition} from './canonical-reporting-composition';
 import { everflowObligations } from './everflow-obligations';
@@ -56,7 +58,7 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     if(await db.count(path)!==n)throw Error('Read changed');return rows;
   }
   const contextFilter=scope.mode==='business_context'?`&business_context_id=eq.${encodeURIComponent(scope.businessContextId!)}`:'';
-  const connections=await all(`commerce_provider_connections?${of}&account_id=eq.${encodeURIComponent(session.activeAccount.id)}&select=id,organization_id,account_id,provider`);
+  const connections=await all(`commerce_provider_connections?${of}&account_id=eq.${encodeURIComponent(session.activeAccount.id)}&select=id,organization_id,account_id,provider,environment`);
   const accounts=await all(`commerce_provider_accounts?${of}&select=id,organization_id,connection_id`);
   if(connections.some(c=>c.organization_id!==org||c.account_id!==session.activeAccount.id)||accounts.some(a=>a.organization_id!==org))throw Error('Foreign provider scope');
   function bound(r:Row){return r.organization_id===org && connections.some(c=>c.id===r.connection_id)&&accounts.some(a=>a.id===r.provider_account_id&&a.connection_id===r.connection_id);}
@@ -177,10 +179,16 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   const dispute = (row:Row) => row.ledger_type === 'chargeback' || row.ledger_type === 'chargeback_reversal';
   const sourceWindows: SourceWindow[] = [];
   const principalHistory = new Map<string, PrincipalRow[]>();
+  let revalidateReconciliation: (()=>Promise<void>) | null = null;
   if (!aggregateOnly && options.canonicalReporting && session.effectivePermissions.includes('product_costs.view')) {
     try {
-      const relevantConnections = connections.filter(connection => loadPlatforms.includes(connection.provider) || connection.provider === 'everflow' ||
-        ledger.some(row => row.connection_id === connection.id));
+      const retained = await readRetainedFinancialReconciliation({organizationId:org,accountId:session.activeAccount.id,
+        connections,accounts,all,store:db.evidenceStore,now});
+      sourceWindows.push(...retained.windows);
+      revalidateReconciliation=retained.revalidate;
+      const applicable = financialSourceAccounts(connections, accounts, loadPlatforms);
+      const relevantIds = new Set([...applicable.moneySources, ...applicable.affiliates].map(account => account.connection_id));
+      const relevantConnections = connections.filter(connection => relevantIds.has(connection.id));
       if (relevantConnections.length && relevantConnections.every(connection => /^[a-f0-9-]{36}$/i.test(connection.id))) {
         const windows = await all(`commerce_sync_runs?${of}&connection_id=in.(${relevantConnections.map(row => row.id).join(',')})&status=eq.completed&metadata->financial_source_window_v1=not.is.null&metadata->financial_source_window_v1->>from=lt.${encodeURIComponent(to)}&metadata->financial_source_window_v1->>to=gt.${encodeURIComponent(prior)}&select=id,organization_id,connection_id,provider_account_id,status,records_failed,completed_at,metadata`);
         for (const row of windows) {
@@ -211,12 +219,15 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
                 (row.ledger_type === 'chargeback' ? !row.amount.startsWith('-') : row.amount.startsWith('-')))) continue;
           const identity = (row:Row) => ({canonical_order_id:id,connection_id:row.connection_id,provider_account_id:row.provider_account_id,
             currency:row.currency,occurred_at:row.occurred_at});
-          principalHistory.set(id, [
+          const nativeHistory:PrincipalRow[] = [
             ...adjustments.map(row => ({...identity(row),operation:row.provider_refund_id,parent:row.provider_payment_id,kind:'refund' as const,amount:row.amount})),
             ...events.map(row => ({...identity(row),operation:row.source_event_id,parent:row.parent_transaction_id,
               kind:row.ledger_type === 'sale' ? 'capture' as const : row.ledger_type === 'chargeback' ? 'dispute' as const : 'reversal' as const,
               amount:row.amount.startsWith('-') ? row.amount.slice(1) : row.amount})),
-          ]);
+          ];
+          const supplemented = (retained.histories.get(id) ?? []).filter(row=>Date.parse(row.occurred_at)<end);
+          const linked=linkedPrincipalHistory(nativeHistory,supplemented);
+          if(linked)principalHistory.set(id,linked);
         }
       }
     } catch { sourceWindows.length = 0; }
@@ -297,21 +308,17 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
       }
       principalFrom = Math.min(principalFrom,basis);
     }
-    const accountsFor = (provider:(value:string)=>boolean) => accounts.filter(account =>
-      connections.some(connection => connection.id === account.connection_id && provider(connection.provider)));
-    const commerce = accountsFor(provider => loadPlatforms.includes(provider));
-    const affiliates = accountsFor(provider => provider === 'everflow');
+    const { commerce, affiliates, moneySources, ambiguous } = financialSourceAccounts(connections, accounts, loadPlatforms);
     const streamCovered = (stream:ProfitStream, sources:Row[]) => sources.length > 0 && sources.every(account =>
       coversProfitWindow(sourceWindows,{stream,connectionId:account.connection_id,providerAccountId:account.id},currency,a,b,now,
         (stream === 'refunds' || stream === 'disputes') && Number.isFinite(principalFrom) ? principalFrom : undefined));
-    const moneySources = [...commerce,...accounts.filter(account => ls.some(row => row.connection_id === account.connection_id && row.provider_account_id === account.id))];
-    const complete = sourceWindows.length > 0 && !aggregateOnly && refundReadAvailable && ledgerReadAvailable &&
+    const complete = !ambiguous && sourceWindows.length > 0 && !aggregateOnly && refundReadAvailable && ledgerReadAvailable &&
       commissionRows !== null && session.effectivePermissions.includes('product_costs.view') && !excluded.unresolved &&
       sourceCoverage.every(source => source.unqualifiedOrders === 0) && !Number.isNaN(principalFrom) &&
       !ledger.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && (feeEvent(row) || dispute(row)) &&
         !nonExpenseFee(row) && !qualifiedLedger.includes(row)) &&
       !refunds.some(row => inWindow(row,'occurred_at') && mayAffectScope(row) && !qualifiedRefunds.includes(row)) &&
-      streamCovered('sales',commerce) && streamCovered('refunds',commerce) && streamCovered('disputes',moneySources) &&
+      streamCovered('sales',commerce) && streamCovered('refunds',moneySources) && streamCovered('disputes',moneySources) &&
       streamCovered('processing_fees',moneySources) && streamCovered('affiliate_obligations',affiliates);
     const profitFacts = Object.fromEntries(profitInputs.map(key => [key,
       key === 'merchant_fees' ?
@@ -338,6 +345,7 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
       unavailable(qualified ? 'zero_or_unavailable_gross_sales' : missingProfit);
     result.net_profit=unavailable('complete_financial_coverage_not_established');return result;
   }
+  if(revalidateReconciliation)try{await revalidateReconciliation();}catch{sourceWindows.length=0;principalHistory.clear();}
   const totals=Object.fromEntries(currencies.map(c=>[c,metrics(start,end,c)])),previous=Object.fromEntries(currencies.map(c=>[c,metrics(start-duration,start,c)]));
   const step=options.granularity==='hour'?3600000:86400000,points:FinancialSeries['points']=[];
   for(let t=Math.floor(start/step)*step;t<end;t+=step)for(const c of currencies)points.push({date:new Date(t).toISOString(),currency:c,metrics:metrics(Math.max(t,start),Math.min(t+step,end),c)});

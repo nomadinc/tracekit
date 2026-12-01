@@ -54,7 +54,7 @@ export function qualifiedCommerceProfit(scope: ProfitScope, observed: ProfitInpu
   };
 }
 
-export function commerceProfitDigest(groups: readonly (readonly unknown[][])[]): string {
+export function commerceProfitDigest(groups: readonly (readonly unknown[])[]): string {
   return createHash('sha256').update(JSON.stringify(groups.map(group => group.map(row => JSON.stringify(row)).sort()))).digest('hex');
 }
 

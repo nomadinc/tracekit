@@ -21,6 +21,8 @@ export const sourceWindow = (row: Record<string, any>): SourceWindow | null => {
   if (row.status !== 'completed' || (row.records_failed !== 0 && row.records_failed !== '0') || !validTime(row.completed_at) ||
       !marker || !Object.hasOwn(bases,marker.stream) || marker.basis !== bases[marker.stream as ProfitStream] ||
       marker.complete !== true || !validTime(marker.from) || !validTime(marker.to) || !validTime(marker.freshUntil) ||
+      marker.terminalPaging !== true || marker.persistenceComplete !== true || marker.unresolvedWork !== 0 ||
+      marker.superseded === true || marker.invalidatedAt != null ||
       Date.parse(marker.from) >= Date.parse(marker.to) || Date.parse(marker.to) > Date.parse(row.completed_at) ||
       Date.parse(marker.freshUntil) <= Date.parse(row.completed_at) ||
       !['USD','GBP','EUR'].includes(marker.currency)) return null;

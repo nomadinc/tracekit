@@ -5,7 +5,7 @@ import { Area, CartesianGrid, ComposedChart, Line, LineChart, ResponsiveContaine
 import { Banknote, CircleDollarSign, HandCoins, Receipt, RotateCcw } from 'lucide-react';
 import { useIdentity } from '@/components/identity/identity-provider';
 import { profitabilityOwnerKey } from '@/lib/product-costs/profitability-owner';
-import { missionControlAggregateWindow } from '@/lib/mission-control/aggregate-window';
+import { financialReportingWindow } from '@/lib/mission-control/reporting-window';
 import type { FinancialSeries, MetricId } from '@/lib/mission-control/financial-series';
 type MetricDisplay = [MetricId, string, string];
 const sales: MetricDisplay = ['observed_order_value', 'Sales', '#60a5fa'];
@@ -66,6 +66,7 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
   const portfolioAllowed=!!key&&shellMatches&&portfolioOwnerKey===key&&decision?.portfolio!==false;
   const accessDenied=decision?.workspace===false;
   const [days,setDays]=useState('30'),[currency,setCurrency]=useState('USD');
+  const [endDate,setEndDate]=useState('');
   const [scopeChoice,setScopeChoice]=useState<{key:string|null;mode:'business_context'|'authorized_organization_portfolio'}|null>(null);
   const mode=scopeChoice?.key===key&&(scopeChoice.mode==='business_context'||portfolioAllowed)?scopeChoice.mode:portfolioAllowed?'authorized_organization_portfolio':'business_context';
   const setMode=(mode:'business_context'|'authorized_organization_portfolio')=>setScopeChoice({key,mode});
@@ -76,13 +77,15 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
   const [platform,setPlatform]=useState<FinancialSeries['sourcePlatform']>('next29');
   const [owner,setOwner]=useState({session,key,shellMatches,generation:0});
   const changed=owner.session!==session||owner.key!==key||owner.shellMatches!==shellMatches;if(changed)setOwner({session,key,shellMatches,generation:owner.generation+1});
-  const selection=JSON.stringify([key,owner.generation,days,mode,platform,retry,decision]);
+  const selection=JSON.stringify([key,owner.generation,days,endDate,mode,platform,retry,decision]);
   const [snapshot,setSnapshot]=useState<{selection:string;requestId:string;result:FinancialSeries}|null>(null);
   const current=useRef<string|null>(null);
   useEffect(()=>{
     if(changed||!key||!shellMatches||accessDenied)return;
     const controller=new AbortController(),requestId=crypto.randomUUID();let active=true;current.current=requestId;
-    const {from,to}=missionControlAggregateWindow(new Date(),Number(days));
+    let window:{from:string;to:string};
+    try{window=financialReportingWindow(new Date(),Number(days),endDate);}catch{setFailure({selection,kind:'failed'});return;}
+    const {from,to}=window;
     const params=new URLSearchParams({from,to,mode,platform,granularity:Number(days)<=2?'hour':'day',request_id:requestId});
     const timer=setTimeout(()=>controller.abort(),20000);
     void fetch(`/api/mission-control/financial-series?${params}`,{cache:'no-store',signal:controller.signal}).then(async r=>{
@@ -100,7 +103,7 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
       if(active&&!controller.signal.aborted&&current.current===requestId)setSnapshot({selection,requestId,result:body.result});
     }).catch(()=>{if(active&&current.current===requestId){setSnapshot(null);setFailure({selection,kind:controller.signal.aborted?'canceled':'failed'});}}).finally(()=>clearTimeout(timer));
     return()=>{active=false;controller.abort();clearTimeout(timer);if(current.current===requestId)current.current=null;};
-  },[key,owner.generation,changed,session,days,mode,platform,selection,shellMatches,accessDenied]);
+  },[key,owner.generation,changed,session,days,endDate,mode,platform,selection,shellMatches,accessDenied]);
   const result=!changed&&!accessDenied&&shellMatches&&key&&snapshot?.selection===selection&&snapshot.requestId===current.current?snapshot.result:null;
   const requestFailure=!changed&&shellMatches&&failure?.selection===selection?failure.kind:null;
   const emptyWorkspace=result&&mode==='business_context'&&Array.isArray(result.sourceCoverage)&&result.sourceCoverage.length>0&&result.sourceCoverage.every(source=>source.canonicalOrders===0&&source.unqualifiedOrders===0);
@@ -119,6 +122,7 @@ export function FinancialPeriodDashboard({ operations, activity, shellOrganizati
   return <section aria-label="Server financial period" className="space-y-5">
     <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 lg:grid-cols-4">
       <label className="space-y-1.5 text-xs text-slate-400">Date range<select className={filterClass} aria-label="Financial period" value={days} onChange={e=>setDays(e.target.value)}>{[['1','Today'],['7','7 days'],['30','30 days'],['90','90 days']].map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
+      <label className="space-y-1.5 text-xs text-slate-400">Period end (exclusive, UTC)<input type="date" aria-label="Financial period end UTC" className={filterClass} value={endDate} max={new Date().toISOString().slice(0,10)} onChange={e=>setEndDate(e.target.value)} /><span className="block">Leave empty for the current period.</span></label>
       <label className="space-y-1.5 text-xs text-slate-400">Currency<select className={filterClass} aria-label="Financial currency" value={currency} onChange={e=>setCurrency(e.target.value)}>{['USD','GBP','EUR'].map(c=><option key={c}>{c}</option>)}</select></label>
       <label className="space-y-1.5 text-xs text-slate-400">Platform<select className={filterClass} aria-label="Commerce source" value={platform} onChange={e=>setPlatform(e.target.value as typeof platform)}><option value="next29">29Next</option><option value="shopify">Shopify</option><option value="all">All Platforms</option></select></label>
       <label className="space-y-1.5 text-xs text-slate-400">Reporting scope<select className={filterClass} aria-label="Financial reporting scope" value={mode} onChange={e=>setMode(e.target.value as typeof mode)}><option value="business_context">Selected Workspace</option>{portfolioAllowed&&<option value="authorized_organization_portfolio">Entire Business</option>}</select></label>

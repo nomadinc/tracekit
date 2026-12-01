@@ -14,7 +14,7 @@ export type ShopifyPersistence = {
   loadState(args: { organizationId: string; connectionId: string; providerAccountId: string; resource: ShopifyResource }): Promise<ShopifySyncState | null>;
   begin(args: { organizationId: string; connectionId: string; providerAccountId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint }): Promise<void>;
   persistPage(args: { organizationId: string; connectionId: string; providerAccountId: string; page: ShopifySyncPage }): Promise<void>;
-  complete(args: { organizationId: string; connectionId: string; providerAccountId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint }): Promise<void>;
+  complete(args: { organizationId: string; connectionId: string; providerAccountId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint; terminalPaging?: boolean }): Promise<void>;
   fail(args: { organizationId: string; connectionId: string; providerAccountId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint; error: string }): Promise<void>;
 };
 

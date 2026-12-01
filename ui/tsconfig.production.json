@@ -19,5 +19,8 @@
     "sdk",
     "lib/investigations/accufy-reference.ts",
     "lib/investigations/oto2-selective-reference.ts"
-  ]
+  ],
+  "compilerOptions": {
+    "target": "ES2020"
+  }
 }

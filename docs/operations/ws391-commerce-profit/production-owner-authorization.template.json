@@ -1,0 +1,10 @@
+{
+  "authorized": false,
+  "phase": "supplemental_synthetic_financial_evidence_storage_only",
+  "runUuid": "7723eef7-2d79-45fc-9fa6-0fbae45c7b45",
+  "projectRef": "uoeosoiegatlqtzemsfv",
+  "manifestSha256": "REQUIRES_FRESH_PRODUCTION_PREPARATION_AND_OWNER_REVIEW",
+  "independentReceiptSha256": "REQUIRES_WS024_ACTUAL_PRODUCTION_PREFLIGHT_PASS",
+  "executorSha256": "PIN_EXACT_UPLOADER_FROM_SOURCE_CUSTODY_MANIFEST",
+  "authorizedAt": null
+}

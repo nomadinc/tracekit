@@ -78,7 +78,17 @@ export function createShopifyCommerceRepositoryClient(config: SupabaseConfig): C
         completed_at: new Date().toISOString(),
         pages_completed: args.pagesCompleted,
         records_seen: args.recordsSeen,
-        metadata: checkpointMetadata(args.checkpoint),
+        metadata: {
+          ...checkpointMetadata(args.checkpoint),
+          // This records the existing writer's terminal boundary, not a
+          // financial recognition-period certificate. updatedAt is insufficient.
+          source_paging: {
+            terminal: args.terminalPaging === true,
+            persistence_complete: true,
+            unresolved_work: args.terminalPaging === true ? 0 : null,
+            coverage_basis: 'updated_at_cursor_not_recognition',
+          },
+        },
         last_error_code: null,
         last_error_summary: null,
       });

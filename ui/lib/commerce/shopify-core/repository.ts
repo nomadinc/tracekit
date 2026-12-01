@@ -6,7 +6,7 @@ export type CommerceRepositoryClient = {
   latestShopifyCheckpoint(args: Scope & { syncRunId: string; resource: ShopifyResource }): Promise<{ metadata?: Record<string, unknown>; state?: string } | null>;
   createShopifyRun(args: Scope & { resource: ShopifyResource; checkpoint: ShopifyCheckpoint }): Promise<{ id: string }>;
   appendShopifyCheckpoint(args: Scope & { syncRunId: string; page: ShopifySyncPage }): Promise<void>;
-  finishShopifyRun(args: Scope & { syncRunId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint; pagesCompleted: number; recordsSeen: number }): Promise<void>;
+  finishShopifyRun(args: Scope & { syncRunId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint; pagesCompleted: number; recordsSeen: number; terminalPaging?: boolean }): Promise<void>;
   failShopifyRun(args: Scope & { syncRunId: string; resource: ShopifyResource; checkpoint: ShopifyCheckpoint; pagesCompleted: number; recordsSeen: number; error: string }): Promise<void>;
 };
 
@@ -60,7 +60,7 @@ export function createShopifyPersistenceRepository(args: {
       const scope = requireScope(input);
       const runKey = key(scope, input.resource);
       const run = requireActive(active, scope, input.resource);
-      await args.client.finishShopifyRun({ ...scope, syncRunId: run.syncRunId, resource: input.resource, checkpoint: normalizeShopifyCheckpoint(input.checkpoint), pagesCompleted: run.pagesCompleted, recordsSeen: run.recordsSeen });
+      await args.client.finishShopifyRun({ ...scope, syncRunId: run.syncRunId, resource: input.resource, checkpoint: normalizeShopifyCheckpoint(input.checkpoint), pagesCompleted: run.pagesCompleted, recordsSeen: run.recordsSeen, terminalPaging: input.terminalPaging === true });
       active.delete(runKey);
     },
 

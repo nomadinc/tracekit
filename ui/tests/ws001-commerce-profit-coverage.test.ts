@@ -28,10 +28,15 @@ test('rejects gaps, stale or incompatible source, currency and principal history
 
 test('only terminal successful runs and compatible positive completeness markers qualify', () => {
   const row = {status:'completed',records_failed:0,completed_at:t(10),connection_id:'connector',provider_account_id:'merchant',
-    metadata:{financial_source_window_v1:{...batch(3,8),basis:'signed_dispute_principal',complete:true}}};
+    metadata:{financial_source_window_v1:{...batch(3,8),basis:'signed_dispute_principal',complete:true,
+      terminalPaging:true,persistenceComplete:true,unresolvedWork:0}}};
   assert.equal(sourceWindow(row)?.stream,'disputes');
   assert.equal(sourceWindow({...row,status:'failed'}),null);
   assert.equal(sourceWindow({...row,records_failed:1}),null);
+  for (const change of [{terminalPaging:false},{persistenceComplete:false},{unresolvedWork:1},
+    {superseded:true},{invalidatedAt:t(10)}]) {
+    assert.equal(sourceWindow({...row,metadata:{financial_source_window_v1:{...row.metadata.financial_source_window_v1,...change}}}),null);
+  }
   assert.equal(sourceWindow({...row,metadata:{financial_source_window_v1:{...row.metadata.financial_source_window_v1,basis:'unknown'}}}),null);
 });
 

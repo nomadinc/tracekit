@@ -1,0 +1,29 @@
+MCP integration requirements — implementation remains a separate assignment
+
+Consume the existing authenticated financial-series route used by native-check.js.
+Use the caller's existing non-platform session and resolved organization/account/
+workspace reporting mode. Preserve financial permission checks and tenant scope.
+Do not use a service-role fallback or calculate profit independently in MCP.
+
+Current values: response.totals[currency].commerce_profit and
+response.totals[currency].commerce_profit_margin.
+Previous values: response.previous.totals[currency] with the same metric keys.
+Each is the existing Metric envelope: value exact decimal string or null; state,
+basis, reasons, coverage and qualification remain authoritative. Preserve all
+existing response fields, sourceCoverage, currencies, scope, sourcePlatforms,
+UTC intervals and previous.from/to. Never turn partial/observed values into
+qualified values or replace null with zero. Margin is percentage units, with
+six decimal places in transport; display two decimals using decimal arithmetic.
+
+Forward supported platform, currency and interval controls without expanding
+scope. Report null with its explicit reasons; no cached fallback past freshness.
+Retain canonical cohort, source completion, principal allocation and late-event
+invalidation from the native server. Keep Net Profit and Affiliate Cash Paid
+separate. No provider requests are needed to serve this financial response.
+
+Integration acceptance must exercise authorized and denied callers, wrong tenant,
+all three platforms/current and previous windows, qualified zero/negative values,
+zero-gross unavailable margin and incomplete/expired evidence. Compare exact
+strings/decimal arithmetic. Reuse the six native expectations only as tests,
+never as implementation constants. Production deployment and supplemental
+production evidence installation require separate authorization.
