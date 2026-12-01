@@ -4,6 +4,19 @@ import{assessIntelligenceAction,type IntelligenceRuntimeEnvironment}from"./produ
 
 export const TRACEKIT_MCP_TOOLS = [
   {
+    name:"tracekit.get_financial_series",title:"Read TraceKit financial reporting",
+    description:"Read the authorized Mission Control financial series, including Commerce Profit, Profit Margin in percentage units, current and previous periods, and unavailable reasons. Use exact UTC bounds. The currency argument selects the currency to discuss. Read exact decimal values from the corresponding currency key. Never infer missing amounts or sum platform views.",
+    inputSchema:{type:"object",properties:{
+      from:{type:"string",format:"date-time",description:"Inclusive UTC instant ending in Z"},
+      to:{type:"string",format:"date-time",description:"Exclusive UTC instant ending in Z"},
+      mode:{type:"string",enum:["business_context","authorized_organization_portfolio"]},
+      granularity:{type:"string",enum:["day","hour"]},
+      platform:{type:"string",enum:["all","next29","shopify"]},
+      currency:{type:"string",enum:["USD","GBP","EUR"]},
+    },required:["from","to","mode","granularity","platform","currency"],additionalProperties:false},
+    annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},
+  },
+  {
     name:"tracekit.inspect_remediation_signals",title:"Inspect TraceKit remediation signals",description:"Read-only active-Organization view of normalized provider remediation signals. Reports whether any currently observed condition actually requires governed action; never prepares or executes remediation.",
     inputSchema:{type:"object",properties:{},additionalProperties:false},
     annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},
@@ -224,6 +237,7 @@ export async function callTraceKitMcpTool(
 ) {
   const args = objectArgs(rawArguments ?? {});
   switch (name as TraceKitMcpToolName) {
+    case "tracekit.get_financial_series": return service.getFinancialSeries(args);
     case "tracekit.discover_provider_actions": assertKeys(args,[]);return service.discoverProviderActions();
     case "tracekit.inspect_commas_test_delivery_readiness":
       assertKeys(args,[]);return service.inspectCommasTestDeliveryReadiness();

@@ -42,7 +42,10 @@ export async function POST(request: Request) {
   const auth=await authenticatedSession(request);
   if(!auth.session) return unauthorized();
   const session=auth.session;
-  const runtimeContext={appOrigin:new URL(request.url).origin};
+  const runtimeContext = {
+    appOrigin:new URL(request.url).origin,
+    resolveFinancialCaller:async () => (await authenticatedSession(request)).session,
+  };
   let body: unknown;
   try { body = await request.json(); }
   catch { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
