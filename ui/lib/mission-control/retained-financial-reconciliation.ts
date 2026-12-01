@@ -4,6 +4,34 @@ import { sourceWindow, verifyPrincipalHistory, type PrincipalRow, type SourceWin
 
 type Row = Record<string, any>;
 export const reconciliationType = 'financial_reconciliation_v1';
+export const sealedSyntheticSchema = 'financial_reconciliation_v2';
+export const sealedSyntheticPolicy = 'sealed_synthetic_demo_30d_v1';
+export const maximumSyntheticValidityMs = 30 * 86400000;
+// These are qualification inputs, not evidence-supplied queries. No credentials
+// or permission grants are read. Permissions remain enforced by the caller.
+export const syntheticConfigurationInventory = {
+  tracekit_organizations:'id,owning_account_id',
+  tracekit_business_contexts:'id,organization_id,account_id,status,fulfillment_type,metadata',
+  commerce_provider_connections:'id,organization_id,account_id,provider,environment,status,external_account_id,capabilities,metadata',
+  commerce_provider_accounts:'id,organization_id,connection_id,provider_account_external_id,status,metadata',
+  commerce_order_lines:'id,organization_id,canonical_order_id,connection_id,provider_account_id,provider_product_id,evidence_id,source_line_key,quantity::text,currency,metadata',
+  commerce_provider_products:'id,organization_id,connection_id,provider_account_id,provider_product_id,title,evidence_id,metadata',
+  tracekit_product_cost_rules:'id::text,organization_id,platform,sku,product_name,package_quantity::text,package_cost::text,shipping_cost::text,shipping_basis,currency,is_active,allow_unit_fallback',
+  commerce_sync_runs:'id,organization_id,connection_id,provider_account_id,status,records_failed,completed_at,metadata',
+} as const;
+export function syntheticConfigurationPath(table:keyof typeof syntheticConfigurationInventory, organizationId:string) {
+  return `${table}?${table==='tracekit_organizations'?'id':'organization_id'}=eq.${encodeURIComponent(organizationId)}&select=${syntheticConfigurationInventory[table]}`;
+}
+export async function readSyntheticConfiguration(organizationId:string, all:(path:string)=>Promise<Row[]>) {
+  const entries=await Promise.all(Object.keys(syntheticConfigurationInventory).map(async name=>{
+    const table=name as keyof typeof syntheticConfigurationInventory;
+    return [table,await all(syntheticConfigurationPath(table,organizationId))] as const;
+  }));
+  return Object.fromEntries(entries) as Record<keyof typeof syntheticConfigurationInventory,Row[]>;
+}
+export function syntheticConfigurationSeal(configuration:Record<string,Row[]>) {
+  return Object.fromEntries(Object.entries(configuration).map(([table,rows])=>[table,{count:rows.length,sha256:financialInventoryDigest(rows)}]));
+}
 // Fixed projections: no evidence-supplied query, SQL, or financial calculation.
 export const reconciliationInventory = {
   platform_orders:'id,organization_id,account_id,business_context_id,connection_id,provider_account_id,canonical_order_id,platform,provider_order_id,order_ts,gross_amount::text,currency,status,evidence_id,source_mapping_id,raw_json,raw,everflow_transaction_id',
@@ -52,6 +80,8 @@ export async function readRetainedFinancialReconciliation(input: {
   const windows:SourceWindow[]=[];
   const histories=new Map<string,PrincipalRow[]>();
   const checks:Array<()=>Promise<void>>=[];
+  let sealedConfiguration:ReturnType<typeof readSyntheticConfiguration>|undefined;
+  let configurationRecheckRegistered=false;
   const connectionFields=['id','organization_id','account_id','provider','environment'];
   const accountFields=['id','organization_id','connection_id'];
   const project=(rows:readonly Row[],fields:readonly string[])=>rows.map(row=>Object.fromEntries(fields.map(field=>[field,row[field] ?? null])));
@@ -76,13 +106,39 @@ export async function readRetainedFinancialReconciliation(input: {
     if(!bytes || bytes.byteLength!==Number(row.byte_size) || createHash('sha256').update(bytes).digest('hex')!==row.payload_hash)throw Error('Retained reconciliation bytes changed');
     const body=JSON.parse(new TextDecoder().decode(bytes));
     const scope={organizationId:input.organizationId,accountId:input.accountId,connectionId:row.connection_id,providerAccountId:row.provider_account_id};
-    if(body.schema!==reconciliationType || stableFinancialJSON(body.scope)!==stableFinancialJSON(scope) ||
+    if(![reconciliationType,sealedSyntheticSchema].includes(body.schema) || stableFinancialJSON(body.scope)!==stableFinancialJSON(scope) ||
       body.provenance?.kind!=='newly_authored_synthetic' || body.provenance?.historicalProviderRun!==false ||
       !/^[a-f0-9]{64}$/.test(body.provenance?.sealedNativeRowsSha256 ?? '') ||
       !/^[a-f0-9]{64}$/.test(body.provenance?.sealedStorageManifestSha256 ?? '') ||
       !Number.isFinite(Date.parse(body.authoredAt)) || Date.parse(body.authoredAt)>input.now ||
       Date.parse(body.authoredAt)!==Date.parse(row.observed_at) || body.inventoryVersion!==1 ||
       body.terminalInventory!==true || body.unresolvedWork!==0 || !Array.isArray(body.windows) || !Array.isArray(body.operations))throw Error('Invalid reconciliation provenance');
+    if(body.schema===sealedSyntheticSchema) {
+      const authored=Date.parse(body.authoredAt),expires=Date.parse(body.policy?.expiresAt);
+      if(body.policy?.id!==sealedSyntheticPolicy || !Number.isFinite(expires) || expires<=authored ||
+        expires-authored>maximumSyntheticValidityMs || input.now>=expires ||
+        body.windows.some((marker:Row)=>Date.parse(marker.freshUntil)!==expires))throw Error('Invalid sealed synthetic validity');
+      const checkConfiguration=async(configuration:Awaited<ReturnType<typeof readSyntheticConfiguration>>)=>{
+        if(stableFinancialJSON(syntheticConfigurationSeal(configuration))!==stableFinancialJSON(body.configuration))throw Error('Sealed synthetic configuration changed');
+        const ownedConnections=configuration.commerce_provider_connections,ownedAccounts=configuration.commerce_provider_accounts;
+        if(configuration.tracekit_organizations.length!==1 || configuration.tracekit_organizations[0].id!==input.organizationId ||
+          configuration.tracekit_organizations[0].owning_account_id!==input.accountId ||
+          Object.entries(configuration).some(([table,items])=>table!=='tracekit_organizations' && items.some(item=>item.organization_id!==input.organizationId)) ||
+          ownedConnections.some(item=>item.account_id!==input.accountId || item.environment!=='sandbox' || !['disabled','revoked'].includes(item.status)) ||
+          ownedAccounts.some(item=>item.status!=='disabled' || !ownedConnections.some(connection=>connection.id===item.connection_id)) ||
+          financialInventoryDigest(project(ownedConnections,connectionFields))!==connectionDigest ||
+          financialInventoryDigest(project(ownedAccounts,accountFields))!==accountDigest ||
+          configuration.tracekit_business_contexts.some(item=>item.account_id!==input.accountId))throw Error('Sealed synthetic ownership or isolation changed');
+      };
+      // Share the initial inventory within this read only. Every v2 body must
+      // match it, and revalidation always performs a new authoritative read.
+      sealedConfiguration??=readSyntheticConfiguration(input.organizationId,input.all);
+      await checkConfiguration(await sealedConfiguration);
+      if(!configurationRecheckRegistered) {
+        checks.push(async()=>checkConfiguration(await readSyntheticConfiguration(input.organizationId,input.all)));
+        configurationRecheckRegistered=true;
+      }
+    }
     const inventory:Record<string,Row[]>={};
     const check=async()=>{
       const results=await Promise.allSettled((Object.keys(reconciliationInventory) as Array<keyof typeof reconciliationInventory>).map(async table=>{

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { financialInventoryDigest, reconciliationInventory, readRetainedFinancialReconciliation, linkedPrincipalHistory } from '../lib/mission-control/retained-financial-reconciliation';
 
-function fixture() {
+export function fixture() {
   const scope={organizationId:'org',accountId:'account',connectionId:'connection',providerAccountId:'merchant'};
   const base={organization_id:'org',connection_id:'connection',provider_account_id:'merchant'};
   const facts={canonical_order_id:'order',connection_id:'connection',provider_account_id:'merchant',currency:'USD'};
