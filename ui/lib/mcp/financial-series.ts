@@ -1,6 +1,6 @@
 import type { TraceKitSessionContext } from '../identity/persistent-types';
 import { financialSeriesWindowAllowed } from '../mission-control/aggregate-window';
-import { missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, revalidateMissionControlPortfolio } from '../mission-control/persistent-context';
+import { missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, requireMissionControlPortfolio, revalidateMissionControlPortfolio } from '../mission-control/persistent-context';
 import type { readFinancialSeries } from '../mission-control/financial-series';
 
 type Query = Parameters<typeof readFinancialSeries>[1];
@@ -23,8 +23,38 @@ function parse(args: Record<string, unknown>): Query & {currency: string} {
   return {from:from as string,to:to as string,mode,granularity,platform,currency,canonicalReporting:true};
 }
 
+type PublicationCheck = {canPublish(caller: TraceKitSessionContext): boolean; portfolio: boolean};
+
+export function createFinancialBatchPublication() {
+  const checks = new Map<object, PublicationCheck>();
+  return {
+    track(value: object, check: PublicationCheck) { checks.set(value, check); },
+    async denied(session: TraceKitSessionContext, resolve: ResolveFinancialCaller, persistence: Persistence) {
+      const denied = new Set<object>();
+      if (!checks.size) return denied;
+      let portfolioAllowed = true;
+      if (Array.from(checks.values()).some(check => check.portfolio)) {
+        try { await requireMissionControlPortfolio(session, session.activeOrganization!.id, persistence); }
+        catch { portfolioAllowed = false; }
+      }
+      // One final identity read for the entire batch. All subsequent decisions
+      // are synchronous, including the comparison to the portfolio just read.
+      let caller: TraceKitSessionContext | null = null;
+      try { caller = await resolve(); } catch { /* Unavailable caller denies every financial result. */ }
+      for (const [value, check] of Array.from(checks)) {
+        try {
+          if (caller && (!check.portfolio || portfolioAllowed) && check.canPublish(caller)) continue;
+        } catch { /* The existing scope gates deny publication. */ }
+        denied.add(value);
+      }
+      return denied;
+    },
+  };
+}
+export type FinancialBatchPublication = ReturnType<typeof createFinancialBatchPublication>;
+
 export function createMcpFinancialSeries(session: TraceKitSessionContext, resolve: ResolveFinancialCaller,
-  read: Read, persistence: Persistence, clock = Date.now): McpFinancialSeries {
+  read: Read, persistence: Persistence, clock = Date.now, batch?: FinancialBatchPublication): McpFinancialSeries {
   return async args => {
     const {currency,...query} = parse(args);
     const authorized = (caller: TraceKitSessionContext) => {
@@ -44,6 +74,12 @@ export function createMcpFinancialSeries(session: TraceKitSessionContext, resolv
       throw Error('financial_scope_unavailable');
     if (portfolio !== null)
       await revalidateMissionControlPortfolio(portfolio,async () => ({kind:'authenticated',session:current}),persistence);
-    return {...result,currency};
+    const value = {...result,currency};
+    batch?.track(value, {
+      portfolio: portfolio !== null,
+      canPublish: caller => authorized(caller) === initial &&
+        (portfolio === null || missionControlPortfolioSnapshot(caller) === portfolio),
+    });
+    return value;
   };
 }

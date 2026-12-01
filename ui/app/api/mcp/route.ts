@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
 import { SupabaseIdentityTenancyRepository } from "@/lib/identity/supabase-identity-repository";
-import { createTraceKitMcpServices } from "@/lib/mcp/server";
-import { handleTraceKitMcpMessage, TRACEKIT_MCP_PROTOCOL_VERSION } from "@/lib/mcp/protocol";
+import { createTraceKitMcpBatchServices, createTraceKitMcpServices } from "@/lib/mcp/server";
+import { filterMcpBatchPublication, handleTraceKitMcpMessage, TRACEKIT_MCP_PROTOCOL_VERSION } from "@/lib/mcp/protocol";
 import { bearerToken, mcpWwwAuthenticate, verifyMcpBearerToken } from "@/lib/mcp/bearer-auth";
 import { resolveMcpExternalSession } from "@/lib/mcp/external-session";
 import type { TraceKitSessionContext } from "@/lib/identity/persistent-types";
@@ -52,9 +52,11 @@ export async function POST(request: Request) {
 
   if (Array.isArray(body)) {
     if (!body.length) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } }, 400);
-    const services = createTraceKitMcpServices(session,runtimeContext);
-    const results = (await Promise.all(body.map((item) => handleTraceKitMcpMessage(services.read, item, services.action)))).filter(Boolean);
-    return results.length ? json(results) : new Response(null, { status: 202 });
+    const services = createTraceKitMcpBatchServices(session,runtimeContext);
+    const results = (await Promise.all(body.map((item) => handleTraceKitMcpMessage(services.read, item, services.action)))).filter(result => result !== null);
+    if (!results.length) return new Response(null, { status: 202 });
+    const denied = await services.deniedFinancialResults();
+    return json(results.map(result => filterMcpBatchPublication(result,denied)));
   }
   const services=createTraceKitMcpServices(session,runtimeContext);
   const result = await handleTraceKitMcpMessage(services.read, body, services.action);
