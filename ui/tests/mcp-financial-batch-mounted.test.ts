@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
+import { ROLE_PERMISSIONS } from '../lib/identity/permissions';
 import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +15,7 @@ const stubs: Record<string,string> = {
   '@/lib/mcp/bearer-auth': 'export const bearerToken=()=>null, mcpWwwAuthenticate=()=>"Bearer", verifyMcpBearerToken=()=>{throw Error("unexpected bearer");};',
   '@/lib/mcp/external-session': 'export const resolveMcpExternalSession=()=>{throw Error("unexpected external session");};',
   '@/lib/mission-control/financial-series': 'export const readFinancialSeries=(...args)=>fixture.read(...args);',
-  '@/lib/commerce/supabase-control-repository': 'export const commercePersistenceRequest=()=>fixture.rows, commercePersistenceCount=()=>fixture.rows.length;',
+  '@/lib/commerce/supabase-control-repository': 'export const commercePersistenceRequest=(path)=>fixture.persistence(path), commercePersistenceCount=()=>fixture.rows.length;',
   '@/lib/commerce/supabase-evidence-store-core': 'export class SupabaseCommerceEvidenceStore {}',
   './customer-repository': 'export const mcpCustomerRepository={};',
   './order-repository': 'export const mcpOrderRepository={};',
@@ -38,15 +39,40 @@ async function setup() {
     membership:{id:'member',organizationId:'org',accountId:null,status:'active',role:'client-read-only'},
     activeAccount:{id:'account'},activeOrganization:{id:'org',accountId:'account'},availableOrganizations:[{id:'org'}],
     activeBusinessContextId:'workspace',accessibleBusinessContexts:[{id:'workspace',organizationId:'org'}],
-    assurance:{impersonated:false},effectivePermissions:['organizations.view','financials.view','orders.view_financials','orders.view'],
-    permissionOverrides:[] as Array<Record<string,string>>,
+    assurance:{impersonated:false},effectivePermissions:[...ROLE_PERMISSIONS['client-read-only'],'orders.view_financials'],
+    permissionOverrides:[{id:'allow',membershipId:'member',organizationId:'org',capability:'orders.view_financials',effect:'allow'}] as Array<Record<string,string>>,
   };
-  let resolves=0,reads=0;
+  let resolves=0,reads=0,snapshots=0;
   const fixture={
     current:structuredClone(initial) as typeof initial | null,
     fail:false, rows:[{id:'workspace',organization_id:'org',status:'active'}],sibling:Promise.withResolvers<object>(),
+    onResolve:undefined as undefined | (()=>void), snapshotMismatch:false,
     resolve:()=>{resolves++;if(fixture.fail) throw Error('identity repository failed');
-      return fixture.current ? {kind:'authenticated',session:structuredClone(fixture.current)} : {kind:'anonymous'};},
+      const current = structuredClone(fixture.current);
+      fixture.onResolve?.();
+      return current ? {kind:'authenticated',session:current} : {kind:'anonymous'};},
+    persistence:(path:string)=>{
+      if(!path.startsWith('tracekit_organizations?'))return fixture.rows;
+      snapshots++;
+      const current=fixture.current!;
+      const query = new URLSearchParams(path.split('?')[1]);
+      const known = (key:string,id:string)=>query.get(key)?.includes(JSON.stringify(id));
+      const contexts=fixture.rows.map(row=>({...row,account_id:'account'})).filter(row=>known('contexts.id',row.id));
+      const access=current.accessibleBusinessContexts.map(row=>({id:'access-'+row.id,membership_id:'member',
+        business_context_id:row.id,organization_id:row.organizationId,status:'active'}));
+      const overrides=current.permissionOverrides.map((row,index)=>({id:row.id??'override-'+index,membership_id:'member',
+        capability:row.capability,effect:row.effect,organization_id:row.organizationId}));
+      return [{id:'org',status:'active',owning_account_id:'account',owner:{id:'account',status:'active'},
+        contexts:fixture.snapshotMismatch?[]:contexts,
+        extra_context:fixture.rows.filter(row=>!known('contexts.id',row.id)).slice(0,1), member:[{
+          id:'member',user_id:current.user.id,organization_id:'org',account_id:null,status:'active',effective_from:'2026-01-01T00:00:00Z',effective_until:null,
+          role:{role_key:current.role},subject:{id:current.user.id,workos_user_id:current.externalWorkosUserId,status:'active'},
+          overrides:overrides.filter(row=>known('member.overrides.id',row.id)),
+          extra_override:overrides.filter(row=>!known('member.overrides.id',row.id)).slice(0,1),
+          access:access.filter(row=>known('member.access.business_context_id',row.business_context_id)),
+          extra_access:access.filter(row=>!known('member.access.business_context_id',row.business_context_id)).slice(0,1),
+        }]}];
+    },
     read:()=>{reads++;return {currencies:['USD'],totals:{USD:{commerce_profit:{value:secret}}}};},
   };
   const module={exports:{} as {POST:(r:Request)=>Promise<Response>}};
@@ -60,7 +86,7 @@ async function setup() {
     assert.equal(reads,count); assert.equal(resolves,1+count);
     await new Promise(resolve=>setImmediate(resolve));
   };
-  return {fixture,request,waiting,resolves:()=>resolves};
+  return {fixture,request,waiting,resolves:()=>resolves,snapshots:()=>snapshots};
 }
 
 test('mounted delayed sibling cannot publish financial result after explicit denial', async()=>{
@@ -86,7 +112,7 @@ for(const scenario of ['identity','workspace','portfolio','resolve_failure','unc
       f.fixture.current!.activeBusinessContextId='other';
       f.fixture.current!.accessibleBusinessContexts=[{id:'other',organizationId:'org'}];
     }
-    if(scenario==='portfolio') f.fixture.rows=[{id:'other',organization_id:'org',status:'active'}];
+    if(scenario==='portfolio') f.fixture.rows.push({id:'other',organization_id:'org',status:'active'});
     if(scenario==='resolve_failure') f.fixture.fail=true;
     f.fixture.sibling.resolve({ok:true});
     const rows=await (await pending).json();
@@ -121,3 +147,24 @@ test('multiple portfolio results share one final decision even with duplicate JS
   assert(!JSON.stringify(rows).includes(secret));
   assert.deepEqual(rows[2].result.structuredContent,{ok:true});
 });
+
+for (const mutation of ['hidden_context','denial','access','inconsistent'] as const) {
+  test('mounted coherent publication during final resolution: '+mutation,async()=>{
+    const f=await setup();
+    const pending=f.request([financial(1),financial(2),financial(3,'business_context'),call(4,'tracekit.list_customers')]);
+    await f.waiting(3);
+    f.fixture.onResolve=()=>{
+      if(mutation==='hidden_context') f.fixture.rows.push({id:'hidden',organization_id:'org',status:'active'});
+      if(mutation==='denial') f.fixture.current!.permissionOverrides.push({capability:'financials.view',effect:'deny',organizationId:'org'});
+      if(mutation==='access') f.fixture.current!.accessibleBusinessContexts=[];
+      if(mutation==='inconsistent') f.fixture.snapshotMismatch=true;
+    };
+    f.fixture.sibling.resolve({ok:true});
+    const rows=await (await pending).json();
+    assert(rows.slice(0,2).every((row:{result:{isError:boolean}})=>row.result.isError));
+    assert(!JSON.stringify(rows.slice(0,2)).includes(secret));
+    assert.equal(rows[2].result.isError,mutation!=='hidden_context');
+    assert.deepEqual(rows[3].result.structuredContent,{ok:true});
+    assert.equal(f.snapshots(),1);
+  });
+}

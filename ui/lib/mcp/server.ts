@@ -31,7 +31,7 @@ export function createTraceKitMcpBatchServices(session: TraceKitSessionContext,
   runtimeContext: RuntimeContext & {resolveFinancialCaller:ResolveFinancialCaller}) {
   const batch = createFinancialBatchPublication();
   const services = createTraceKitMcpServices(session,{...runtimeContext,batch});
-  return {...services, deniedFinancialResults: () => batch.denied(session,runtimeContext.resolveFinancialCaller,{
+  return {...services, deniedFinancialResults: () => batch.denied(runtimeContext.resolveFinancialCaller,{
     request:commercePersistenceRequest,count:commercePersistenceCount,
   })};
 }

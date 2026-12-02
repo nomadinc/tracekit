@@ -1,6 +1,7 @@
+import { readFinancialPublicationSnapshot, type PublicationSnapshot } from './financial-publication-snapshot';
 import type { TraceKitSessionContext } from '../identity/persistent-types';
 import { financialSeriesWindowAllowed } from '../mission-control/aggregate-window';
-import { missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, requireMissionControlPortfolio, revalidateMissionControlPortfolio } from '../mission-control/persistent-context';
+import { missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, revalidateMissionControlPortfolio } from '../mission-control/persistent-context';
 import type { readFinancialSeries } from '../mission-control/financial-series';
 
 type Query = Parameters<typeof readFinancialSeries>[1];
@@ -29,21 +30,17 @@ export function createFinancialBatchPublication() {
   const checks = new Map<object, PublicationCheck>();
   return {
     track(value: object, check: PublicationCheck) { checks.set(value, check); },
-    async denied(session: TraceKitSessionContext, resolve: ResolveFinancialCaller, persistence: Persistence) {
+    async denied(resolve: ResolveFinancialCaller, persistence: Persistence) {
       const denied = new Set<object>();
       if (!checks.size) return denied;
-      let portfolioAllowed = true;
-      if (Array.from(checks.values()).some(check => check.portfolio)) {
-        try { await requireMissionControlPortfolio(session, session.activeOrganization!.id, persistence); }
-        catch { portfolioAllowed = false; }
-      }
-      // One final identity read for the entire batch. All subsequent decisions
-      // are synchronous, including the comparison to the portfolio just read.
-      let caller: TraceKitSessionContext | null = null;
-      try { caller = await resolve(); } catch { /* Unavailable caller denies every financial result. */ }
+      let snapshot: PublicationSnapshot | null = null;
+      try {
+        const caller = await resolve();
+        if (caller) snapshot = await readFinancialPublicationSnapshot(caller,persistence.request);
+      } catch { /* An unavailable authorization snapshot denies all financial results. */ }
       for (const [value, check] of Array.from(checks)) {
         try {
-          if (caller && (!check.portfolio || portfolioAllowed) && check.canPublish(caller)) continue;
+          if (snapshot && (!check.portfolio || snapshot.portfolioComplete) && check.canPublish(snapshot.caller)) continue;
         } catch { /* The existing scope gates deny publication. */ }
         denied.add(value);
       }
