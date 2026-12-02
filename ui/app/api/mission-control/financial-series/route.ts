@@ -4,7 +4,7 @@ import { profitabilityOwnerKey } from '@/lib/product-costs/profitability-owner';
 import { commercePersistenceRequest, commercePersistenceCount } from '@/lib/commerce/supabase-control-repository';
 import { readFinancialSeries } from '@/lib/mission-control/financial-series';
 import { isMissionControlScopeDenied, missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, requireMissionControlPortfolio, revalidateMissionControlPortfolio } from '@/lib/mission-control/persistent-context';
-import { missionControlAggregateWindow } from '@/lib/mission-control/aggregate-window';
+import { financialSeriesWindowAllowed } from '@/lib/mission-control/aggregate-window';
 import { ReportingTiming } from '@/lib/mission-control/reporting-timing';
 import { SupabaseCommerceEvidenceStore } from '@/lib/commerce/supabase-evidence-store-core';
 import { syntheticFinancialAuthorityFromRelease } from '@/lib/mission-control/synthetic-financial-authority.server';
@@ -23,14 +23,8 @@ export async function GET(request:Request){
     const resolved=await timing.measure('session_wall',resolveApplicationSession);if(resolved.kind!=='authenticated')return hidden();
     const ownerKey=profitabilityOwnerKey(resolved.legacySession);if(!ownerKey)return hidden();
     boundOwnerKey=ownerKey;
-    if(!requireMissionControlFinancialAccess(resolved.session,mode).full){
-      const now=Date.now(), end=Date.parse(p.get('to')!);
-      if(!Number.isFinite(end) || end>now || now-end>=3605000)return hidden();
-      if(![1,7,30,90].some(days=>{
-        const window=missionControlAggregateWindow(new Date(end),days);
-        return window.from===p.get('from') && window.to===p.get('to') && granularity===(days===1?'hour':'day');
-      }))return hidden();
-    }
+    if (!financialSeriesWindowAllowed(requireMissionControlFinancialAccess(resolved.session,mode).full,
+      {from:p.get('from')!,to:p.get('to')!,granularity},Date.now())) return hidden();
     const tables=new Set(['tracekit_business_contexts','commerce_provider_connections','commerce_provider_accounts','platform_orders','commerce_refund_events','conversions','commerce_source_mappings','everflow_conversion_events','commerce_evidence_records','commerce_order_lines','commerce_provider_products','tracekit_product_cost_rules']);
     const stage=(path:string)=>{const table=path.split('?')[0];return tables.has(table)?table:'other';};
     const store=new SupabaseCommerceEvidenceStore();

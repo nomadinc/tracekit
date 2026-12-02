@@ -1,3 +1,4 @@
+import type { McpFinancialSeries } from './financial-series';
 import { projectCoreCustomerRead } from "../identity/core-read-projection";
 import { requireResourceScope } from "../identity/authorization-gateway";
 import type { TraceKitSessionContext } from "@/lib/identity/persistent-types";
@@ -39,8 +40,13 @@ export class TraceKitMcpReadService {
   constructor(
     private readonly session: TraceKitSessionContext,
     private readonly repositories: McpReadRepositories,
-    private readonly runtimeContext: { appOrigin?: string } = {},
+    private readonly runtimeContext: { appOrigin?: string; financialSeries?: McpFinancialSeries } = {},
   ) {}
+
+  getFinancialSeries(args: Record<string, unknown>) {
+    if (!this.runtimeContext.financialSeries) throw Error('financial_scope_unavailable');
+    return this.runtimeContext.financialSeries(args);
+  }
 
   private async audited<T>(
     tool: string,
