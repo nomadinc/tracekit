@@ -12,8 +12,8 @@ const stubs: Record<string,string> = {
   'server-only': '',
   '@/lib/identity/application-session': 'export const resolveApplicationSession = () => fixture.resolve();',
   '@/lib/identity/supabase-identity-repository': 'export class SupabaseIdentityTenancyRepository {}',
-  '@/lib/mcp/bearer-auth': 'export const bearerToken=()=>null, mcpWwwAuthenticate=()=>"Bearer", verifyMcpBearerToken=()=>{throw Error("unexpected bearer");};',
-  '@/lib/mcp/external-session': 'export const resolveMcpExternalSession=()=>{throw Error("unexpected external session");};',
+  '@/lib/mcp/bearer-auth': 'export const bearerToken=r=>r.headers.get("authorization")?.slice(7), mcpWwwAuthenticate=()=>"Bearer", verifyMcpBearerToken=()=>fixture.bearer;',
+  '@/lib/mcp/external-session': 'export const resolveMcpExternalSession=()=>fixture.resolve().session;',
   '@/lib/mission-control/financial-series': 'export const readFinancialSeries=(...args)=>fixture.read(...args);',
   '@/lib/commerce/supabase-control-repository': 'export const commercePersistenceRequest=(path)=>fixture.persistence(path), commercePersistenceCount=()=>fixture.rows.length;',
   '@/lib/commerce/supabase-evidence-store-core': 'export class SupabaseCommerceEvidenceStore {}',
@@ -33,7 +33,7 @@ const call=(id:number,name:string,parameters={})=>({id,jsonrpc:'2.0',method:'too
 const financial=(id:number,mode=args.mode)=>call(id,'tracekit.get_financial_series',{...args,mode});
 const secret='1486.340000000001';
 
-async function setup() {
+async function setup(binding?: string | null) {
   const initial={
     user:{id:'user',status:'active'},externalWorkosUserId:'subject',role:'client-read-only',
     membership:{id:'member',organizationId:'org',accountId:null,status:'active',role:'client-read-only'},
@@ -45,6 +45,7 @@ async function setup() {
   let resolves=0,reads=0,snapshots=0;
   const fixture={
     current:structuredClone(initial) as typeof initial | null,
+    bearer:{workosUserId:"subject",workosOrganizationId:binding}, mapping:"workos-org" as string|null, competing:false,
     fail:false, rows:[{id:'workspace',organization_id:'org',status:'active'}],sibling:Promise.withResolvers<object>(),
     onResolve:undefined as undefined | (()=>void), snapshotMismatch:false,
     resolve:()=>{resolves++;if(fixture.fail) throw Error('identity repository failed');
@@ -62,11 +63,11 @@ async function setup() {
         business_context_id:row.id,organization_id:row.organizationId,status:'active'}));
       const overrides=current.permissionOverrides.map((row,index)=>({id:row.id??'override-'+index,membership_id:'member',
         capability:row.capability,effect:row.effect,organization_id:row.organizationId}));
-      return [{id:'org',status:'active',owning_account_id:'account',owner:{id:'account',status:'active'},
+      return [{id:'org',workos_organization_id:fixture.mapping,status:'active',owning_account_id:'account',owner:{id:'account',status:'active'},
         contexts:fixture.snapshotMismatch?[]:contexts,
         extra_context:fixture.rows.filter(row=>!known('contexts.id',row.id)).slice(0,1), member:[{
           id:'member',user_id:current.user.id,organization_id:'org',account_id:null,status:'active',effective_from:'2026-01-01T00:00:00Z',effective_until:null,
-          role:{role_key:current.role},subject:{id:current.user.id,workos_user_id:current.externalWorkosUserId,status:'active'},
+          role:{role_key:current.role},subject:{id:current.user.id,workos_user_id:current.externalWorkosUserId,competing:query.has('member.subject.competing.limit') && fixture.competing?[{id:'other'}]:[],status:'active'},
           overrides:overrides.filter(row=>known('member.overrides.id',row.id)),
           extra_override:overrides.filter(row=>!known('member.overrides.id',row.id)).slice(0,1),
           access:access.filter(row=>known('member.access.business_context_id',row.business_context_id)),
@@ -79,7 +80,7 @@ async function setup() {
   runInNewContext((await compiled).outputFiles[0].text,{module,exports:module.exports,require:createRequire(import.meta.url),
     fixture,Response,Request,URL,URLSearchParams,process,console});
   const request=(calls:unknown)=>module.exports.POST(new Request('http://localhost/api/mcp',{
-    method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(calls),
+    method:'POST',headers:{'content-type':'application/json',...(binding===undefined?{}:{authorization:'Bearer fixture'})},body:JSON.stringify(calls),
   }));
   const waiting=async(count:number)=>{
     for(let i=0;i<100 && (resolves<1+count || reads<count);i++) await new Promise(resolve=>setTimeout(resolve,1));
@@ -165,6 +166,28 @@ for (const mutation of ['hidden_context','denial','access','inconsistent'] as co
     assert(!JSON.stringify(rows.slice(0,2)).includes(secret));
     assert.equal(rows[2].result.isError,mutation!=='hidden_context');
     assert.deepEqual(rows[3].result.structuredContent,{ok:true});
+    assert.equal(f.snapshots(),1);
+  });
+}
+
+for (const scenario of ['valid','changed','removed','claimless','ambiguous','cookie'] as const) {
+  test('mounted OAuth publication binding: '+scenario,async()=>{
+    const f=await setup(scenario==='cookie'?undefined:scenario==='claimless'||scenario==='ambiguous'?null:'workos-org');
+    const pending=f.request([financial(1),financial(2,'business_context'),call(3,'tracekit.list_customers')]);
+    await f.waiting(2);
+    f.fixture.onResolve=()=>{
+      if(scenario==='changed') f.fixture.mapping='replacement';
+      if(scenario==='removed'||scenario==='cookie') f.fixture.mapping=null;
+      if(scenario==='ambiguous') f.fixture.competing=true;
+    };
+    f.fixture.sibling.resolve({ok:true});
+    const rows=await (await pending).json();
+    const denied=['changed','removed','ambiguous'].includes(scenario);
+    for(const row of rows.slice(0,2)){
+      if(denied) assert.deepEqual(row.result,{content:[{type:'text',text:'The requested resource is unavailable.'}],isError:true});
+      else assert.equal(row.result.structuredContent.totals.USD.commerce_profit.value,secret);
+    }
+    assert.deepEqual(rows[2].result.structuredContent,{ok:true});
     assert.equal(f.snapshots(),1);
   });
 }

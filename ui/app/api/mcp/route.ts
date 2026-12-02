@@ -1,3 +1,4 @@
+import type { FinancialPublicationIdentity } from "@/lib/mcp/financial-publication-snapshot";
 import { NextResponse } from "next/server";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
 import { SupabaseIdentityTenancyRepository } from "@/lib/identity/supabase-identity-repository";
@@ -16,7 +17,7 @@ function json(body: unknown, status = 200, extraHeaders:Record<string,string>={}
 function unauthorized(message="Authentication required") {
   return json({ jsonrpc:"2.0",id:null,error:{code:-32001,message}},401,{"WWW-Authenticate":mcpWwwAuthenticate()});
 }
-type McpAuthResult = { session: TraceKitSessionContext; diagnostic: "ok" } | { session: null; diagnostic: string };
+type McpAuthResult = { session: TraceKitSessionContext; publicationIdentity: FinancialPublicationIdentity; diagnostic: "ok" } | { session: null; diagnostic: string };
 async function authenticatedSession(request:Request):Promise<McpAuthResult> {
   const authorization=request.headers.get("authorization");
   const scheme=authorization?.trim().split(/\s+/,1)[0]?.toLowerCase() || "none";
@@ -27,7 +28,7 @@ async function authenticatedSession(request:Request):Promise<McpAuthResult> {
     try{
       const identity=await verifyMcpBearerToken(token);
       const session=await resolveMcpExternalSession(identity,new SupabaseIdentityTenancyRepository());
-      return session ? {session,diagnostic:"ok"} : {session:null,diagnostic:"identity_resolution_failed"};
+      return session ? {session, publicationIdentity: {method:"oauth_bearer", workosUserId:identity.workosUserId, workosOrganizationId:identity.workosOrganizationId}, diagnostic:"ok"} : {session:null,diagnostic:"identity_resolution_failed"};
     }catch(error:unknown){
       const message=String((error as {message?:unknown}|null)?.message||"invalid_bearer_token");
       const reason=message.startsWith("invalid_bearer_token:") ? message.split(":")[1] : "verification_failed";
@@ -35,7 +36,7 @@ async function authenticatedSession(request:Request):Promise<McpAuthResult> {
     }
   }
   const resolution=await resolveApplicationSession();
-  return resolution.kind==="authenticated" ? {session:resolution.session,diagnostic:"ok"} : {session:null,diagnostic:"no_authorization_header"};
+  return resolution.kind==="authenticated" ? {session:resolution.session,publicationIdentity:{method:"application_session"},diagnostic:"ok"} : {session:null,diagnostic:"no_authorization_header"};
 }
 
 export async function POST(request: Request) {
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
   if(!auth.session) return unauthorized();
   const session=auth.session;
   const runtimeContext = {
+    publicationIdentity:auth.publicationIdentity,
     appOrigin:new URL(request.url).origin,
     resolveFinancialCaller:async () => (await authenticatedSession(request)).session,
   };

@@ -1,3 +1,4 @@
+import type { FinancialPublicationIdentity } from './financial-publication-snapshot';
 import { createFinancialBatchPublication, createMcpFinancialSeries, type FinancialBatchPublication, type ResolveFinancialCaller } from './financial-series';
 import { readFinancialSeries } from '@/lib/mission-control/financial-series';
 import { commercePersistenceRequest, commercePersistenceCount } from '@/lib/commerce/supabase-control-repository';
@@ -28,8 +29,8 @@ export function createTraceKitMcpReadService(session:TraceKitSessionContext,runt
 export function createTraceKitMcpServices(session:TraceKitSessionContext,runtimeContext:RuntimeContext={}){return{read:createTraceKitMcpReadService(session,runtimeContext),action:new TraceKitMcpActionService(session,runtimeContext)};}
 
 export function createTraceKitMcpBatchServices(session: TraceKitSessionContext,
-  runtimeContext: RuntimeContext & {resolveFinancialCaller:ResolveFinancialCaller}) {
-  const batch = createFinancialBatchPublication();
+  runtimeContext: RuntimeContext & {resolveFinancialCaller:ResolveFinancialCaller;publicationIdentity:FinancialPublicationIdentity}) {
+  const batch = createFinancialBatchPublication(runtimeContext.publicationIdentity);
   const services = createTraceKitMcpServices(session,{...runtimeContext,batch});
   return {...services, deniedFinancialResults: () => batch.denied(runtimeContext.resolveFinancialCaller,{
     request:commercePersistenceRequest,count:commercePersistenceCount,

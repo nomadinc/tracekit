@@ -1,4 +1,4 @@
-import { readFinancialPublicationSnapshot, type PublicationSnapshot } from './financial-publication-snapshot';
+import { readFinancialPublicationSnapshot, type FinancialPublicationIdentity, type PublicationSnapshot } from './financial-publication-snapshot';
 import type { TraceKitSessionContext } from '../identity/persistent-types';
 import { financialSeriesWindowAllowed } from '../mission-control/aggregate-window';
 import { missionControlPortfolioSnapshot, requireMissionControlFinancialAccess, revalidateMissionControlPortfolio } from '../mission-control/persistent-context';
@@ -26,7 +26,7 @@ function parse(args: Record<string, unknown>): Query & {currency: string} {
 
 type PublicationCheck = {canPublish(caller: TraceKitSessionContext): boolean; portfolio: boolean};
 
-export function createFinancialBatchPublication() {
+export function createFinancialBatchPublication(identity: FinancialPublicationIdentity) {
   const checks = new Map<object, PublicationCheck>();
   return {
     track(value: object, check: PublicationCheck) { checks.set(value, check); },
@@ -36,7 +36,7 @@ export function createFinancialBatchPublication() {
       let snapshot: PublicationSnapshot | null = null;
       try {
         const caller = await resolve();
-        if (caller) snapshot = await readFinancialPublicationSnapshot(caller,persistence.request);
+        if (caller) snapshot = await readFinancialPublicationSnapshot(caller,persistence.request,identity);
       } catch { /* An unavailable authorization snapshot denies all financial results. */ }
       for (const [value, check] of Array.from(checks)) {
         try {

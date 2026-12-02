@@ -2,6 +2,9 @@ import { resolveEffectivePermissions } from '../identity/persistent-authorizatio
 import type { PermissionOverride, TraceKitSessionContext } from '../identity/persistent-types';
 
 type Row = Record<string, any>;
+export type FinancialPublicationIdentity =
+  | { method: 'application_session' }
+  | { method: 'oauth_bearer'; workosUserId: string; workosOrganizationId: string | null };
 export type PublicationSnapshot = {caller: TraceKitSessionContext; portfolioComplete: boolean};
 const bound = 1000;
 
@@ -17,9 +20,13 @@ const list = (ids: ReadonlySet<string>) => '(' +
 
 /** All embeds and existence probes are evaluated by one PostgREST SQL statement. */
 export async function readFinancialPublicationSnapshot(caller: TraceKitSessionContext,
-  request: (path:string) => Promise<Row[]>): Promise<PublicationSnapshot | null> {
+  request: (path:string) => Promise<Row[]>, identity: FinancialPublicationIdentity): Promise<PublicationSnapshot | null> {
   const organization = caller.activeOrganization;
   if (!organization || caller.membership.organizationId !== organization.id || caller.assurance?.impersonated) return null;
+  const bearer = identity.method === 'oauth_bearer' ? identity : null;
+  if (bearer && bearer.workosUserId !== caller.externalWorkosUserId) return null;
+  const claimless = bearer !== null && bearer.workosOrganizationId === null;
+  const competing = claimless ? ',competing:tracekit_memberships!tracekit_memberships_user_id_fkey(id)' : '';
   const visible = new Set(caller.accessibleBusinessContexts.filter(row => row.organizationId === organization.id).map(row => row.id));
   const knownOverrides = new Set(caller.permissionOverrides.map(row => row.id));
   if (!visible.size || visible.size > bound || knownOverrides.size > bound ||
@@ -32,11 +39,11 @@ export async function readFinancialPublicationSnapshot(caller: TraceKitSessionCo
   const query = new URLSearchParams({
     id:'eq.'+organization.id,
     select:[
-      'id,status,owning_account_id',
+      'id,status,owning_account_id,workos_organization_id',
       'owner:tracekit_accounts!tracekit_organizations_owning_account_id_fkey(id,status)',
       `contexts:${catalog}(id,organization_id,account_id,status),extra_context:${catalog}(id)`,
       `member:${member}(id,user_id,account_id,organization_id,status,effective_from,effective_until,`+
-        'subject:tracekit_users!tracekit_memberships_user_id_fkey(id,workos_user_id,status),'+
+        `subject:tracekit_users!tracekit_memberships_user_id_fkey(id,workos_user_id,status${competing}),`+
         'role:tracekit_roles!tracekit_memberships_role_id_fkey(role_key),'+
         `overrides:${overrides}(id,membership_id,capability,effect,organization_id,resource_type,resource_id),extra_override:${overrides}(id),`+
         `access:${access}(id,membership_id,organization_id,business_context_id,status,${active}),extra_access:${access}(id,${active}))`,
@@ -53,6 +60,19 @@ export async function readFinancialPublicationSnapshot(caller: TraceKitSessionCo
     'member.extra_access.business_context_id':'not.in.'+list(visible),'member.extra_access.limit':'1',
   });
   if (knownOverrides.size) query.set('member.extra_override.id','not.in.'+list(knownOverrides));
+  if (claimless) {
+    // Both membership predicates use the database transaction clock and the
+    // same inclusive-start, exclusive-end rule as isMembershipEffective.
+    const other = 'member.subject.competing';
+    query.set(other + '.id', 'neq.' + caller.membership.id);
+    query.set(other + '.organization_id', 'not.is.null');
+    query.set(other + '.status', 'eq.active');
+    query.set(other + '.effective_from', 'lte.now');
+    query.set(other + '.or', '(effective_until.is.null,effective_until.gt.now)');
+    query.set(other + '.limit', '1');
+    query.set('member.effective_from', 'lte.now');
+    query.set('member.or', '(effective_until.is.null,effective_until.gt.now)');
+  }
   const rows = await request('tracekit_organizations?'+query);
   if (!Array.isArray(rows) || rows.length !== 1) return null;
   const org = rows[0];
@@ -64,6 +84,9 @@ export async function readFinancialPublicationSnapshot(caller: TraceKitSessionCo
       m.account_id !== caller.membership.accountId || m.subject?.id !== caller.user.id ||
       m.subject?.status !== 'active' || m.subject?.workos_user_id !== caller.externalWorkosUserId ||
       m.role?.role_key !== caller.role || m.status !== 'active' || typeof m.effective_from !== 'string') return null;
+  if (bearer && (claimless
+    ? !Array.isArray(m.subject.competing) || m.subject.competing.length !== 0
+    : org.workos_organization_id !== bearer.workosOrganizationId)) return null;
   const catalogRows = exactRows(org.contexts,visible);
   const accessRows = exactRows(m.access,visible,'business_context_id');
   const overrideRows = exactRows(m.overrides,knownOverrides);
