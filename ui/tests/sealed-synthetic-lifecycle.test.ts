@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture } from './ws391-retained-financial-reconciliation.test';
 import { maximumSyntheticValidityMs, sealedSyntheticSchema, sealedSyntheticPolicy, syntheticConfigurationInventory, syntheticConfigurationSeal } from '../lib/mission-control/retained-financial-reconciliation';
+import { authorizeSyntheticTestBody } from './fixtures/synthetic-financial-authority';
 
-function sealed() {
+export function sealed() {
   const f=fixture();
   const connection={...f.input.connections[0],organization_id:'org',account_id:'account',status:'disabled'};
   const account={...f.input.accounts[0],organization_id:'org',status:'disabled'};
@@ -16,6 +17,8 @@ function sealed() {
   f.body.policy={id:sealedSyntheticPolicy,expiresAt:new Date(Date.parse(f.body.authoredAt)+maximumSyntheticValidityMs).toISOString()};
   f.body.windows.forEach((window:any)=>window.freshUntil=f.body.policy.expiresAt);
   f.body.configuration=syntheticConfigurationSeal(configuration);
+  Object.assign(f.input,{syntheticAuthority:[authorizeSyntheticTestBody(f.body)],calculationConfiguration:syntheticConfigurationSeal({
+    commerce_order_lines:configuration.commerce_order_lines,commerce_provider_products:configuration.commerce_provider_products,tracekit_product_cost_rules:configuration.tracekit_product_cost_rules})});
   const original=f.input.all;
   f.input.all=async path=>{
     const table=path.split('?')[0];

@@ -23,6 +23,8 @@ test('successor uses actual authorship, new identities, new immutable paths and 
     const bytes=result.objects.get(record.row.storage_reference)!;assert.equal(successorDigest(bytes),record.sha256);
     assert.notEqual(record.row.id,f.predecessors[index].id);assert.notEqual(record.row.payload_hash,f.predecessors[index].payload_hash);
     assert.equal(record.row.observed_at,result.authoredAt);assert.equal(record.row.ingestion_at,undefined);
+    assert.equal(record.row.metadata.predecessor_digest_sha256,f.predecessors[index].payload_hash);
+    assert.equal(record.row.metadata.predecessor_payload_sha256,undefined);
     const body=JSON.parse(new TextDecoder().decode(bytes));assert.equal(body.predecessor.metadataId,f.predecessors[index].id);
     assert.equal(body.schema,'financial_reconciliation_v1');assert.equal(body.windows[0].freshUntil,result.expiresAt);
   }

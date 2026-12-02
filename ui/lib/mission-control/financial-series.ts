@@ -1,6 +1,6 @@
 import { coversProfitWindow, sourceWindow, verifyPrincipalHistory, type SourceWindow, type PrincipalRow, type ProfitStream } from './commerce-profit-coverage';
 import { financialSourceAccounts } from './financial-source-applicability';
-import { readRetainedFinancialReconciliation, linkedPrincipalHistory } from './retained-financial-reconciliation';
+import { readRetainedFinancialReconciliation, linkedPrincipalHistory, syntheticConfigurationSeal, type CalculationConfigurationCommitment, type SyntheticFinancialAuthority } from './retained-financial-reconciliation';
 import { commerceProfitDigest, profitInputs, qualifiedCommerceProfit, type ProfitInputs, type ProfitReceipt } from './commerce-profit';
 import {canonicalReportingComposition} from './canonical-reporting-composition';
 import { everflowObligations } from './everflow-obligations';
@@ -31,7 +31,7 @@ export function exactAverage(amount:string,count:number):string|null {
   const n=(numerator+denominator/BigInt(2))/denominator;
   return (n/BigInt(1000000)).toString()+'.'+(n%BigInt(1000000)).toString().padStart(6,'0');
 }
-export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
+export async function readFinancialSeries(session:TraceKitSessionContext,options:{from:string;to:string;mode:'business_context'|'authorized_organization_portfolio';granularity:'day'|'hour';platform?:'next29'|'shopify'|'all';canonicalReporting?:true},db:ProfitabilityPersistence & {evidenceStore?:Pick<import('../commerce/supabase-evidence-store-core').SupabaseCommerceEvidenceStore,'getAuthorized'>;syntheticAuthority?:readonly SyntheticFinancialAuthority[];measureStage?:<T>(name:string,read:()=>Promise<T>)=>Promise<T>},now=Date.now()):Promise<FinancialSeries> {
   const { organization, context, full } = requireMissionControlFinancialAccess(session,options.mode);
   const aggregateOnly = !full;
   const start=Date.parse(options.from),end=Date.parse(options.to),duration=end-start;
@@ -164,17 +164,21 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     return {readAvailable,retained:established?rows.length:null,qualified:established?qualified.filter(countScoped).length:null};
   };
   let costs=new Map<string,ReturnType<typeof projectOrderCosts>>();
+  let calculationConfiguration:CalculationConfigurationCommitment|undefined;
   if(!aggregateOnly&&session.effectivePermissions.includes('product_costs.view')){ try {
     const catalog=await db.request('rpc/tracekit_product_costs_v1',{method:'POST',body:JSON.stringify({p_operation:'read',p_actor:session.user.id,p_identity:session.externalWorkosUserId,p_membership:session.membership.id,p_organization:org,p_rows:[],p_correlation:session.correlationId})});
     if(catalog.length!==1||catalog[0].ok!==true||catalog[0].organizationId!==org||!Array.isArray(catalog[0].rules))throw Error('Cost authority unavailable');
-    const lines=await all(`commerce_order_lines?${of}&select=id,organization_id,canonical_order_id,connection_id,provider_account_id,provider_product_id,evidence_id,source_line_key,quantity::text,currency,metadata`);
-    const products=await all(`commerce_provider_products?${of}&select=id,organization_id,connection_id,provider_account_id,provider_product_id,title,evidence_id,metadata`);
-    const rules=await all(`tracekit_product_cost_rules?${of}&select=id::text,organization_id,platform,sku,product_name,package_quantity::text,package_cost::text,shipping_cost::text,shipping_basis,currency,is_active,allow_unit_fallback`);
+    // Own the exact rows consumed below. Later independent reads cannot replace
+    // the inputs used for this calculation, including configured outbound shipping.
+    const lines=structuredClone(await all(`commerce_order_lines?${of}&select=id,organization_id,canonical_order_id,connection_id,provider_account_id,provider_product_id,evidence_id,source_line_key,quantity::text,currency,metadata`));
+    const products=structuredClone(await all(`commerce_provider_products?${of}&select=id,organization_id,connection_id,provider_account_id,provider_product_id,title,evidence_id,metadata`));
+    const rules=structuredClone(await all(`tracekit_product_cost_rules?${of}&select=id::text,organization_id,platform,sku,product_name,package_quantity::text,package_cost::text,shipping_cost::text,shipping_basis,currency,is_active,allow_unit_fallback`));
     if([...lines,...products,...rules].some(r=>r.organization_id!==org))throw Error('Foreign cost evidence');
     if(JSON.stringify(catalog[0].rules.map((r:Row)=>String(r.id)).sort())!==JSON.stringify(rules.map(r=>String(r.id)).sort()))throw Error('Cost rules changed');
     const {productRows,projectedLines}=qualifyCostProducts(products,lines,connections);
     const ruleRows=rules.map(r=>({id:r.id,organizationId:r.organization_id,platform:r.platform==='29next'?'next29':r.platform,sku:r.sku,productName:r.product_name,packageQuantity:integer(r.package_quantity),packageCost:money(r.package_cost)?r.package_cost:null,shippingCost:money(r.shipping_cost)?r.shipping_cost:null,currency:r.currency,active:r.is_active===true,allowUnitFallback:r.allow_unit_fallback===true,shippingBasis:r.shipping_basis==='per_order'?('per_order' as const):null}));
     for(const o of cohort){const ls=projectedLines.filter(l=>l.canonical_order_id===o.canonical_order_id);costs.set(o.canonical_order_id,projectOrderCosts({...scope,from:prior},{id:o.canonical_order_id,organizationId:org,businessContextId:o.business_context_id,connectionId:o.connection_id,providerAccountId:o.provider_account_id,platform:o.platform,occurredAt:o.order_ts,gross:money(o.gross_amount)?o.gross_amount:null,currency:o.currency},ls.map(l=>({id:l.id,orderId:l.canonical_order_id,organizationId:l.organization_id,connectionId:l.connection_id,providerAccountId:l.provider_account_id,productId:l.provider_product_id,quantity:integer(l.quantity),evidenceId:l.evidence_id,currency:l.currency})),productRows,ruleRows,retainedLineCoverage(o,ls)));}
+    calculationConfiguration=syntheticConfigurationSeal({commerce_order_lines:lines,commerce_provider_products:products,tracekit_product_cost_rules:rules}) as CalculationConfigurationCommitment;
   } catch { costs=new Map(); } }
   const dispute = (row:Row) => row.ledger_type === 'chargeback' || row.ledger_type === 'chargeback_reversal';
   const sourceWindows: SourceWindow[] = [];
@@ -183,7 +187,7 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   if (!aggregateOnly && options.canonicalReporting && session.effectivePermissions.includes('product_costs.view')) {
     try {
       const retained = await readRetainedFinancialReconciliation({organizationId:org,accountId:session.activeAccount.id,
-        connections,accounts,all,store:db.evidenceStore,now});
+        connections,accounts,all,store:db.evidenceStore,now,calculationConfiguration,syntheticAuthority:db.syntheticAuthority});
       sourceWindows.push(...retained.windows);
       revalidateReconciliation=retained.revalidate;
       const applicable = financialSourceAccounts(connections, accounts, loadPlatforms);

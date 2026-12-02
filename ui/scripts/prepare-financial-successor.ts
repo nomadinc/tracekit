@@ -4,12 +4,13 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { reconciliationType, sealedSyntheticSchema, sealedSyntheticPolicy, maximumSyntheticValidityMs,
   stableFinancialJSON, readSyntheticConfiguration, syntheticConfigurationSeal,
-  readRetainedFinancialReconciliation, reconciliationInventory, financialInventoryPath } from '../lib/mission-control/retained-financial-reconciliation';
+  readRetainedFinancialReconciliation, reconciliationInventory, financialInventoryPath, requireSyntheticAuthority,
+  type SyntheticFinancialAuthority, type CalculationConfigurationCommitment } from '../lib/mission-control/retained-financial-reconciliation';
 
 type Row=Record<string,any>;
 export const successorDigest=(value:string|Uint8Array)=>createHash('sha256').update(value).digest('hex');
 export function materializeSuccessor(input:{predecessors:Row[];bytes:Map<string,Uint8Array>;validityMs:number;
-  configuration?:Record<string,Row[]>}) {
+  configuration?:Record<string,Row[]>;syntheticAuthority?:readonly SyntheticFinancialAuthority[]}) {
   const authoredAt=new Date().toISOString();
   if(input.predecessors.length!==3 || !Number.isSafeInteger(input.validityMs) || input.validityMs<=0 ||
     input.validityMs>(input.configuration?maximumSyntheticValidityMs:86400000))throw Error('Bounded three-object successor required');
@@ -30,12 +31,20 @@ export function materializeSuccessor(input:{predecessors:Row[];bytes:Map<string,
     body.authoredAt=authoredAt;body.predecessor={metadataId:predecessor.id,payloadSha256:predecessor.payload_hash};
     for(const marker of body.windows)marker.freshUntil=expiresAt;
     delete body.configuration;delete body.policy;
-    if(input.configuration){body.configuration=syntheticConfigurationSeal(input.configuration);body.policy={id:sealedSyntheticPolicy,expiresAt};}
+    if(input.configuration){
+      body.configuration=syntheticConfigurationSeal(input.configuration);body.policy={id:sealedSyntheticPolicy,expiresAt};
+      const matches=(input.syntheticAuthority??[]).filter(record=>stableFinancialJSON(record.scope)===stableFinancialJSON(scope));
+      if(matches.length!==1)throw Error('Separate server-authorized synthetic provenance required');
+      const record=matches[0];
+      Object.assign(body.provenance,{authorityId:record.authorityId,datasetId:record.datasetId,
+        provisioningRunUuid:record.provisioning.runUuid,provisioningReceiptSha256:record.provisioning.receiptSha256});
+      requireSyntheticAuthority(body,input.syntheticAuthority);
+    }
     const bytes=Buffer.from(stableFinancialJSON(body)),sha256=successorDigest(bytes);
     const path=`${scope.organizationId}/${scope.connectionId}/${scope.providerAccountId}/${reconciliationType}/${sha256}`;
     const row:Row={...predecessor,id,source_object_id:id,payload_hash:sha256,byte_size:bytes.length,observed_at:authoredAt,
       storage_reference:'commerce-evidence/'+path,deleted_at:null,
-      metadata:{...predecessor.metadata,predecessor_metadata_id:predecessor.id,predecessor_payload_sha256:predecessor.payload_hash}};
+      metadata:{...predecessor.metadata,predecessor_metadata_id:predecessor.id,predecessor_digest_sha256:predecessor.payload_hash}};
     // Database defaults must record the actual insertion time, not the old row's time.
     delete row.created_at;delete row.updated_at;delete row.ingestion_at;
     records.push({row,path,sha256,byteCount:bytes.length});objects.set(row.storage_reference,bytes);
@@ -45,7 +54,7 @@ export function materializeSuccessor(input:{predecessors:Row[];bytes:Map<string,
 
 /** Verify against a complete read-only target adapter before writing preparation artifacts. */
 export async function prepareFinancialSuccessor(input:{organizationId:string;accountId:string;output:string;
-  predecessors:Row[];bytes:Map<string,Uint8Array>;validityMs:number;longLived:boolean;all:(path:string)=>Promise<Row[]>}) {
+  predecessors:Row[];bytes:Map<string,Uint8Array>;validityMs:number;longLived:boolean;syntheticAuthority?:readonly SyntheticFinancialAuthority[];all:(path:string)=>Promise<Row[]>}) {
   const {organizationId,accountId}=input;
   const configuration=await readSyntheticConfiguration(organizationId,input.all);
   if(configuration.commerce_provider_connections.length!==3 || configuration.commerce_provider_accounts.length!==3 ||
@@ -57,6 +66,8 @@ export async function prepareFinancialSuccessor(input:{organizationId:string;acc
   if(active.length!==3 || active.some(row=>!oldIds.has(row.id)) || stableFinancialJSON([...active].sort((a,b)=>a.id.localeCompare(b.id)))!==stableFinancialJSON([...input.predecessors].sort((a,b)=>a.id.localeCompare(b.id))))throw Error('Active predecessor preimage changed');
   const proof=await readRetainedFinancialReconciliation({organizationId,accountId,
     connections:configuration.commerce_provider_connections,accounts:configuration.commerce_provider_accounts,now:Date.now(),
+    syntheticAuthority:input.syntheticAuthority,calculationConfiguration:syntheticConfigurationSeal({commerce_order_lines:configuration.commerce_order_lines,
+      commerce_provider_products:configuration.commerce_provider_products,tracekit_product_cost_rules:configuration.tracekit_product_cost_rules}) as CalculationConfigurationCommitment,
     all:async path=>path.includes('source_object_type=eq.'+reconciliationType)?prepared.records.map(record=>record.row):input.all(path),
     store:{getAuthorized:async({storageReference})=>prepared.objects.get(storageReference)??null}});
   await proof.revalidate();

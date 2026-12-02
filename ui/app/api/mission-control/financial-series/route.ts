@@ -7,6 +7,7 @@ import { isMissionControlScopeDenied, missionControlPortfolioSnapshot, requireMi
 import { missionControlAggregateWindow } from '@/lib/mission-control/aggregate-window';
 import { ReportingTiming } from '@/lib/mission-control/reporting-timing';
 import { SupabaseCommerceEvidenceStore } from '@/lib/commerce/supabase-evidence-store-core';
+import { syntheticFinancialAuthorityFromRelease } from '@/lib/mission-control/synthetic-financial-authority.server';
 
 export async function GET(request:Request){
   const timing=new ReportingTiming();
@@ -34,6 +35,7 @@ export async function GET(request:Request){
     const stage=(path:string)=>{const table=path.split('?')[0];return tables.has(table)?table:'other';};
     const store=new SupabaseCommerceEvidenceStore();
     const persistence={
+      syntheticAuthority:syntheticFinancialAuthorityFromRelease(),
       request:(path:string,init?:RequestInit)=>timing.measure(`db_${stage(path)}`,()=>commercePersistenceRequest(path,init)),
       count:(path:string)=>timing.measure(`count_${stage(path)}`,()=>commercePersistenceCount(path)),
       evidenceStore:{getAuthorized:(input:Parameters<typeof store.getAuthorized>[0])=>timing.measure('retained_storage_sum',()=>store.getAuthorized(input))},

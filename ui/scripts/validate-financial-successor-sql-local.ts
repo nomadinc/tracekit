@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { reconciliationInventory, syntheticConfigurationInventory } from '../lib/mission-control/retained-financial-reconciliation';
 import { successorSQL, successorDigest } from './prepare-financial-successor';
 const root='/private/tmp/commerce-profit-lifecycle/validation';
-const receipt=JSON.parse(readFileSync(join(root,'NATIVE-LOCAL-VALIDATION.json'),'utf8'));
+const receipt=JSON.parse(readFileSync(join(root,'SNAPSHOT-READER-REGRESSION.json'),'utf8'));
 const manifest=JSON.parse(readFileSync(join(receipt.candidateDirectory,'successor-manifest.json'),'utf8'));
 const snapshot=JSON.parse(readFileSync(join(root,'local-snapshot.json'),'utf8'));
 const db=new PGlite({database:'postgres'});

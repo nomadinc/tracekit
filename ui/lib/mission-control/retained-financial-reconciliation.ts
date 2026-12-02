@@ -7,6 +7,49 @@ export const reconciliationType = 'financial_reconciliation_v1';
 export const sealedSyntheticSchema = 'financial_reconciliation_v2';
 export const sealedSyntheticPolicy = 'sealed_synthetic_demo_30d_v1';
 export const maximumSyntheticValidityMs = 30 * 86400000;
+export const calculationConfigurationTables = ['commerce_order_lines','commerce_provider_products','tracekit_product_cost_rules'] as const;
+export type CalculationConfigurationCommitment = Record<typeof calculationConfigurationTables[number], {count:number;sha256:string}>;
+/** Supplied only by trusted server release configuration, never by retained bytes or request input. */
+export type SyntheticFinancialAuthority = {
+  schema:'synthetic_financial_authority_v1';authorityId:string;datasetId:string;datasetKind:'synthetic';state:'approved';
+  scope:{organizationId:string;accountId:string;connectionId:string;providerAccountId:string};
+  policyId:string;authorizedAt:string;notBefore:string;notAfter:string;
+  sourceInventorySha256:string;configurationSha256:string;
+  provisioning:{runUuid:string;receiptSha256:string;nativeRowsSha256:string;storageManifestSha256:string};
+  reviewReceiptSha256:string;verificationReceiptSha256:string;ownerAuthorizationSha256:string;
+};
+export const financialCommitment = (value:unknown) => createHash('sha256').update(stableFinancialJSON(value)).digest('hex');
+function validAuthority(record:SyntheticFinancialAuthority) {
+  const digest=(value:unknown)=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+  const identity=(value:unknown)=>typeof value==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(value);
+  return record?.schema==='synthetic_financial_authority_v1' && record.state==='approved' && record.datasetKind==='synthetic' &&
+    identity(record.authorityId)&&identity(record.datasetId)&&record.scope && Object.values(record.scope).length===4&&
+    ['organizationId','accountId','connectionId','providerAccountId'].every(key=>identity(record.scope[key as keyof typeof record.scope])) &&
+    record.policyId===sealedSyntheticPolicy && [record.authorizedAt,record.notBefore,record.notAfter].every(date=>Number.isFinite(Date.parse(date))) &&
+    Date.parse(record.authorizedAt)<=Date.parse(record.notBefore)&&Date.parse(record.notBefore)<Date.parse(record.notAfter)&&
+    identity(record.provisioning?.runUuid)&&[record.sourceInventorySha256,record.configurationSha256,record.reviewReceiptSha256,
+      record.verificationReceiptSha256,record.ownerAuthorizationSha256,record.provisioning?.receiptSha256,
+      record.provisioning?.nativeRowsSha256,record.provisioning?.storageManifestSha256].every(digest);
+}
+/** Integrity pin for the existing private release-configuration trust boundary; not a signature. */
+export function configuredSyntheticFinancialAuthority(raw:string|undefined,sha256:string|undefined):readonly SyntheticFinancialAuthority[] {
+  if(!raw||raw.length>256000||createHash('sha256').update(raw).digest('hex')!==sha256)return [];
+  try {
+    const records=JSON.parse(raw);
+    if(!Array.isArray(records)||records.length>64||records.some(record=>!validAuthority(record))||new Set(records.map(record=>record.authorityId)).size!==records.length)return [];
+    return records;
+  }catch{return [];}
+}
+export function requireSyntheticAuthority(body:Row,records:readonly SyntheticFinancialAuthority[]|undefined) {
+  const matches=(records??[]).filter(record=>record.authorityId===body.provenance?.authorityId);
+  const record=matches[0],provenance=body.provenance;
+  if(matches.length!==1||!validAuthority(record)||stableFinancialJSON(record.scope)!==stableFinancialJSON(body.scope)||
+    record.datasetId!==provenance.datasetId||record.policyId!==body.policy.id||
+    record.sourceInventorySha256!==financialCommitment(body.inventory)||record.configurationSha256!==financialCommitment(body.configuration)||
+    record.provisioning.runUuid!==provenance.provisioningRunUuid||record.provisioning.receiptSha256!==provenance.provisioningReceiptSha256||
+    record.provisioning.nativeRowsSha256!==provenance.sealedNativeRowsSha256||record.provisioning.storageManifestSha256!==provenance.sealedStorageManifestSha256||
+    Date.parse(body.authoredAt)<Date.parse(record.notBefore)||Date.parse(body.policy.expiresAt)>Date.parse(record.notAfter))throw Error('Independent synthetic authority unavailable or inconsistent');
+}
 // These are qualification inputs, not evidence-supplied queries. No credentials
 // or permission grants are read. Permissions remain enforced by the caller.
 export const syntheticConfigurationInventory = {
@@ -76,6 +119,8 @@ export function linkedPrincipalHistory(native: readonly PrincipalRow[], suppleme
 export async function readRetainedFinancialReconciliation(input: {
   organizationId:string;accountId:string;connections:readonly Row[];accounts:readonly Row[];
   all:(path:string)=>Promise<Row[]>;store?:{getAuthorized:(input:{organizationId:string;storageReference:string})=>Promise<Uint8Array|null>};now:number;
+  calculationConfiguration?:CalculationConfigurationCommitment;
+  syntheticAuthority?:readonly SyntheticFinancialAuthority[];
 }) {
   const windows:SourceWindow[]=[];
   const histories=new Map<string,PrincipalRow[]>();
@@ -118,6 +163,9 @@ export async function readRetainedFinancialReconciliation(input: {
       if(body.policy?.id!==sealedSyntheticPolicy || !Number.isFinite(expires) || expires<=authored ||
         expires-authored>maximumSyntheticValidityMs || input.now>=expires ||
         body.windows.some((marker:Row)=>Date.parse(marker.freshUntil)!==expires))throw Error('Invalid sealed synthetic validity');
+      requireSyntheticAuthority(body,input.syntheticAuthority);
+      if(!input.calculationConfiguration || calculationConfigurationTables.some(table=>
+        stableFinancialJSON(input.calculationConfiguration![table])!==stableFinancialJSON(body.configuration?.[table])))throw Error('Calculation inputs do not match sealed configuration');
       const checkConfiguration=async(configuration:Awaited<ReturnType<typeof readSyntheticConfiguration>>)=>{
         if(stableFinancialJSON(syntheticConfigurationSeal(configuration))!==stableFinancialJSON(body.configuration))throw Error('Sealed synthetic configuration changed');
         const ownedConnections=configuration.commerce_provider_connections,ownedAccounts=configuration.commerce_provider_accounts;

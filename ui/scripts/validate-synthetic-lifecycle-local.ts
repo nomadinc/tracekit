@@ -7,6 +7,9 @@ import { prepareFinancialSuccessor, successorDigest } from './prepare-financial-
 import { financialInventoryDigest, maximumSyntheticValidityMs, readRetainedFinancialReconciliation } from '../lib/mission-control/retained-financial-reconciliation';
 
 const root='/private/tmp/commerce-profit-lifecycle/validation';
+const authorityPath=process.argv[2];
+if(!authorityPath?.startsWith('/private/tmp/commerce-profit-lifecycle-amend/validation/'))throw Error('Explicit independently prepared LOCAL TEST authority file required; this snapshot driver cannot authorize itself');
+const syntheticAuthority=JSON.parse(readFileSync(authorityPath,'utf8'));
 const data=JSON.parse(readFileSync(join(root,'local-snapshot.json'),'utf8'));
 const authority=JSON.parse(readFileSync(join(root,'local-db-read.json'),'utf8')).costAuthority;
 assert.equal(authority.ok,true);
@@ -59,19 +62,20 @@ async function all(path:string) {
 }
 const predecessors=await all(`commerce_evidence_records?organization_id=eq.${org}&source_object_type=eq.financial_reconciliation_v1&deleted_at=is.null&select=*`);
 const candidateDirectory=join(root,'long-lived-'+Date.now());
-const prepared=await prepareFinancialSuccessor({organizationId:org,accountId:account,output:candidateDirectory,predecessors,bytes:byteIndex,validityMs:maximumSyntheticValidityMs,longLived:true,all});
+const prepared=await prepareFinancialSuccessor({organizationId:org,accountId:account,output:candidateDirectory,predecessors,bytes:byteIndex,validityMs:maximumSyntheticValidityMs,longLived:true,syntheticAuthority,all});
 overlay=prepared.records.map(record=>record.row);
 const session:any={user:{id:'46c7a97e-4316-4f65-be3a-dbb8df321213',status:'active'},externalWorkosUserId:'user_01M8EXECPTB82Y17N84ZQ070BQ',
   membership:{id:'8f522e27-7db1-555a-9f0f-cf0dff25b658',userId:'46c7a97e-4316-4f65-be3a-dbb8df321213',accountId:account,organizationId:org,status:'active',role:'client-read-only'},
   activeOrganization:{id:org,accountId:account},activeAccount:{id:account},availableOrganizations:[{id:org}],
   effectivePermissions:['organizations.view','orders.view','orders.view_financials','financials.view','product_costs.view'],
   accessibleBusinessContexts:data.tracekit_business_contexts.map((row:any)=>({id:row.id,organizationId:org})),activeBusinessContextId:data.tracekit_business_contexts[0].id,permissionOverrides:[]};
-const db={count:async(path:string)=>filtered(path).rows.length,request:async(path:string,init?:RequestInit)=>{
+const db={syntheticAuthority,count:async(path:string)=>filtered(path).rows.length,request:async(path:string,init?:RequestInit)=>{
   if(path.startsWith('rpc/')){assert.equal(path,'rpc/tracekit_product_costs_v1');assert.equal(JSON.parse(String(init?.body)).p_operation,'read');return [authority];}
   assert.equal(init,undefined);const rows=await all(path),p=new URLSearchParams(path.split('?')[1]),offset=Number(p.get('offset')??0);return rows.slice(offset,offset+Number(p.get('limit')??1000));
 },evidenceStore:{getAuthorized:async({storageReference}:any)=>{const bytes=prepared.objects.get(storageReference)??byteIndex.get(storageReference);return bytes?new Uint8Array(bytes):null;}}};
 const options={from:'2026-10-30T00:00:00Z',to:'2026-11-29T00:00:00Z',mode:'authorized_organization_portfolio' as const,granularity:'day' as const,canonicalReporting:true as const};
-const check=await readRetainedFinancialReconciliation({organizationId:org,accountId:account,connections:await all(`commerce_provider_connections?organization_id=eq.${org}&select=id,organization_id,account_id,provider,environment`),accounts:await all(`commerce_provider_accounts?organization_id=eq.${org}&select=id,organization_id,connection_id`),all,store:db.evidenceStore,now:Date.parse(prepared.authoredAt)+29*86400000});await check.revalidate();
+// Deliberately constructed snapshot regression; never authenticated acceptance.
+const check=await readRetainedFinancialReconciliation({organizationId:org,accountId:account,connections:await all(`commerce_provider_connections?organization_id=eq.${org}&select=id,organization_id,account_id,provider,environment`),accounts:await all(`commerce_provider_accounts?organization_id=eq.${org}&select=id,organization_id,connection_id`),all,store:db.evidenceStore,now:Date.parse(prepared.authoredAt)+29*86400000,syntheticAuthority,calculationConfiguration:{commerce_order_lines:prepared.manifest.configurationSeal.commerce_order_lines,commerce_provider_products:prepared.manifest.configurationSeal.commerce_provider_products,tracekit_product_cost_rules:prepared.manifest.configurationSeal.tracekit_product_cost_rules}});await check.revalidate();
 const expected:Record<string,string[][]>={all:[['1486.34','47.54'],['1384.72','45.49']],next29:[['807.34','50.43'],['611.37','41.36']],shopify:[['718.52','44.41'],['773.35','49.38']]};
 const comparisons=[];
 for(const platform of ['all','next29','shopify'] as const) {
@@ -90,7 +94,7 @@ const saved=data.tracekit_product_cost_rules[0].package_cost;data.tracekit_produ
 const drift=await readFinancialSeries(session,{...options,platform:'all'},db,Date.parse(prepared.authoredAt)+1);
 assert.equal(drift.totals.USD.commerce_profit.value,null);data.tracekit_product_cost_rules[0].package_cost=saved;
 assert.equal(originalDigest,successorDigest(readFileSync(join(root,'local-snapshot.json'))));
-writeFileSync(join(root,'NATIVE-LOCAL-VALIDATION.json'),JSON.stringify({status:'PASS',method:'Native reader over read-only local PostgreSQL snapshot, actual local Storage byte copies and verified local QA read-RPC result; successor metadata/object overlay only',
+writeFileSync(join(root,'SNAPSHOT-READER-REGRESSION.json'),JSON.stringify({status:'PASS',authenticatedNative:false,snapshotReplay:true,constructedSession:true,method:'Reader regression over captured local PostgreSQL snapshot, local Storage byte copies and captured QA read-RPC result; successor overlay only',
   hostedAcceptance:false,productionMutations:0,localFixtureMutations:0,objectsByteVerified:data.commerce_evidence_records.length,comparisons,expiredWithholds:true,configurationDriftWithholds:true,snapshotSha256:originalDigest,
   candidateDirectory,activeMetadataBeforeDigest:financialInventoryDigest(predecessors),verifiedAt:new Date().toISOString()},null,2)+'\n');
 console.log(JSON.stringify({status:'PASS',comparisons:comparisons.length,actualLocalRetainedObjects:data.commerce_evidence_records.length}));

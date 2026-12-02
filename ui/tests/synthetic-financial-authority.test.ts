@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { sealed } from './sealed-synthetic-lifecycle.test';
+import { configuredSyntheticFinancialAuthority, type SyntheticFinancialAuthority } from '../lib/mission-control/retained-financial-reconciliation';
+type ProtectedInput={syntheticAuthority:SyntheticFinancialAuthority[];calculationConfiguration:any};
+for(const defect of ['missing','nativeDigest','storageDigest','provisionReceipt','dataset','tenant','organization','providerAccount','sourceCommitment','configurationCommitment','policy','revoked','realDataset','unapproved','futureAuthorization','expiredAuthority','duplicate','missingCalculation','changedCalculation'])test(`v2 fails closed: ${defect}`,async()=>{
+  const f=sealed(),input=f.input as typeof f.input & ProtectedInput,record=input.syntheticAuthority[0];
+  if(defect==='missing')input.syntheticAuthority=[];
+  if(defect==='nativeDigest')f.body.provenance.sealedNativeRowsSha256='0'.repeat(64);
+  if(defect==='storageDigest')f.body.provenance.sealedStorageManifestSha256='0'.repeat(64);
+  if(defect==='provisionReceipt')f.body.provenance.provisioningReceiptSha256='0'.repeat(64);
+  if(defect==='dataset')f.body.provenance.datasetId='other-dataset';
+  if(defect==='tenant')record.scope.accountId='foreign';
+  if(defect==='organization')record.scope.organizationId='foreign';
+  if(defect==='providerAccount')record.scope.providerAccountId='foreign';
+  if(defect==='sourceCommitment')record.sourceInventorySha256='0'.repeat(64);
+  if(defect==='configurationCommitment')record.configurationSha256='0'.repeat(64);
+  if(defect==='policy')record.policyId='unapproved-policy';
+  if(defect==='revoked'||defect==='unapproved')(record as any).state=defect;
+  if(defect==='realDataset')(record as any).datasetKind='real_client';
+  if(defect==='futureAuthorization')record.authorizedAt='2027-01-01T00:00:00Z';
+  if(defect==='expiredAuthority')record.notAfter='2026-12-01T00:00:00Z';
+  if(defect==='duplicate')input.syntheticAuthority.push(structuredClone(record));
+  if(defect==='missingCalculation')input.calculationConfiguration=undefined;
+  if(defect==='changedCalculation')input.calculationConfiguration.tracekit_product_cost_rules={count:1,sha256:'0'.repeat(64)};
+  await assert.rejects(f.run);
+});
+test('valid independent server authority qualifies and payload labels cannot create an authority',async()=>{
+  const f=sealed();await (await f.run()).revalidate();
+  Object.assign(f.input,{syntheticAuthority:[]});f.body.syntheticAuthority={state:'approved',...f.body.provenance};await assert.rejects(f.run);
+});
+test('release configuration defaults to deny and verifies exact bytes and record shape',()=>{
+  const f=sealed(),records=(f.input as any).syntheticAuthority,raw=JSON.stringify(records),sha=createHash('sha256').update(raw).digest('hex');
+  assert.deepEqual(configuredSyntheticFinancialAuthority(undefined,undefined),[]);
+  assert.deepEqual(configuredSyntheticFinancialAuthority(raw,'0'.repeat(64)),[]);
+  assert.equal(configuredSyntheticFinancialAuthority(raw,sha).length,1);
+  const invalid=JSON.stringify([{...records[0],state:'pending'}]);
+  assert.deepEqual(configuredSyntheticFinancialAuthority(invalid,createHash('sha256').update(invalid).digest('hex')),[]);
+});
