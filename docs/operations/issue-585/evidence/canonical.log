@@ -1,0 +1,148 @@
+✔ exact retained line identity permits missing Shopify SKU only in mirror branch (0.863625ms)
+✔ economic sale retains origin date despite later fulfillment (0.21975ms)
+✔ origin quantities preserved with explicit partial fulfillment (0.091209ms)
+✔ missing origin line in fulfillment is explicit, not zero-cost source (0.098917ms)
+✔ contradictory organizationId fails closed (0.118542ms)
+✔ contradictory accountId fails closed (0.050708ms)
+✔ contradictory connectionId fails closed (0.052709ms)
+✔ contradictory providerAccountId fails closed (0.045208ms)
+✔ contradictory evidenceId fails closed (0.061209ms)
+✔ contradictory providerOrderId fails closed (0.100791ms)
+✔ selected-context cannot consume NULL provenance (0.065667ms)
+✔ tampered evidence bytes rejected (0.058583ms)
+✔ unmapped line reference rejected without fallback (0.052458ms)
+✔ duplicate source line rejected (0.050458ms)
+✔ ambiguous external reference rejected (0.045083ms)
+✔ excess fulfillment quantity rejected (0.044917ms)
+✔ test origins and missing Shopify test status rejected (0.068166ms)
+✔ mixed currency rejected (0.028042ms)
+✔ incomplete Shopify pagination rejected (0.02975ms)
+✔ duplicate groups and multiple fulfillment copies fail closed (0.052792ms)
+✔ serialized or caller-manufactured proof cannot certify a group (0.064166ms)
+✔ missing cost is unavailable, not zero (0.044458ms)
+✔ explicit zero preserved (0.0485ms)
+✔ contradictory original cost identity rejected (0.049625ms)
+✔ input source records and cost results remain unchanged (0.052625ms)
+✔ existing Shopify reader requests and retains original reference, test and completeness fields (10.508958ms)
+✔ actual adapter deduplicates All Platforms and reuses origin COGS in Shopify with missing SKU (15.645291ms)
+✔ partial fulfillment preserves original sale quantity and cost (1.213625ms)
+✔ missing protected bytes withholds combined count and COGS without guessed mirrors (1.305125ms)
+✔ wrong retained reference fails closed (1.188292ms)
+✖ explicit selected context does not consume NULL-owned historical sources (4.788667ms)
+✔ financial permission denial precedes reads (0.206958ms)
+✔ product cost permission remains restricted (1.0505ms)
+✔ foreign source metadata cannot certify mirror (1.517542ms)
+✔ cost authority outage preserves canonical sale observations (1.088166ms)
+✔ Everflow obligations visible in both mirror views and once in All (3.266667ms)
+✔ mirror-side refund cannot create double recognized expense (1.094917ms)
+✔ actual scoped writer fails closed on an occupied scoped key without adopting a foreign row (0.577291ms)
+✔ independently qualified Shopify-origin costs remain separate (0.946959ms)
+✔ explicit zero originating cost remains a qualified zero (0.994667ms)
+✔ contradictory mirror currency withholds combined totals (2.149ms)
+✔ AMEND A unresolved Shopify exact order/transaction match is portfolio-only unattributed (1.764709ms)
+✔ AMEND A independently proven Shopify origin retains commission visibility (0.777583ms)
+✔ AMEND A duplicate unresolved obligations remain once in portfolio (1.159875ms)
+✔ AMEND B unresolved refund withholds total and preserves independently qualified observation (1.803875ms)
+✔ AMEND B unresolved fee withholds combined fees but preserves qualified fee subtotal and refund (1.53075ms)
+✔ AMEND B unresolved dispute withholds amount and count but preserves independent merchant fees (1.429792ms)
+✖ AMEND C 600 unrelated historical Shopify Orders cannot exhaust proof budget (4.58175ms)
+✔ AMEND C commission in period retains originating sale/mirror proof outside sale window (0.985208ms)
+✔ AMEND C unresolved out-of-period Shopify sale still qualifies in-period expense as unresolved (0.974708ms)
+✔ AMEND C in-period refund on an older origin remains visible through verified Shopify mirror (1.081542ms)
+✔ AMEND C delayed mirror outside sale window still uses originating sale recognition date (0.860333ms)
+✔ AMEND C older canceled originating sale retains independently qualified current refund lineage (0.8095ms)
+✔ AMEND D unrelated supported WowBoost sale preserves commission amount and remains in commerce totals (2.830917ms)
+✔ AMEND D WowBoost does not gain unsupported commission attribution (1.626416ms)
+✔ AMEND E canceled Shopify origin retains qualified current fee without sale recognition (1.78575ms)
+✔ AMEND E canceled Shopify origin retains qualified refund without sale recognition (0.777417ms)
+✔ AMEND E unresolved canceled Shopify processor_fee withholds affected total and preserves observation (0.825542ms)
+✔ AMEND E unresolved canceled Shopify chargeback withholds affected total and preserves observation (0.744375ms)
+✔ AMEND E unresolved canceled Shopify refund preserves originating observation and withholds total (0.899375ms)
+✖ AMEND E canceled Shopify financial mirror may require canceled Next29 parent without recognizing either sale (0.851834ms)
+✖ AMEND E canceled Shopify rows without financial events do not require proof reads (0.826584ms)
+✔ AMEND E canceled Shopify fees follow event dates across both reporting windows (0.806625ms)
+✔ AMEND E proven canceled Shopify origin with unresolved fee evidence withholds fees (0.947833ms)
+✔ reserve classification keeps the qualified fee when a canceled Shopify mirror has a reserve (1.153958ms)
+✔ reserve classification still withholds fees for an unresolved mirror expense (0.978459ms)
+✔ reserve classification does not recognize reserve-only activity as merchant fees (0.871375ms)
+✔ reserve classification applies existing non-expense movement rules to both paths (2.246167ms)
+✔ bounded proof reads overlap at most six and preserve input order despite completion order (26.430375ms)
+✔ concurrent duplicate fulfillment proofs invalidate the entire origin group and share origin reads (1.544458ms)
+ℹ tests 70
+ℹ suites 0
+ℹ pass 66
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.246375
+
+✖ failing tests:
+
+test at tests/canonical-reporting-integration.test.ts:1:7167
+✖ explicit selected context does not consume NULL-owned historical sources (4.788667ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!f.paths.some(p=>p.startsWith('commerce_evidence_records')))
+  
+      at TestContext.<anonymous> (/private/tmp/tracekit-585/implementation/ui/tests/canonical-reporting-integration.test.ts:26:260)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/canonical-reporting-integration.test.ts:1:17562
+✖ AMEND C 600 unrelated historical Shopify Orders cannot exhaust proof budget (4.58175ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 2
+  
+      at TestContext.<anonymous> (/private/tmp/tracekit-585/implementation/ui/tests/canonical-reporting-integration.test.ts:84:562)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/canonical-reporting-integration.test.ts:1:24696
+✖ AMEND E canceled Shopify financial mirror may require canceled Next29 parent without recognizing either sale (0.851834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 2
+  
+      at TestContext.<anonymous> (/private/tmp/tracekit-585/implementation/ui/tests/canonical-reporting-integration.test.ts:101:509)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/canonical-reporting-integration.test.ts:1:25332
+✖ AMEND E canceled Shopify rows without financial events do not require proof reads (0.826584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 0
+  
+      at TestContext.<anonymous> (/private/tmp/tracekit-585/implementation/ui/tests/canonical-reporting-integration.test.ts:102:218)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

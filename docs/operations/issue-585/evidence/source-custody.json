@@ -1,0 +1,12 @@
+{
+  "zip_sha256": "b92daee449cae2de301ba90d042f14c7d40df3e7d69768149fff0c046e8ae23b",
+  "internal_manifest_entries_verified": 11,
+  "source_tar_sha256": "7c3a943609ec862a34a8ff25eb5905b3c3e3fec4c0a139f041a5ef5e85f150a0",
+  "reconstructed_tree": "e8a938bf34ba30a89566fc6d1a50c15c8672e87e",
+  "inverse_tree": "1547c803407ee08d58bf1329c2b483e331bb79bf",
+  "forward_tree": "e8a938bf34ba30a89566fc6d1a50c15c8672e87e",
+  "reviewer_transfer": "BLOCKED",
+  "ssh_existing_account_result": "Permission denied (publickey). No remote command ran.",
+  "independent_native_acceptance": false,
+  "production_mutations": 0
+}

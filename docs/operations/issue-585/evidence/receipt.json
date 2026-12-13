@@ -1,0 +1,65 @@
+{
+  "node": "v24.24.0",
+  "pglite": "0.3.14",
+  "tsx": "4.23.1",
+  "commit": "c5f1dda2447600a097933ebdf73871a624121871",
+  "source_sha256": "e788d9ed8a842602c6beff522618084b43a6fb1a02ca9c53a2b993f5be0e7704",
+  "lock_sha256": "d7e7e52e92c6a1fdb1c68e26257acc349e876cdcab90746f1478cc2b770f48da",
+  "migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+  "custody": "developer; independent reviewer replay still required",
+  "database": "serial synthetic PGlite; no hosted PostgREST/concurrent PostgreSQL",
+  "started_at": "2026-12-13T21:49:25.224Z",
+  "results": [
+    {
+      "name": "native",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "66940602fa92ea761b202885665e5c85d172bbadec0aa916a43be13e14aec022"
+    },
+    {
+      "name": "forward",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "0cdaf2f4d788994446a2df4858a9d9c5694ba8ca9deba488c1a9c2f18576b373"
+    },
+    {
+      "name": "writers",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "774e6092a2d98bbd4cc2a61c88d576bcad1c842bd64d9c60018750f9c8de2bc4"
+    },
+    {
+      "name": "readers",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "93a9a1d74ecfa0bb5bb68d58f119f0d192f698f813d7512e1415184c303234b7"
+    },
+    {
+      "name": "core",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "7a31d8bff628e57ad075f2c4cf95065fab24625c1ee9fec5ba0d5741855ae41d"
+    },
+    {
+      "name": "mounted",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "43e2fd35ba6f42cfabac15413be1b90c0c6277b32a008ef8b4e054500e815576"
+    },
+    {
+      "name": "canonical",
+      "status": "KNOWN_BASELINE_FAILURES",
+      "exit_code": 1,
+      "log_sha256": "c7dc8dade613660114f43aa0a74a9c3311093c50adbd1f8ce4e406f32acce4ec"
+    },
+    {
+      "name": "build",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "faa45bb4d61878606f888a0e1d0bda8901c9af50604ae9d49e74bb7b0d490eb9"
+    }
+  ],
+  "release_ready": false,
+  "finished_at": "2026-12-13T21:50:28.101Z",
+  "engineering_checks_pass": true
+}
