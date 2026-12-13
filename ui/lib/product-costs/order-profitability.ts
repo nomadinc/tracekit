@@ -1,3 +1,5 @@
+import { financialContextOrderRelation } from "../commerce/context-publication-reader";
+import { adminSupportReadKey } from "../identity/admin-support-read";
 import { requireResourceScope } from '../identity/authorization-gateway';
 import { authorizedMissionControlContext, requireMissionControlFinancialAccess } from '../mission-control/persistent-context';
 import type { TraceKitSessionContext } from '../identity/persistent-types';
@@ -16,8 +18,10 @@ function platform(value: unknown): string { return value === '29next' ? 'next29'
  * No campaign discovery, legacy cost apply, financial-ledger write, or rollup mutation.
  */
 export async function readOrderProfitability(session: TraceKitSessionContext, from: string, to: string, persistence: ProfitabilityPersistence): Promise<ProfitabilityRead> {
+  const support = adminSupportReadKey(session) !== null;
   const context = authorizedMissionControlContext(session);
-  if (!context || session.membership.organizationId !== context.organization.id || context.organization.accountId !== session.activeAccount.id) return unavailable('scope_unavailable');
+  if (!context || (!support && session.membership.organizationId !== context.organization.id) || context.organization.accountId !== session.activeAccount.id) return unavailable('scope_unavailable');
+  if (support && !requireMissionControlFinancialAccess(session, 'business_context').full) return unavailable('scope_unavailable');
   requireResourceScope(session, context.organization.id, 'financials.view');
   requireResourceScope(session, context.organization.id, 'orders.view_financials');
   requireResourceScope(session, context.organization.id, 'orders.view');
@@ -27,10 +31,17 @@ export async function readOrderProfitability(session: TraceKitSessionContext, fr
   const org = `organization_id=eq.${encodeURIComponent(scope.organizationId)}`;
   // Existing SQL read RPC independently revalidates the actor/membership before rule access.
   // It is a read operation; it does not insert an audit row or alter rules.
-  const catalog = await persistence.request('rpc/tracekit_product_costs_v1', { method:'POST',body:JSON.stringify({p_operation:'read',p_actor:session.user.id,p_identity:session.externalWorkosUserId,p_membership:session.membership.id,p_organization:scope.organizationId,p_rows:[],p_correlation:session.correlationId}) });
-  if(catalog.length !== 1 || catalog[0].ok !== true || catalog[0].organizationId !== scope.organizationId || !Array.isArray(catalog[0].rules)) return unavailable('cost_authority_unavailable');
+  if (support && session.permissionOverrides.some(override =>
+    override.capability === 'product_costs.view' &&
+    (override.organizationId == null || override.organizationId === scope.organizationId) &&
+    (override.effect === 'deny' || override.resourceType != null || override.resourceId != null))) return unavailable('cost_authority_unavailable');
+  // Client rule reads retain the independent membership RPC. Support reads use
+  // the verified platform scope and the same bounded organization rule query below.
+  const catalog = support ? null : await persistence.request('rpc/tracekit_product_costs_v1', { method:'POST',body:JSON.stringify({p_operation:'read',p_actor:session.user.id,p_identity:session.externalWorkosUserId,p_membership:session.membership.id,p_organization:scope.organizationId,p_rows:[],p_correlation:session.correlationId}) });
+  if(catalog && (catalog.length !== 1 || catalog[0].ok !== true || catalog[0].organizationId !== scope.organizationId || !Array.isArray(catalog[0].rules))) return unavailable('cost_authority_unavailable');
+  const orderRelation = await financialContextOrderRelation(persistence, scope.organizationId, scope.businessContextId);
   const queries = {
-    orders:`platform_orders?${org}&business_context_id=eq.${encodeURIComponent(scope.businessContextId)}&order_ts=gte.${encodeURIComponent(from)}&order_ts=lt.${encodeURIComponent(to)}&select=canonical_order_id,organization_id,business_context_id,connection_id,provider_account_id,platform,order_ts,gross_amount::text,currency,evidence_id,provider_order_id,raw_json&order=canonical_order_id.asc`,
+    orders:`${orderRelation}?${org}&business_context_id=eq.${encodeURIComponent(scope.businessContextId)}&order_ts=gte.${encodeURIComponent(from)}&order_ts=lt.${encodeURIComponent(to)}&select=canonical_order_id,organization_id,business_context_id,connection_id,provider_account_id,platform,order_ts,gross_amount::text,currency,evidence_id,provider_order_id,raw_json&order=canonical_order_id.asc`,
     lines:`commerce_order_lines?${org}&select=id,organization_id,canonical_order_id,connection_id,provider_account_id,provider_product_id,evidence_id,source_line_key,quantity::text,currency&order=id.asc`,
     products:`commerce_provider_products?${org}&select=id,organization_id,connection_id,provider_account_id,title,evidence_id,metadata&order=id.asc`,
     rules:`tracekit_product_cost_rules?${org}&select=id::text,organization_id,platform,sku,product_name,package_quantity::text,package_cost::text,shipping_cost::text,shipping_basis,currency,is_active,allow_unit_fallback&order=id.asc`,
@@ -45,8 +56,10 @@ export async function readOrderProfitability(session: TraceKitSessionContext, fr
   }
   const [orders, lines, products, rules] = await Promise.all(Object.values(queries).map(bounded));
   // Reject drift between the independently authorized catalog and exact-text rule read.
-  const authorizedIds = catalog[0].rules.map((r: Row)=>String(r.id)).sort();
-  if(JSON.stringify(authorizedIds)!==JSON.stringify(rules.map(r=>String(r.id)).sort())) return unavailable('cost_rules_changed');
+  if (catalog) {
+    const authorizedIds = catalog[0].rules.map((r: Row)=>String(r.id)).sort();
+    if(JSON.stringify(authorizedIds)!==JSON.stringify(rules.map(r=>String(r.id)).sort())) return unavailable('cost_rules_changed');
+  }
   if([...orders,...lines,...products,...rules].some(r=>r.organization_id!==scope.organizationId)) return unavailable('foreign_projection');
   const productRows: Product[] = products.map(p=>({id:p.id,organizationId:p.organization_id,connectionId:p.connection_id,providerAccountId:p.provider_account_id,
     platform:platform(p.metadata?.provider),sku:typeof p.metadata?.sku==='string'?p.metadata.sku:null,name:p.title,

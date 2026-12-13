@@ -1,3 +1,5 @@
+import { financialContextOrderRelation } from "../commerce/context-publication-reader";
+import { isStemLabsNext29Test, isStemLabsSalesScope, stemLabsSalesPolicy } from '../commerce/stem-labs-sales-policy';
 import { coversProfitWindow, sourceWindow, verifyPrincipalHistory, type SourceWindow, type PrincipalRow, type ProfitStream } from './commerce-profit-coverage';
 import { financialSourceAccounts } from './financial-source-applicability';
 import { readRetainedFinancialReconciliation, linkedPrincipalHistory, syntheticConfigurationSeal, type CalculationConfigurationCommitment, type SyntheticFinancialAuthority } from './retained-financial-reconciliation';
@@ -42,12 +44,17 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     ? {organizationId:org,businessContextId:context.id,mode:'business_context',from,to}
     : {organizationId:org,businessContextId:null,mode:'authorized_organization_portfolio',from,to};
   if(scope.mode==='authorized_organization_portfolio')await requireMissionControlPortfolio(session,org,db);
-  const sourcePlatform=options.platform??'next29';
-  if(!['next29','shopify','all'].includes(sourcePlatform))throw Error('Unsupported source');
-  // Payment/affiliate copies never contribute a second sale. Only canonical commerce Orders.
-  const sourcePlatforms=sourcePlatform==='all'?['next29','shopify','wowboost','checkoutchamp','commas']:[sourcePlatform];
-  const loadPlatforms=options.canonicalReporting&&sourcePlatform==='shopify'?['next29','shopify']:sourcePlatforms;
-  const platformFilter=options.canonicalReporting&&sourcePlatform==='shopify'?'platform=in.(next29,shopify)':sourcePlatform==='all'?`platform=in.(${sourcePlatforms.join(',')})`:`platform=eq.${sourcePlatform}`;
+  const requestedPlatform=options.platform??'next29';
+  if(!['next29','shopify','all'].includes(requestedPlatform))throw Error('Unsupported source');
+  const stemLabs = isStemLabsSalesScope(org, session.activeAccount.id);
+  const fulfillmentOnly = stemLabs && requestedPlatform === 'shopify';
+  // This tenant's All Platforms financial view is the Next29 sales view.
+  // Keep the requested platform in the response for client scope validation.
+  const sourcePlatform = stemLabs && !fulfillmentOnly ? stemLabsSalesPolicy.salesPlatform : requestedPlatform;
+  const sourcePlatforms=fulfillmentOnly?[]:sourcePlatform==='all'?['next29','shopify','wowboost','checkoutchamp','commas']:[sourcePlatform];
+  const composeSources = options.canonicalReporting && !stemLabs && sourcePlatform !== 'next29';
+  const loadPlatforms=composeSources&&sourcePlatform==='shopify'?['next29','shopify']:sourcePlatforms;
+  const platformFilter=composeSources&&sourcePlatform==='shopify'?'platform=in.(next29,shopify)':sourcePlatform==='all'?`platform=in.(${sourcePlatforms.join(',')})`:`platform=eq.${sourcePlatform}`;
   const of=`organization_id=eq.${encodeURIComponent(org)}`;
   async function all(path:string):Promise<Row[]> {
     const n=await db.count(path); if(!Number.isSafeInteger(n)||n<0||n>20000)throw Error('Incomplete read');
@@ -57,6 +64,8 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
       for(const r of page){if(!r.id||seen.has(String(r.id)))throw Error('Duplicate read');seen.add(String(r.id));rows.push(r);}}
     if(await db.count(path)!==n)throw Error('Read changed');return rows;
   }
+  const orderRelation = scope.mode === 'business_context'
+    ? await financialContextOrderRelation(db, org, scope.businessContextId!) : 'platform_orders';
   const contextFilter=scope.mode==='business_context'?`&business_context_id=eq.${encodeURIComponent(scope.businessContextId!)}`:'';
   const connections=await all(`commerce_provider_connections?${of}&account_id=eq.${encodeURIComponent(session.activeAccount.id)}&select=id,organization_id,account_id,provider,environment`);
   const accounts=await all(`commerce_provider_accounts?${of}&select=id,organization_id,connection_id`);
@@ -64,9 +73,11 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   function bound(r:Row){return r.organization_id===org && connections.some(c=>c.id===r.connection_id)&&accounts.some(a=>a.id===r.provider_account_id&&a.connection_id===r.connection_id);}
   const orderSelect='id,canonical_order_id,organization_id,account_id,business_context_id,connection_id,provider_account_id,platform,order_ts,gross_amount::text,currency,evidence_id,source_mapping_id,provider_order_id,status,raw_json,raw';
   // Orders outside the sale cohort are also needed to validate refund/commission identity.
-  const orders=await all(`platform_orders?${of}${contextFilter}&canonical_order_id=not.is.null&${platformFilter}&select=${orderSelect},everflow_transaction_id`);
+  const orders=fulfillmentOnly?[]:await all(`${orderRelation}?${of}${contextFilter}&canonical_order_id=not.is.null&${platformFilter}&select=${orderSelect},everflow_transaction_id`);
   if(orders.some(o=>!bound(o)||!connections.some(c=>c.id===o.connection_id&&c.provider===o.platform)||o.account_id!==session.activeAccount.id||!loadPlatforms.includes(o.platform)||scope.mode==='business_context'&&o.business_context_id!==scope.businessContextId))throw Error('Foreign order');
-  const sourceCoverage=await Promise.all(sourcePlatforms.map(async platform=>({platform,basis:'retained_inventory_not_period_coverage' as const,canonicalOrders:orders.filter(o=>o.platform===platform).length,unqualifiedOrders:await db.count(`platform_orders?${of}${contextFilter}&platform=eq.${platform}&or=(canonical_order_id.is.null,evidence_id.is.null,source_mapping_id.is.null)`).catch(()=>null)})));
+  const sourceCoverage=await Promise.all(sourcePlatforms.map(async platform=>({platform,basis:'retained_inventory_not_period_coverage' as const,canonicalOrders:orders.filter(o=>o.platform===platform).length,unqualifiedOrders:await db.count(orderRelation === 'tracekit_financial_published_orders'
+    ? `tracekit_financial_publication_gaps?${of}${contextFilter}&platform=eq.${platform}`
+    : `${orderRelation}?${of}${contextFilter}&platform=eq.${platform}&or=(canonical_order_id.is.null,evidence_id.is.null,source_mapping_id.is.null)`).catch(()=>null)})));
   const sourceIdentities=new Map<string,string>();for(const o of orders){
     if(!o.provider_order_id)throw Error('Missing provider identity');
     const key=JSON.stringify([o.platform,o.connection_id,o.provider_account_id,o.provider_order_id]);
@@ -77,16 +88,19 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   const refunds=await all(`commerce_refund_events?${of}&occurred_at=gte.${encodeURIComponent(prior)}&occurred_at=lt.${encodeURIComponent(to)}&select=id,organization_id,connection_id,provider_account_id,canonical_order_id,evidence_id,source_mapping_id,provider_refund_id,provider_payment_id,amount::text,currency,occurred_at`).catch(()=>{refundReadAvailable=false;return [] as Row[];});
   const ledger=await all(`conversions?${of}&occurred_at=gte.${encodeURIComponent(prior)}&occurred_at=lt.${encodeURIComponent(to)}&ledger_type=in.(sale,chargeback,chargeback_reversal,chargeback_fee,processor_fee,bank_fee)&select=id,organization_id,connection_id,provider_account_id,canonical_order_id,evidence_id,source_mapping_id,source_event_id,parent_transaction_id,fee_type,idempotency_key,ledger_type,event_source,amount::text,currency,occurred_at,reconciliation_state,data_quality_state,meta`).catch(()=>{ledgerReadAvailable=false;return [] as Row[];});
   const excluded={test:0,cancelled:0,unresolved:0};
+  const isTestOrder = (order:Row) => stemLabs && order.platform === 'next29'
+    ? isStemLabsNext29Test(order.raw_json ?? order.raw)
+    : order.raw_json?.is_test === true || order.raw_json?.test === true;
   function eligible(o:Row){if(!o.canonical_order_id||!o.evidence_id||!o.source_mapping_id||!loadPlatforms.includes(o.platform)){excluded.unresolved++;return false;}
-    if(o.raw_json?.is_test===true||o.raw_json?.test===true){excluded.test++;return false;}
+    if(isTestOrder(o)){excluded.test++;return false;}
     if(/cancel|void/i.test(o.status||'')){excluded.cancelled++;return false;}return true;}
   let cohort=orders.filter(o=>{const t=Date.parse(o.order_ts);return t>=start-duration&&t<end;}).filter(eligible);
-  const eligibleIds=new Set(orders.filter(o=>o.canonical_order_id&&o.evidence_id&&o.source_mapping_id&&o.raw_json?.is_test!==true&&o.raw_json?.test!==true).map(o=>o.canonical_order_id));
+  const eligibleIds=new Set(orders.filter(o=>o.canonical_order_id&&o.evidence_id&&o.source_mapping_id&&!isTestOrder(o)).map(o=>o.canonical_order_id));
   const validEvent=(e:Row)=>{const o=canonical.get(e.canonical_order_id);return bound(e)&&o&&eligibleIds.has(o.canonical_order_id)&&o.connection_id===e.connection_id&&o.provider_account_id===e.provider_account_id&&o.currency===e.currency&&!!e.evidence_id&&!!e.source_mapping_id;};
   // Verify exact lineage mapping before recognizing an event, never trust an org ID alone.
   const mappings=await all(`commerce_source_mappings?${of}&select=id,organization_id,connection_id,provider_account_id,canonical_object_id,canonical_object_type,source_object_id,source_object_type,state,payload_hash`).catch(()=>[] as Row[]);
   let commissionEvents:Row[]|null=null;
-  if(!aggregateOnly)try{
+  if(!aggregateOnly&&!fulfillmentOnly)try{
     commissionEvents = await all(`everflow_conversion_events?${of}&account_id=eq.${encodeURIComponent(session.activeAccount.id)}&conversion_at=gte.${encodeURIComponent(prior)}&conversion_at=lt.${encodeURIComponent(to)}&select=id,organization_id,account_id,connection_id,provider_account_id,source_identity,conversion_id,transaction_id,order_id,offer_id,conversion_at,payload_hash,evidence_id,status,payout::text,currency`);
     if (commissionEvents.some(event => !bound(event) || event.account_id !== session.activeAccount.id || !connections.some(c => c.id === event.connection_id && c.provider === 'everflow'))) throw Error('Foreign Everflow scope');
   }catch{commissionEvents=null;}
@@ -96,21 +110,33 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
     if(o.provider_order_id===event.order_id&&o.currency===event.currency&&(raw?.attribution?.metadata?.everflow_transaction_id??o.everflow_transaction_id)===event.transaction_id)eventOrderIds.add(o.canonical_order_id);
   }
   const compose=()=>canonicalReportingComposition({...scope,from:prior,accountId:session.activeAccount.id},orders,mappings,db,sourcePlatform as 'all'|'shopify',eventOrderIds);
-  const composition=options.canonicalReporting&&sourcePlatform!=='next29'?await (db.measureStage?db.measureStage('canonical_proof_wall',compose):compose()):null;
+  const composition=composeSources?await (db.measureStage?db.measureStage('canonical_proof_wall',compose):compose()):null;
   if(composition)cohort=composition.orders.filter(o=>{const t=Date.parse(o.order_ts);return t>=start-duration&&t<end;}).filter(eligible);
   const reportedIds=composition?new Set(composition.orders.map(o=>o.canonical_order_id)):null;
   const mapped=(e:Row)=>mappings.filter(m=>m.id===e.source_mapping_id&&bound(m)&&m.organization_id===e.organization_id&&m.connection_id===e.connection_id&&m.provider_account_id===e.provider_account_id&&m.canonical_object_type==='order'&&m.canonical_object_id===e.canonical_order_id).length===1;
   // A governed flag or evidence UUID alone does not establish emitting-account lineage.
   // Read retained evidence metadata independently; never require the gateway to be the commerce account.
-  const ledgerEvidence=ledger.length?await all(`commerce_evidence_records?${of}&deleted_at=is.null&select=id,organization_id,connection_id,provider_account_id,payload_hash,deleted_at`).catch(()=>[] as Row[]):[];
+  const ledgerEvidence: Row[] = [];
+  const ledgerEvidenceIds = [...new Set(ledger.filter(bound).map(row => row.evidence_id)
+    .filter((id): id is string => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(id)))];
+  try {
+    for (let offset = 0; offset < ledgerEvidenceIds.length; offset += 50) {
+      const ids = ledgerEvidenceIds.slice(offset, offset + 50);
+      ledgerEvidence.push(...await all(`commerce_evidence_records?${of}&id=in.(${ids.join(',')})&deleted_at=is.null&select=id,organization_id,connection_id,provider_account_id,payload_hash,deleted_at`));
+    }
+  } catch {
+    // A partial proof read cannot qualify an emitter or certify coverage.
+    ledgerEvidence.length = 0;
+    ledgerReadAvailable = false;
+  }
   const emitterEvidence=(e:Row)=>ledgerEvidence.filter(proof=>proof.id===e.evidence_id&&bound(proof)&&proof.organization_id===e.organization_id&&proof.connection_id===e.connection_id&&proof.provider_account_id===e.provider_account_id&&proof.deleted_at===null&&typeof proof.payload_hash==='string'&&/^[0-9a-f]{64}$/i.test(proof.payload_hash)).length===1;
   const unique=(rows:Row[],key:(r:Row)=>string)=>{const seen=new Map<string,string>();return rows.filter(r=>{const k=key(r),v=JSON.stringify([r.amount,r.currency,r.canonical_order_id,r.occurred_at]);if(seen.has(k)){if(seen.get(k)!==v)throw Error('Contradictory financial event');return false;}seen.set(k,v);return true;});};
   const qualifiedRefunds=refunds.filter(e=>(!reportedIds||reportedIds.has(e.canonical_order_id))&&validEvent(e)&&mapped(e)&&e.provider_refund_id&&positive(e.amount));
   const refundRows=unique(qualifiedRefunds,e=>JSON.stringify([e.connection_id,e.provider_account_id,e.provider_refund_id]));
   let commissionRows: ReturnType<typeof everflowObligations> | null = null;
-  if (!aggregateOnly&&commissionEvents!==null) try {
+  if (!aggregateOnly&&!fulfillmentOnly&&commissionEvents!==null) try {
     const events=commissionEvents;
-    const commissionOrders = composition ? composition.orders.filter(o=>['next29','shopify'].includes(o.platform)) : sourcePlatform === 'next29' || !events.length ? orders : await all(`platform_orders?${of}${contextFilter}&canonical_order_id=not.is.null&platform=in.(next29,shopify)&select=${orderSelect},everflow_transaction_id`);
+    const commissionOrders = composition ? composition.orders.filter(o=>['next29','shopify'].includes(o.platform)) : sourcePlatform === 'next29' || !events.length ? orders : await all(`${orderRelation}?${of}${contextFilter}&canonical_order_id=not.is.null&platform=in.(next29,shopify)&select=${orderSelect},everflow_transaction_id`);
     if (events.length && commissionOrders.some(o => !bound(o) || o.account_id !== session.activeAccount.id ||
       !['next29','shopify'].includes(o.platform) || !connections.some(c => c.id === o.connection_id && c.provider === o.platform) ||
       (scope.mode === 'business_context' && o.business_context_id !== scope.businessContextId))) throw Error('Foreign commission Order');
@@ -122,7 +148,7 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
       /^gid:\/\/shopify\/Order\/\d+$/.test(m.source_object_id ?? '') &&
       /^[0-9a-f]{64}$/i.test(m.payload_hash ?? '')).map(m => m.canonical_object_id));
     for(const id of Array.from(composition?.mirrorOriginIds??[]))shopifyMirrors.add(id);
-    commissionRows = everflowObligations(events, commissionOrders, sourcePlatform,
+    commissionRows = everflowObligations(events, stemLabs ? commissionOrders.filter(o=>!isTestOrder(o)) : commissionOrders, sourcePlatform,
       scope.mode === 'authorized_organization_portfolio', shopifyMirrors);
   } catch {
     // A failed source read must not turn into a smaller reported subtotal.
@@ -184,7 +210,7 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   const sourceWindows: SourceWindow[] = [];
   const principalHistory = new Map<string, PrincipalRow[]>();
   let revalidateReconciliation: (()=>Promise<void>) | null = null;
-  if (!aggregateOnly && options.canonicalReporting && session.effectivePermissions.includes('product_costs.view')) {
+  if (!aggregateOnly && !fulfillmentOnly && options.canonicalReporting && session.effectivePermissions.includes('product_costs.view')) {
     try {
       const retained = await readRetainedFinancialReconciliation({organizationId:org,accountId:session.activeAccount.id,
         connections,accounts,all,store:db.evidenceStore,now,calculationConfiguration,syntheticAuthority:db.syntheticAuthority});
@@ -353,5 +379,5 @@ export async function readFinancialSeries(session:TraceKitSessionContext,options
   const totals=Object.fromEntries(currencies.map(c=>[c,metrics(start,end,c)])),previous=Object.fromEntries(currencies.map(c=>[c,metrics(start-duration,start,c)]));
   const step=options.granularity==='hour'?3600000:86400000,points:FinancialSeries['points']=[];
   for(let t=Math.floor(start/step)*step;t<end;t+=step)for(const c of currencies)points.push({date:new Date(t).toISOString(),currency:c,metrics:metrics(Math.max(t,start),Math.min(t+step,end),c)});
-  return {scope,sourcePlatform,sourcePlatforms,sourceCoverage,unsupportedCurrencies:Array.from(new Set(cohort.map(o=>o.currency).filter(c=>!currencies.includes(c)))),evidenceCoverage:{refunds:evidenceCoverage(refunds,refundRows,refundReadAvailable),ledger:evidenceCoverage(ledger,ledgerRows,ledgerReadAvailable)},timezone:'UTC',granularity:options.granularity,generatedAt:new Date(now).toISOString(),consistency:'independent_reads',currencies,totals,points,previous:{from:prior,to:from,totals:previous},comparison:{state:'unavailable',reason:'Equivalent windows returned; provider completeness and historical configured costs are not certified. Percentage changes withheld.'},excluded};
+  return {scope,sourcePlatform:requestedPlatform,sourcePlatforms,sourceCoverage,unsupportedCurrencies:Array.from(new Set(cohort.map(o=>o.currency).filter(c=>!currencies.includes(c)))),evidenceCoverage:{refunds:evidenceCoverage(refunds,refundRows,refundReadAvailable),ledger:evidenceCoverage(ledger,ledgerRows,ledgerReadAvailable)},timezone:'UTC',granularity:options.granularity,generatedAt:new Date(now).toISOString(),consistency:'independent_reads',currencies,totals,points,previous:{from:prior,to:from,totals:previous},comparison:{state:'unavailable',reason:'Equivalent windows returned; provider completeness and historical configured costs are not certified. Percentage changes withheld.'},excluded};
 }

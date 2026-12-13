@@ -1,3 +1,4 @@
+import { commerceOrderPublicationBody } from "../../../../api/src/context-publication.ts";
 import { createShopifyEvidenceStore, type ShopifyEvidence } from "./evidence";
 import { normalizeShopifyCustomerRecord, normalizeShopifyOrderRecord, normalizeShopifyProductRecord } from "./normalize";
 import { deterministicUuid, shopifyOrderLines, shopifyRefunds } from "./order-details";
@@ -116,6 +117,11 @@ async function writeOrders(request: PostgrestRequest, context: ConnectionContext
     await writeTransactionRelationships(request, context, proof, mapping.canonicalObjectId, order);
     await writeOrderLines(request, context, record, proof, mapping.canonicalObjectId, order.currency);
     await writeRefunds(request, context, record, proof, mapping.canonicalObjectId, order.currency, order.order_id);
+    await request("rpc/tracekit_publish_commerce_order", {
+      method: "POST", body: commerceOrderPublicationBody({
+        ...context, canonicalOrderId: mapping.canonicalObjectId, evidenceId: proof.id,
+      }),
+    });
   }
 }
 

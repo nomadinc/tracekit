@@ -1,3 +1,4 @@
+import { adminSupportReadKey, adminSupportReadStillCurrent } from "./admin-support-read";
 import { sessionExplorerScope, explorerHintsMatch, assertExplorerReadBody } from "./explorer-read-scope";
 import { requireResourceScope } from "./authorization-gateway";
 import type { Permission } from "./permissions";
@@ -56,6 +57,8 @@ async function scopedCoreGet(
   const scope = await authorizedScope(permission);
   if (!scope) return unavailable();
 
+  const supportKey = adminSupportReadKey(scope.session);
+  if (scope.session.assurance?.verifiedAdminViewOrganizationId && !supportKey) return unavailable();
   const explorer = /^\/v1\/(customers(?:\/|$)|customer-orders$)/.test(upstreamPath);
   const incoming = new URL(requestUrl);
   const params = new URLSearchParams(incoming.searchParams);
@@ -104,6 +107,7 @@ async function scopedCoreGet(
     try { assertExplorerReadBody(body, context); }
     catch { return { status: 503, body: { error: "The requested data is unavailable." } }; }
   }
+  if (supportKey && !(await adminSupportReadStillCurrent(supportKey, dependencies.resolveSession).catch(() => false))) return unavailable();
   return { status: res.status, body: res.ok && project ? project(body, scope.session) : body };
 }
 

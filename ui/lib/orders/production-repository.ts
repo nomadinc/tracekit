@@ -114,7 +114,8 @@ function event(row: any, order: OrderSummary, sourceOrder: any, credits: any[] =
 
 export class ProductionOrderRepository {
   async listOrders(scope: ProductionScope, filter: OrderListFilter = {}): Promise<OrderSummary[]> {
-    if (!scope.authenticated || !scope.workspaceId) return [];
+    if (!scope.authenticated) return [];
+    if (!scope.workspaceId) throw new Error("Order workspace is unavailable.");
     if (filter.customerId) {
       const d = await customerDetail(scope, filter.customerId);
       let rows = (Array.isArray(d.orders) ? d.orders : []).map((r:any)=>summary(r,d.customer,scope));

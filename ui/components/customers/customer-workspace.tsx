@@ -81,6 +81,8 @@ function CustomerWorkspaceContent() {
     [filter, setFilter] = React.useState<CustomerListFilter>({ state: "all" }),
     [loading, setLoading] = React.useState(true),
     [error, setError] = React.useState<string | null>(null),
+    [detailPending, setDetailPending] = React.useState(false),
+    [detailFailed, setDetailFailed] = React.useState(false),
     [listOpen, setListOpen] = React.useState(false),
     [replaying, setReplaying] = React.useState(false),
     [replayIndex, setReplayIndex] = React.useState(0);
@@ -164,15 +166,20 @@ function CustomerWorkspaceContent() {
   ]);
   React.useEffect(() => {
     if (!normalized.customerId) {
+      setDetailPending(false);
+      setDetailFailed(false);
       setSnapshot(null);
       return;
     }
     let on = true;
+    setDetailPending(true);
+    setDetailFailed(false);
     setSnapshot(null);
     customerRepository
       .loadWorkspace(scope, normalized.customerId)
       .then((v) => { if (on && ownerRef.current === snapshotOwner) { setSnapshot(v); setOwnedSnapshot({ owner: snapshotOwner, value: v }); } })
-      .catch(() => { if (on) { setSnapshot(null); setError("Customer details are unavailable. Refresh to try again."); } });
+      .catch(() => { if (on) { setSnapshot(null); setDetailFailed(true); } })
+      .finally(() => { if (on) setDetailPending(false); });
     return () => {
       on = false;
     };
@@ -236,15 +243,15 @@ function CustomerWorkspaceContent() {
     }
   };
   if (invalidRequestedId) return <State title="Customer unavailable in the active workspace" />;
-  if (!loading && requested.customerId && !customers.some(customer => customer.id === requested.customerId))
-    return <State title="Customer unavailable in the active workspace" />;
   if (snapshot && !visibleSnapshot)
     return <State title="Loading Customer Workspace…" />;
-  if (loading && !snapshot)
+  if ((loading || detailPending) && !snapshot)
     return <State title="Loading Customer Workspace…" />;
-  if (error)
-    return <State title="Customer Workspace unavailable" detail={error} />;
-  if (!customers.length && !String(filter.query || "").trim())
+  if (error || detailFailed)
+    return <State title="Customer Workspace unavailable" detail="Refresh to try again." />;
+  if (requested.customerId && !visibleSnapshot)
+    return <State title="Customer unavailable in the active workspace" />;
+  if (!snapshot && !customers.length && !String(filter.query || "").trim())
     return <State title="No customers available" detail="There are no customers available in the current workspace." />;
   if (!snapshot && customers.length) return <State title="Customer not found" />;
   const active = snapshot?.journey[replayIndex] || null;

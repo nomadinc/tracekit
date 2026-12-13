@@ -8,7 +8,7 @@ function fixture(){
   const order:Row={id:'o',canonical_order_id:'canonical',organization_id:'stem',account_id:'account',business_context_id:null,connection_id:'c',provider_account_id:'a',platform:'next29',order_ts:'2026-11-10T02:00:00Z',gross_amount:'100.000000000000000001',currency:'USD',evidence_id:'ev',source_mapping_id:'map',provider_order_id:'103104',status:'paid',raw_json:{id:'103104',lines:[{id:'line',quantity:2}],is_test:false}};
   const data:Record<string,Row[]>={tracekit_business_contexts:[{id:'context',organization_id:'stem',status:'active'}],commerce_provider_connections:[{id:'c',organization_id:'stem',account_id:'account',provider:'next29'},{id:'ef',organization_id:'stem',account_id:'account',provider:'everflow'}],commerce_provider_accounts:[{id:'a',organization_id:'stem',connection_id:'c'},{id:'efa',organization_id:'stem',connection_id:'ef'}],platform_orders:[order],commerce_refund_events:[{id:'r',organization_id:'stem',connection_id:'c',provider_account_id:'a',canonical_order_id:'canonical',evidence_id:'refund-evidence',source_mapping_id:'map',provider_refund_id:'refund',amount:'5.10',currency:'USD',occurred_at:'2026-11-10T06:00:00Z'}],commerce_source_mappings:[{id:'map',organization_id:'stem',connection_id:'c',provider_account_id:'a',canonical_object_type:'order',canonical_object_id:'canonical'},{id:'efmap',source_object_type:'everflow_conversion',source_object_id:'conv',organization_id:'stem',connection_id:'ef',provider_account_id:'efa',canonical_object_type:'order',canonical_object_id:'canonical'}],conversions:[],everflow_conversion_events:[],commerce_order_lines:[{id:'l',organization_id:'stem',canonical_order_id:'canonical',connection_id:'c',provider_account_id:'a',provider_product_id:'p',evidence_id:'ev',source_line_key:'line',quantity:'2',currency:'USD'}],commerce_provider_products:[{id:'p',organization_id:'stem',connection_id:'c',provider_account_id:'a',title:'Product',evidence_id:'ev',metadata:{provider:'next29',sku:'sku'}}],tracekit_product_cost_rules:[{id:'rule',organization_id:'stem',platform:'next29',sku:'sku',product_name:'Product',package_quantity:'3',package_cost:'10.25',shipping_cost:'0',currency:'USD',is_active:true,allow_unit_fallback:false}]};
   const paths:string[]=[];let incomplete=false,costFailure=false;
-  function selected(path:string){const name=path.split('?')[0];let rows=data[name]||[];const p=new URLSearchParams(path.split('?')[1]);const context=p.get('business_context_id');if(context)rows=rows.filter(r=>r.business_context_id===context.slice(3));return rows;}
+  function selected(path:string){const name=path.split('?')[0];let rows=data[name]||[];const p=new URLSearchParams(path.split('?')[1]);const context=p.get('business_context_id');if(context)rows=rows.filter(r=>r.business_context_id===context.slice(3));const ids=p.get('id');if(ids?.startsWith('in.('))rows=rows.filter(r=>ids.slice(4,-1).split(',').includes(r.id));return rows;}
   const db={count:async(path:string)=>{paths.push(path);return selected(path).length;},request:async(path:string,init?:RequestInit)=>{paths.push(path);if(path.startsWith('rpc/')){if(costFailure)throw Error('RPC unavailable');return [{ok:true,organizationId:'stem',rules:data.tracekit_product_cost_rules}];}assert.equal(init,undefined);const p=new URLSearchParams(path.split('?')[1]),rows=selected(path);return incomplete?[]:rows.slice(Number(p.get('offset')||0),Number(p.get('offset')||0)+Number(p.get('limit')||500));}};
   const options={from:'2026-11-10T00:00:00Z',to:'2026-11-11T00:00:00Z',mode:'authorized_organization_portfolio' as const,granularity:'hour' as const};
   return {session,data,paths,db,options,run:()=>readFinancialSeries(session,options,db,Date.parse('2026-11-20Z')),incomplete:()=>{incomplete=true;},failCosts:()=>{costFailure=true;}};
@@ -126,3 +126,82 @@ test('failed refund reader does not suppress period Order evidence',async()=>{co
 test('organization-owned membership with NULL account uses verified organization owning account, never a foreign account',async()=>{const f=fixture();f.session.membership.accountId=null;assert.equal((await f.run()).totals.USD.product_cogs.value,'20.5');f.session.activeAccount.id='foreign';await assert.rejects(f.run);});
 test('actual retained Next29 number envelope supports positive COGS without inventing raw.id or context',async()=>{const f=fixture();delete f.data.platform_orders[0].raw_json.id;f.data.platform_orders[0].raw_json.number='103104';const r=await f.run();assert.equal(r.totals.USD.product_cogs.value,'20.5');assert.equal(r.totals.USD.gross_contribution.value,'79.500000000000000001');assert.equal(f.data.platform_orders[0].raw_json.id,undefined);assert.equal(f.data.platform_orders[0].business_context_id,null);});
 for(const number of ['other',null,false,9007199254740992])test('explicit invalid number cannot fall back to matching legacy id '+number,()=>{assert.equal(retainedLineCoverage({platform:'next29',provider_order_id:'103104',evidence_id:'ev',raw_json:{id:'103104',number,lines:[{id:'l',quantity:1}]}},[{source_line_key:'l',evidence_id:'ev',quantity:'1'}]),false);});
+
+test('ledger proof reads only referenced evidence above the organization-wide cap', async () => {
+  const f=fixture();
+  const proof={id:'fee-proof',organization_id:'stem',connection_id:'c',provider_account_id:'a',payload_hash:'a'.repeat(64),deleted_at:null};
+  f.data.commerce_evidence_records=[proof,...Array.from({length:33939},(_,i)=>({...proof,id:'unrelated-'+i}))];
+  const fee={id:'fee',organization_id:'stem',connection_id:'c',provider_account_id:'a',canonical_order_id:'canonical',
+    evidence_id:proof.id,source_mapping_id:'map',source_event_id:'source-fee',idempotency_key:'fee-key',
+    ledger_type:'processor_fee',amount:'-3',currency:'USD',occurred_at:'2026-11-10T06:00:00Z',
+    reconciliation_state:'reconciled',data_quality_state:'verified'};
+  f.data.conversions=[fee,{...fee,id:'duplicate'}];
+  assert.equal((await f.run()).totals.USD.merchant_fees.value,'-3');
+  assert.ok(f.paths.filter(path=>path.startsWith('commerce_evidence_records?')).every(path=>
+    path.includes('organization_id=eq.stem')&&path.includes('id=in.(fee-proof)')));
+  proof.organization_id='foreign';
+  assert.equal((await f.run()).totals.USD.merchant_fees.value,null);
+  proof.organization_id='stem';
+  f.data.commerce_evidence_records.shift();
+  assert.equal((await f.run()).totals.USD.merchant_fees.value,null);
+});
+
+test('Stem Labs finance retains Next29 sales and refunds while Shopify is fulfillment only', async () => {
+  const { stemLabsSalesPolicy: policy } = await import('../lib/commerce/stem-labs-sales-policy');
+  const f = fixture();
+  f.session.activeOrganization = { id: policy.organizationId, accountId: policy.accountId };
+  f.session.activeAccount.id = policy.accountId;
+  f.session.membership.organizationId = policy.organizationId;
+  f.session.membership.accountId = policy.accountId;
+  f.session.availableOrganizations[0].id = policy.organizationId;
+  f.session.activeBusinessContextId = policy.businessContextId;
+  f.session.accessibleBusinessContexts[0] = { id: policy.businessContextId, organizationId: policy.organizationId };
+  for (const rows of Object.values(f.data)) for (const row of rows) {
+    if (row.organization_id) row.organization_id = policy.organizationId;
+    if (row.account_id) row.account_id = policy.accountId;
+  }
+  Object.assign(f.data.platform_orders[0], { business_context_id: policy.businessContextId });
+  const original = f.data.platform_orders[0];
+  original.status = 'archived';
+  f.data.commerce_refund_events.push({
+    ...f.data.commerce_refund_events[0], id:'test-refund', canonical_order_id:'test',
+    source_mapping_id:'test-map', provider_refund_id:'test-refund',
+  }, {
+    ...f.data.commerce_refund_events[0], id:'canceled-refund', canonical_order_id:'canceled',
+    source_mapping_id:'canceled-map', provider_refund_id:'canceled-refund', amount:'2',
+  });
+  const originalMapping = f.data.commerce_source_mappings[0];
+  f.data.commerce_source_mappings.push(
+    {...originalMapping, id:'test-map', canonical_object_id:'test'},
+    {...originalMapping, id:'canceled-map', canonical_object_id:'canceled'},
+  );
+  f.data.platform_orders.push(
+    { ...original, id:'copy', provider_order_id:'copy', canonical_order_id:'copy', connection_id:'shop', provider_account_id:'shop-account', platform:'shopify', gross_amount:'900' },
+    { ...original, id:'test', provider_order_id:'test', canonical_order_id:'test', gross_amount:'800', raw_json:{is_test:'true'} },
+    { ...original, id:'canceled', provider_order_id:'canceled', canonical_order_id:'canceled', gross_amount:'700', status:'canceled' },
+  );
+  const db = {
+    count: async (path:string) => path.startsWith('platform_orders?') ? orderRows(path).length : f.db.count(path),
+    request: async (path:string, init?:RequestInit) => path.startsWith('platform_orders?') ? orderRows(path) : f.db.request(path,init),
+  };
+  function orderRows(path:string) {
+    const params = new URLSearchParams(path.split('?')[1]);
+    if (params.get('id') === 'is.null' || params.has('or')) return [];
+    return f.data.platform_orders.filter(row => row.platform === params.get('platform')?.slice(3) &&
+      row.business_context_id === params.get('business_context_id')?.slice(3));
+  }
+  const opts = {...f.options,mode:'business_context' as const,canonicalReporting:true as const};
+  const all = await readFinancialSeries(f.session,{...opts,platform:'all'},db);
+  const next29 = await readFinancialSeries(f.session,{...opts,platform:'next29'},db);
+  const shop = await readFinancialSeries(f.session,{...opts,platform:'shopify'},db);
+  assert.equal(all.sourcePlatform,'all');
+  assert.deepEqual(all.sourcePlatforms,['next29']);
+  assert.deepEqual(all.totals,next29.totals);
+  assert.equal(all.totals.USD.observed_order_value.value,'100.000000000000000001');
+  assert.equal(all.totals.USD.refund_amount.value,'7.1');
+  assert.equal(all.excluded.test,1);
+  assert.equal(all.excluded.cancelled,1);
+  assert.equal(shop.totals.USD.observed_order_value.value,null);
+  assert.equal(shop.totals.USD.order_count.value,null);
+  assert.equal(f.data.platform_orders.find(row => row.id === 'copy')?.gross_amount,'900');
+});

@@ -1,4 +1,5 @@
 import 'server-only';
+import { adminSupportReadKey, adminSupportReadStillCurrent } from '@/lib/identity/admin-support-read';
 import { resolveApplicationSession } from '@/lib/identity/application-session';
 import { commercePersistenceRequest, commercePersistenceCount } from '@/lib/commerce/supabase-control-repository';
 import { readOrderProfitability } from '@/lib/product-costs/order-profitability';
@@ -13,10 +14,12 @@ export async function GET(request: Request, { params }: { params: Promise<{id:st
   try {
     const resolution = await resolveApplicationSession();
     if(resolution.kind!=='authenticated' || !resolution.session) return hidden();
+    const supportKey = adminSupportReadKey(resolution.session);
     const result = await readOrderProfitability(resolution.session,url.searchParams.get('from')!,url.searchParams.get('to')!,{request:commercePersistenceRequest,count:commercePersistenceCount});
     if(result.status!=='available') return hidden();
     const orders = result.orders.filter(o=>o.orderId===id);
     if(orders.length!==1) return hidden();
+    if(supportKey && !(await adminSupportReadStillCurrent(supportKey,resolveApplicationSession))) return hidden();
     return Response.json({ok:true,scope:result.scope,order:orders[0],coverage:result.coverage},{headers:{'Cache-Control':'no-store'}});
   } catch { return hidden(); }
 }

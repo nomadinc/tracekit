@@ -3,13 +3,15 @@ import { FinancialPeriodDashboard } from "./financial-period-dashboard";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { displayDate } from "./display-format";
+import { explorerClientParams } from "@/lib/identity/explorer-read-scope";
 import { useIdentity } from "@/components/identity/identity-provider";
 
 type Row = Record<string, any>;
 type Result = { rows: Row[]; more: boolean; error?: string; };
-function useSection(path: string, field: string, scope: string) {
+function useSection(path: string | null, field: string, scope: string) {
   const [result, setResult] = useState<(Result & { scope: string }) | null>(null);
   useEffect(() => {
+    if (!path) return;
     let active = true;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
@@ -39,12 +41,15 @@ export function MissionControlData({ organizationId, businessContextId, portfoli
   const changed = owner.session !== session || owner.scope !== scope;
   if (changed) setOwner({ session, scope, generation: owner.generation + 1 });
   const requestScope = `${scope}:${owner.generation}`;
-  const query = `workspace_id=${encodeURIComponent(org)}`;
-  const orderRead = useSection(`/api/customer-orders?${query}&limit=100&offset=0`, "orders", requestScope);
-  const customerRead = useSection(`/api/customers?${query}&limit=50`, "customers", requestScope);
+  const context = session.activeBusinessContextId;
+  const query = context && org === organizationId && context === businessContextId
+    ? explorerClientParams({ organizationId: org, businessContextId: context, workspaceId: context })
+    : null;
+  const orderRead = useSection(query && `/api/customer-orders?${query}&limit=100&offset=0`, "orders", requestScope);
+  const customerRead = useSection(query && `/api/customers?${query}&limit=50`, "customers", requestScope);
   const offerRead = useSection("/api/offers", "offers", requestScope);
-  const orders = changed ? null : orderRead;
-  const customers = changed ? null : customerRead;
+  const orders = changed || !query ? null : orderRead;
+  const customers = changed || !query ? null : customerRead;
   const offers = changed ? null : offerRead;
   const validCustomers = customers && !customers.error;
   const attributionKnown = validCustomers && customers.rows.length > 0 && customers.rows.every(row => typeof row.has_attribution === "boolean");
@@ -52,8 +57,8 @@ export function MissionControlData({ organizationId, businessContextId, portfoli
   const sample = (result: Result | null) => result && !result.error && result.rows.length
     ? `${result.rows.length}${result.more ? "+" : ""}` : "—";
   const operationalCards = [
-    { title: "Recent orders", value: sample(orders), note: "Organization sample · latest 100" },
-    { title: "Recent customers", value: sample(customers), note: "Organization sample · latest 50" },
+    { title: "Recent orders", value: sample(orders), note: "Workspace sample · latest 100" },
+    { title: "Recent customers", value: sample(customers), note: "Workspace sample · latest 50" },
     { title: "Attributed customers", value: attributed ?? "—", note: "Within the loaded customer sample" },
   ];
   const operations = <section aria-label="Operational KPIs">

@@ -215,10 +215,10 @@ function OrderWorkspaceContent() {
   if (invalidRequestedId) return <State text="Order unavailable in the active workspace" />;
   if ((loading || detailLoading) && !snap) return <State text="Loading Order Workspace…" />;
   if (loadFailed || detailFailed) return <State text="Orders are unavailable. Refresh to try again." />;
-  if (!orders.length && requested.orderId) {
+  if (!snap && requested.orderId) {
     return <State text={`Order ${requested.orderId} could not be loaded from the production Order read path`} />;
   }
-  if (!orders.length) return <State text="No accessible Orders" />;
+  if (!orders.length && !snap) return <State text="No accessible Orders" />;
   if (!snap) return <State text="Order not found" />;
   const active = snap.timeline[replayIndex];
   return (

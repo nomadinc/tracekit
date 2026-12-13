@@ -1,3 +1,4 @@
+import { adminSupportReadKey } from "../identity/admin-support-read";
 import { AuthorizationDeniedError, requirePermission, requireOrganizationAccess } from "../identity/authorization-gateway";
 import type { TraceKitSessionContext } from "../identity/persistent-types";
 
@@ -24,8 +25,9 @@ export function requireMissionControlFinancialAccess(
   mode: "business_context" | "authorized_organization_portfolio",
 ) {
   const access = authorizedMissionControlContext(session);
+  const verifiedAdminView = adminSupportReadKey(session) !== null;
   if (!access || access.organization.accountId !== session.activeAccount.id ||
-      session.membership.accountId !== null && session.membership.accountId !== session.activeAccount.id) {
+      (!verifiedAdminView && session.membership.accountId !== null && session.membership.accountId !== session.activeAccount.id)) {
     throw new MissionControlScopeDeniedError("Scope unavailable");
   }
   const { organization, context } = access;
@@ -39,13 +41,14 @@ export function requireMissionControlFinancialAccess(
       override.resourceId != null && override.resourceId !== context.id)
   )) throw new MissionControlScopeDeniedError("Scope unavailable");
   if (mode === "authorized_organization_portfolio" &&
-      (session.membership.organizationId !== organization.id ||
+      ((!verifiedAdminView && session.membership.organizationId !== organization.id) ||
         applicable.some(override => override.resourceType != null || override.resourceId != null))) {
     throw new MissionControlScopeDeniedError("Portfolio unavailable");
   }
   const full = capabilities.every(capability => session.effectivePermissions.includes(capability)) &&
     !applicable.some(override => capabilities.some(capability => capability === override.capability) &&
       (override.resourceType != null || override.resourceId != null));
+  if (verifiedAdminView && !full) throw new MissionControlScopeDeniedError("Scope unavailable");
   return { ...access, full };
 }
 
@@ -79,7 +82,7 @@ export function missionControlPortfolioSnapshot(session: TraceKitSessionContext)
   return JSON.stringify([
     session.user.id, session.externalWorkosUserId, session.membership.id,
     session.membership.role, session.activeAccount.id, organization.id, context.id,
-    contextIds, full, [...session.effectivePermissions].sort(), session.assurance?.impersonated,
+    contextIds, full, [...session.effectivePermissions].sort(), session.assurance?.impersonated, session.assurance?.verifiedAdminViewOrganizationId,
   ]);
 }
 

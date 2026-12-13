@@ -107,9 +107,9 @@ test("customer explorer is wired through read-only authenticated backend routes"
 
   assert.match(worker, /matchCustomerExplorerRoute/);
   assert.match(worker, /adminAuthError\(req, env\)/);
-  assert.match(worker, /listCustomers\(getSupabase\(env\), params\)/);
-  assert.match(worker, /getCustomerDetail\(getSupabase\(env\)/);
-  assert.match(worker, /getCustomerJourneyDetail\(getSupabase\(env\), params\)/);
+  assert.match(worker, /listCustomers\(await publishedExplorerRepository\(getSupabase\(env\), explorerScope!\), params\)/);
+  assert.match(worker, /getCustomerDetail\(await publishedExplorerRepository\(getSupabase\(env\), explorerScope!\)/);
+  assert.match(worker, /getCustomerJourneyDetail\(await publishedExplorerRepository\(getSupabase\(env\), explorerScope!\), params\)/);
   assert.doesNotMatch(module, /\.insert\(|\.update\(|\.upsert\(|\.delete\(|\.rpc\(/);
   assert.match(module, /\.eq\("workspace_id", params\.workspace_id\)/);
   assert.match(module, /\.eq\("workspace_id", args\.workspace_id\)/);

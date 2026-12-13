@@ -1,5 +1,6 @@
 import "server-only";
 
+import { commerceOrderPublicationBody } from "../../../api/src/context-publication.ts";
 import { randomUUID } from "node:crypto";
 import type { Next29Client } from "../../../api/src/connectors/next29/client.ts";
 import { createNext29HistoricalPersistence } from "../../../api/src/connectors/next29/repository.ts";
@@ -68,7 +69,7 @@ export function createNext29RuntimePersistence(context: Next29RuntimeContext) {
         sub3: text(row.attribution.subaffiliate3),
         sub4: text(row.attribution.subaffiliate4),
         sub5: text(row.attribution.subaffiliate5),
-      });
+      }, true);
     },
     async upsertProducts(input) { await upsertProducts(context, input.evidenceId, input.expansion); },
     async upsertOrderLines(input) { await upsertOrderLines(context, input.canonicalOrderId, input.evidenceId, input.expansion); },
@@ -93,6 +94,11 @@ export function createNext29RuntimePersistence(context: Next29RuntimeContext) {
       }
     },
     async upsertRefunds(input) { await persistNext29Refunds(rawCommercePersistenceRequest, context.accountId, input); },
+    async publishOrder(input) {
+      await commercePersistenceRequest("rpc/tracekit_publish_commerce_order", {
+        method: "POST", body: commerceOrderPublicationBody(input),
+      });
+    },
   });
 
   const subscriptions = createNext29SubscriptionPersistence({

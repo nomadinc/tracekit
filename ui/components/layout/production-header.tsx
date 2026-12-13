@@ -131,7 +131,7 @@ export function ProductionHeader({
             className="inline-flex h-10 w-full items-center gap-2 rounded-xl border bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 dark:bg-white/5"
           />
         </div>
-        {variant !== "product-admin" && !session.adminClientView ? (
+        {variant !== "product-admin" ? (
           <div className="hidden items-center gap-2 lg:flex">
             {organizations.length > 1 ? (
               <SelectLabel label="Active Client">

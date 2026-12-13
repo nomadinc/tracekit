@@ -1,3 +1,4 @@
+import { stemLabsNext29InsertContext } from "./stem-labs-sales-policy";
 import { createHash } from "node:crypto";
 import { expandNext29Order, type Next29CanonicalExpansion, type Next29CanonicalRefund } from "../../../api/src/connectors/next29/expansion.ts";
 import { SupabaseCommerceEvidenceStore } from "./supabase-evidence-store-core";
@@ -150,7 +151,7 @@ async function retainedRefund(request: FinancialRequest, input: Next29FinancialI
 /** Keep existing scoped rows on their original platform key. New keys include
  * provider scope because platform_orders_uq is global across Next29 stores.
  */
-export async function persistNext29Order(request: FinancialRequest, body: Row) {
+export async function persistNext29Order(request: FinancialRequest, body: Row, contextPublication = false) {
   const key = Object.fromEntries(["platform","account_id","organization_id","workspace_id","connection_id","provider_account_id","provider_order_id"].map(k => { opaque(body[k]); return [k,body[k]]; }));
   if (body.platform !== "next29" || body.workspace_id !== body.organization_id) throw failure();
   for (const field of ["account_id","organization_id","connection_id","provider_account_id","canonical_order_id","source_mapping_id","evidence_id"]) {
@@ -166,7 +167,16 @@ export async function persistNext29Order(request: FinancialRequest, body: Row) {
   const digest = createHash("sha256").update(JSON.stringify([
     body.account_id,body.organization_id,body.connection_id,body.provider_account_id,body.provider_order_id,
   ])).digest("hex");
-  const insert = {...body,platform_order_id:`next29:scoped:${digest}`};
+  // Route only the initial insert. Historic rows and retries keep their stored
+  // context, including NULL, for separate reviewed reconciliation.
+  if (Object.hasOwn(body, "business_context_id")) throw failure();
+  const contextId = contextPublication ? undefined : stemLabsNext29InsertContext(body);
+  if (contextId) {
+    const expected = {id:contextId,organization_id:body.organization_id,account_id:body.account_id,status:"active"};
+    const context = exactly(await request(`tracekit_business_contexts?${filters(expected)}&select=id,organization_id,account_id,status&limit=2`));
+    for (const [k,v] of Object.entries(expected)) if (context[k] !== v) throw failure();
+  }
+  const insert = {...body,...(contextId ? {business_context_id:contextId} : {}),platform_order_id:`next29:scoped:${digest}`};
   await persist(request,"platform_orders",key,insert,row => {
     for (const [k,v] of Object.entries({...key,...stable})) if (row[k] !== v) throw failure();
     opaque(row.platform_order_id);
