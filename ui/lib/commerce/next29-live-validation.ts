@@ -9,7 +9,7 @@ import { createNext29HistoricalPersistence } from "../../../api/src/connectors/n
 import { createNext29SubscriptionPersistence, next29SubscriptionLineRows, next29SubscriptionOrderLinkRow, next29SubscriptionRow } from "../../../api/src/connectors/next29/subscription-repository.ts";
 import { createNext29DisputePersistence } from "../../../api/src/connectors/next29/dispute-repository.ts";
 import type { Next29CanonicalExpansion } from "../../../api/src/connectors/next29/expansion.ts";
-import { persistNext29Order, persistNext29Payments, persistNext29Refunds } from "./next29-financial-persistence";
+import { persistNext29Order, persistNext29Payments, persistNext29Refunds, type Next29FinancialInput } from "./next29-financial-persistence";
 import type { Next29EvidenceSink } from "../../../api/src/connectors/next29/types.ts";
 import { parseNext29ConnectionCredential } from "./next29-verifier";
 import { createCommerceControlPlane } from "./server-control-plane";
