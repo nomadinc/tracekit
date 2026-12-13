@@ -21,6 +21,7 @@ const receipt={node:process.version,pglite:'0.3.14',tsx:'4.23.1',commit:git('rev
 const stages=[
  ['native',['ui','scripts/run-tests.mjs','context-publication.test.ts']],
  ['forward',['ui','scripts/run-tests.mjs','stem-beta-forward-ingestion.test.ts']],
+ ['writers',['ui','scripts/run-tests.mjs','stem-beta-writer-adapters.test.ts','next29-financial-persistence.test.ts','next29-m14-webhook-runtime-ui.test.ts']],
  ['readers',['ui','scripts/run-tests.mjs','stem-labs-next29-routing.test.ts','customer-repository.test.ts','order-repository.test.ts','mission-control-repository.test.ts','mission-control-portfolio.test.ts','ws001-financial-series.test.ts','ws001-product-cost-profitability.test.ts','mcp-journey-scope-regression.test.ts']],
  ['core',['.','--import','./ui/node_modules/tsx/dist/loader.mjs','--test','api/src/customer-explorer.test.ts','api/src/ws020-customer-orders.test.ts','api/src/ws021-explorer-native-scope.test.ts']],
  ['mounted',['ui','--test','tests/explorer-cross-page.mounted.test.cjs']],

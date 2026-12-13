@@ -1,6 +1,8 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
+import { commerceOrderPublicationBody } from "../../../api/src/context-publication.ts";
+import { persistNext29CustomerIdentity } from "./next29-customer-identity";
 import { Next29Client } from "../../../api/src/connectors/next29/client.ts";
 import { runNext29LiveValidation, type Next29LiveValidationReport } from "../../../api/src/connectors/next29/live-validation.ts";
 import { createNext29HistoricalPersistence } from "../../../api/src/connectors/next29/repository.ts";
@@ -151,7 +153,7 @@ function createPersistence(context: ValidationContext) {
         sub3: text(row.attribution.subaffiliate3),
         sub4: text(row.attribution.subaffiliate4),
         sub5: text(row.attribution.subaffiliate5),
-      });
+      }, true);
     },
     async upsertProducts(input) { await upsertProducts(context, input.evidenceId, input.expansion); },
     async upsertOrderLines(input) { await upsertOrderLines(context, input.canonicalOrderId, input.evidenceId, input.expansion); },
@@ -176,6 +178,11 @@ function createPersistence(context: ValidationContext) {
       }
     },
     async upsertRefunds(input) { await persistNext29Refunds(rawCommercePersistenceRequest, context.accountId, input); },
+    async publishOrder(input: Next29FinancialInput) {
+      await commercePersistenceRequest("rpc/tracekit_publish_commerce_order", {
+        method: "POST", body: commerceOrderPublicationBody(input),
+      });
+    },
   });
 
   const subscriptions = createNext29SubscriptionPersistence({
@@ -400,18 +407,7 @@ async function upsertOrderLines(context: ValidationContext, canonicalOrderId: st
 }
 
 async function upsertCustomer(context: ValidationContext, evidenceId: string, expansion: Next29CanonicalExpansion) {
-  const customer = expansion.customer;
-  if (!customer) return;
-  const existing = await commercePersistenceRequest(`person_source_identities?organization_id=eq.${encodeURIComponent(context.organizationId)}&connection_id=eq.${encodeURIComponent(context.connectionId)}&provider_account_id=eq.${encodeURIComponent(context.providerAccountId)}&source_type=eq.provider_customer_id&source_id=eq.${encodeURIComponent(customer.providerCustomerId)}&select=person_id&limit=1`);
-  let personId = existing[0]?.person_id ? String(existing[0].person_id) : null;
-  const now = new Date().toISOString();
-  if (!personId) {
-    personId = randomUUID();
-    await commercePersistenceRequest("people", { method: "POST", body: JSON.stringify({ id: personId, workspace_id: context.organizationId, organization_id: context.organizationId, status: "active", display_name: customer.displayName, primary_email: customer.email, primary_phone: customer.phone, first_seen_at: now, last_seen_at: now, metadata: { provider: "next29" } }) });
-    await commercePersistenceRequest("person_source_identities", { method: "POST", body: JSON.stringify({ organization_id: context.organizationId, person_id: personId, connection_id: context.connectionId, provider_account_id: context.providerAccountId, source_type: "provider_customer_id", source_id: customer.providerCustomerId, confidence: 1, status: "observed", first_seen_at: now, last_seen_at: now, evidence_id: evidenceId, metadata: { provider: "next29" } }) });
-  } else {
-    await commercePersistenceRequest(`people?id=eq.${encodeURIComponent(personId)}&organization_id=eq.${encodeURIComponent(context.organizationId)}`, { method: "PATCH", body: JSON.stringify({ display_name: customer.displayName, primary_email: customer.email, primary_phone: customer.phone, last_seen_at: now, updated_at: now }) });
-  }
+  await persistNext29CustomerIdentity(commercePersistenceRequest, context, evidenceId, expansion);
 }
 
 async function canonicalOrderByProviderId(context: ValidationContext, providerOrderId: string) {
