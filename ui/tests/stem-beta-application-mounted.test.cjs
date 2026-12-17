@@ -37,4 +37,28 @@ test('populated customer/order application renders native published records and 
  await render(OrderWorkspace,'order_id=next29%3Abeta-101',/beta-101/);
  await native.ingest('beta-104','Synthetic Carol');
  await render(MissionControlData,'',/Synthetic Carol/);
+
+ // Hold real A responses across A->B->A; a newly ingested person distinguishes
+ // the current A result from the older, otherwise-valid A response.
+ const ordinaryFetch=globalThis.fetch,pending=[];let hold=true;
+ globalThis.fetch=async input=>{
+  const response=await ordinaryFetch(input);
+  if(hold&&/^\/api\/(customers|customer-orders)\?/.test(String(input)))return new Promise(resolve=>pending.push(()=>resolve(response)));
+  return response;
+ };
+ let view;await act(async()=>{view=create(React.createElement(MissionControlData,{organizationId:native.org,businessContextId:'workspace'}));});
+ async function waitFor(check){const until=Date.now()+25000;while(!check()&&Date.now()<until)await act(async()=>{await new Promise(r=>setTimeout(r,25));});assert.ok(check());}
+ await waitFor(()=>pending.length===2);hold=false;
+ native.session.accessibleBusinessContexts.push({id:'other',organizationId:native.org});
+ native.session.activeBusinessContextId='other';
+ globalThis.betaView.identity.session={...globalThis.betaView.identity.session,activeBusinessContextId:'other'};
+ await act(async()=>view.update(React.createElement(MissionControlData,{organizationId:native.org,businessContextId:'other'})));
+ assert.doesNotMatch(JSON.stringify(view.toJSON()),/Synthetic Alice|Synthetic Bob|Synthetic Carol/);
+ await native.ingest('beta-105','Synthetic Dave');native.session.activeBusinessContextId='workspace';
+ globalThis.betaView.identity.session={...globalThis.betaView.identity.session,activeBusinessContextId:'workspace'};
+ await act(async()=>view.update(React.createElement(MissionControlData,{organizationId:native.org,businessContextId:'workspace'})));
+ await waitFor(()=>/Synthetic Dave/.test(JSON.stringify(view.toJSON())));
+ await act(async()=>{for(const release of pending)release();await new Promise(r=>setTimeout(r,25));});
+ assert.match(JSON.stringify(view.toJSON()),/Synthetic Dave/);
+ await act(async()=>view.unmount());globalThis.fetch=ordinaryFetch;
 });
