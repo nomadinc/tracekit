@@ -1,0 +1,182 @@
+{
+  "observed_at": "2026-12-17T05:41:56.542110+00:00",
+  "account_id": "d1517c73e346286969b2ca57d7af7abf",
+  "read_only": true,
+  "workers": [
+    {
+      "name": "tracekit-api",
+      "deployment_id": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+      "created_on": "2026-11-30T05:32:53.551982Z",
+      "versions": [
+        {
+          "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f",
+          "percentage": 100
+        }
+      ],
+      "version_inventory": [
+        {
+          "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f",
+          "metadata_keys": [
+            "id",
+            "number",
+            "metadata",
+            "annotations",
+            "resources"
+          ],
+          "bindings": [
+            {
+              "name": "COMMAS_WEBHOOK_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "continuous_commerce",
+              "type": "queue"
+            },
+            {
+              "name": "CONTINUOUS_COMMERCE_RUNTIME",
+              "type": "service",
+              "service": "tracekit-continuous-runtime",
+              "environment": "production"
+            },
+            {
+              "name": "CONTINUOUS_RUNTIME_SHARED_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "everflow_firehose",
+              "type": "queue"
+            },
+            {
+              "name": "EVERFLOW_FIREHOSE_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "https://uoeosoiegatlqtzemsfv.supabase.co",
+              "type": "secret_text"
+            },
+            {
+              "name": "INTEGRATIONS_ENC_KEY_V2",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_SERVICE_ROLE_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_URL",
+              "type": "plain_text"
+            },
+            {
+              "name": "TK_SECRET_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "TK_SECRET_KEY_STAGING",
+              "type": "secret_text"
+            },
+            {
+              "name": "TRACEKIT_AUTO_LINK_OUTBOUND",
+              "type": "plain_text"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_KILL_SWITCH",
+              "type": "plain_text",
+              "value": "enabled"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+              "type": "plain_text",
+              "value": "true"
+            },
+            {
+              "name": "TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED",
+              "type": "plain_text",
+              "value": "false"
+            },
+            {
+              "name": "TRACEKIT_ROOT_DOMAIN",
+              "type": "plain_text"
+            },
+            {
+              "name": "TRACEKIT_TKID_ERASURE_EXECUTOR_ENABLED",
+              "type": "plain_text"
+            },
+            {
+              "name": "TRACEKIT_TKID_RELAY_ENABLED",
+              "type": "plain_text"
+            },
+            {
+              "name": "TRACEKIT_TKID_RELAY_ORIGIN",
+              "type": "plain_text"
+            },
+            {
+              "name": "wowboost_imports",
+              "type": "queue"
+            }
+          ],
+          "script_metadata": {}
+        }
+      ]
+    },
+    {
+      "name": "tracekit-continuous-runtime",
+      "deployment_id": "263ec9e9-b1f6-40ae-8d3b-2ad4e59c26b9",
+      "created_on": "2026-10-13T18:50:21.523686Z",
+      "versions": [
+        {
+          "version_id": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f",
+          "percentage": 100
+        }
+      ],
+      "version_inventory": [
+        {
+          "version_id": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f",
+          "metadata_keys": [
+            "id",
+            "number",
+            "metadata",
+            "annotations",
+            "resources"
+          ],
+          "bindings": [
+            {
+              "name": "COMMERCE_CREDENTIALS_ENC_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "COMMERCE_CREDENTIALS_ENCRYPTION_VERSION",
+              "type": "plain_text"
+            },
+            {
+              "name": "COMMERCE_CREDENTIALS_KEY_ID",
+              "type": "secret_text"
+            },
+            {
+              "name": "CONTINUOUS_RUNTIME_SHARED_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_SERVICE_ROLE_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_URL",
+              "type": "plain_text"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_KILL_SWITCH",
+              "type": "plain_text",
+              "value": "enabled"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+              "type": "plain_text",
+              "value": "true"
+            }
+          ],
+          "script_metadata": {}
+        }
+      ]
+    }
+  ]
+}
