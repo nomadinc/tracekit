@@ -1,0 +1,1 @@
+supabase/migrations/20261211200000_business_context_publication.sql: OK
