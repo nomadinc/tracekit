@@ -335,14 +335,15 @@
     "production_adapter_supplied": false,
     "real_historical_postimages_captured": false,
     "native_test_result": {
-      "tests": 23,
+      "tests": 25,
       "failures": 0,
       "errors": 0,
       "postgres": "17.11",
       "fixture": "synthetic only",
       "full_local_commit_and_rollback": true
     },
-    "artifact_manifest": "evidence/op01-op02/artifact-manifest.json"
+    "artifact_manifest": "evidence/op01-op02/artifact-manifest.json",
+    "artifact_manifest_sha256": "b0d1a6ca39d06d47167adc7c79810a4cdb19c8f6fddc02d6c08f0909214b216b"
   },
   "op02": {
     "state": "NARROW_CANDIDATE_TESTED_PENDING_WS022_REVIEW",
@@ -356,12 +357,14 @@
       "FOR SHARE exact evidence/mapping/run and authority rows",
       "READ COMMITTED guard after locks",
       "independent enforced writer hold/drain",
-      "fresh catalog and all source guards"
+      "fresh catalog and all source guards",
+      "all four identity-to-person FK triggers enabled for origin sessions",
+      "replication-trigger bypass forbidden"
     ],
     "global_fallback_cross_tenant_impact": "DML blocked on all ten tables until transaction end; separate owner approval required",
     "candidate_cross_tenant_impact": "ordinary unrelated DML allowed; incompatible maintenance and DDL serialized on ten tables; target overlapping rows blocked",
     "production_mode_selected": false,
-    "measured_unrelated_dml_batch_ms": 4.168,
-    "measured_global_unrelated_timeout_ms": 209.69
+    "measured_unrelated_dml_batch_ms": 3.979,
+    "measured_global_unrelated_timeout_ms": 210.808
   }
 }

@@ -1,0 +1,11 @@
+{
+  "source": "Read-only existing Supabase pg_catalog observation; no trigger changes.",
+  "rows": [
+    {
+      "observed_at": "2026-12-17 21:27:20.50373+00",
+      "conname": "person_source_identities_person_fk",
+      "internal_trigger_count": 4,
+      "all_origin_triggers_enabled": true
+    }
+  ]
+}

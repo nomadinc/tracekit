@@ -118,6 +118,7 @@ class PrivateCustody:
         return receipt_sha
 
 def lock_sources(db,guards,mode):
+    if db.value("SELECT to_jsonb(current_setting('session_replication_role')='origin')") is not True:raise OperationError('replication_bypass_forbidden')
     db.sql("SELECT pg_advisory_xact_lock(hashtextextended('context-publication:"+ORG+':'+CONN+':'+STORE+"',0))")
     if mode=='global':
         db.sql('LOCK TABLE '+','.join('public.'+t for t in TABLES)+' IN SHARE ROW EXCLUSIVE MODE')
@@ -128,7 +129,7 @@ def lock_sources(db,guards,mode):
           'canonical',EXISTS(SELECT 1 FROM pg_index WHERE indexrelid=to_regclass('public.platform_orders_canonical_order_id_key') AND indisvalid AND indisready AND indisunique AND indimmediate AND pg_get_indexdef(indexrelid)='CREATE UNIQUE INDEX platform_orders_canonical_order_id_key ON public.platform_orders USING btree (canonical_order_id)'),
           'provider',EXISTS(SELECT 1 FROM pg_index WHERE indexrelid=to_regclass('public.platform_orders_provider_source_conflict_uidx') AND indisvalid AND indisready AND indisunique AND indimmediate AND pg_get_indexdef(indexrelid)='CREATE UNIQUE INDEX platform_orders_provider_source_conflict_uidx ON public.platform_orders USING btree (connection_id, provider_account_id, provider_order_id)'),
           'customer',EXISTS(SELECT 1 FROM pg_index WHERE indexrelid=to_regclass('public.person_source_identities_provider_customer_uidx') AND indisvalid AND indisready AND indisunique AND indimmediate AND pg_get_indexdef(indexrelid)=$idx$CREATE UNIQUE INDEX person_source_identities_provider_customer_uidx ON public.person_source_identities USING btree (connection_id, provider_account_id, source_type, source_id) WHERE (source_type = 'provider_customer_id'::text)$idx$),
-          'person_fk',EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='public.person_source_identities'::regclass AND conname='person_source_identities_person_fk' AND contype='f' AND convalidated AND NOT condeferrable AND confrelid='public.people'::regclass AND pg_get_constraintdef(oid)='FOREIGN KEY (organization_id, person_id) REFERENCES people(organization_id, id)'))""")
+          'person_fk',EXISTS(SELECT 1 FROM pg_constraint c WHERE conrelid='public.person_source_identities'::regclass AND conname='person_source_identities_person_fk' AND contype='f' AND convalidated AND NOT condeferrable AND confrelid='public.people'::regclass AND pg_get_constraintdef(c.oid)='FOREIGN KEY (organization_id, person_id) REFERENCES people(organization_id, id)' AND (SELECT count(*)=4 AND bool_and(t.tgenabled IN('O','A')) FROM pg_trigger t WHERE t.tgconstraint=c.oid AND t.tgisinternal)))""")
         if not all(catalog.values()):raise OperationError('narrow_catalog_precondition_failed')
         ids=','.join(str(g['id']) for g in guards)
         people=','.join(literal(g['customer_associations'][0]['person_id'])+'::uuid' for g in guards)

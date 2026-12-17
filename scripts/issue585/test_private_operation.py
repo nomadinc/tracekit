@@ -195,6 +195,14 @@ class NativeOperationTests(unittest.TestCase):
     def test_23_production_adapter_is_not_supplied(self):
         with self.assertRaisesRegex(OperationError,'private_local_cluster_required'):LocalSession(SOCKET,'production',self.work/'forbidden.log')
         with self.assertRaisesRegex(OperationError,'nonproduction_adapter_required'):publish(object(),self.guards,self.custody(),commit=True)
+    def test_24_disabled_fk_triggers_reject_narrow_candidate(self):
+        self.db.sql('ALTER TABLE person_source_identities DISABLE TRIGGER ALL')
+        with self.assertRaisesRegex(OperationError,'catalog_precondition'):publish(self.db,self.guards,self.custody(),mode='candidate-row',commit=True)
+        self.empty()
+    def test_25_replication_bypass_is_rejected(self):
+        self.db.sql("SET session_replication_role='replica'")
+        with self.assertRaisesRegex(OperationError,'replication_bypass_forbidden'):publish(self.db,self.guards,self.custody(),mode='candidate-row',commit=True)
+        self.db.sql("SET session_replication_role='origin'");self.empty()
 
 if __name__=='__main__':
     program=unittest.main(verbosity=2,exit=False)

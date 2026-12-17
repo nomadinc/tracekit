@@ -21,7 +21,7 @@ Default mode remains `global`: the same ten-table SHARE ROW EXCLUSIVE locks. The
 The separately reviewable `candidate-row` mode:
 
 - Takes the same scope advisory transaction lock and SHARE UPDATE EXCLUSIVE schema-protection locks on the ten tables. These allow ordinary DML but serialize maintenance such as VACUUM/ANALYZE/concurrent index changes and block incompatible DDL across tenants.
-- Refuses to run without exact, valid, ready, immediate canonical/provider unique indexes, the provider-customer unique partial index and validated immediate composite identity-to-person foreign key.
+- Refuses to run without exact, valid, ready, immediate canonical/provider unique indexes, the provider-customer unique partial index and validated immediate composite identity-to-person foreign key. All four internal FK triggers must be enabled for origin sessions, and replication bypass is rejected.
 - Locks exact order rows and 155 people FOR UPDATE, then every existing identity membership FOR UPDATE, referenced mapping/evidence/run rows FOR SHARE, and the exact schedules FOR UPDATE. Authority context/connection/provider rows are held FOR SHARE in both modes.
 - Uses READ COMMITTED so guards and capture are read AFTER lock acquisition. A child identity INSERT must acquire FK KEY SHARE on the person; parent FOR UPDATE blocks it. Unique indexes prevent canonical/provider phantoms and duplicate provider-customer identities. Existing memberships/source rows cannot change under their locks. SUE locks protect those schema assumptions from concurrent removal. External approved writer hold/drain and all original full guards remain mandatory.
 
