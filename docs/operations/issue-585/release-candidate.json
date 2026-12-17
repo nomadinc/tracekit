@@ -7,7 +7,7 @@
   "source_artifact_baseline_tree": "e8a938bf34ba30a89566fc6d1a50c15c8672e87e",
   "migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
   "release_authorized": false,
-  "independent_native_disposition": "PENDING_WS022_ADJUDICATION_OF_WS025_TRANSIENT_RUNNER_WRITABLE_SCOPE",
+  "independent_native_disposition": "EXISTING_SEALED_RECEIPT_BYTES_DELIVERED_PENDING_WS022_FINAL_DISPOSITION",
   "publication_profile": {
     "provider": "next29",
     "purpose": "sales",
@@ -296,7 +296,8 @@
     "current_cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
     "storage_gets_during_recheck": 0,
     "independent_acceptance": false,
-    "publication_authorized": false
+    "publication_authorized": false,
+    "independent_manifest_comparison": "158/158 identity/preimage manifest match independently reported by WS022; not production authorization"
   },
   "publication_preparation": {
     "operations": "publication-preparation/operations.json",
@@ -315,5 +316,52 @@
     "current_recheck_and_default_sql_gate": 9,
     "pass": 23,
     "production_execution": false
+  },
+  "focused_producer_application_disposition": {
+    "decision": "ACCEPT_SOURCE_BOUNDED",
+    "review_comment": 7820928865,
+    "source_commit": "bde346478a1cfd5233e3f54973273b15698752ca",
+    "release_compatibility": "HOLD"
+  },
+  "op01": {
+    "state": "IMPLEMENTED_NONPRODUCTION_PENDING_WS022_REVIEW",
+    "kernel": "scripts/issue585/private_operation.py",
+    "capture_records": 475,
+    "lossless_postgres_json_text": true,
+    "external_receipt_sha_required": true,
+    "durable_private_capture_before_commit": true,
+    "exact_postimage_cas": true,
+    "unknown_outcome_requires_reconciliation_no_retry": true,
+    "production_adapter_supplied": false,
+    "real_historical_postimages_captured": false,
+    "native_test_result": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "postgres": "17.11",
+      "fixture": "synthetic only",
+      "full_local_commit_and_rollback": true
+    },
+    "artifact_manifest": "evidence/op01-op02/artifact-manifest.json"
+  },
+  "op02": {
+    "state": "NARROW_CANDIDATE_TESTED_PENDING_WS022_REVIEW",
+    "default_mode": "global",
+    "candidate_mode": "candidate-row",
+    "candidate_table_lock": "SHARE UPDATE EXCLUSIVE",
+    "candidate_requires": [
+      "valid immediate canonical/provider/customer unique indexes",
+      "validated immediate composite identity-to-person FK",
+      "FOR UPDATE exact order/person/membership rows",
+      "FOR SHARE exact evidence/mapping/run and authority rows",
+      "READ COMMITTED guard after locks",
+      "independent enforced writer hold/drain",
+      "fresh catalog and all source guards"
+    ],
+    "global_fallback_cross_tenant_impact": "DML blocked on all ten tables until transaction end; separate owner approval required",
+    "candidate_cross_tenant_impact": "ordinary unrelated DML allowed; incompatible maintenance and DDL serialized on ten tables; target overlapping rows blocked",
+    "production_mode_selected": false,
+    "measured_unrelated_dml_batch_ms": 4.168,
+    "measured_global_unrelated_timeout_ms": 209.69
   }
 }

@@ -1,0 +1,14 @@
+{
+  "tests": 23,
+  "errors": 0,
+  "failures": 0,
+  "postgres": "postgres (PostgreSQL) 17.11 (Homebrew)",
+  "database": "disposable local Unix socket; synthetic only",
+  "private_capture_records_per_operation": 475,
+  "measurements": {
+    "unrelated_insert_ms": 4.168,
+    "global_unrelated_timeout_ms": 209.69
+  },
+  "raw_capture_published": false,
+  "production_operations": 0
+}

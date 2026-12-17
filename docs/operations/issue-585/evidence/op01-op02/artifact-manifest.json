@@ -1,0 +1,34 @@
+{
+  "source_files_sha256": {
+    "scripts/issue585/private_operation.py": "acbb9ead505fdcd16a37e6ac366ca0fa88f93b74a88c1f44f8ccf378952d0aee",
+    "scripts/issue585/guarded-apply.sql": "d343ddda95c18acf3f80a125fe5c738da252cd040b3f3421033ab29cf7d008c0",
+    "scripts/issue585/rollback.sql": "6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b",
+    "scripts/issue585/test_private_operation.py": "8df64c714515184135a5e8d6bd5bde891af177f0c7aa4f1d0443192c9f479a0f",
+    "scripts/issue585/README.md": "7f33889a6973db52d2e1a6234d226b6eb5e71a2159af4ddc9b3cecafe28375f3"
+  },
+  "accepted_application_unchanged": "bde346478a1cfd5233e3f54973273b15698752ca",
+  "baseline_review_commit": "705e4fd77a114b2dcedd39d01eaf4a7be6b53898",
+  "preserved_review_sql_sha256": "2c4709701f0781fba513e035c847bb97dd1a8bb70d248ff559ebaf8a11e25f19",
+  "preserved_current_cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+  "historical_orders": 158,
+  "historical_people": 155,
+  "historical_exclusions": 87,
+  "storage_gets": 0,
+  "reviewer_suite_reruns": 0,
+  "production_mutations": 0,
+  "independent_review_pending": true,
+  "new_tests": {
+    "tests": 23,
+    "errors": 0,
+    "failures": 0,
+    "postgres": "postgres (PostgreSQL) 17.11 (Homebrew)",
+    "database": "disposable local Unix socket; synthetic only",
+    "private_capture_records_per_operation": 475,
+    "measurements": {
+      "unrelated_insert_ms": 4.168,
+      "global_unrelated_timeout_ms": 209.69
+    },
+    "raw_capture_published": false,
+    "production_operations": 0
+  }
+}
