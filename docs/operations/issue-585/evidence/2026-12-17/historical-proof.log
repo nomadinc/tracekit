@@ -1,0 +1,20 @@
+✔ offline source proof binds actual bytes to exact order/customer without granting publication (1.300458ms)
+✔ offline source proof rejects hash (0.2015ms)
+✔ offline source proof rejects size (0.053541ms)
+✔ offline source proof rejects customer (0.084792ms)
+✔ offline source proof rejects foreign (0.053ms)
+✔ offline source proof rejects failed-run (0.0435ms)
+✔ offline source proof rejects ambiguous (0.042459ms)
+✔ offline source proof rejects changed-evidence (0.043ms)
+✔ offline source proof rejects contradictory retained payload (0.085166ms)
+✔ offline source proof rejects contradictory retained payload (0.10325ms)
+✔ offline source proof rejects contradictory retained payload (0.081041ms)
+✔ offline source proof rejects contradictory retained payload (0.038791ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.379917

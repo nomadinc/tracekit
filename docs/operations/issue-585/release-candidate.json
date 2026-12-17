@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "issue": 585,
+  "implementation_pr": 586,
+  "tested_source_commit": "bde346478a1cfd5233e3f54973273b15698752ca",
+  "tested_source_tree": "a43dd4e6b5ece86540c58753e01ef55498c1ea95",
+  "source_artifact_baseline_tree": "e8a938bf34ba30a89566fc6d1a50c15c8672e87e",
+  "migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+  "release_authorized": false,
+  "independent_native_disposition": "BLOCKED_RUNNER_ENTRYPOINT_UNAVAILABLE",
+  "publication_profile": {
+    "provider": "next29",
+    "purpose": "sales",
+    "organization_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+    "account_id": "4dcad1a0-48af-4c5c-8b32-15c1c89ccd1d",
+    "connection_id": "4e644c93-7839-4a82-8470-1c6f25825f26",
+    "provider_account_id": "e7c2b1e5-8465-4341-8f8c-89bc05cca367",
+    "business_context_id": "stem-labs-8f6bb14b",
+    "authority_sha256": null,
+    "forward_from": null,
+    "shopify_publication": false,
+    "journey_event_publication": false
+  },
+  "historical_candidate_ids": [
+    1560775,
+    1560776
+  ],
+  "selected_metadata_sha256": "d7a2d4e37849bcbcdfaf28288d3017a4753c85767408a4560d1e3a16a24779a7",
+  "candidate_byte_verified_orders": 0,
+  "candidate_byte_verified_people": 0,
+  "approved_historical_rows": 0,
+  "conditional_mutation_counts_after_source_acceptance_and_exact_owner_grant": {
+    "distinct_route_records": 1,
+    "route_inserts": 1,
+    "activation_updates_same_route": 1,
+    "historical_approval_inserts": 2,
+    "canonical_order_context_updates": 2,
+    "publication_inserts": 2,
+    "distinct_people_projected": 2,
+    "people_writes": 0,
+    "journey_event_writes": 0,
+    "finance_writes": 0
+  },
+  "actual_mutation_counts_all_relations": 0,
+  "release_operators": {
+    "supabase": null,
+    "cloudflare": null,
+    "vercel": null
+  },
+  "utc_window": null,
+  "host_switch": "app.trace-kit.io ONLY",
+  "preserved_prior_app_rollback": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+  "core_immutable_rollback_version": "OWNER_OPERATOR_MUST_BIND_CURRENT_VERSION_AND_BINDINGS",
+  "writer_hold": {
+    "required": [
+      "scheduler disabled through existing authorized hold",
+      "webhook ingress held through existing authorized hold",
+      "in-flight jobs drained and verified",
+      "fresh row/relation CAS inside activation transaction"
+    ],
+    "authorized": false
+  },
+  "sequence": [
+    "WS022 native disposition and bounded producer/application review",
+    "private retained-byte proof and verified cohort approval",
+    "owner-approved current catalog/ACL/trigger preflight and unseeded schema install",
+    "compatible immutable Core and protected source-bound UI build; zero routes before compatible readers",
+    "explicit owner-approved host-first cutover or proven route-first compatibility",
+    "separately approved exact route/cohort operation under enforced writer hold and fresh CAS",
+    "protected real-record QA and actual Mitch login",
+    "owner-authorized writer release"
+  ],
+  "rollback": [
+    "hold and drain all writers",
+    "disable activated route; sticky marker remains fail-closed",
+    "restore exact publication/approval/order preimages using transaction-returned postimage CAS; preserve people/mappings/evidence",
+    "verify native DB state before restoring full immutable Core version/bindings",
+    "restore only app.trace-kit.io to approved prior deployment; preserve other aliases",
+    "leave additive schema installed unless separately authorized",
+    "resume writers only with owner grant after native consistency verification"
+  ],
+  "emergency_stop": "Unchanged; authorized custodian must resolve applicability before execution",
+  "mitch_ready": false,
+  "source_sha256": "04381d7f0f9c45a80a94d700ba88e07e35ed2836e62757ad77a542c04ae69efd"
+}
