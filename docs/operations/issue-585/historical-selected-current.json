@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "organization_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+    "account_id": "4dcad1a0-48af-4c5c-8b32-15c1c89ccd1d",
+    "connection_id": "4e644c93-7839-4a82-8470-1c6f25825f26",
+    "provider_account_id": "e7c2b1e5-8465-4341-8f8c-89bc05cca367",
+    "target_context": "stem-labs-8f6bb14b"
+  },
+  "read_at": "2026-12-17 04:55:11 UTC",
+  "provenance": "Two exact scoped read-only SELECTs through connected Supabase. No contact data or raw provider payload returned.",
+  "candidate_orders": 2,
+  "metadata_matched_people": 2,
+  "source_bytes_verified_orders": 0,
+  "activation_ready_orders": 0,
+  "approved_rows": 0,
+  "writer_hold": false,
+  "rows": [
+    {
+      "id": 1560775,
+      "provider_order_id": "106655",
+      "canonical_order_id": "6c2b601d-b03d-4f99-acb4-50a07f397513",
+      "business_context_id": null,
+      "stored_person_id": null,
+      "workspace_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+      "status": "open",
+      "status_norm": "completed",
+      "is_test": false,
+      "evidence_id": "384feaac-a990-460a-bdc8-c28071a0f91e",
+      "source_mapping_id": "fa6d60cc-8554-4e0c-8081-7619298cfe88",
+      "order_ts": "2026-12-10 14:29:48.649+00",
+      "full_order_preimage_sha256": "ae0cb09de616ef5a0b1bf5efdf768824fa3b207278a63bae82fee04eb623a467",
+      "mapping_hash": "ff57a0daf64206e6ae28bbb451714ed9f480257673362d14bb50dc107a524588",
+      "payload_hash": "ff57a0daf64206e6ae28bbb451714ed9f480257673362d14bb50dc107a524588",
+      "storage_reference": "commerce-evidence/8f6bb14b-2126-49b8-bfdb-c60edbc3549b/4e644c93-7839-4a82-8470-1c6f25825f26/e7c2b1e5-8465-4341-8f8c-89bc05cca367/next29_order/ff57a0daf64206e6ae28bbb451714ed9f480257673362d14bb50dc107a524588",
+      "byte_size": 10767,
+      "sync_run_id": "fd97ffdd-0186-4a15-92d5-df87e9c56eb0",
+      "source_run_status": "completed",
+      "customer_associations": [
+        {
+          "person_id": "8f3ad7d1-f4f4-4e03-b758-23acbde7f676",
+          "person_status": "active",
+          "identity_status": "observed",
+          "person_workspace": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+          "person_organization": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+          "identity_evidence_id": "384feaac-a990-460a-bdc8-c28071a0f91e",
+          "person_preimage_sha256": "6352f98bfc850e29ee1b67c24a976117b789340980e1e3f342585a048794af8e",
+          "identity_preimage_sha256": "e6d3ed0ba72a430ced39f0fc6803787f3e8847a57ac43458e70d27d405913838",
+          "foreign_source_memberships": 0
+        }
+      ],
+      "provider_customer_id_sha256": "ed85520f2c7ecaa64b49d3cb90cec7b99a80051086ec88afef4609865dad6f32",
+      "exact_source_lineage": true,
+      "publication_routes_relation": null
+    },
+    {
+      "id": 1560776,
+      "provider_order_id": "106647",
+      "canonical_order_id": "72cd4543-c08e-49ff-9d42-decfd3f3e11d",
+      "business_context_id": null,
+      "stored_person_id": null,
+      "workspace_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+      "status": "open",
+      "status_norm": "completed",
+      "is_test": false,
+      "evidence_id": "26ce58b9-49f2-4980-95d8-c4950eed2241",
+      "source_mapping_id": "1f74bc48-24bb-4caa-b3a4-cdebdce364fd",
+      "order_ts": "2026-12-10 14:22:48.064+00",
+      "full_order_preimage_sha256": "adfe44bbd23ff8a08066797c5affa8e9c0faefaec8180450d859edf10df84fec",
+      "mapping_hash": "5f8cb2997ba5cb929b9823aeb5cc1d356667f4c3af28bddac1358cf415503bad",
+      "payload_hash": "5f8cb2997ba5cb929b9823aeb5cc1d356667f4c3af28bddac1358cf415503bad",
+      "storage_reference": "commerce-evidence/8f6bb14b-2126-49b8-bfdb-c60edbc3549b/4e644c93-7839-4a82-8470-1c6f25825f26/e7c2b1e5-8465-4341-8f8c-89bc05cca367/next29_order/5f8cb2997ba5cb929b9823aeb5cc1d356667f4c3af28bddac1358cf415503bad",
+      "byte_size": 7322,
+      "sync_run_id": "fd97ffdd-0186-4a15-92d5-df87e9c56eb0",
+      "source_run_status": "completed",
+      "customer_associations": [
+        {
+          "person_id": "11859690-90fc-424e-81f4-11f4212726f6",
+          "person_status": "active",
+          "identity_status": "observed",
+          "person_workspace": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+          "person_organization": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+          "identity_evidence_id": "26ce58b9-49f2-4980-95d8-c4950eed2241",
+          "person_preimage_sha256": "3b4818af450f14610a0b82dc7e757ce39794f900b383d6e4232e4ec996555b4f",
+          "identity_preimage_sha256": "48e83ee533c18e0a44bfbd9210037512e288742e982382fa31c7d9672affa89b",
+          "foreign_source_memberships": 0
+        }
+      ],
+      "provider_customer_id_sha256": "5eda48e9e42e830866407e178b16b4b9c1a23b0bbdf8b3a45f846ebc09433512",
+      "exact_source_lineage": true,
+      "publication_routes_relation": null
+    }
+  ],
+  "exceptions": [
+    "Private Storage GET is not exposed by the connected Supabase plugin, and no existing service credential is present in this workspace environment.",
+    "Two retained order objects also serve as the identity evidence for these two exact associations; hash and provider-user verification still required.",
+    "Preimage hashes are current observations, not writer-held transaction-time CAS approval."
+  ]
+}

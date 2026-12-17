@@ -1,10 +1,7 @@
-import { Suspense } from "react";
-import HomeCommandCenter, { HomeLoading } from "@/components/home/home-command-center";
+import { redirect } from "next/navigation";
 
+// The legacy Home used a fixed "default" workspace and independent revenue
+// semantics. Keep old bookmarks on the authorized Mission Control read path.
 export default function OverviewPage() {
-  return (
-    <Suspense fallback={<HomeLoading />}>
-      <HomeCommandCenter />
-    </Suspense>
-  );
+  redirect("/");
 }

@@ -18,7 +18,8 @@
     "changed_evidence": 24,
     "pilot_order_byte_receipts": 1,
     "fully_current_source_verified_orders": 0,
-    "fully_current_source_verified_people": 0
+    "fully_current_source_verified_people": 0,
+    "currently_metadata_matched_people": 2
   },
   "expected_mutations_now": {
     "routes": 0,
@@ -8150,12 +8151,12 @@
       "order_ts": "2026-12-10 14:29:48.649+00",
       "business_context_id": null,
       "eligible_for_activation": false,
-      "person_id": null,
+      "person_id": "8f3ad7d1-f4f4-4e03-b758-23acbde7f676",
       "pilot_receipt_closed": false,
       "exceptions": [
         "private_order_bytes_unverified",
-        "provider_customer_identity_and_retained_source_not_in_snapshot",
-        "fresh_writer_held_full_order_and_relation_CAS_required"
+        "fresh_writer_held_full_order_and_relation_CAS_required",
+        "provider_customer_association_metadata_verified_retained_bytes_still_required"
       ],
       "rollback": {
         "required_preimage": "full platform_orders row plus approval/publication absence and route preimage",
@@ -8163,7 +8164,10 @@
         "context_before": null,
         "context_after": "stem-labs-8f6bb14b",
         "person_write": false
-      }
+      },
+      "current_full_order_preimage_sha256": "ae0cb09de616ef5a0b1bf5efdf768824fa3b207278a63bae82fee04eb623a467",
+      "current_source_run_status": "completed",
+      "current_metadata_observed_at": "2026-12-17 04:55:11 UTC"
     },
     {
       "id": 1560776,
@@ -8183,12 +8187,12 @@
       "order_ts": "2026-12-10 14:22:48.064+00",
       "business_context_id": null,
       "eligible_for_activation": false,
-      "person_id": null,
+      "person_id": "11859690-90fc-424e-81f4-11f4212726f6",
       "pilot_receipt_closed": false,
       "exceptions": [
         "private_order_bytes_unverified",
-        "provider_customer_identity_and_retained_source_not_in_snapshot",
-        "fresh_writer_held_full_order_and_relation_CAS_required"
+        "fresh_writer_held_full_order_and_relation_CAS_required",
+        "provider_customer_association_metadata_verified_retained_bytes_still_required"
       ],
       "rollback": {
         "required_preimage": "full platform_orders row plus approval/publication absence and route preimage",
@@ -8196,7 +8200,10 @@
         "context_before": null,
         "context_after": "stem-labs-8f6bb14b",
         "person_write": false
-      }
+      },
+      "current_full_order_preimage_sha256": "adfe44bbd23ff8a08066797c5affa8e9c0faefaec8180450d859edf10df84fec",
+      "current_source_run_status": "completed",
+      "current_metadata_observed_at": "2026-12-17 04:55:11 UTC"
     }
   ],
   "smallest_next_evidence_retrieval": [
@@ -8216,5 +8223,7 @@
       "expected_bytes": 7322,
       "additional_read": "Exact raw_json.user.id -> same scoped observed person_source_identities -> active canonical person; retained identity evidence object and digest. Require distinct people, no foreign source memberships. If these two resolve to one person, select next completed non-test order; do not infer identity."
     }
-  ]
+  ],
+  "current_selected_observation": "historical-selected-current.json",
+  "smallest_next_evidence_retrieval_note": "Both selected identities name the same evidence ID as their respective order; exactly two private retained objects can prove both order and identity content. Offline verifier is scripts/verify-stem-historical.ts. No new download of pilot 100861 is required."
 }

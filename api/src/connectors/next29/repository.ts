@@ -12,6 +12,7 @@ type ExpansionWriteInput = Next29HistoricalScope & {
   evidenceId: string;
   sourceMappingId: string;
   expansion: Next29CanonicalExpansion;
+  publicationEligible: boolean;
 };
 
 export type Next29CommerceRepositoryClient = {
@@ -99,6 +100,10 @@ export function createNext29HistoricalPersistence(client: Next29CommerceReposito
         evidenceId: evidence.evidenceId,
         sourceMappingId: mapping.id,
         expansion,
+        publicationEligible: input.normalized.statusNorm === "completed" && !input.normalized.isTest &&
+          ![input.rawOrder && typeof input.rawOrder === "object" ? (input.rawOrder as any).is_test : undefined,
+            input.rawOrder && typeof input.rawOrder === "object" ? (input.rawOrder as any).test : undefined]
+            .some(flag => flag === true || flag === "true"),
       };
       if (client.upsertProducts) await client.upsertProducts(expansionInput);
       await client.upsertOrderLines(expansionInput);

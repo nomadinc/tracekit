@@ -1,9 +1,9 @@
 {
-  "status": "OWNER_REPORTED_UPLOAD_COMPLETE_ADMIN_CUSTODY_PENDING",
-  "server_archive": "/tmp/ws025-amendment2.wJtfuITi/WS001-BUSINESS-CONTEXT-PUBLICATION-AMENDMENT-2.zip",
+  "status": "REVIEWER_CUSTODY_CLOSED_WS022_NATIVE_DISPOSITION_PENDING",
+  "server_archive": "/srv/nomadreview024/issue-585-amendment2.U6yZLgBf/WS001-BUSINESS-CONTEXT-PUBLICATION-AMENDMENT-2.zip",
   "archive_sha256": "b92daee449cae2de301ba90d042f14c7d40df3e7d69768149fff0c046e8ae23b",
-  "owner_report": "Local and remote SHA-256 PASS, supplied 2026-12-16. Not independently re-executed by Codex.",
-  "codex_ssh_attempt": "Existing SSH account returned Permission denied (publickey) before remote command execution.",
+  "owner_report": "Administrator custody PASS per WS025 #7795469448 and DM #7795481310; not independently re-executed by Codex.",
+  "codex_ssh_attempt": "Historical December16 authentication failure. No new transfer or infrastructure inspection required.",
   "reviewer": "nomadreview024",
   "reviewer_uid": 981,
   "reviewer_gid": 975,
@@ -29,5 +29,6 @@
       "version": "5.9.3",
       "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="
     }
-  }
+  },
+  "custody_receipt": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7795469448"
 }

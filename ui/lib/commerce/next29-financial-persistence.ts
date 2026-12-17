@@ -12,6 +12,7 @@ export type Next29FinancialInput = {
   organizationId: string; connectionId: string; providerAccountId: string;
   canonicalOrderId: string; evidenceId: string; sourceMappingId: string;
   expansion: Next29CanonicalExpansion;
+  publicationEligible?: boolean;
 };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const failure = () => new Error("29Next financial persistence: evidence, ownership or identity conflict.");

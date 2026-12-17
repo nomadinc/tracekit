@@ -1,6 +1,6 @@
 import "server-only";
 
-import { commerceOrderPublicationBody } from "../../../api/src/context-publication.ts";
+import { publishCompletedNext29Order } from "./next29-order-publication";
 import { randomUUID } from "node:crypto";
 import { persistNext29CustomerIdentity } from "./next29-customer-identity";
 import type { Next29Client } from "../../../api/src/connectors/next29/client.ts";
@@ -96,9 +96,7 @@ export function createNext29RuntimePersistence(context: Next29RuntimeContext) {
     },
     async upsertRefunds(input) { await persistNext29Refunds(rawCommercePersistenceRequest, context.accountId, input); },
     async publishOrder(input) {
-      await commercePersistenceRequest("rpc/tracekit_publish_commerce_order", {
-        method: "POST", body: commerceOrderPublicationBody(input),
-      });
+      await publishCompletedNext29Order(commercePersistenceRequest, input);
     },
   });
 
