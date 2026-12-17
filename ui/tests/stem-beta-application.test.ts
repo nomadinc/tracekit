@@ -20,6 +20,14 @@ test('native publication -> actual Core -> authorized API projection -> producti
   const old=await f.api('/api/customers?business_context_id=other&workspace_id=other');assert.equal(old.status,404);
   assert.equal((await f.api('/api/customers','orders-only')).status,404);
   assert.equal((await f.api('/api/customer-orders','orders-only')).status,200);
+  // The actual native query must match the publisher's NULL-safe tuple rule,
+  // and stop a shared identity before any canonical person contact changes.
+  const alice=people.find(p=>p.name==='Synthetic Alice')!;
+  const before=JSON.stringify((await f.db.query('select * from people where id=$1',[alice.id])).rows);
+  await f.db.query(`insert into person_source_identities(person_id,organization_id,connection_id,provider_account_id,status,source_type,source_id) values ($1,$2,null,null,'verified','provider_customer_id','synthetic-shared')`,[alice.id,f.org]);
+  await assert.rejects(f.ingest('shared-ineligible','Synthetic Alice'),/identity unavailable/);
+  assert.equal(JSON.stringify((await f.db.query('select * from people where id=$1',[alice.id])).rows),before);
+  await f.db.query(`delete from person_source_identities where source_id='synthetic-shared'`);
   // New eligible order becomes visible in the same API/repositories without replay or refresh mutation.
   await f.ingest('beta-104','Synthetic Carol');
   assert.equal((await customers.listCustomers(scope,{})).length,3);

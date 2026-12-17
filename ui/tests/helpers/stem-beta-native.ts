@@ -61,8 +61,19 @@ export async function createStemBetaFixture() {
     assert.ok(["people","person_source_identities"].includes(table));
     const params = new URLSearchParams(query);
     const filters = [...params].filter(([key])=>!["select","limit"].includes(key));
-    const args = filters.map(([,v])=>{assert.ok(v.startsWith("eq."));return v.slice(3);});
-    const where = filters.map(([key],i)=>{assert.match(key,/^[a-z_]+$/);return `${key}=$${i+1}`;}).join(" and ");
+    const args:any[]=[];
+    const argument=(value:any)=>{args.push(value);return `$${args.length}`;};
+    const where = filters.map(([key,value])=>{
+      if(key==='or')return '('+value.slice(1,-1).split(',').map(part=>{
+        const nullable=/^([a-z_]+)\.is\.null$/.exec(part);
+        if(nullable)return `${nullable[1]} is null`;
+        const match=/^([a-z_]+)\.neq\.(.+)$/.exec(part);assert.ok(match);
+        return `${match[1]}<>${argument(match[2])}`;
+      }).join(' or ')+')';
+      assert.match(key,/^[a-z_]+$/);
+      if(value.startsWith('in.('))return `${key} in (${value.slice(4,-1).split(',').map(argument).join(',')})`;
+      assert.ok(value.startsWith('eq.'));return `${key}=${argument(value.slice(3))}`;
+    }).join(' and ');
     if (!init?.method) return (await db.query(`select * from ${table} where ${where} limit 2`,args)).rows;
     const body = JSON.parse(String(init.body)); const keys = Object.keys(body);
     if(init.method === "POST") return (await db.query(`insert into ${table} (${keys.join(",")}) values (${keys.map((_,i)=>`$${i+1}`).join(",")}) returning *`,Object.values(body))).rows;
@@ -104,5 +115,5 @@ export async function createStemBetaFixture() {
     },
   });
   const ingest=(id:string,customer:string,extra={})=>writer.persistOrder({organizationId:org,connectionId:conn,providerAccountId:store,syncRunId:"synthetic-run",normalized:{statusNorm:(extra as any).synthetic_status_norm??"completed",isTest:(extra as any).is_test===true,sourceObjectId:id,providerUpdatedAt:"2026-12-13T00:00:00Z",orderTs:"2026-12-13T00:00:00Z",transactionRelationships:[]},evidence:{storageReference:"synthetic",payloadHash:digest,byteSize:1},rawOrder:{user:{id:customer,first_name:customer,email:customer.replace(/[^a-z]/gi,"").toLowerCase()+"@synthetic.invalid"},...extra}} as any);
-  return {db,org,account,conn,store,ingest,records,count,setFailure:(value:boolean)=>{fail=value;}};
+  return {db,org,account,conn,store,ingest,records,count,calls,setFailure:(value:boolean)=>{fail=value;}};
 }

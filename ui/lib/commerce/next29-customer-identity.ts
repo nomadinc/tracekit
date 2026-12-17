@@ -25,6 +25,9 @@ export async function persistNext29CustomerIdentity(request:Request, scope:Scope
   const personFilter = `id=eq.${encodeURIComponent(personId)}&organization_id=eq.${encodeURIComponent(scope.organizationId)}&workspace_id=eq.${encodeURIComponent(scope.organizationId)}&status=eq.active`;
   const people = await request(`people?${personFilter}&select=id&limit=2`);
   if (people.length !== 1 || people[0].id !== personId) throw new Error("29Next customer identity unavailable.");
+  const foreign = await request(`person_source_identities?person_id=eq.${encodeURIComponent(personId)}&status=in.(observed,verified)&or=(organization_id.neq.${encodeURIComponent(scope.organizationId)},organization_id.is.null,connection_id.neq.${encodeURIComponent(scope.connectionId)},connection_id.is.null,provider_account_id.neq.${encodeURIComponent(scope.providerAccountId)},provider_account_id.is.null)&select=person_id&limit=1`);
+  if (foreign.length) throw new Error("29Next customer identity unavailable.");
+  // Match the publisher's cross-source conflict rule BEFORE changing contacts.
   // Preserve the original source evidence and canonical person; the publisher
   // independently validates current source and rejects cross-source identities.
   const updated = await request(`people?${personFilter}&select=id`,{method:"PATCH",body:JSON.stringify({...values,updated_at:now})});
