@@ -1,0 +1,31 @@
+✔ separate retained order and customer proof qualify without publication grant (7.948375ms)
+✔ metadata excludes failed-order-run (0.180375ms)
+✔ metadata excludes failed-identity-run (0.123333ms)
+✔ metadata excludes tenant (0.081ms)
+✔ metadata excludes ambiguous (0.076583ms)
+✔ metadata excludes foreign (0.07575ms)
+✔ metadata excludes test (0.093083ms)
+✔ metadata excludes cancelled (0.063916ms)
+✔ metadata excludes missing-guard (0.077334ms)
+✔ metadata excludes identity-scope (0.254959ms)
+✔ identity bytes must match retained metadata (0.288375ms)
+✔ retained provider customer is independently checked despite matching object hash (0.144583ms)
+✔ pilot, test, failed-run and duplicate records cause zero private reads (0.174916ms)
+✔ two selected orders are read first; duplicate evidence is read once per order; errors sanitized (0.564792ms)
+✔ sealed 159 byte proofs yield current 158 orders/155 people; changed person and pilot excluded (6.454583ms)
+✔ rejects contradictory proof-hash (3.481667ms)
+✔ rejects contradictory person-proof (4.530583ms)
+✔ rejects contradictory counts (2.868667ms)
+✔ rejects contradictory excluded-id (2.888875ms)
+✔ rejects contradictory missing-current (3.075708ms)
+✔ rejects contradictory missing-multiplicity (3.014583ms)
+✔ fresh failed-run and duplicate source are excluded without Storage retrieval (7.269625ms)
+✔ prepared SQL fails at its authority gate before touching source tables (570.996833ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 773.1945

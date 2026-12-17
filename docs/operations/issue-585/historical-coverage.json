@@ -17,8 +17,8 @@
     },
     "changed_evidence": 24,
     "pilot_order_byte_receipts": 1,
-    "fully_current_source_verified_orders": 0,
-    "fully_current_source_verified_people": 0,
+    "fully_current_source_verified_orders": 158,
+    "fully_current_source_verified_people": 155,
     "currently_metadata_matched_people": 2,
     "currently_metadata_matched_non_test_orders": 198,
     "currently_metadata_matched_distinct_people": 194,
@@ -8517,5 +8517,20 @@
   ],
   "current_selected_observation": "historical-selected-current.json",
   "smallest_next_evidence_retrieval_note": "Both selected identities name the same evidence ID as their respective order; exactly two private retained objects can prove both order and identity content. Offline verifier is scripts/verify-stem-historical.ts. No new download of pilot 100861 is required.",
-  "current_cohort_observation": "historical-current-counts.json"
+  "current_cohort_observation": "historical-current-counts.json",
+  "current_byte_proof": {
+    "owner_receipt_sha256": "03875711a8194372f858ec3e1750069e055c5e0f66915a129558244543455c86",
+    "as_of": "2026-12-17T20:47:11.767805+00:00",
+    "owner_verified_orders": 159,
+    "owner_verified_people": 156,
+    "current_verified_orders": 158,
+    "current_verified_people": 155,
+    "changed_guard_excluded": [
+      1425529
+    ],
+    "pilot_separate": true,
+    "new_storage_gets": 0,
+    "manifest": "evidence/historical-current/current-cohort.json",
+    "approved_rows": 0
+  }
 }

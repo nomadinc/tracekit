@@ -1,3 +1,9 @@
+# Current historical verification — 2026-12-17 20:47 UTC
+
+Owner receipt independently checksum-verified: `03875711a8194372f858ec3e1750069e055c5e0f66915a129558244543455c86` (159 orders/156 people snapshot proof). Fresh read-only comparison of every proof and current source multiplicities retains **158 orders/155 people**, excludes changed person preimage for order101355/row1425529, and preserves all86original exclusions including the separate pilot. **Zero repeated Storage GETs.** Exact sealed original/current manifests and 23-test PASS logs: `evidence/historical-current/`. Publication operations, exact158-row SQL review artifact (default abort, noCOMMIT, endsROLLBACK), global lock impact and private475-record rollback-capture requirements are in `publication-preparation/`. Application source and migration unchanged; original326/build PASS remains valid. Review `OWNER-APPROVAL.md` for current inputs; older Storage-blocked status below is historical and superseded. No production writes, deployment or STOP changes performed.
+
+---
+
 # Current release-blocker deliverables
 
 Read `OWNER-APPROVAL.md` for the one consolidated package and exact existing-operator batch command. Application/migration source is unchanged from the 326-test/production-build commit. Operational verifier commit `89f5425d081cb60f76d6ee81a997884ae738f843` adds a fixed-allowlist automated private-byte cohort procedure; 14/14 operational tests PASS. It checks separate retained customer proofs and completed scoped runs, starts with the selected two orders, excludes the closed pilot, rejects ambiguity/duplicates/tenant conflicts and concurrent metadata changes, and emits sanitized guarded per-row receipts without database writes. Actual batch execution stopped before GET because this process has no existing authorized Storage bearer/API key. Additional verified coverage remains 0/0.

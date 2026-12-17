@@ -1,0 +1,11 @@
+{
+  "excluded_order_id": 1425529,
+  "provider_order_id": "101355",
+  "changed_guard": "customer_associations[0].person_preimage_sha256",
+  "before": "309a78aad8e882e0216763a7eb4169a3b55e28d4523be6acb0687eedbd7abffd",
+  "current": "5cea737c8d9f05d4034e0a0770d8f74b162c490b1a84a39ad911ca43dc15e7bf",
+  "all_other_guard_fields_unchanged": true,
+  "raw_person_fields_not_read_or_exposed": true,
+  "storage_retrieval_repeated": false,
+  "publication_authorized": false
+}
