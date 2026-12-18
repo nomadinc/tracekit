@@ -6,6 +6,7 @@ import subprocess
 import threading
 from pathlib import Path
 from authorization import HOST,Denied,private_file,sha
+from lock_broker import validate_observation
 
 class ProductionSession:
     def __init__(self,context,kernel,private_log,private_reader=private_file):
@@ -40,4 +41,5 @@ def validate_preflight(observation,context):
     if any(observation[k] for k in ['privileged_roles','owned_source_tables','rls_missing']):raise Denied('privileged_or_rls_bypass_forbidden')
     if observation.get('can_set_replication_role',True):raise Denied('replication_parameter_grant_forbidden')
     if observation['catalog_fingerprint']!=b.get('catalog_fingerprint') or observation['server_version_num']!=b.get('server_version_num'):raise Denied('production_catalog_fingerprint_mismatch')
+    validate_observation(observation.get('lock_broker',{}),context)
     return {'pid':observation['backend_pid'],'backend_start':observation['backend_start'],'role':b['database_role'],'application_name':'issue585-'+context['grant']['nonce']}

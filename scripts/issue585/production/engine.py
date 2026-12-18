@@ -4,6 +4,7 @@ import time
 from decimal import Decimal
 from pathlib import Path
 from authorization import COHORT,Denied,sha,utc
+from lock_broker import lock_sources
 
 def deadline(context,monotonic_deadline,clock=time.monotonic):
     if Path(context['binding']['stop_path']).exists():raise Denied('STOP_present')
@@ -28,7 +29,7 @@ def publish(db,context,kernel,custody,cohort_bytes,monotonic_deadline,preflight)
     try:
         deadline(context,monotonic_deadline)
         db.sql('SET LOCAL tracekit.issue585.authority_sha256='+kernel.literal(context['grant']['authority_sha256']))
-        kernel.lock_sources(db,guards,'candidate-row')
+        lock_sources(db,guards,context,kernel,custody,lambda:deadline(context,monotonic_deadline))
         preflight(db)  # catalog/role fingerprint under schema and row locks
         deadline(context,monotonic_deadline)
         db.sql('CREATE TEMP TABLE issue585_guard ON COMMIT DROP AS SELECT value g FROM jsonb_array_elements('+kernel.literal(kernel.encoded(guards).decode())+'::jsonb)')
@@ -59,7 +60,7 @@ def restore_or_reconcile(db,context,kernel,custody,prior,monotonic_deadline,pref
     db.sql("BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='10s'; SET LOCAL idle_in_transaction_session_timeout='15s'")
     requested=False
     try:
-        kernel.lock_sources(db,data['guards'],'candidate-row');preflight(db);deadline(context,monotonic_deadline)
+        lock_sources(db,data['guards'],context,kernel,custody,lambda:deadline(context,monotonic_deadline));preflight(db);deadline(context,monotonic_deadline)
         db.sql('CREATE TEMP TABLE issue585_restore ON COMMIT DROP AS SELECT value r FROM jsonb_array_elements('+kernel.literal(kernel.encoded(data['records']).decode())+'::jsonb)')
         if action=='reconcile':
             expected={(r['kind'],r['key']):json.loads(r['post_text'],parse_float=Decimal) for r in data['records']}

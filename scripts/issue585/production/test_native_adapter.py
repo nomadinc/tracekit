@@ -31,6 +31,11 @@ class AdapterNativeTests(unittest.TestCase):
         (self.package/'cohort/current-cohort.json').write_bytes(self.body) # explicit synthetic harness; real authorize() rejects this checksum
         self.context={'binding':{'stop_path':str(self.work/'STOP')},'authority':{'cohort_sha256':sha(self.body),'window_end':(dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=5)).isoformat()},'grant':{'action':'publish','authority_sha256':'a'*64},'authorization_sha256':'d'*64,'package':str(self.package)}
         self.deadline=time.monotonic()+60
+        # This existing owner-session fixture isolates capture/CAS from the new
+        # A01 privilege boundary. Real LOGIN/broker/permit/RLS coverage lives in
+        # test_lock_broker.py; no production bypass is introduced.
+        boundary=patch('engine.lock_sources',side_effect=lambda db,guards,context,k,c,check:k.lock_sources(db,guards,'candidate-row'))
+        boundary.start();self.addCleanup(boundary.stop)
     def tearDown(self):self.fixture.tearDown()
     def custody(self):return self.fixture.custody()
     def check(self,db):

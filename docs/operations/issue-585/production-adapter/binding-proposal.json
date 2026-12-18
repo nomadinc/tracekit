@@ -31,5 +31,8 @@
   "psql_sha256": null,
   "python": null,
   "python_sha256": null,
-  "not_an_authorization": true
+  "not_an_authorization": true,
+  "lock_broker_fingerprint": null,
+  "lock_helper_installer": null,
+  "lock_permit_custodian": null
 }

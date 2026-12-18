@@ -8,7 +8,7 @@ from pathlib import Path
 def build(output):
     here=Path(__file__).resolve().parent;root=here.parents[2];output=Path(output);output.mkdir(mode=0o700)
     files={}
-    for name in ['authorization.py','transport.py','supervisor.py','engine.py','cli.py','catalog.sql']:
+    for name in ['authorization.py','transport.py','supervisor.py','engine.py','cli.py','catalog.sql','lock_broker.py','lock-broker.sql','lock-broker-catalog.sql']:
         target=output/'production'/name;target.parent.mkdir(exist_ok=True);shutil.copyfile(here/name,target);files[str(target.relative_to(output))]=hashlib.sha256(target.read_bytes()).hexdigest()
     for name in ['private_operation.py','guarded-apply.sql','rollback.sql']:
         target=output/'kernel'/name;target.parent.mkdir(exist_ok=True);shutil.copyfile(here.parent/name,target);files[str(target.relative_to(output))]=hashlib.sha256(target.read_bytes()).hexdigest()

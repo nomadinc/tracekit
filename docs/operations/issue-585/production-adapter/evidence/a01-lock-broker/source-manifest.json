@@ -1,0 +1,60 @@
+{
+  "a02": "ACCEPT unchanged",
+  "a03": "ACCEPT unchanged",
+  "approval_files": {
+    "docs/operations/issue-585/OWNER-APPROVAL.md": "4b088305065b96b3bd25abe8eb64de2c5a20cbbbe1c2d962976ad96ae2f069c4",
+    "docs/operations/issue-585/production-adapter/APPROVAL-PACKAGE.md": "7f6f8abc681e385790468e7e6a543428eb1a1735f46c5ba5a981f2d49023a198",
+    "docs/operations/issue-585/production-adapter/LOCK-AUTHORITY.md": "1a6f719e6215e3a28806835aa5a510c1df0302de66434815b86228d564063d36",
+    "docs/operations/issue-585/production-adapter/binding-proposal.json": "213a6e6d20c718d028a17dcd55b2a91eac7b26169ec05dbf8175a164ba2bfd98",
+    "docs/operations/issue-585/production-adapter/runtime-manifest.json": "8f61d09163fc13eb09754dd18b0cf74dbaff9ed5413ab524168aaebf8db4e5c3"
+  },
+  "enabled": false,
+  "independent_a01_disposition": "PENDING",
+  "predecessor": "a136a18abef9833b02b4d16351a236b78e5dbf4d",
+  "production_limitations": [
+    "No production identity, transport, helper/permit installation, roles, policies or fingerprint established.",
+    "Protected permit custodian execution identity, commands and metadata access require separate authorization.",
+    "Synthetic RLS does not certify hosted 158-order/155-person production policy.",
+    "Existing targeted cleanup expects 73byte application_name; PostgreSQL stores 63; separate disposition required."
+  ],
+  "runtime_manifest_sha256": "8f61d09163fc13eb09754dd18b0cf74dbaff9ed5413ab524168aaebf8db4e5c3",
+  "scope": "A01 ONLY",
+  "source_files": {
+    "scripts/issue585/production/authorization.py": "54f38eb044e51aa97d1db2247e3e416dad91c0737269a0879d1d04ba3e47bc64",
+    "scripts/issue585/production/build_package.py": "6f0a09d6213354aa7493c21f037dad651507fbfaa839ba76ec51db2eaa0fb872",
+    "scripts/issue585/production/catalog.sql": "dfdfb3733ddf9b72c596387d5d1a12aa53f79921f7e19104e3e13eb8ccb56c68",
+    "scripts/issue585/production/cli.py": "29de93d367701f71c231b15634fa9015c1a39974f1de4ae9394350d33401ca23",
+    "scripts/issue585/production/engine.py": "d3521e7f9593bb92bcc0a67b63026a0e792f2167de34e334eef37f881e7df3ab",
+    "scripts/issue585/production/lock-broker-catalog.sql": "c69864cc445bdce8dcb8f2d35669db88814f892d6bfe769a24f7b294ce72c1a1",
+    "scripts/issue585/production/lock-broker.sql": "9c8d26b88e76f607fe92fee8b110d5a25a02e0e742a1e2d97efd68f820e5bc52",
+    "scripts/issue585/production/lock_broker.py": "631d07bc8368bed5ea93622839f091de708709d0a8f3a32e05237a830b8bf733",
+    "scripts/issue585/production/native_deadline_worker.py": "0c9b2e311adcaf022ae4f3990210b36e1b91bbc9df9f94b4572490fc9d36213a",
+    "scripts/issue585/production/supervisor.py": "5d0d6af5c04682f36a6da5807448e63b27e7871e400ba81b61aebd57ed8132a1",
+    "scripts/issue585/production/test_adapter.py": "0422a61114bb377e7b41e439e91f57ee57d7fb76b29c522453bdb52ad1cde75b",
+    "scripts/issue585/production/test_cli_subprocess.py": "d227f5e8b24e4c986a2e36e5ab9d48e0f616dbd5ce4beac200df24221ecf46a1",
+    "scripts/issue585/production/test_findings.py": "ee68d5a2f98c49e4037af917df70949487a5e00e35e3b8fc6a7af3e583b49203",
+    "scripts/issue585/production/test_lock_broker.py": "45482337bd3ae142c6279dbd041cb609c65762c43d414a2835af984b72c673a5",
+    "scripts/issue585/production/test_native_adapter.py": "8e2258062c8a88a27a669f73b0e086b5175d55278e80eb0b1aca3cbe7bc0c1b9",
+    "scripts/issue585/production/transport.py": "4a33e03de1b3c4ef31c2ab8e53bd7ab3d9f6a83dcdb62b9681e0f82485fe49d7",
+    "scripts/issue585/production/writer-holds-review.sql": "c78aaee9987e21c66bbb95ffd489c9ba2bf6a54b0a05c5b005674a9285e79c06"
+  },
+  "tests": {
+    "adapter_boundary_regression": 8,
+    "authorization": 12,
+    "native_a01": 16,
+    "production_connections": 0
+  },
+  "unchanged_a03_privileged_roles_sha256": "69ddf5a1e3734f26d6042e902c6287900cd3a7563eb9603887804434b99b37f3",
+  "unchanged_pins": {
+    "docs/operations/issue-585/evidence/historical-current/current-cohort.json": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+    "scripts/issue585/guarded-apply.sql": "d343ddda95c18acf3f80a125fe5c738da252cd040b3f3421033ab29cf7d008c0",
+    "scripts/issue585/private_operation.py": "20de3480099d8cf1d70e3e8ad9484d511659e839c8650cb0670ef83fd3864b88",
+    "scripts/issue585/production/authorization.py": "54f38eb044e51aa97d1db2247e3e416dad91c0737269a0879d1d04ba3e47bc64",
+    "scripts/issue585/production/cli.py": "29de93d367701f71c231b15634fa9015c1a39974f1de4ae9394350d33401ca23",
+    "scripts/issue585/production/supervisor.py": "5d0d6af5c04682f36a6da5807448e63b27e7871e400ba81b61aebd57ed8132a1",
+    "scripts/issue585/production/test_cli_subprocess.py": "d227f5e8b24e4c986a2e36e5ab9d48e0f616dbd5ce4beac200df24221ecf46a1",
+    "scripts/issue585/production/test_findings.py": "ee68d5a2f98c49e4037af917df70949487a5e00e35e3b8fc6a7af3e583b49203",
+    "scripts/issue585/rollback.sql": "6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b",
+    "supabase/migrations/20261211200000_business_context_publication.sql": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd"
+  }
+}
