@@ -78,10 +78,10 @@ class AuthorizationTests(unittest.TestCase):
         p=self.root/'bad.json';p.write_text('{}');p.chmod(0o644)
         with self.assertRaises(Denied):private_file(p,uid=os.getuid())
     def test_catalog_rejects_bypass_missing_privilege_and_changed_fingerprint(self):
-        o={'database':'postgres','session_user':self.b['database_role'],'current_user':self.b['database_role'],'origin':True,'row_security':True,'tls':True,'scope_matches':True,'lock_permissions':True,'publication_permissions':True,'privileged_roles':[],'owned_source_tables':[],'rls_missing':[],'catalog_fingerprint':'f'*64,'server_version_num':170011,'backend_pid':123,'backend_start':'synthetic-start'}
+        o={'database':'postgres','session_user':self.b['database_role'],'current_user':self.b['database_role'],'origin':True,'row_security':True,'tls':True,'scope_matches':True,'table_lock_permissions':True,'lock_permissions':True,'publication_permissions':True,'privileged_roles':[],'owned_source_tables':[],'rls_missing':[],'catalog_fingerprint':'f'*64,'server_version_num':170011,'backend_pid':123,'backend_start':'synthetic-start'}
         o['can_set_replication_role']=False
         self.assertEqual(validate_preflight(o,{'binding':self.b,'grant':self.g})['pid'],123)
-        for k,v in [('tls',False),('origin',False),('lock_permissions',False),('publication_permissions',False),('privileged_roles',['postgres']),('owned_source_tables',['people']),('rls_missing',['people']),('catalog_fingerprint','0'*64),('session_user','other')]:
+        for k,v in [('tls',False),('origin',False),('table_lock_permissions',False),('lock_permissions',False),('publication_permissions',False),('privileged_roles',['postgres']),('owned_source_tables',['people']),('rls_missing',['people']),('catalog_fingerprint','0'*64),('session_user','other')]:
             bad={**o,k:v}
             with self.subTest(k=k),self.assertRaises(Denied):validate_preflight(bad,{'binding':self.b,'grant':self.g})
     def test_transport_rejects_ssl_downgrade_before_popen(self):

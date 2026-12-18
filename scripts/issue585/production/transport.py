@@ -36,7 +36,7 @@ class ProductionSession:
 def validate_preflight(observation,context):
     b=context['binding']
     if observation['database']!='postgres' or observation['current_user']!=b['database_role'] or observation['session_user']!=b['database_role']:raise Denied('database_identity_mismatch')
-    if not all(observation[k] is True for k in ['origin','row_security','tls','scope_matches','lock_permissions','publication_permissions']):raise Denied('production_catalog_or_transport_gate_failed')
+    if not all(observation[k] is True for k in ['origin','row_security','tls','scope_matches','table_lock_permissions','lock_permissions','publication_permissions']):raise Denied('production_catalog_or_transport_gate_failed')
     if any(observation[k] for k in ['privileged_roles','owned_source_tables','rls_missing']):raise Denied('privileged_or_rls_bypass_forbidden')
     if observation.get('can_set_replication_role',True):raise Denied('replication_parameter_grant_forbidden')
     if observation['catalog_fingerprint']!=b.get('catalog_fingerprint') or observation['server_version_num']!=b.get('server_version_num'):raise Denied('production_catalog_fingerprint_mismatch')

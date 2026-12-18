@@ -26,6 +26,12 @@ def load_kernel(package):
     path=package/'kernel/private_operation.py'
     spec=importlib.util.spec_from_file_location('accepted_issue585_kernel',path);kernel=importlib.util.module_from_spec(spec);spec.loader.exec_module(kernel);return kernel
 
+def private_custody_root():
+    custody_root=Path('/var/lib/tracekit-release/issue585')
+    s=custody_root.stat()
+    if custody_root.is_symlink() or s.st_uid!=0 or stat.S_IMODE(s.st_mode)!=0o700:raise Denied('private_root_custody_required')
+    return custody_root
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('command',choices=['inspect','execute','_worker'])
@@ -48,9 +54,7 @@ def main():
     from engine import stage_evidence
     stage_evidence(context,args.stage_evidence,private_file,time.time())
     kernel=load_kernel(package)
-    custody_root=Path('/var/lib/tracekit-release/issue585')
-    s=custody_root.stat()
-    if custody_root.is_symlink() or s.st_uid!=0 or stat.S_IMODE(s.st_mode)!=0o700:raise Denied('private_root_custody_required')
+    custody_root=private_custody_root()
     if args.command=='execute':
         run=custody_root/context['grant']['nonce'];run.mkdir(mode=0o700) # O_EXCL nonce fence: no retries
         deadline=time.monotonic()+context['authority']['deadline_seconds']
@@ -75,7 +79,7 @@ def main():
                 if control:control.close()
         try:result=supervise(command,context['authority']['deadline_seconds'],out,err,on_timeout=cleanup,stop_requested=lambda:Path(b['stop_path']).exists())
         finally:out.close();err.close()
-        owner.write('supervisor-outcome.json',kernel.encoded(result));print(json.dumps(result));return
+        return seal_supervisor_outcome(owner,kernel,result)
     run=Path(args.run_directory)
     if run!=custody_root/context['grant']['nonce']:raise Denied('run_nonce_mismatch')
     info=json.loads(private_file(run/'supervisor-context.json'))
@@ -100,8 +104,17 @@ def main():
     finally:
         if db:db.close()
 
-if __name__=='__main__':
-    try:main()
+def seal_supervisor_outcome(owner,kernel,result):
+    # Seal before reporting; uncertain outcomes never become shell success.
+    owner.write('supervisor-outcome.json',kernel.encoded(result))
+    print(json.dumps(result))
+    return 0 if result.get('status')=='WORKER_EXITED' and result.get('exit_code')==0 else 1
+
+def entrypoint():
+    try:code=main()
     except Exception:
         # No traceback/SQL/paths/payloads in public output. Private child stderr is SQLSTATE-only.
         print(json.dumps({'status':'BLOCKED_OR_UNKNOWN','retry':False}));raise SystemExit(1)
+    raise SystemExit(code or 0)
+
+if __name__=='__main__':entrypoint()

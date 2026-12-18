@@ -2,6 +2,8 @@
 
 Use [production-adapter/APPROVAL-PACKAGE.md](production-adapter/APPROVAL-PACKAGE.md) as the single controlling package for the three sequential grants confirmed by Development Master: identity/transport; unseeded schema/protected candidate creation; final publication/host-first cutover. Anthony / nomadinc is release owner only. All six operator/transport prerequisites remain unresolved. Do not demand candidate IDs before authorizing their creation. No grant is requested for blanks; the adapter remains disabled.
 
+Bounded A01/A02/A03 corrections are implemented with focused native LOGIN and CLI subprocess evidence in [production-adapter/evidence/a01-a03/REVIEW.md](production-adapter/evidence/a01-a03/REVIEW.md). Their independent disposition remains pending. The revised Grant1 requires table-scoped MAINTAIN on seven source tables, separate column UPDATE for row locks, and rejects inherited global pg_maintain/read/write roles. No existing grant can authorize the corrected bytes without rebinding the new runtime checksum.
+
 WS0227821729196 accepts migration offline, OP01 nonproduction kernel and OP02 candidate conditionally; earlier pending statements below are historical. Production adapter independent review remains pending. Existing preview cancellations are caused by the project ignored-build command returning0 outside production; exact evidence and minimum per-deployment correction are in the new package. No retry, deployment, permission, source/Storage/native-acceptance replay or STOP change occurred.
 
 ---

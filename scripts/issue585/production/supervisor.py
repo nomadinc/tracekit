@@ -30,7 +30,7 @@ def supervise(command,seconds,private_stdout,private_stderr,on_timeout=None,stop
             if remaining<=0:raise subprocess.TimeoutExpired(command,seconds)
             try:code=process.wait(timeout=min(.1,remaining));break
             except subprocess.TimeoutExpired:continue
-        return {'status':'WORKER_EXITED','exit_code':code,'elapsed_seconds':round(time.monotonic()-start,3)}
+        return {'status':'WORKER_EXITED' if code==0 else 'WORKER_FAILED_COMMIT_UNKNOWN_NO_RETRY','exit_code':code,'elapsed_seconds':round(time.monotonic()-start,3)}
     except subprocess.TimeoutExpired:
         os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=5)
         cleanup=cleanup_bounded(on_timeout)
