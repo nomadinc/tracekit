@@ -1,0 +1,17 @@
+{
+  "owner_confirmation": "No eligible nonprivileged login or approved direct transport established. Do not substitute service_role, postgres, connected SQL plugin, host administrator or reviewer.",
+  "observed_logins": {
+    "authenticator": "privileged membership service_role; no source UPDATE",
+    "cli_login_postgres": "privileged memberships postgres/service_role; no source UPDATE",
+    "tracekit_migration_auditor": "read-only; no source UPDATE; do not repurpose"
+  },
+  "unresolved": [
+    "PostgreSQL execution identity",
+    "approved direct PostgreSQL transport",
+    "Supabase operator",
+    "Cloudflare operator",
+    "Vercel operator",
+    "emergency STOP custodian"
+  ],
+  "production_permissions_changed": false
+}

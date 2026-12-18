@@ -1,0 +1,13 @@
+test_actual_role_preflight_rejects_fixture_owner (__main__.AdapterNativeTests) ... ok
+test_capture_commit_then_adapter_rollback (__main__.AdapterNativeTests) ... ok
+test_deadline_rejects_before_mutation (__main__.AdapterNativeTests) ... ok
+test_private_capture_fault_prevents_commit (__main__.AdapterNativeTests) ... ok
+test_stale_order_guard_fails_atomically (__main__.AdapterNativeTests) ... ok
+test_stop_rejects_without_mutation (__main__.AdapterNativeTests) ... ok
+test_supervisor_kills_real_worker_and_database_lock_releases (__main__.AdapterNativeTests) ... ok
+test_unknown_commit_ack_requires_explicit_reconciliation (__main__.AdapterNativeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.404s
+
+OK

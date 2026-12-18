@@ -1,3 +1,11 @@
+# Current production-adapter package — preparation only
+
+Use [production-adapter/APPROVAL-PACKAGE.md](production-adapter/APPROVAL-PACKAGE.md) as the single controlling package for the three sequential grants confirmed by Development Master: identity/transport; unseeded schema/protected candidate creation; final publication/host-first cutover. Anthony / nomadinc is release owner only. All six operator/transport prerequisites remain unresolved. Do not demand candidate IDs before authorizing their creation. No grant is requested for blanks; the adapter remains disabled.
+
+WS0227821729196 accepts migration offline, OP01 nonproduction kernel and OP02 candidate conditionally; earlier pending statements below are historical. Production adapter independent review remains pending. Existing preview cancellations are caused by the project ignored-build command returning0 outside production; exact evidence and minimum per-deployment correction are in the new package. No retry, deployment, permission, source/Storage/native-acceptance replay or STOP change occurred.
+
+---
+
 # Issue 585 consolidated approval package — verified cohort, release HOLD
 
 No publication, database mutation, deployment, traffic switch, permission change or STOP change is authorized. This package is not yet submittable for a final release grant: final migration disposition, independent OP01/OP02 review, immutable candidate deployment IDs, named operators and a separately approved production adapter remain unresolved. Do not approve blank entries.

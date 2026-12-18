@@ -7,7 +7,7 @@
   "source_artifact_baseline_tree": "e8a938bf34ba30a89566fc6d1a50c15c8672e87e",
   "migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
   "release_authorized": false,
-  "independent_native_disposition": "EXISTING_SEALED_RECEIPT_BYTES_DELIVERED_PENDING_WS022_FINAL_DISPOSITION",
+  "independent_native_disposition": "ACCEPT_OFFLINE_WS022_7821729196",
   "publication_profile": {
     "provider": "next29",
     "purpose": "sales",
@@ -324,7 +324,7 @@
     "release_compatibility": "HOLD"
   },
   "op01": {
-    "state": "IMPLEMENTED_NONPRODUCTION_PENDING_WS022_REVIEW",
+    "state": "ACCEPT_NONPRODUCTION_WS022_7821729196",
     "kernel": "scripts/issue585/private_operation.py",
     "capture_records": 475,
     "lossless_postgres_json_text": true,
@@ -346,7 +346,7 @@
     "artifact_manifest_sha256": "b0d1a6ca39d06d47167adc7c79810a4cdb19c8f6fddc02d6c08f0909214b216b"
   },
   "op02": {
-    "state": "NARROW_CANDIDATE_TESTED_PENDING_WS022_REVIEW",
+    "state": "ACCEPT_CANDIDATE_CONDITIONAL_WS022_7821729196",
     "default_mode": "global",
     "candidate_mode": "candidate-row",
     "candidate_table_lock": "SHARE UPDATE EXCLUSIVE",
@@ -365,6 +365,31 @@
     "candidate_cross_tenant_impact": "ordinary unrelated DML allowed; incompatible maintenance and DDL serialized on ten tables; target overlapping rows blocked",
     "production_mode_selected": false,
     "measured_unrelated_dml_batch_ms": 3.979,
-    "measured_global_unrelated_timeout_ms": 210.808
-  }
+    "measured_global_unrelated_timeout_ms": 210.808,
+    "preparation_mode_selected": "candidate-row"
+  },
+  "production_adapter": {
+    "source": "scripts/issue585/production",
+    "enabled": false,
+    "runtime_manifest_sha256": "15b2583f69049fa18061d7dac59949a69eb2e879dbca3a539979fe30d9e8f882",
+    "review": "PENDING_BOUNDED_WS022_REVIEW",
+    "binding": "production-adapter/binding-proposal.json",
+    "package": "production-adapter/APPROVAL-PACKAGE.md",
+    "grant_sequence": [
+      "identity/transport establishment",
+      "unseeded schema and protected candidate creation",
+      "final historical publication and host-first cutover"
+    ],
+    "production_connections": 0
+  },
+  "confirmed_unresolved_prerequisites": [
+    "PostgreSQL execution identity",
+    "approved direct PostgreSQL transport",
+    "named Supabase operator",
+    "named Cloudflare operator",
+    "named Vercel operator",
+    "authorized emergency STOP custodian"
+  ],
+  "release_owner": "Anthony / nomadinc; not automatically any execution identity",
+  "vercel_cancellation_reason": "Ignored Build Step exits0 for nonproduction; one-build override requires Grant2; no retry performed"
 }

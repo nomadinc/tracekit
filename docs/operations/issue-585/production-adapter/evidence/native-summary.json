@@ -1,0 +1,11 @@
+{
+  "tests": 8,
+  "errors": 0,
+  "failures": 0,
+  "measurements": {
+    "backend_lock_release_after_kill_ms": 56.197,
+    "supervised_worker_elapsed_seconds": 1.006
+  },
+  "production_connections": 0,
+  "fixture_only": true
+}

@@ -1,3 +1,9 @@
+# Production adapter — disabled preparation
+
+Accepted migration/application/kernel/cohort preserved at4c281321. New separately reviewable adapter: scripts/issue585/production; manifest and evidence: production-adapter/. Owner-signed source/cohort/window/role/transport/target grants, root-private custody, direct verify-full TLS, candidate-row-only locks, catalog/RLS/role/bypass checks and independent deadline supervisor are implemented. No production connection made. Final operator identity/transport prerequisites are confirmed missing; package is not a grant. Use the three sequential bounded grants in production-adapter/APPROVAL-PACKAGE.md. Protected candidate IDs may be created only under Grant2. No production mutation or traffic/STOP change authorized.
+
+---
+
 # OP01/OP02 implementation and exact reviewer receipt delivery
 
 Controlling WS0227820928865 / DM7820974125 findings addressed in separately reviewable nonproduction operational artifacts under `scripts/issue585/`. New real PostgreSQL17.11 suite: **25/25 PASS**, full475private-record capture, local commit and exact guarded rollback, negative evidence/disk/CAS/unknown-outcome and cross-session concurrency tests. Raw private captures remain local; sanitized unedited results and artifact checksums: `evidence/op01-op02/`. Candidate row locking allows unrelated DML while blocking membership/source changes, duplicates and index removal under exact catalog preconditions. It is NOT independently accepted or selected; original global mode and review SQL remain intact. Final production adapter/authority and OP03 controls remain absent/unapproved.
