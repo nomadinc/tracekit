@@ -1,0 +1,8 @@
+test_contract_owner_signature_and_all_code_pins (__main__.OwnerContractTests) ... ok
+test_contract_signature_plan_and_incomplete_manifest_reject (__main__.OwnerContractTests) ... ok
+test_contract_synthetic_publisher_os_denials (__main__.OwnerContractTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.106s
+
+OK

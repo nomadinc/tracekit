@@ -1,0 +1,397 @@
+{
+  "cases": [
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 1,
+        "transitions": 951
+      },
+      "private_receipts": [
+        {
+          "kind": "rollback-records.json",
+          "sha256": "6434ae0818b9c38c354585b6b435cfa8732819ceb880eb43511770c651abd4ba"
+        },
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "a05de8d7919103247d8564cb874b12da7557cf4c28c3c895f288704cd1f15a3a"
+        },
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "5e3658f1fdfd80392005f21c872f06beebc8ad79fcb8c45734692789e529e2cb"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "12b1c526de55d05b61015a70c0310f834c09d5a808eb8498d14eb06689a4a32b"
+        },
+        {
+          "kind": "reconciliation-observations.json",
+          "sha256": "6434ae0818b9c38c354585b6b435cfa8732819ceb880eb43511770c651abd4ba"
+        }
+      ],
+      "test": "test_native_authorized_publication_and_exact_rollback"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [],
+      "test": "test_native_complete_cross_connection_memberships_remain_visible"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "9a7af86c2d92d63e9b84be0e000c5508d1399580017ed5965340dd9a2e225e9b"
+        }
+      ],
+      "test": "test_native_concurrent_authorization_revocation_has_one_winner"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "642448a92e575406de411256869e5dd055d38975d8ae9e7eddf2beee5daf2951"
+        },
+        {
+          "kind": "reconciliation-observations.json",
+          "sha256": "91858102d4a5cdb5fb415050a456b3b90c54e33ffaab09cf90fbe32404c060c6"
+        }
+      ],
+      "test": "test_native_controller_crash_after_capture"
+    },
+    {
+      "poststate": {
+        "approvals": 158,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1,
+        "transitions": 476
+      },
+      "private_receipts": [
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "654270c1eb2f40ad73679b4f45b4611ac211859aee9c10303f43d0e8b6c3a4a5"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "561691eebac89b9988c92ed69ef96cf22b050ecf998d99455eefa466bb7e4a9c"
+        },
+        {
+          "kind": "reconciliation-observations.json",
+          "sha256": "3eab55aa0715bca682e089982b948ad1a26368426d73dd14938293c82d233dbb"
+        }
+      ],
+      "test": "test_native_controller_crash_after_commit_before_outcome"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "69ee1f4b073830c2d81101a9df4909b05074ddcc08a289c983a29bae1e0031dd"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "5cdfc817e7d70bb083b74b41c08567042c301f4869d584b60ffd5e434e454f70"
+        },
+        {
+          "kind": "reconciliation-observations.json",
+          "sha256": "91858102d4a5cdb5fb415050a456b3b90c54e33ffaab09cf90fbe32404c060c6"
+        }
+      ],
+      "test": "test_native_controller_crash_after_decision"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "reconciliation-observations.json",
+          "sha256": "91858102d4a5cdb5fb415050a456b3b90c54e33ffaab09cf90fbe32404c060c6"
+        },
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "3848d4d34760c2ff01bc029010a23865fa76191d08a962b42b6a016e4317b0e3"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "0d9220d3d3645bfaf7533e5db9b5d3b87fa496eb5833fde255347a8745b10b38"
+        }
+      ],
+      "test": "test_native_controller_crash_after_dispatch"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [],
+      "test": "test_native_controller_crash_before_capture"
+    },
+    {
+      "poststate": {
+        "approvals": 158,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1,
+        "transitions": 476
+      },
+      "private_receipts": [
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "73e6789f9c1a92e53e77bd74277cb2edb035b3dc5669586a66eefdf1034bb69f"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "e03366bfa6db348e3d9a3c23fcc4d55f8d19fc9f8403a3242b1d0a3f650df6ec"
+        }
+      ],
+      "test": "test_native_expiry_after_decision_does_not_claim_rollback"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "f0204858de5c03e3f9a6a305ba86dbe4b8c9125d5b525a6445c29d5f8b05fc18"
+        }
+      ],
+      "test": "test_native_expiry_before_decision_aborts_all_rows"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "23146c2e7745b577eaa9fcd07bd2e42a51aa4ffebc2414f84de118383e834651"
+        }
+      ],
+      "test": "test_native_forged_decision_ack_and_issuer_role_separation"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [],
+      "test": "test_native_forged_signature_plan_and_sql_requests_denied"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "61df9622eb01b606d0764f3bc5dd3bbfef29231c64b9b54e92fa6efa8d85d559"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "f215a30094c2bbfbadd983c5bc7ddd863c6ac1e89837bf11d9bd2eaf821ae6a2"
+        }
+      ],
+      "test": "test_native_issuer_crash_after_decision_never_dispatches_commit"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "5187ea84bd5d5a7c1947e75d78c587d8ccd15157f6bdfb44e7f7d319a900b1a5"
+        }
+      ],
+      "test": "test_native_issuer_partition_before_decision_has_no_commit"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "4dd9785ca3cc21625a5396f9c1027f47daea373f41e15db82247e7848012bc89"
+        }
+      ],
+      "test": "test_native_lost_decision_reply_no_blind_dispatch"
+    },
+    {
+      "poststate": {
+        "approvals": 158,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1,
+        "transitions": 476
+      },
+      "private_receipts": [
+        {
+          "kind": "reconciliation-observations.json",
+          "sha256": "dc7e06bedbad1fd94126de72c3063d12116814b21bec4ee8bbcf32955a712741"
+        },
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "80c193c7e6c0e6de1ab6b22910f124395edbd9510c427064419f62d81fabdd97"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "fb198622e1a4635acf2d3d617934d23571f80c05f1117710d7a16201d5d25309"
+        }
+      ],
+      "test": "test_native_postdecision_revocation_too_late_and_lost_commit_ack_unknown"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "0a5f1a087a6eba71654ece199c1c19f864c49b229f586517e4839e303d9f4f68"
+        }
+      ],
+      "test": "test_native_predecision_revocation_aborts_actual_rows"
+    },
+    {
+      "poststate": {
+        "approvals": 158,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1,
+        "transitions": 476
+      },
+      "private_receipts": [
+        {
+          "kind": "issuer-decision.json",
+          "sha256": "52c33de8eefdee5c43d427060981fd4894a3081eb1a79be5a478f8391ef9eb3d"
+        },
+        {
+          "kind": "private-records.json",
+          "sha256": "45962ad990311fa2a720d8c0b4111c006aa094e94804458f85ee7ba8f2079109"
+        }
+      ],
+      "test": "test_native_stop_after_decision_reports_pending"
+    },
+    {
+      "poststate": {
+        "approvals": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0,
+        "transitions": 0
+      },
+      "private_receipts": [
+        {
+          "kind": "private-records.json",
+          "sha256": "2981dabe1d908229bb3b2e70284629859a5d84821199398f835bafa582787cfd"
+        }
+      ],
+      "test": "test_native_stop_before_and_after_decision"
+    }
+  ],
+  "production_host_isolation_verified": false,
+  "synthetic_only": true
+}

@@ -1,3 +1,5 @@
+> Current owner-selected Option B: [trusted controller implementation and replacement installation contract](../controller/CONTRACT.md). Offline implementation candidate pending WS-022 controller-only acceptance. Old strict physical-COMMIT guard remains DO NOT INSTALL. No production authorization.
+
 > **BLOCKED G2-P01-R01:** [full-plan reproduction and precise limitation](../grant1/G2-P01-R01.md). Early validation permits COMMIT after revocation/expiry. No completion-fence fix is claimed; do not install Grant2. Alternative contract requires separate independent and owner acceptance.
 
 > Current bounded Grant2 correction: [G2-P01](../grant1/G2-P01.md). Independent acceptance pending; all production grants remain HOLD.
