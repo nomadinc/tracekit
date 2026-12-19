@@ -1,3 +1,5 @@
+> Installation-only alternative: [ordinary trusted postgres proposal](../installation/INSTALLATION.md) — native validation completed; bounded WS-022 acceptance pending. Controller protocol unchanged. No production authorization.
+
 # Owner-selected Option B — bounded offline controller candidate
 
 Controlling owner/Development Master authorization7871291682 and independent contract review7871257091. Exact predecessor ef9e1fecf4208f221be2e5fddad88ddad7513779. Implementation acceptance is pending. No production authorization is implied. Accepted migration/application/OP01/OP02/A01/A02/A03/C01 and historical158orders/155people/87exclusions are unchanged. No source/Storage verification repeated.

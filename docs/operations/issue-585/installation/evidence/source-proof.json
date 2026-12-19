@@ -1,0 +1,60 @@
+{
+  "amended_prior_pin": {
+    "scripts/issue585/production/lock-broker-catalog.sql": {
+      "after": "95a8aa53877dd7e947a9c31b4e3414d7752cbe18e2569a970721d1ebe9808f18",
+      "before": "c69864cc445bdce8dcb8f2d35669db88814f892d6bfe769a24f7b294ce72c1a1",
+      "reason": "Installation membership/provenance only"
+    }
+  },
+  "baseline": "08e688fa28f795b6fbdd8d5c459e50ba8e1cecab",
+  "fixture_blob": "a047c9b793e3896918b9f3cc7d29f2369e17bfe2",
+  "fixture_sha256": "b8cc424dbfcb933d21d68e2ecbd4d99b2e742cf5707cc0c5883f2e6da76b2a10",
+  "production_changes": 0,
+  "unchanged_controller_python": {
+    "scripts/issue585/controller/authority.py": "c1b9cfd6ec69c3e8b8192f185678f265ba1b084b1eff2c2672cc54d2a3bb8b82",
+    "scripts/issue585/controller/build_candidate.py": "436b2f5e14b05b08ee3b3de12f37623b0a845b0a9cdc0cf4c419a33629465a56",
+    "scripts/issue585/controller/controller.py": "bf709936995f038f9aa56633aca32ddf7d9a27559732f4af212d97b34a477b68",
+    "scripts/issue585/controller/issuer.py": "206a3e4fae8f24f223e27a4d50f28ca004ed599f758031c23d210759d1b90a7a",
+    "scripts/issue585/controller/ledger.py": "1d00553ba3089a15e568d0926c518953b5f9adb5976a1c2b4c7391910e50ad8a",
+    "scripts/issue585/controller/plan.py": "57fded765dfc2b95eed69c873dbb268d37b1c02ec61974adc170fbfa64458d07",
+    "scripts/issue585/controller/protocol.py": "79b960e0736d10e961b637860bcf7bc109974c4208a938252fe26dc3f4cf267d",
+    "scripts/issue585/controller/reconcile.py": "2ec6bd97fae25bda888e80f7bb04473baee30891fe8289a29c0322ea0a167c76",
+    "scripts/issue585/controller/service.py": "2f758e8fbf6792354c5cdc2a880ac3326e4915fa64f0a06dfb9eef3c175982e7",
+    "scripts/issue585/controller/supervised.py": "d339552a2fa23b9bb152fb16205080a31fc4a9f40535ea063967205c65f20433",
+    "scripts/issue585/controller/test_authority.py": "3ef5cca449c17cdc9c14a12f0c41edc82897f262328ca51414a074cf6ae1fc28",
+    "scripts/issue585/controller/test_controller.py": "b35f6807bcd200d7420e5f99e730abbada20285909b06a7b33c84329efba5d1c"
+  },
+  "unchanged_exact_create_function_blocks": {
+    "tracekit_issue585_lock.acquire": "efff6227c05131e9c86f8d688fae001a71000dfeab74b41ff333295ebf98e2eb",
+    "tracekit_issue585_lock.controller_complete": "8595dc19bd8c4b9dd8bce3471d0513680bab32513810a084c5ba73fd75da6ef4",
+    "tracekit_issue585_lock.effective_mutation_permit": "6d2056b4ce129ac4362ef85efb36fc90f06d36988af04e0ccbdcd421a62e46a4",
+    "tracekit_issue585_lock.guard_mutation": "c08505f51dddc02a74cf85eac7af30509a103100acfb68320a68d98c47696767",
+    "tracekit_issue585_lock.observe_release": "2bd4b7c7d2b581960580d1e4e652624e6e234499ffb62869b9e7e801bd9b487a"
+  },
+  "unchanged_prior_pins": {
+    "docs/operations/issue-585/evidence/historical-current/current-cohort.json": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+    "docs/operations/issue-585/production-adapter/runtime-manifest.json": "70b031df1099368fe94d8676055a04181867aec249ea9effdc47c47067334247",
+    "scripts/issue585/guarded-apply.sql": "d343ddda95c18acf3f80a125fe5c738da252cd040b3f3421033ab29cf7d008c0",
+    "scripts/issue585/private_operation.py": "20de3480099d8cf1d70e3e8ad9484d511659e839c8650cb0670ef83fd3864b88",
+    "scripts/issue585/production/authorization.py": "54f38eb044e51aa97d1db2247e3e416dad91c0737269a0879d1d04ba3e47bc64",
+    "scripts/issue585/production/backend_identity.py": "8f78d823b96bbb54137941327468621a5af32a80af0988bf33922be261c0438a",
+    "scripts/issue585/production/build_package.py": "ae1275e47907573e78cf4418410c7d16fd0289fa0a314c83482040fa96541df6",
+    "scripts/issue585/production/catalog.sql": "60207e4eccfa22da377b93c4af12277b8a0d3a7000e8761d5c3cf44b176fc16a",
+    "scripts/issue585/production/cli.py": "a86f65217905b35b9d8177a74c6dcd754e2aecdd5a9d27efd7aef1e067039a3d",
+    "scripts/issue585/production/engine.py": "d3521e7f9593bb92bcc0a67b63026a0e792f2167de34e334eef37f881e7df3ab",
+    "scripts/issue585/production/lock-broker.sql": "d4738617719ecd956754d4594c7a179c050ab755587fe29855a456226bd4a9e0",
+    "scripts/issue585/production/lock_broker.py": "631d07bc8368bed5ea93622839f091de708709d0a8f3a32e05237a830b8bf733",
+    "scripts/issue585/production/native_deadline_worker.py": "0c9b2e311adcaf022ae4f3990210b36e1b91bbc9df9f94b4572490fc9d36213a",
+    "scripts/issue585/production/supervisor.py": "5d0d6af5c04682f36a6da5807448e63b27e7871e400ba81b61aebd57ed8132a1",
+    "scripts/issue585/production/test_adapter.py": "43a6e1a9e587850889994cdcabcbd0547bb3a7e9bacf109d0f12f3c793bf6542",
+    "scripts/issue585/production/test_backend_cleanup.py": "d5e390438ee306a9bef156dbb673e9c564ebb020b1706e9436b3cd6e58bbd4fd",
+    "scripts/issue585/production/test_cli_subprocess.py": "d227f5e8b24e4c986a2e36e5ab9d48e0f616dbd5ce4beac200df24221ecf46a1",
+    "scripts/issue585/production/test_findings.py": "ee68d5a2f98c49e4037af917df70949487a5e00e35e3b8fc6a7af3e583b49203",
+    "scripts/issue585/production/test_lock_broker.py": "8a77ec7a5555ce50dbe36afd9e15b7fbaadbfd4c2512b6cd96d0c9da3425a05a",
+    "scripts/issue585/production/test_native_adapter.py": "8e2258062c8a88a27a669f73b0e086b5175d55278e80eb0b1aca3cbe7bc0c1b9",
+    "scripts/issue585/production/transport.py": "d75237ae99a73c6e5ee102736b3abde5a793f765de5011c1a2459051943795c7",
+    "scripts/issue585/production/writer-holds-review.sql": "c78aaee9987e21c66bbb95ffd489c9ba2bf6a54b0a05c5b005674a9285e79c06",
+    "scripts/issue585/rollback.sql": "6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b",
+    "supabase/migrations/20261211200000_business_context_publication.sql": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd"
+  }
+}

@@ -1,0 +1,28 @@
+test_ordinary_install_exact_owner_and_no_assumption (__main__.BoundaryTests) ... ok
+test_unexpected_direct_transitive_and_role_flags_rejected (__main__.BoundaryTests) ... ok
+test_atomic_failure_after_transfer_and_after_guard (__main__.BoundaryTests) ... ok
+test_installer_rejects_runtime_identity_and_bad_initial_membership (__main__.BoundaryTests) ... ok
+test_native_authorized_publication_and_exact_rollback (test_controller.NativeControllerTests) ... ok
+test_native_complete_cross_connection_memberships_remain_visible (test_controller.NativeControllerTests) ... ok
+test_native_concurrent_authorization_revocation_has_one_winner (test_controller.NativeControllerTests) ... ok
+test_native_controller_crash_after_capture (test_controller.NativeControllerTests) ... ok
+test_native_controller_crash_after_commit_before_outcome (test_controller.NativeControllerTests) ... ok
+test_native_controller_crash_after_decision (test_controller.NativeControllerTests) ... ok
+test_native_controller_crash_after_dispatch (test_controller.NativeControllerTests) ... ok
+test_native_controller_crash_before_capture (test_controller.NativeControllerTests) ... ok
+test_native_expiry_after_decision_does_not_claim_rollback (test_controller.NativeControllerTests) ... ok
+test_native_expiry_before_decision_aborts_all_rows (test_controller.NativeControllerTests) ... ok
+test_native_forged_decision_ack_and_issuer_role_separation (test_controller.NativeControllerTests) ... ok
+test_native_forged_signature_plan_and_sql_requests_denied (test_controller.NativeControllerTests) ... ok
+test_native_issuer_crash_after_decision_never_dispatches_commit (test_controller.NativeControllerTests) ... ok
+test_native_issuer_partition_before_decision_has_no_commit (test_controller.NativeControllerTests) ... ok
+test_native_lost_decision_reply_no_blind_dispatch (test_controller.NativeControllerTests) ... ok
+test_native_postdecision_revocation_too_late_and_lost_commit_ack_unknown (test_controller.NativeControllerTests) ... ok
+test_native_predecision_revocation_aborts_actual_rows (test_controller.NativeControllerTests) ... ok
+test_native_stop_after_decision_reports_pending (test_controller.NativeControllerTests) ... ok
+test_native_stop_before_and_after_decision (test_controller.NativeControllerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 71.098s
+
+OK

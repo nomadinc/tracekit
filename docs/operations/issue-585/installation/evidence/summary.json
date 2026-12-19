@@ -1,0 +1,28 @@
+{
+  "administrative_trust": "Existing ordinary postgres remains trusted, including its ADMIN ability to regrant assumption rights; provider grantor10 provenance trusted",
+  "baseline": "08e688fa28f795b6fbdd8d5c459e50ba8e1cecab",
+  "build": {
+    "authorized": false,
+    "controller_bundle_sha256": "4800a9cad14f2556253f27cf9204c6fa8f80d8d86c90e4760018cbe9401e4ac2",
+    "runtime_manifest_sha256": "c070faa0e0eff5e7832e6d6317162e59228d0310c2245bad0578286839cc3822"
+  },
+  "catalog_amendments": {
+    "scripts/issue585/production/lock-broker-catalog.sql": {
+      "after": "95a8aa53877dd7e947a9c31b4e3414d7752cbe18e2569a970721d1ebe9808f18",
+      "before": "c69864cc445bdce8dcb8f2d35669db88814f892d6bfe769a24f7b294ce72c1a1",
+      "reason": "Installation membership/provenance only"
+    }
+  },
+  "fixture_executed": true,
+  "fixture_sha256": "b8cc424dbfcb933d21d68e2ecbd4d99b2e742cf5707cc0c5883f2e6da76b2a10",
+  "managed_bootstrap_execution_required": false,
+  "native_installation_and_controller_tests": 23,
+  "native_poststates": 19,
+  "production_compatibility_certified": false,
+  "production_operations": 0,
+  "review": "PENDING WS-022 installation-only acceptance",
+  "signed_manifest_tests": 3,
+  "unchanged_complete_function_blocks": 5,
+  "unchanged_controller_python_files": 12,
+  "unchanged_prior_pins": 24
+}

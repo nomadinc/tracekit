@@ -10,7 +10,22 @@ WITH f AS (
  'private_acl',(SELECT jsonb_agg(jsonb_build_object('table',relname,'owner',pg_get_userbyid(relowner),'acl',relacl::text) ORDER BY relname) FROM pg_class WHERE relnamespace=(SELECT oid FROM pg_namespace WHERE nspname='tracekit_issue585_lock') AND relname IN('mutation_plans','mutation_uses')) ) body
 )
 SELECT jsonb_build_object('valid',
- (SELECT count(*)=3 AND bool_and(proowner=10 AND prosecdef AND proconfig=ARRAY['search_path=pg_catalog','row_security=on']) FROM f)
+ (SELECT count(*)=3 AND bool_and(proowner=(SELECT oid FROM pg_roles WHERE rolname='postgres') AND prosecdef AND proconfig=ARRAY['search_path=pg_catalog','row_security=on']) FROM f)
+ AND (NOT EXISTS(SELECT 1 FROM pg_auth_members m WHERE
+ (m.roleid IN(SELECT oid FROM pg_roles WHERE rolname IN('postgres','tracekit_issue585_lock_owner','tracekit_issue585_release','tracekit_issue585_permit_writer','tracekit_issue585_permit_operator'))
+  OR m.member IN(SELECT oid FROM pg_roles WHERE rolname IN('tracekit_issue585_lock_owner','tracekit_issue585_release','tracekit_issue585_permit_writer','tracekit_issue585_permit_operator')))
+ AND NOT(
+  (m.roleid IN(SELECT oid FROM pg_roles WHERE rolname IN('tracekit_issue585_lock_owner','tracekit_issue585_release','tracekit_issue585_permit_writer','tracekit_issue585_permit_operator'))
+   AND m.member=(SELECT oid FROM pg_roles WHERE rolname='postgres') AND m.grantor=10 AND m.admin_option AND NOT m.inherit_option AND NOT m.set_option)
+  OR(m.roleid=(SELECT oid FROM pg_roles WHERE rolname='tracekit_issue585_permit_writer') AND m.member=(SELECT oid FROM pg_roles WHERE rolname='tracekit_issue585_permit_operator')
+   AND m.grantor=(SELECT oid FROM pg_roles WHERE rolname='postgres') AND NOT m.admin_option AND NOT m.inherit_option AND m.set_option)))
+ AND (SELECT count(*)=4 FROM pg_auth_members WHERE roleid IN(SELECT oid FROM pg_roles WHERE rolname IN('tracekit_issue585_lock_owner','tracekit_issue585_release','tracekit_issue585_permit_writer','tracekit_issue585_permit_operator')) AND member=(SELECT oid FROM pg_roles WHERE rolname='postgres') AND grantor=10 AND admin_option AND NOT inherit_option AND NOT set_option)
+ AND (SELECT count(*)=1 FROM pg_auth_members WHERE roleid=(SELECT oid FROM pg_roles WHERE rolname='tracekit_issue585_permit_writer') AND member=(SELECT oid FROM pg_roles WHERE rolname='tracekit_issue585_permit_operator') AND grantor=(SELECT oid FROM pg_roles WHERE rolname='postgres') AND NOT admin_option AND NOT inherit_option AND set_option)
+ AND EXISTS(SELECT 1 FROM pg_roles WHERE rolname='postgres' AND NOT rolsuper AND rolcreaterole AND rolbypassrls)
+ AND NOT pg_has_role('tracekit_issue585_release','postgres','MEMBER')
+ AND NOT pg_has_role('tracekit_issue585_permit_operator','postgres','MEMBER')
+ AND NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN('tracekit_issue585_lock_owner','tracekit_issue585_release','tracekit_issue585_permit_writer','tracekit_issue585_permit_operator') AND (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication))
+ AND NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN('tracekit_issue585_lock_owner','tracekit_issue585_permit_writer') AND rolcanlogin))
  AND (SELECT count(*)=4 AND bool_and(tgenabled='O') FROM pg_trigger WHERE tgname='issue585_mutation_guard')
  AND NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgname='issue585_mutation_complete')
  AND NOT EXISTS(SELECT 1 FROM pg_proc WHERE pronamespace=(SELECT oid FROM pg_namespace WHERE nspname='tracekit_issue585_lock') AND proname='check_complete_mutation')
