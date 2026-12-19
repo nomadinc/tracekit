@@ -1,3 +1,7 @@
+# G2-P01 final focused evidence
+
+See [bounded correction](../G2-P01.md) and g2-p01-native-tests.log / g2-p01-offline-tests.log / g2-p01-native-catalog.json for the current correction. Earlier logs and observations below are retained historical evidence; provider/host capabilities have not been re-probed in this offline correction. No production operations were performed.
+
 # Actual supplementary evidence
 
 All provider/database operations in this assignment were read-only. Source baseline and production runtime remain a4b59a33c11c259b00730c3d629644d32e6561fb and70b031df1099368fe94d8676055a04181867aec249ea9effdc47c47067334247. Current proposed identities do not exist in production. No credentials were activated.

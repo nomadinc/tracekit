@@ -1,3 +1,5 @@
+> Current bounded Grant2 correction: [G2-P01](../grant1/G2-P01.md). Independent acceptance pending; all production grants remain HOLD.
+
 # Current owner decision: Grant 1 setup
 
 Development Master7863736513 confirms all bounded offline technical acceptance at a4b59a33c11c259b00730c3d629644d32e6561fb. Pending A01/C01 statements below are historical and superseded. No accepted runtime source changed.

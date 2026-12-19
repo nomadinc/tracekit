@@ -1,3 +1,5 @@
+> Current bounded Grant2 correction: [G2-P01](grant1/G2-P01.md). Independent acceptance pending; all production grants remain HOLD.
+
 # Current owner-ready Grant 1
 
 All bounded technical source acceptance is closed by Development Master7863736513. The current [Grant1 owner decision package](grant1/OWNER-GRANT1.md) contains exact inactive role SQL, deferred ACL/RLS/helper installation, direct TLS configuration, tests and checksums. No second human is required: automated permit custody is proposed subject to bounded security acceptance of real isolation. Historical pending-source statements below are superseded; production grants remain unissued.

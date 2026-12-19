@@ -17,6 +17,20 @@ class OfflineTests(unittest.TestCase):
   a,b=render(json.loads(raw)['guards']);base=ROOT/'docs/operations/issue-585/grant1'
   self.assertEqual(a,(base/'grant2-source-acl-rls.sql').read_text());self.assertEqual(b,(base/'grant2-publication-acl-rls.sql').read_text())
   with self.assertRaises(ValueError):render(json.loads(raw)['guards'][:-1])
+ def test_mutation_plan_compiler_rejects_bad_action_counts_context_and_digest(self):
+  from mutation_plan import compile_sql
+  records=[]
+  for kind in ['orders','approvals','publications']:
+   for i in range(158):
+    before={'id':i,'business_context_id':None};after={'id':i,'business_context_id':'stem-labs-8f6bb14b'}
+    records.append({'kind':kind,'key':str(i),'pre_text':json.dumps(before) if kind=='orders' else None,'post_text':json.dumps(after)})
+  records.append({'kind':'route','key':'fixed-route','pre_text':None,'post_text':json.dumps({'enabled':True,'activated_at':'synthetic'})})
+  request={'backend_pid':123,'backend_start':'2026-12-19T00:00:00Z','transaction_id':'456','action':'publish','authority_sha256':'a'*64,'authorization_sha256':'b'*64}
+  sql=compile_sql(records,request,'publish');self.assertIn('mutation_plans',sql);self.assertIn('sha256',sql)
+  for bad_records,bad_request,action in [(records[:-1],request,'publish'),(records,{**request,'action':'rollback'},'publish'),(records,{**request,'authority_sha256':'invalid'},'publish')]:
+   with self.assertRaises(ValueError):compile_sql(bad_records,bad_request,action)
+  records[0]['pre_text']=json.dumps({'business_context_id':'wrong'})
+  with self.assertRaises(ValueError):compile_sql(records,request,'publish')
  def test_credential_helper_is_disabled_before_prompt_or_write(self):
   with tempfile.TemporaryDirectory() as tmp:
    path=Path(tmp)/'no-secret';env={k:v for k,v in os.environ.items() if k!='TRACEKIT_ISSUE585_CREDENTIAL_ACTIVATION'}

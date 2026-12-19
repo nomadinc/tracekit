@@ -1,5 +1,7 @@
 # Grant 1 owner decision package — preparation complete, execution not authorized
 
+G2-P01 correction: [bounded database-authorization package](G2-P01.md) supersedes the earlier Grant2 direct-DML proposal. Grant1A remains offline-design accepted only; Grant2 guard correction awaits independent acceptance. Guard installation is mandatory before ACL grants; independent issuer must bind an exact protected mutation plan before ACK. No production execution is authorized.
+
 Accepted technical source: a4b59a33c11c259b00730c3d629644d32e6561fb; Development Master7863736513 closes offline implementation acceptance. Runtime manifest remains70b031df1099368fe94d8676055a04181867aec249ea9effdc47c47067334247. This package adds setup artifacts only. No accepted source, migration, broker or158order/155person/87exclusion cohort changes.
 
 ## Proposed assignments and actual evidence

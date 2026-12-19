@@ -1,6 +1,7 @@
 -- GRANT 2 ONLY. Do not execute before unseeded additive migration.
 BEGIN;
 SET LOCAL lock_timeout='2s';
+DO $$ BEGIN IF NOT EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='tracekit_issue585_lock' AND p.proname='guard_mutation' AND p.pronargs=0 AND p.prorettype='trigger'::regtype) OR (SELECT count(*) FROM pg_trigger WHERE tgname='issue585_mutation_guard' AND tgenabled='O' AND tgrelid=ANY(ARRAY['public.platform_orders'::regclass,'public.tracekit_context_publication_routes'::regclass,'public.tracekit_historical_publication_approvals'::regclass,'public.tracekit_published_orders'::regclass]))<>4 THEN RAISE EXCEPTION 'G2-P01 exact mutation guards required before release privileges'; END IF; END $$;
 GRANT SELECT,INSERT,UPDATE ON public.tracekit_context_publication_routes TO tracekit_issue585_release;
 GRANT SELECT,INSERT,DELETE ON public.tracekit_historical_publication_approvals,public.tracekit_published_orders TO tracekit_issue585_release;
 -- RPC SELECT ... FOR UPDATE needs one column UPDATE even for an empty publication.
