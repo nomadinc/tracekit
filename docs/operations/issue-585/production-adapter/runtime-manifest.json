@@ -8,14 +8,15 @@
     "kernel/private_operation.py": "20de3480099d8cf1d70e3e8ad9484d511659e839c8650cb0670ef83fd3864b88",
     "kernel/rollback.sql": "6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b",
     "production/authorization.py": "54f38eb044e51aa97d1db2247e3e416dad91c0737269a0879d1d04ba3e47bc64",
-    "production/catalog.sql": "dfdfb3733ddf9b72c596387d5d1a12aa53f79921f7e19104e3e13eb8ccb56c68",
-    "production/cli.py": "29de93d367701f71c231b15634fa9015c1a39974f1de4ae9394350d33401ca23",
+    "production/backend_identity.py": "8f78d823b96bbb54137941327468621a5af32a80af0988bf33922be261c0438a",
+    "production/catalog.sql": "60207e4eccfa22da377b93c4af12277b8a0d3a7000e8761d5c3cf44b176fc16a",
+    "production/cli.py": "a86f65217905b35b9d8177a74c6dcd754e2aecdd5a9d27efd7aef1e067039a3d",
     "production/engine.py": "d3521e7f9593bb92bcc0a67b63026a0e792f2167de34e334eef37f881e7df3ab",
     "production/lock-broker-catalog.sql": "c69864cc445bdce8dcb8f2d35669db88814f892d6bfe769a24f7b294ce72c1a1",
-    "production/lock-broker.sql": "9c8d26b88e76f607fe92fee8b110d5a25a02e0e742a1e2d97efd68f820e5bc52",
+    "production/lock-broker.sql": "d4738617719ecd956754d4594c7a179c050ab755587fe29855a456226bd4a9e0",
     "production/lock_broker.py": "631d07bc8368bed5ea93622839f091de708709d0a8f3a32e05237a830b8bf733",
     "production/supervisor.py": "5d0d6af5c04682f36a6da5807448e63b27e7871e400ba81b61aebd57ed8132a1",
-    "production/transport.py": "4a33e03de1b3c4ef31c2ab8e53bd7ab3d9f6a83dcdb62b9681e0f82485fe49d7"
+    "production/transport.py": "d75237ae99a73c6e5ee102736b3abde5a793f765de5011c1a2459051943795c7"
   },
   "schema_version": 1
 }

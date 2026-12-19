@@ -71,8 +71,8 @@ def main():
             identity=json.loads(private_file(identity_path));control=None
             try:
                 control=ProductionSession(context,kernel,run/'cleanup.private-stderr')
-                condition='pid='+str(int(identity['pid']))+' AND usename='+kernel.literal(identity['role'])+' AND application_name='+kernel.literal(identity['application_name'])+' AND backend_start='+kernel.literal(identity['backend_start'])+'::timestamptz'
-                result=control.value('SELECT coalesce(jsonb_agg(pg_terminate_backend(pid)),\'[]\'::jsonb) FROM pg_stat_activity WHERE '+condition)
+                from backend_identity import terminate
+                result=terminate(control,identity,context,kernel)
                 return {'status':'MATCHED_BACKEND_TERMINATION_REQUESTED','results':result}
             except Exception:return {'status':'BACKEND_RECONCILIATION_REQUIRED'}
             finally:

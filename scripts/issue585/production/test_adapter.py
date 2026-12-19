@@ -17,6 +17,7 @@ sys.path.insert(0,str(HERE));sys.path.insert(0,str(HERE.parent))
 from authorization import *
 from build_package import build
 from supervisor import supervise
+from backend_identity import application_name
 from transport import validate_preflight,ProductionSession
 
 class AuthorizationTests(unittest.TestCase):
@@ -78,12 +79,12 @@ class AuthorizationTests(unittest.TestCase):
         p=self.root/'bad.json';p.write_text('{}');p.chmod(0o644)
         with self.assertRaises(Denied):private_file(p,uid=os.getuid())
     def test_catalog_rejects_bypass_missing_privilege_and_changed_fingerprint(self):
-        o={'database':'postgres','session_user':self.b['database_role'],'current_user':self.b['database_role'],'origin':True,'row_security':True,'tls':True,'scope_matches':True,'table_lock_permissions':True,'lock_permissions':True,'publication_permissions':True,'privileged_roles':[],'owned_source_tables':[],'rls_missing':[],'catalog_fingerprint':'f'*64,'server_version_num':170011,'backend_pid':123,'backend_start':'synthetic-start','lock_broker':{'valid':True,'fingerprint':'e'*64}}
+        o={'database':'postgres','session_user':self.b['database_role'],'current_user':self.b['database_role'],'origin':True,'row_security':True,'tls':True,'scope_matches':True,'table_lock_permissions':True,'lock_permissions':True,'publication_permissions':True,'privileged_roles':[],'owned_source_tables':[],'rls_missing':[],'catalog_fingerprint':'f'*64,'server_version_num':170011,'backend_pid':123,'backend_start':'synthetic-start','application_name':application_name(self.g['nonce'],'d'*64),'lock_broker':{'valid':True,'fingerprint':'e'*64}}
         o['can_set_replication_role']=False
-        self.assertEqual(validate_preflight(o,{'binding':self.b,'grant':self.g})['pid'],123)
-        for k,v in [('lock_broker',{'valid':False,'fingerprint':'e'*64}),('lock_broker',{'valid':True,'fingerprint':'0'*64}),('tls',False),('origin',False),('table_lock_permissions',False),('lock_permissions',False),('publication_permissions',False),('privileged_roles',['postgres']),('owned_source_tables',['people']),('rls_missing',['people']),('catalog_fingerprint','0'*64),('session_user','other')]:
+        self.assertEqual(validate_preflight(o,{'binding':self.b,'grant':self.g,'authorization_sha256':'d'*64})['pid'],123)
+        for k,v in [('application_name','incorrect'),('lock_broker',{'valid':False,'fingerprint':'e'*64}),('lock_broker',{'valid':True,'fingerprint':'0'*64}),('tls',False),('origin',False),('table_lock_permissions',False),('lock_permissions',False),('publication_permissions',False),('privileged_roles',['postgres']),('owned_source_tables',['people']),('rls_missing',['people']),('catalog_fingerprint','0'*64),('session_user','other')]:
             bad={**o,k:v}
-            with self.subTest(k=k),self.assertRaises(Denied):validate_preflight(bad,{'binding':self.b,'grant':self.g})
+            with self.subTest(k=k),self.assertRaises(Denied):validate_preflight(bad,{'binding':self.b,'grant':self.g,'authorization_sha256':'d'*64})
     def test_transport_rejects_ssl_downgrade_before_popen(self):
         service=self.root/'service.conf';service.write_text('[release]\nhost=other\nsslmode=disable\n')
         b={**self.b,'service_file':str(service),'service_name':'release','ca_file':'/synthetic/ca','passfile':'/synthetic/passfile'}

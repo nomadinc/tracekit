@@ -1,0 +1,11 @@
+test_shell_status_and_sealed_disposition (__main__.CLITests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.475s
+
+OK
+{"case": "success", "disposition": {"elapsed_seconds": 0.021, "exit_code": 0, "status": "WORKER_EXITED"}, "sealed_outcome_sha256": "22de5b158a6a46e80c5e472527c4fde27390f6c0cf468e1c7cf45c7e135c4db8", "shell_exit": 0}
+{"case": "failure", "disposition": {"elapsed_seconds": 0.021, "exit_code": 7, "status": "WORKER_FAILED_COMMIT_UNKNOWN_NO_RETRY"}, "sealed_outcome_sha256": "53df9343d8eabd0433bde191b144cb174f026422c3d82271c107d92ecc240927", "shell_exit": 1}
+{"case": "deadline", "disposition": {"cleanup": {"status": "NO_BACKEND_IDENTITY_UNKNOWN_RECONCILE"}, "elapsed_seconds": 0.243, "status": "DEADLINE_EXCEEDED_COMMIT_UNKNOWN_NO_RETRY"}, "sealed_outcome_sha256": "de0cd55cd85d60b76d2666fe204b88a59b4843202681c0cb8435983ee37fe178", "shell_exit": 1}
+{"case": "stop", "disposition": {"cleanup": {"status": "NO_BACKEND_IDENTITY_UNKNOWN_RECONCILE"}, "elapsed_seconds": 0.017, "status": "DEADLINE_EXCEEDED_COMMIT_UNKNOWN_NO_RETRY"}, "sealed_outcome_sha256": "a64757c619e2220edd80e4d8ee92519c49e29a1d8e07c6ff1443bd38d7ef51ba", "shell_exit": 1}
+{"case": "unknown", "disposition": {"elapsed_seconds": 0.02, "exit_code": 1, "status": "WORKER_FAILED_COMMIT_UNKNOWN_NO_RETRY"}, "sealed_outcome_sha256": "87c10a5429e1b9ae97897691074c652c58b07d35ff24178c80ab08022a0d65eb", "shell_exit": 1}

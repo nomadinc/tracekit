@@ -7,6 +7,7 @@ import threading
 from pathlib import Path
 from authorization import HOST,Denied,private_file,sha
 from lock_broker import validate_observation
+from backend_identity import application_name,capture
 
 class ProductionSession:
     def __init__(self,context,kernel,private_log,private_reader=private_file):
@@ -29,7 +30,7 @@ class ProductionSession:
         threading.Thread(target=read,daemon=True).start()
         self._kernel=kernel
         self.sql("SET standard_conforming_strings=on; SET search_path=pg_catalog,public; SET row_security=on; SET statement_timeout='10s'; SET lock_timeout='2s'; SET idle_in_transaction_session_timeout='15s'; SET client_connection_check_interval='1s'")
-        self.sql('SET application_name='+kernel.literal('issue585-'+context['grant']['nonce']))
+        self.sql('SET application_name='+kernel.literal(application_name(context['grant']['nonce'],context['authorization_sha256'])))
     def sql(self,sql):return self._kernel.LocalSession.sql(self,sql)
     def value(self,sql):return self._kernel.LocalSession.value(self,sql)
     def close(self):return self._kernel.LocalSession.close(self)
@@ -42,4 +43,4 @@ def validate_preflight(observation,context):
     if observation.get('can_set_replication_role',True):raise Denied('replication_parameter_grant_forbidden')
     if observation['catalog_fingerprint']!=b.get('catalog_fingerprint') or observation['server_version_num']!=b.get('server_version_num'):raise Denied('production_catalog_fingerprint_mismatch')
     validate_observation(observation.get('lock_broker',{}),context)
-    return {'pid':observation['backend_pid'],'backend_start':observation['backend_start'],'role':b['database_role'],'application_name':'issue585-'+context['grant']['nonce']}
+    return capture(observation,context)

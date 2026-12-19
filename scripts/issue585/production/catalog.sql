@@ -5,6 +5,7 @@ SELECT jsonb_build_object(
  'row_security',current_setting('row_security')='on',
  'can_set_replication_role',has_parameter_privilege(current_user,'session_replication_role','SET'),
  'tls',coalesce((SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()),false),
+ 'application_name',current_setting('application_name'),
  'backend_pid',pg_backend_pid(),
  'backend_start',(SELECT backend_start::text FROM pg_stat_activity WHERE pid=pg_backend_pid()),
  'server_version_num',current_setting('server_version_num')::int,

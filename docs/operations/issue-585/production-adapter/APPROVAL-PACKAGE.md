@@ -2,13 +2,19 @@
 
 Anthony / nomadinc is release owner, not automatically any provider's execution identity. All six identity/operator prerequisites in binding-proposal.json remain explicitly unresolved. That disabled proposal is not an authorization. No grant is requested for null names, credentials or unknown deployment IDs. Adapter independent review can proceed now; resolving these prerequisites must not be disguised as authority already held.
 
+## C01 targeted backend identity correction — independent review pending
+
+Exact predecessor4a594d823e079f2697fc96d69a245bcabe1a0531; controlling Development Master7845908576. The deterministic canonical PostgreSQL application name is now61ASCII bytes: i585- plus the first56hex characters of SHA256 of tracekit.issue585.backend.v1:<full64hex nonce>:<full64hex authorization SHA256>. Transport, observed identity capture, exact cleanup query and broker use this same value. Full nonce and authorization checksum are retained in private backend identity/custody and protected permit records. Preflight rejects a stored name mismatch. Cleanup retains all four exact PID/start/role/name predicates and additionally excludes its control backend, internal workers and privileged roles.
+
+See evidence/c01-backend-cleanup/REVIEW.md, unedited logs and source-manifest.json/SHA256SUMS. Eight native C01 tests, the unchanged five-case CLI subprocess test,12authorization tests and16broker integration tests pass. No production transport or credential is activated. C01 independent disposition is PENDING; A01 broker review remains pending separately. The new disabled runtime manifest/helper body fingerprint must be explicitly rebound; predecessor signatures/fingerprints do not authorize the corrected bytes.
+
 ## Final bounded A01 correction — independent review pending
 
 Exact predecessor a136a18abef9833b02b4d16351a236b78e5dbf4d. WS-0227845017100 dispositions: A01 AMEND, A02 ACCEPT, A03 ACCEPT; Development Master7845048645 authorizes this offline A01 correction only. See [LOCK-AUTHORITY.md](LOCK-AUTHORITY.md) and evidence/a01-lock-broker/ for exact mechanism, focused tests, limitations and checksum bindings. Historical evidence is retained unchanged. The new disabled runtime manifest supersedes all predecessor adapter manifests; future grants must bind its exact digest.
 
-The publication LOGIN receives zero direct source MAINTAIN/table UPDATE/DELETE/TRUNCATE. A fixed zero-argument SECURITY DEFINER broker acquires exactly ten SHARE UPDATE EXCLUSIVE locks in the caller transaction, under a NOLOGIN owner with no source reads/writes. It requires an independently controlled, current, exact transaction/role/route/release permit. All accepted row/FK/unique/identity guards still execute as the original LOGIN. No global fallback. A02 code and A03 role prohibition remain byte-identical. Independent A01 acceptance and actual Grant1 production identity/policy/TLS/catalog/permit-authority validation remain required.
+The publication LOGIN receives zero direct source MAINTAIN/table UPDATE/DELETE/TRUNCATE. A fixed zero-argument SECURITY DEFINER broker acquires exactly ten SHARE UPDATE EXCLUSIVE locks in the caller transaction, under a NOLOGIN owner with no source reads/writes. It requires an independently controlled, current, exact transaction/role/route/release permit. All accepted row/FK/unique/identity guards still execute as the original LOGIN. No global fallback. A02 shell-exit functions/supervisor and A03 role prohibition remain byte-identical; C01 changes only cleanup identity handling. Independent A01 acceptance and actual Grant1 production identity/policy/TLS/catalog/permit-authority validation remain required.
 
-Observed prerequisite: native PostgreSQL truncates existing application_name to63bytes, but the unchanged cleanup matcher expects73bytes. See LOCK-AUTHORITY.md for exact evidence and the separate Development Master disposition required; no out-of-scope cleanup correction is included.
+The predecessor cleanup identity mismatch is corrected under C01 authority above. Native exact termination is demonstrated only in the isolated fixture; independent C01 acceptance and actual approved production identity/TLS/catalog remain required.
 
 ## Accepted baseline and new adapter
 

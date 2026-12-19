@@ -7,6 +7,7 @@ sys.path[:0]=[str(HERE),str(HERE.parent)]
 import private_operation as kernel
 import test_private_operation as fixture
 import lock_broker as broker
+from backend_identity import application_name
 from authorization import SCOPE,COHORT,Denied
 ROLE='tracekit_issue585_release';OWNER='tracekit_issue585_lock_owner';OTHER='tracekit_issue585_other';WRITER='tracekit_issue585_permit_writer'
 
@@ -42,7 +43,7 @@ class LockBrokerTests(unittest.TestCase):
         with patch.object(kernel.subprocess,'Popen',side_effect=spawn):s=self.f.session()
         self.assertEqual(s.value('SELECT to_jsonb(session_user)'),role);return s
     def begin(self,s):
-        s.sql("BEGIN; SET LOCAL lock_timeout='300ms'; SET LOCAL statement_timeout='3s'; SET LOCAL application_name='issue585-"+'c'*64+"'")
+        s.sql("BEGIN; SET LOCAL lock_timeout='300ms'; SET LOCAL statement_timeout='3s'; SET LOCAL application_name="+kernel.literal(application_name('c'*64,'d'*64)))
         for key,v in {'authority_sha256':'a'*64,'authorization_sha256':'d'*64,'manifest_sha256':'b'*64,'action':'publish','nonce':'c'*64}.items():s.sql('SET LOCAL tracekit.issue585.'+key+'='+kernel.literal(v))
     def request(self,s):
         r=s.value("SELECT jsonb_build_object('backend_pid',pg_backend_pid(),'backend_start',(SELECT backend_start::text FROM pg_stat_activity WHERE pid=pg_backend_pid()),'transaction_id',pg_current_xact_id()::text,'caller',session_user,'transaction_start',transaction_timestamp()::text,'relation_oids',ARRAY["+','.join(kernel.literal('public.'+t)+'::regclass::oid' for t in kernel.TABLES)+'])')
@@ -183,10 +184,10 @@ class LockBrokerTests(unittest.TestCase):
         self.db.sql('REVOKE '+WRITER+' FROM '+ROLE+'; CREATE TABLE inherited_people() INHERITS(people)')
         self.assertFalse(s.value((HERE/'lock-broker-catalog.sql').read_text())['valid'])
         self.begin(s);self.permit(self.request(s));self.denied(s,'SELECT tracekit_issue585_lock.acquire()')
-    def test_application_name_is_truncated_but_nonce_is_bound_in_full(self):
+    def test_canonical_application_name_is_stored_exactly_and_nonce_bound(self):
         s=self.login();self.begin(s)
-        self.assertEqual(s.value("SELECT to_jsonb(length(current_setting('application_name')))"),63)
-        self.assertFalse(s.value("SELECT to_jsonb(current_setting('application_name')="+kernel.literal('issue585-'+'c'*64)+")"))
+        self.assertEqual(s.value("SELECT to_jsonb(current_setting('application_name'))"),application_name('c'*64,'d'*64))
+        self.assertEqual(s.value("SELECT to_jsonb(octet_length(current_setting('application_name')))"),61)
         self.permit(self.request(s));s.sql('SELECT tracekit_issue585_lock.acquire(); ROLLBACK')
     def test_rls_and_concurrent_candidate_source_identity_ddl_protections(self):
         # Foreign tenant remains invisible and cannot be changed by direct SQL.

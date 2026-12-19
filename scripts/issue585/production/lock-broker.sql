@@ -49,7 +49,7 @@ BEGIN
     OR p.manifest_sha256 IS DISTINCT FROM current_setting('tracekit.issue585.manifest_sha256',true)
     OR p.action IS DISTINCT FROM current_setting('tracekit.issue585.action',true)
     OR p.nonce IS DISTINCT FROM current_setting('tracekit.issue585.nonce',true)
-    OR current_setting('application_name') <> (('issue585-'||p.nonce)::name)::text
+    OR current_setting('application_name') <> 'i585-'||substr(encode(sha256(convert_to('tracekit.issue585.backend.v1:'||p.nonce||':'||p.authorization_sha256,'UTF8')),'hex'),1,56)
     OR p.cohort_sha256 <> 'a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc'
     OR p.scope <> '{"organization_id":"8f6bb14b-2126-49b8-bfdb-c60edbc3549b","account_id":"4dcad1a0-48af-4c5c-8b32-15c1c89ccd1d","connection_id":"4e644c93-7839-4a82-8470-1c6f25825f26","provider_account_id":"e7c2b1e5-8465-4341-8f8c-89bc05cca367","business_context_id":"stem-labs-8f6bb14b","provider":"next29","purpose":"sales"}'::jsonb
     OR NOT(p.stop_clear AND p.writers_held AND p.host_first)
