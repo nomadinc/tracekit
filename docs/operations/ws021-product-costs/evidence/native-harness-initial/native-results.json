@@ -1,0 +1,308 @@
+[
+  {
+    "case": "ACL, effective runtime role and stock conflict policy",
+    "result": "FAIL",
+    "sqlstate": "42704",
+    "error": "unrecognized configuration parameter \"plpgsql.variable_conflict\""
+  },
+  {
+    "case": "authorized organization A read",
+    "result": "PASS",
+    "evidence": {
+      "ok": true,
+      "rules": [],
+      "products": [
+        {
+          "id": "00000000-0000-0000-0000-000000000051",
+          "sku": "SYNTHETIC",
+          "name": "Synthetic Product",
+          "currency": "USD",
+          "platform": "next29",
+          "resolved": true,
+          "external_product_id": "8"
+        }
+      ],
+      "organizationId": "00000000-0000-0000-0000-000000000011"
+    }
+  },
+  {
+    "case": "foreign organization membership denial",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "wrong WorkOS subject denial",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "unknown operation denial",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "readonly write denial",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "explicit cost-view denial",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "fresh guarded grant with nonempty attributed reason and audit",
+    "result": "PASS",
+    "evidence": {
+      "reason": "Product Costs manager grant via guarded workflow; authorization=users.manage_permissions; actor=00000000-0000-0000-0000-000000000023; membership=00000000-0000-0000-0000-000000000031; organization=00000000-0000-0000-0000-000000000011; correlation=independent-grant",
+      "ok": true
+    }
+  },
+  {
+    "case": "idempotent manager grant",
+    "result": "PASS",
+    "evidence": "One allow, unchanged original reason and attribution"
+  },
+  {
+    "case": "customer cannot grant management",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "foreign account cannot be targeted by grant",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "manager revocation preserves record and audit",
+    "result": "PASS",
+    "evidence": "Grant retained as denial; revocation audit committed"
+  },
+  {
+    "case": "existing explicit denial cannot be silently re-enabled",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "revoked manager cannot write",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "revocation audit failure rollback",
+    "result": "PASS",
+    "evidence": "Mutation and audit rolled back atomically"
+  },
+  {
+    "case": "fresh grant audit failure rollback",
+    "result": "PASS",
+    "evidence": "Mutation and audit rolled back atomically"
+  },
+  {
+    "case": "authorized create preserves explicit zero cost",
+    "result": "PASS",
+    "evidence": {
+      "id": 1,
+      "packageCost": 0
+    }
+  },
+  {
+    "case": "authorized edit preserves package quantity and costs",
+    "result": "PASS",
+    "evidence": {
+      "id": 1,
+      "sku": "SYNTHETIC",
+      "currency": "USD",
+      "platform": "next29",
+      "is_active": true,
+      "created_at": "2026-11-22T20:37:18.478047-08:00",
+      "updated_at": "2026-11-22T20:37:18.511176-08:00",
+      "package_cost": 12.5,
+      "product_name": "Synthetic Product",
+      "product_type": "physical",
+      "shipping_cost": 1.5,
+      "organization_id": "00000000-0000-0000-0000-000000000011",
+      "package_quantity": 3,
+      "allow_unit_fallback": false
+    }
+  },
+  {
+    "case": "CSV preview has zero business/audit writes",
+    "result": "PASS",
+    "evidence": "No cost or audit writes"
+  },
+  {
+    "case": "valid CSV rows import atomically without multiplying package cost",
+    "result": "PASS",
+    "evidence": {
+      "ok": true,
+      "updated": 0,
+      "updates": 0,
+      "inserted": 2,
+      "new_rules": 2,
+      "total_rows": 2,
+      "organizationId": "00000000-0000-0000-0000-000000000011"
+    }
+  },
+  {
+    "case": "repeated CSV rows do not create duplicates",
+    "result": "PASS",
+    "evidence": {
+      "ok": true,
+      "updated": 2,
+      "updates": 2,
+      "inserted": 0,
+      "new_rules": 0,
+      "total_rows": 2,
+      "organizationId": "00000000-0000-0000-0000-000000000011"
+    }
+  },
+  {
+    "case": "invalid final CSV row rolls earlier row and audit back",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "P0001"
+    }
+  },
+  {
+    "case": "missing cost rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "P0001"
+    }
+  },
+  {
+    "case": "null cost rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "P0001"
+    }
+  },
+  {
+    "case": "negative cost rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "P0001"
+    }
+  },
+  {
+    "case": "NaN cost rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "P0001"
+    }
+  },
+  {
+    "case": "Infinity cost rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "P0001"
+    }
+  },
+  {
+    "case": "malformed numeric cost rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "22P02"
+    }
+  },
+  {
+    "case": "cost create audit failure rolls back",
+    "result": "PASS",
+    "evidence": "Mutation and audit rolled back atomically"
+  },
+  {
+    "case": "cost edit audit failure rolls back",
+    "result": "PASS",
+    "evidence": "Mutation and audit rolled back atomically"
+  },
+  {
+    "case": "cost import audit failure rolls back all rows",
+    "result": "PASS",
+    "evidence": "Mutation and audit rolled back atomically"
+  },
+  {
+    "case": "cost delete audit failure rolls back",
+    "result": "PASS",
+    "evidence": "Mutation and audit rolled back atomically"
+  },
+  {
+    "case": "authorized organization B manager grant",
+    "result": "PASS",
+    "evidence": {
+      "ok": true
+    }
+  },
+  {
+    "case": "foreign rule edit rejected despite identical SKU/title",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "foreign rule delete rejected despite identical SKU/title",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "identical SKU cannot cross organization read/write boundaries",
+    "result": "PASS",
+    "evidence": "Same SKU/title, independent tenant prices and rule lists"
+  },
+  {
+    "case": "concurrent same-tenant import does not create duplicate rules",
+    "result": "PASS",
+    "evidence": "Two independent connections; one row, one insert and one update"
+  },
+  {
+    "case": "authorized scoped delete succeeds",
+    "result": "PASS",
+    "evidence": "Only the scoped rule deleted; success audit persisted"
+  },
+  {
+    "case": "missing rule delete rejected without changes",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "legacy unowned cost rules unchanged",
+    "result": "PASS",
+    "evidence": "Four synthetic unowned legacy rows exactly unchanged"
+  },
+  {
+    "case": "membership roles and unrelated permissions preserved",
+    "result": "PASS",
+    "evidence": "Roles, memberships, financial denial and unrelated grant unchanged"
+  },
+  {
+    "case": "supplied native-acceptance.sql unchanged passes and rolls back",
+    "result": "PASS",
+    "evidence": {
+      "exit": 0,
+      "suiteSHA256": "072f114baaacb8793f1566c2043ea7e1b73ebf2b9ad9e2f7d61a0a147a93cbfd"
+    }
+  }
+]

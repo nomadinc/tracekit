@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 // These suites import server-only application modules. Preserve that boundary
 // by using Node's React Server condition, rather than mocking server-only away.
 const serverSuites = new Set([
+  "ws001-profitability-transport.test.ts",
   "ws001-everflow-source-inventory.test.ts",
   "ws001-everflow-raw-version-audit.test.ts",
   "ws001-everflow-coverage-certificate.test.ts",

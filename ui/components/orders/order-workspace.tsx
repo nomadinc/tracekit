@@ -1,5 +1,7 @@
 "use client";
+import { withExplorerReadMode } from "@/lib/identity/explorer-read-scope";
 import * as React from "react";
+import { formatObservedMoney } from "@/lib/reporting/observed-money";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
@@ -34,9 +36,14 @@ import type {
 import { OrderDrawerContent } from "./order-drawer-content";
 const cash = (v: number) => `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(2)}`;
 export function OrderWorkspace() {
+  const { session } = useIdentity();
+  const params = useSearchParams();
+  const owner = JSON.stringify([session.authenticated, session.identity.id,
+    session.activeOrganizationId, session.activeBusinessContextId,
+    params.get("order_id"), params.get("scope_mode")]);
   return (
     <AccessBoundary permission="orders.view" variants={["client", "agency"]}>
-      <OrderWorkspaceContent />
+      <OrderWorkspaceContent key={owner} />
     </AccessBoundary>
   );
 }
@@ -47,8 +54,22 @@ function OrderWorkspaceContent() {
   const { session, organizations, setActiveOrganization, setActiveBusinessContext } =
     useIdentity();
   const activeOrganization = organizations.find((organization) => organization.id === session.activeOrganizationId) || organizations[0] || null;
-  const scope = React.useMemo(() => ({ authenticated: session.authenticated, workspaceId: session.activeOrganizationId || "", organizationId: session.activeOrganizationId, businessContextId: session.activeBusinessContextId, session }), [session]);
+  const { authenticated, activeOrganizationId, activeBusinessContextId } = session;
+  const readMode = params.get("scope_mode") === "legacy_organization" ? "legacy_organization" as const : "business_context" as const;
+  const scope = React.useMemo(() => ({
+    authenticated, readMode, workspaceId: readMode === "legacy_organization" ? activeOrganizationId || "" : activeBusinessContextId || "",
+    organizationId: activeOrganizationId, businessContextId: readMode === "legacy_organization" ? null : activeBusinessContextId, session,
+  }), [session, authenticated, activeOrganizationId, activeBusinessContextId, readMode]);
+  const mounted = React.useRef(true);
+  const inspectionRequest = React.useRef(0);
+  React.useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const requested = React.useMemo(() => parseOrderDeepLink(params), [params]);
+  const [loadFailed, setLoadFailed] = React.useState(false);
+  const [detailFailed, setDetailFailed] = React.useState(false);
+  const [detailLoading, setDetailLoading] = React.useState(false);
   const [orders, setOrders] = React.useState<OrderSummary[]>([]),
     [snap, setSnap] = React.useState<OrderWorkspaceSnapshot | null>(null),
     [filter, setFilter] = React.useState<OrderListFilter>({ state: "all" }),
@@ -56,21 +77,25 @@ function OrderWorkspaceContent() {
     [listOpen, setListOpen] = React.useState(false),
     [replaying, setReplaying] = React.useState(false),
     [replayIndex, setReplayIndex] = React.useState(0);
+  const invalidRequestedId = params.has("order_id") && !requested.orderId;
   const normalized = React.useMemo(
-    () => normalizeOrderDeepLink(requested, orders, snap),
-    [requested, orders, snap],
+    () => invalidRequestedId
+      ? { ...normalizeOrderDeepLink(requested, orders, snap), orderId: null }
+      : normalizeOrderDeepLink(requested, orders, snap),
+    [requested, orders, snap, invalidRequestedId],
   );
   const go = React.useCallback(
     (next: Partial<OrderDeepLinkState>) =>
       router.push(
-        withDevelopmentIdentity(orderDeepLinkHref({ ...normalized, ...next }), session.identity.id),
+        withDevelopmentIdentity(withExplorerReadMode(orderDeepLinkHref({ ...normalized, ...next }), readMode), session.identity.id),
         { scroll: false },
       ),
-    [normalized, router, session.identity.id],
+    [normalized, router, session.identity.id, readMode],
   );
   React.useEffect(() => {
     let on = true;
     setLoading(true);
+    setLoadFailed(false);
     orderRepository
       .listOrders(scope, {
         ...filter,
@@ -78,13 +103,15 @@ function OrderWorkspaceContent() {
         customerId: requested.customerId,
       })
       .then((v) => on && setOrders(v))
-      .catch(() => on && setOrders([]))
+      .catch(() => { if (on) { setOrders([]); setSnap(null); setLoadFailed(true); } })
       .finally(() => on && setLoading(false));
     return () => {
       on = false;
     };
   }, [filter, requested.customerId, requested.offerId, scope]);
   React.useEffect(() => {
+    // R1: persistent customer links are selectors, never scope authority.
+    if (!session.developmentOnly) return;
     if (!requested.orderId || orders.some((o) => o.id === requested.orderId))
       return;
     let on = true;
@@ -94,7 +121,7 @@ function OrderWorkspaceContent() {
         if (!on || !r) return;
         if (session.developmentOnly && r.organizationId && r.organizationId !== scope.organizationId)
           setActiveOrganization(r.organizationId);
-        if (r.businessContextId) setActiveBusinessContext(r.businessContextId);
+        if (r.businessContextId && r.businessContextId !== scope.businessContextId) setActiveBusinessContext(r.businessContextId);
       });
     return () => {
       on = false;
@@ -110,13 +137,20 @@ function OrderWorkspaceContent() {
   ]);
   React.useEffect(() => {
     if (!normalized.orderId) {
+      setDetailLoading(false);
+      setDetailFailed(false);
       setSnap(null);
       return;
     }
     let on = true;
+    setDetailFailed(false);
+    setDetailLoading(true);
+    setSnap(null);
     orderRepository
       .loadWorkspace(scope, normalized.orderId)
-      .then((v) => on && setSnap(v));
+      .then((v) => { if (on) setSnap(v?.order.organizationId === scope.organizationId && v.order.id === normalized.orderId ? v : null); })
+      .catch(() => { if (on) { setSnap(null); setDetailFailed(true); } })
+      .finally(() => { if (on) setDetailLoading(false); });
     return () => {
       on = false;
     };
@@ -134,12 +168,13 @@ function OrderWorkspaceContent() {
         : normalized.eventId
           ? `event:${normalized.eventId}`
           : null);
+    const request = ++inspectionRequest.current;
     if (!id || !snap) return;
     let on = true;
     orderRepository.loadDrawer(scope, snap.order.id, id).then((r) => {
-      if (on && r)
+      if (on && mounted.current && request === inspectionRequest.current && r)
         drawer.openDrawer(<OrderDrawerContent record={r} />, r.title, { onDismiss: () => router.push(withDevelopmentIdentity(orderDeepLinkHref({ ...normalized, drawer: null, drawerId: null, lineId: null, eventId: null, identifierRef: null }), session.identity.id), { scroll: false }) });
-    });
+    }).catch(() => { /* A failed inspector must not open stale or fabricated content. */ });
     return () => {
       on = false;
     };
@@ -167,14 +202,23 @@ function OrderWorkspaceContent() {
   }, [replaying, snap]);
   const inspect = async (id: string) => {
     if (!snap) return;
-    const r = await orderRepository.loadDrawer(scope, snap.order.id, id);
-    if (r) drawer.openDrawer(<OrderDrawerContent record={r} />, r.title);
+    const request = ++inspectionRequest.current;
+    drawer.closeDrawer();
+    try {
+      const r = await orderRepository.loadDrawer(scope, snap.order.id, id);
+      if (mounted.current && request === inspectionRequest.current && r)
+        drawer.openDrawer(<OrderDrawerContent record={r} />, r.title);
+    } catch {
+      // A failed inspector cannot revive earlier evidence.
+    }
   };
-  if (loading && !snap) return <State text="Loading Order Workspace…" />;
-  if (!orders.length && requested.orderId) {
+  if (invalidRequestedId) return <State text="Order unavailable in the active workspace" />;
+  if ((loading || detailLoading) && !snap) return <State text="Loading Order Workspace…" />;
+  if (loadFailed || detailFailed) return <State text="Orders are unavailable. Refresh to try again." />;
+  if (!snap && requested.orderId) {
     return <State text={`Order ${requested.orderId} could not be loaded from the production Order read path`} />;
   }
-  if (!orders.length) return <State text="No accessible Orders" />;
+  if (!orders.length && !snap) return <State text="No accessible Orders" />;
   if (!snap) return <State text="Order not found" />;
   const active = snap.timeline[replayIndex];
   return (
@@ -200,6 +244,7 @@ function OrderWorkspaceContent() {
         close={() => setListOpen(false)}
       />
       <main className="min-w-0 flex-1 overflow-y-auto">
+        {readMode === "legacy_organization" && <p role="status" className="border-b p-3 text-sm">Legacy organization records · Business Context unassigned</p>}
         <header className="border-b p-5 dark:border-white/10">
           <div className="flex justify-between gap-4">
             <div className="flex gap-3">
@@ -232,7 +277,7 @@ function OrderWorkspaceContent() {
           </div>
           <div className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-3 lg:grid-cols-6">
             {[
-              ["Revenue", snap.order.revenueAvailable === false ? "Unavailable" : `$${snap.order.revenue.toFixed(2)}`],
+              ["Revenue", snap.order.revenueAvailable === false ? "Unavailable" : formatObservedMoney(snap.order.revenue, snap.order.currency)],
               [
                 "Customer",
                 snap.order.sensitiveMasked
@@ -358,7 +403,8 @@ function OrderWorkspaceContent() {
             {Object.entries(snap.attribution).map(([k, v]) => (
               <button
                 key={k}
-                onClick={() => inspect(`event:${snap.timeline[0].id}`)}
+                disabled={!snap.timeline.length}
+                onClick={() => { if (snap.timeline[0]) void inspect(`event:${snap.timeline[0].id}`); }}
                 className="rounded-lg border p-3 text-left"
               >
                 <span className="block text-[9px] uppercase text-slate-400">
@@ -372,7 +418,7 @@ function OrderWorkspaceContent() {
             <button
               onClick={() =>
                 router.push(
-                  withDevelopmentIdentity(PRODUCTION_ROUTES.customers({ customerId: snap.relatedCustomer.id, offerId: snap.relatedOffer.id, focus: "journey" }), session.identity.id),
+                  withDevelopmentIdentity(withExplorerReadMode(PRODUCTION_ROUTES.customers({ customerId: snap.relatedCustomer.id, offerId: snap.relatedOffer.id, focus: "journey" }), readMode), session.identity.id),
                 )
               }
               className="rounded-lg border px-3 py-2 text-xs font-semibold"
@@ -430,7 +476,8 @@ function OrderWorkspaceContent() {
                 <SkipForward className="h-4 w-4" />
               </button>
               <button
-                onClick={() => inspect(`event:${active.id}`)}
+                disabled={!active}
+                onClick={() => { if (active) void inspect(`event:${active.id}`); }}
                 className="rounded-lg border px-3 text-xs"
               >
                 Inspect active

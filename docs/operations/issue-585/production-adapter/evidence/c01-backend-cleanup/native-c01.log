@@ -1,0 +1,16 @@
+test_actual_cli_cleanup_reads_private_identity_and_terminates_only_target (__main__.BackendCleanupTests) ... ok
+test_canonical_name_and_real_transport_storage (__main__.BackendCleanupTests) ... ok
+test_cli_nonce_fence_rejects_replay_after_unknown_outcome (__main__.BackendCleanupTests) ... ok
+test_deadline_and_stop_invoke_exact_cleanup_and_preserve_unknown (__main__.BackendCleanupTests) ... {"status": "DEADLINE_EXCEEDED_COMMIT_UNKNOWN_NO_RETRY", "elapsed_seconds": 0.241, "cleanup": {"status": "MATCHED_BACKEND_TERMINATION_REQUESTED", "results": [true]}}
+ok
+test_exact_target_termination_by_nonprivileged_same_role (__main__.BackendCleanupTests) ... ok
+test_mismatched_identity_never_terminates_target (__main__.BackendCleanupTests) ... ok
+test_no_termination_of_unrelated_self_or_protected_sessions (__main__.BackendCleanupTests) ... ok
+test_worker_failure_and_unknown_commit_do_not_become_success_or_retry (__main__.BackendCleanupTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.853s
+
+OK
+{"status": "DEADLINE_EXCEEDED_COMMIT_UNKNOWN_NO_RETRY", "elapsed_seconds": 0.027, "cleanup": {"status": "MATCHED_BACKEND_TERMINATION_REQUESTED", "results": [true]}}
+{"status": "WORKER_FAILED_COMMIT_UNKNOWN_NO_RETRY", "exit_code": 1, "elapsed_seconds": 0.02}

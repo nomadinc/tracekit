@@ -117,7 +117,7 @@ test("inactive membership and wrong active organization fail closed", () => {
   );
 });
 
-test("persistent Offers use canonical catalog while development keeps reviewed mock workspace", () => {
+test("persistent Offers use canonical catalog while development has no seeded performance", () => {
   const workspace = readFileSync(
     new URL("../components/offers/offer-workspace.tsx", import.meta.url),
     "utf8",
@@ -127,7 +127,7 @@ test("persistent Offers use canonical catalog while development keeps reviewed m
     /session\.developmentOnly \? \([\s\S]*<OfferWorkspaceContent \/>[\s\S]*<PersistentOfferCatalog \/>/,
   );
   assert.match(workspace, /fetch\("\/api\/offers"/);
-  assert.match(workspace, /Canonical Offers/);
+  assert.match(workspace, /No canonical Offers/);
   assert.match(workspace, /offer\.name/);
   assert.match(workspace, /offer\.businessContextId/);
 });
@@ -145,7 +145,7 @@ test("Offers page retains Product Mapping Review and guarded mapping mutations",
     new URL("../app/api/commerce/product-mappings/route.ts", import.meta.url),
     "utf8",
   );
-  assert.match(page, /<CommerceProductMappingReview \/>/);
+  assert.match(page, /<CommerceProductMappingSection \/>/);
   assert.match(review, /permission="offers\.manage"/);
   assert.match(mappingRoute, /requirePermission\(r\.session,"offers\.manage"\)/);
   assert.match(mappingRoute, /sameOrigin\(request\)/);

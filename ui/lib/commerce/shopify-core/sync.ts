@@ -99,7 +99,7 @@ export async function runShopifyReadSync(args: RunShopifyReadSyncArgs): Promise<
 
       if (!page.hasNextPage) {
         try {
-          await args.persistence.complete({ ...scope, resource: args.resource, checkpoint });
+          await args.persistence.complete({ ...scope, resource: args.resource, checkpoint, terminalPaging: true });
         } catch (error) {
           throw asStageError("run_complete", "shopify_run_complete_failed", error);
         }
@@ -109,7 +109,7 @@ export async function runShopifyReadSync(args: RunShopifyReadSyncArgs): Promise<
 
     if (args.allowPartialCompletion) {
       try {
-        await args.persistence.complete({ ...scope, resource: args.resource, checkpoint });
+        await args.persistence.complete({ ...scope, resource: args.resource, checkpoint, terminalPaging: false });
       } catch (error) {
         throw asStageError("run_complete", "shopify_run_complete_failed", error);
       }

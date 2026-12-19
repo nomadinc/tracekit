@@ -1,0 +1,30 @@
+test_01_dry_run_captures_475_without_committing (__main__.NativeOperationTests) ... ok
+test_02_commit_then_exact_rollback (__main__.NativeOperationTests) ... ok
+test_03_disk_failure_before_commit_aborts (__main__.NativeOperationTests) ... ok
+test_04_missing_capture_record_aborts (__main__.NativeOperationTests) ... ok
+test_05_changed_source_aborts (__main__.NativeOperationTests) ... ok
+test_06_postimage_cas_rejects_intervening_change_atomically (__main__.NativeOperationTests) ... ok
+test_07_corrupt_receipt_aborts_before_transaction (__main__.NativeOperationTests) ... ok
+test_08_narrow_candidate_round_trip (__main__.NativeOperationTests) ... ok
+test_09_narrow_allows_unrelated_tenant_writes (__main__.NativeOperationTests) ... ok
+test_10_narrow_blocks_membership_phantom (__main__.NativeOperationTests) ... ok
+test_11_narrow_blocks_person_and_order_changes (__main__.NativeOperationTests) ... ok
+test_12_narrow_rejects_absent_catalog_protection (__main__.NativeOperationTests) ... ok
+test_13_share_person_lock_alone_does_not_stop_phantom (__main__.NativeOperationTests) ... ok
+test_14_global_fallback_blocks_unrelated_writer (__main__.NativeOperationTests) ... ok
+test_15_receipt_missing_after_seal_aborts (__main__.NativeOperationTests) ... ok
+test_16_late_order_change_cannot_be_sealed (__main__.NativeOperationTests) ... ok
+test_17_unconfirmed_commit_is_not_silently_retried (__main__.NativeOperationTests) ... ok
+test_18_rollback_evidence_failure_aborts_restoration (__main__.NativeOperationTests) ... ok
+test_19_every_publication_relation_has_postimage_cas (__main__.NativeOperationTests) ... ok
+test_20_narrow_blocks_index_ddl (__main__.NativeOperationTests) ... ok
+test_21_provider_and_canonical_duplicates_are_rejected (__main__.NativeOperationTests) ... ok
+test_22_uncaptured_new_route_publication_stops_rollback (__main__.NativeOperationTests) ... ok
+test_23_production_adapter_is_not_supplied (__main__.NativeOperationTests) ... ok
+test_24_disabled_fk_triggers_reject_narrow_candidate (__main__.NativeOperationTests) ... ok
+test_25_replication_bypass_is_rejected (__main__.NativeOperationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 50.564s
+
+OK

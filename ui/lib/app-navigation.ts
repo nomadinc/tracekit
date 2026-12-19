@@ -39,6 +39,7 @@ export const APP_NAVIGATION: AppNavigationGroup[] = [
     { href: "/setup", label: "Setup", description: "Finish workspace onboarding." },
     { href: "/settings", label: "Workspace Settings", description: "Manage workspace preferences." },
     { href: "/settings/product-costs", label: "Product Costs", description: "Maintain cost inputs for profit reporting." },
+    { href: "/settings/merchant-fees", label: "Merchant Fees", description: "Merchant fee schedules and statement reconciliation." },
   ]},
 ];
 

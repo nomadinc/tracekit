@@ -45,7 +45,7 @@ export type TraceKitSessionContext = {
   permissionOverrides: PermissionOverride[];
   accessibleBusinessContexts: BusinessContext[];
   activeBusinessContextId: string | null;
-  assurance: { authenticationMethod: string | null; impersonated: boolean };
+  assurance: { authenticationMethod: string | null; impersonated: boolean; verifiedAdminViewOrganizationId?: string };
   correlationId: string;
 };
 

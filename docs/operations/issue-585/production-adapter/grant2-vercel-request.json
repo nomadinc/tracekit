@@ -1,0 +1,20 @@
+{
+  "authorized": false,
+  "request": {
+    "name": "tracekit",
+    "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "gitSource": {
+      "type": "github",
+      "repoId": 1231312336,
+      "ref": "4c281321da95d0509266a67b1c8926db498c3614"
+    },
+    "projectSettings": {
+      "commandForIgnoringBuildStep": "exit 1",
+      "nodeVersion": "24.x"
+    },
+    "meta": {
+      "issue": "585",
+      "purpose": "protected-candidate-no-alias-switch"
+    }
+  }
+}

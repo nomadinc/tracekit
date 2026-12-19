@@ -1,0 +1,14 @@
+Archive:  /srv/nomadreview024/issue-585-amendment2.U6yZLgBf/WS001-BUSINESS-CONTEXT-PUBLICATION-AMENDMENT-2.zip
+    testing: AMENDMENT-2.md           OK
+    testing: ARCHIVE-TREE.txt         OK
+    testing: BASELINE-CANONICAL.log   OK
+    testing: BASELINE-COMPARISON.txt   OK
+    testing: CHANGED-FILES.txt        OK
+    testing: FORWARD.patch            OK
+    testing: INVERSE.patch            OK
+    testing: REVERSED-TREE.txt        OK
+    testing: RUNTIME-REGRESSIONS.log   OK
+    testing: SHA256SUMS               OK
+    testing: TRACEKIT-SOURCE.tar.gz   OK
+    testing: TREE.txt                 OK
+No errors detected in compressed data of /srv/nomadreview024/issue-585-amendment2.U6yZLgBf/WS001-BUSINESS-CONTEXT-PUBLICATION-AMENDMENT-2.zip.

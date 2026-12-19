@@ -1,0 +1,33 @@
+✔ customer explorer routes are canonical and method-safe (0.83525ms)
+✔ customer list params are workspace scoped bounded and preserve real filters (0.92725ms)
+✔ customer explorer cursors round-trip deterministically (0.169209ms)
+✔ customer journey detail params are bounded and reject missing IDs (0.223958ms)
+✔ customer display prefers useful deterministic identifiers over generic unknowns (0.098208ms)
+✔ customer explorer is wired through read-only authenticated backend routes (3.716667ms)
+✔ narrative activity feed composes mixed subsystem events in stable story order (10.442834ms)
+✔ journey activity summary uses stored metrics without inferring journey outcome (0.281541ms)
+✔ narrative labels and evidence redaction are deterministic and safe (0.123ms)
+✔ customer 360 aggregates commercial value attribution commissions and risk without duplicate event counting (4.846167ms)
+✔ customer 360 omits unsupported subscription and records limited-evidence explanations (0.293333ms)
+✔ canonical order read includes unresolved evidence and enforces both tenant columns (0.821875ms)
+✔ order pagination is independent of customers and retains deterministic next page (0.171209ms)
+✔ order read failure is unavailable and route is GET-only (0.249917ms)
+✔ native inventory separates organization and context, paginates all representations, rejects returned-row drift (0.987625ms)
+✔ customer base pages survive denied optional tables without reporting zero enrichment (1.810916ms)
+✔ search and native order filters retain keyset pagination; unavailable enrichment filters fail explicitly (0.898459ms)
+✔ customer details preserve required order links and expose unavailable coverage; foreign people are hidden (13.429292ms)
+✔ available legacy enrichment and required-read errors retain their existing meaning (0.785917ms)
+✔ core requires a distinct exact active organization/context binding before reading (0.564625ms)
+✔ microsecond transaction timestamps remain lossless across customer cursors (0.611834ms)
+✔ missing authoritative organization never aliases a context (0.083833ms)
+✔ legacy 103104 retains its organization workspace and NULL context; Selected Workspace excludes it (0.845209ms)
+✔ legacy Core authorization cannot be derived from context access or caller claims (0.496208ms)
+✔ legacy returned rows must preserve exact organization workspace and genuine NULL context (0.221667ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.134

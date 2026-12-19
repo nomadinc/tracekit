@@ -1,0 +1,84 @@
+{
+  "previous": {
+    "all": {
+      "orders": 40,
+      "sales": 304400,
+      "cogs": 105600,
+      "shipping": 30000,
+      "gross_contribution": 168800,
+      "merchant_fees": 10028,
+      "refunds": 2500,
+      "chargebacks": 7650,
+      "affiliate_obligations": 10150,
+      "reference_after_fixture_expenses": 138472,
+      "affiliate_cash_paid": null
+    },
+    "next29": {
+      "orders": 20,
+      "sales": 147800,
+      "cogs": 52800,
+      "shipping": 15000,
+      "gross_contribution": 80000,
+      "merchant_fees": 4888,
+      "refunds": 1250,
+      "chargebacks": 7650,
+      "affiliate_obligations": 5075,
+      "reference_after_fixture_expenses": 61137,
+      "affiliate_cash_paid": null
+    },
+    "shopify": {
+      "orders": 20,
+      "sales": 156600,
+      "cogs": 52800,
+      "shipping": 15000,
+      "gross_contribution": 88800,
+      "merchant_fees": 5140,
+      "refunds": 1250,
+      "chargebacks": 0,
+      "affiliate_obligations": 5075,
+      "reference_after_fixture_expenses": 77335,
+      "affiliate_cash_paid": null
+    }
+  },
+  "current": {
+    "all": {
+      "orders": 40,
+      "sales": 312650,
+      "cogs": 105600,
+      "shipping": 30000,
+      "gross_contribution": 177050,
+      "merchant_fees": 10266,
+      "refunds": 2500,
+      "chargebacks": 6250,
+      "affiliate_obligations": 9400,
+      "reference_after_fixture_expenses": 148634,
+      "affiliate_cash_paid": null
+    },
+    "next29": {
+      "orders": 20,
+      "sales": 160100,
+      "cogs": 52800,
+      "shipping": 15000,
+      "gross_contribution": 92300,
+      "merchant_fees": 5241,
+      "refunds": 1250,
+      "chargebacks": 0,
+      "affiliate_obligations": 5075,
+      "reference_after_fixture_expenses": 80734,
+      "affiliate_cash_paid": null
+    },
+    "shopify": {
+      "orders": 21,
+      "sales": 161800,
+      "cogs": 56400,
+      "shipping": 15650,
+      "gross_contribution": 89750,
+      "merchant_fees": 5323,
+      "refunds": 1250,
+      "chargebacks": 6250,
+      "affiliate_obligations": 5075,
+      "reference_after_fixture_expenses": 71852,
+      "affiliate_cash_paid": null
+    }
+  }
+}

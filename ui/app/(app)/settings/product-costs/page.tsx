@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { apiGetJson } from "@/lib/api";
+import { PRODUCT_COST_CURRENCIES, isProductCostCurrency } from "@/lib/product-costs/currencies";
+import { useIdentity } from "@/components/identity/identity-provider";
+import { authorize } from "@/lib/identity/authorization";
+import { AccessBoundary } from "@/components/identity/access-control";
 
 type ProductType =
   | "physical"
@@ -13,7 +16,8 @@ type ProductType =
   | "order_bump";
 
 type CatalogProduct = {
-  id: number;
+  id: string | number;
+  currency?: string | null;
   platform: string;
   external_product_id: string | null;
   sku: string | null;
@@ -35,28 +39,40 @@ type ProductCostRule = {
   package_quantity: number;
   package_cost: number;
   shipping_cost?: number;
+  shipping_basis?: "per_order" | null;
   allow_unit_fallback: boolean;
   currency: string;
   is_active: boolean;
 };
 
 export default function ProductCostsPage() {
+  const { session } = useIdentity();
+  const organizationId = session.activeOrganizationId;
+  const canManage = authorize(session.identity, "product_costs.manage", organizationId).allowed;
+  return <AccessBoundary permission="product_costs.view" variants={["client", "agency"]}>{organizationId ? <ProductCostsContent key={organizationId} organizationId={organizationId} canManage={canManage} /> : <p>Select an Organization to view product costs.</p>}</AccessBoundary>;
+}
+
+function ProductCostsContent({ organizationId, canManage }: { organizationId: string; canManage: boolean }) {
   const [products, setProducts] = React.useState<CatalogProduct[]>([]);
   const [rules, setRules] = React.useState<ProductCostRule[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const [loadError, setLoadError] = React.useState<string | null>(null);
+  const [mutationError, setMutationError] = React.useState<string | null>(null);
+  const [currency, setCurrency] = React.useState("USD");
 
   const [selectedProduct, setSelectedProduct] =
     React.useState<CatalogProduct | null>(null);
 
   const [productType, setProductType] =
     React.useState<ProductType>("physical");
-    
+
   const [editingRule, setEditingRule] =
   	React.useState<ProductCostRule | null>(null);	
-  	
+
   const [packageQuantity, setPackageQuantity] = React.useState(1);
   const [packageCost, setPackageCost] = React.useState("");
   const [shippingCost, setShippingCost] = React.useState("");
+  const [shippingPerOrder, setShippingPerOrder] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [csvText, setCsvText] = React.useState("");
   const [csvPreview, setCsvPreview] = React.useState<any | null>(null);
@@ -65,46 +81,49 @@ export default function ProductCostsPage() {
 
   function downloadCsvTemplate() {
 	  const csv = [
-	    "platform,product_name,sku,product_type,package_quantity,package_cost,shipping_cost",
-	    "shopify,3x NAD+ Spray,NAD-3X,physical,3,12.50,4.95",
-	    "shopify,1x NAD+ Spray,NAD-1X,physical,1,4.50,4.95",
-	    "everflow,Warranty,,warranty,1,9.99,0",
+	    "platform,product_name,sku,product_type,package_quantity,package_cost,shipping_cost,shipping_basis,currency",
+	    "shopify,3x NAD+ Spray,NAD-3X,physical,3,12.50,4.95,per_order,USD",
+	    "shopify,1x NAD+ Spray,NAD-1X,physical,1,4.50,4.95,per_order,USD",
+	    "everflow,Warranty,,warranty,1,9.99,0,per_order,USD",
 	  ].join("\n");
-	  
-	
+
+
 	  const blob = new Blob([csv], { type: "text/csv" });
-	
+
 	  const url = URL.createObjectURL(blob);
-	
+
 	  const a = document.createElement("a");
 	  a.href = url;
 	  a.download = "tracekit-product-cost-template.csv";
 	  a.click();
-	
+
 	  URL.revokeObjectURL(url);
 	}
-	
+
 	function openEditRule(rule: ProductCostRule) {
 	  setEditingRule(rule);
+      setCurrency(rule.currency);
+      setMutationError(null);
 	  setSelectedProduct(null);
-	
+
 	  setProductType(rule.product_type);
 	  setPackageQuantity(rule.package_quantity);
-	  setPackageCost(String(rule.package_cost || ""));
-	  setShippingCost(String(rule.shipping_cost || ""));
+	  setPackageCost(String(rule.package_cost ?? ""));
+	  setShippingCost(String(rule.shipping_cost ?? ""));
+    setShippingPerOrder(rule.shipping_basis === "per_order");
 	}
   function detectPackageQuantity(name?: string | null, sku?: string | null) {
 	  const text = `${name || ""} ${sku || ""}`.toLowerCase();
-	
+
 	  const nameMatch = text.match(/\b([1-5])\s*x\b/);
 	  if (nameMatch) return Number(nameMatch[1]);
-	
+
 	  const dashMatch = text.match(/[-_]([1-5])\b/);
 	  if (dashMatch) return Number(dashMatch[1]);
-	
+
 	  return 1;
 	}
-	
+
 	function normalizeBaseProductName(name?: string | null) {
 	  return String(name || "Unknown Product")
 	    .replace(/^\(\d+\)\s*/i, "")
@@ -113,44 +132,45 @@ export default function ProductCostsPage() {
 	    .replace(/\s{2,}/g, " ")
 	    .trim();
 	}
-	
+
 	function findCostRule(product: CatalogProduct, rules: ProductCostRule[]) {
 	  const qty = detectPackageQuantity(product.name, product.sku);
 	  const baseName = normalizeBaseProductName(product.name);
-	
+
 	  return rules.find((r) => {
 	    const platformMatch = r.platform === product.platform;
 	    const qtyMatch = Number(r.package_quantity || 1) === qty;
-	
+
 	    const skuMatch =
 	      r.sku &&
 	      product.sku &&
 	      r.sku.toLowerCase() === product.sku.toLowerCase();
-	
+
 	    const nameMatch =
 	      r.product_name &&
 	      (
 	        r.product_name.toLowerCase() === String(product.name || "").toLowerCase() ||
 	        r.product_name.toLowerCase() === baseName.toLowerCase()
 	      );
-	
+
 	    return platformMatch && qtyMatch && (skuMatch || nameMatch);
 	  });
 	}
-	
+
 	function money(n: number) {
 	  return `$${Number(n || 0).toFixed(2)}`;
 	}
-	
+
 	async function handleCsvFile(file: File) {
 	  const text = await file.text();
-	
+
 	  setCsvText(text);
 	  setCsvPreview(null);
 	  setCsvError(null);
 	}
 
 async function previewCsvImport() {
+  if (!canManage) return;
   if (!csvText.trim()) {
     setCsvError("Upload a CSV first.");
     return;
@@ -173,6 +193,7 @@ async function previewCsvImport() {
 }
 
 async function importCsvCosts() {
+  if (!canManage) return;
   if (!csvText.trim()) {
     setCsvError("Upload a CSV first.");
     return;
@@ -200,25 +221,27 @@ async function importCsvCosts() {
   }
 }
 
-  async function load() {
+  const fetchApi = React.useCallback(async (path: string, init?: RequestInit) => {
+    const suffix = path === "/v1/product-catalog" ? "catalog" : path.replace("/v1/product-costs/", "");
+    const res = await fetch(`/api/product-costs/${suffix}?organization_id=${encodeURIComponent(organizationId)}`, { ...init, cache: "no-store", credentials: "same-origin", headers: { "content-type": "application/json" } });
+    const data = await res.json();
+    if (!res.ok || data?.ok !== true || data.organizationId !== organizationId) throw new Error("Organization product costs are unavailable. No successful save has been confirmed.");
+    return data;
+  }, [organizationId]);
+  const load = React.useCallback(async () => {
     setLoading(true);
-
+    setLoadError(null);
     try {
-      const [productsResp, rulesResp] = await Promise.all([
-        apiGetJson<any>("/v1/product-catalog"),
-        apiGetJson<any>("/v1/product-costs/rules"),
-      ]);
-
-      setProducts(productsResp.products || []);
-      setRules(rulesResp.rules || []);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  React.useEffect(() => {
-    load();
-  }, []);
+      const result = await fetchApi("/v1/product-catalog");
+      setProducts(result.products);
+      setRules(result.rules);
+    } catch {
+      setProducts([]);
+      setRules([]);
+      setLoadError("Organization product costs are unavailable. No shared or unassigned rules have been substituted.");
+    } finally { setLoading(false); }
+  }, [fetchApi]);
+  React.useEffect(() => { void load(); }, [load]);
 
   const configuredProducts = new Set(
     rules.map((r) => `${r.platform || ""}|${r.sku || ""}|${r.product_name || ""}`),
@@ -231,37 +254,8 @@ async function importCsvCosts() {
   ).length;
 
   const missingCount = totalProducts - configuredCount;
-  
-  const productsWithCosts = products.map((p) => {
-  const rule = findCostRule(p, rules);
 
-  const estimatedCogs = rule
-    ? Number(p.order_count || 0) * Number(rule.package_cost || 0)
-    : 0;
-
-  const estimatedShipping = rule
-    ? Number(p.order_count || 0) * Number(rule.shipping_cost || 0)
-    : 0;
-
-  const estimatedTotalCost = estimatedCogs + estimatedShipping;
-  const estimatedProfit = Number(p.revenue || 0) - estimatedTotalCost;
-
-  const marginPct =
-    Number(p.revenue || 0) > 0
-      ? (estimatedProfit / Number(p.revenue || 0)) * 100
-      : 0;
-
-  return {
-    ...p,
-    base_name: normalizeBaseProductName(p.name),
-    package_quantity: detectPackageQuantity(p.name, p.sku),
-    cost_rule: rule,
-    estimated_cogs: estimatedCogs,
-    estimated_shipping: estimatedShipping,
-    estimated_profit: estimatedProfit,
-    margin_pct: marginPct,
-  };
-});
+  const productsWithCosts = products.map(p => ({ ...p, base_name: normalizeBaseProductName(p.name), package_quantity: detectPackageQuantity(p.name, p.sku), cost_rule: findCostRule(p, rules) }));
 
 const groupedProducts = productsWithCosts.reduce((acc: any[], p) => {
   const key = `${p.platform}|${p.sku || ""}|${p.base_name}`;
@@ -275,11 +269,6 @@ const groupedProducts = productsWithCosts.reduce((acc: any[], p) => {
       name: p.base_name,
       sku: p.sku,
       products: [],
-      order_count: 0,
-      revenue: 0,
-      estimated_cogs: 0,
-      estimated_shipping: 0,
-      estimated_profit: 0,
       has_cost: false,
     };
 
@@ -287,58 +276,38 @@ const groupedProducts = productsWithCosts.reduce((acc: any[], p) => {
   }
 
   group.products.push(p);
-  group.order_count += Number(p.order_count || 0);
-  group.revenue += Number(p.revenue || 0);
-  group.estimated_cogs += Number(p.estimated_cogs || 0);
-  group.estimated_shipping += Number(p.estimated_shipping || 0);
-  group.estimated_profit += Number(p.estimated_profit || 0);
   group.has_cost = group.has_cost || Boolean(p.cost_rule);
 
   return acc;
 }, []);
 
-const revenueCovered = productsWithCosts
-  .filter((p) => p.cost_rule)
-  .reduce((sum, p) => sum + Number(p.revenue || 0), 0);
-
-const totalRevenue = productsWithCosts.reduce(
-  (sum, p) => sum + Number(p.revenue || 0),
-  0,
-);
-
-const ordersCovered = productsWithCosts
-  .filter((p) => p.cost_rule)
-  .reduce((sum, p) => sum + Number(p.order_count || 0), 0);
-
-const totalOrders = productsWithCosts.reduce(
-  (sum, p) => sum + Number(p.order_count || 0),
-  0,
-);
-
-const revenueCoveragePct =
-  totalRevenue > 0 ? Math.round((revenueCovered / totalRevenue) * 100) : 0;
-
-const orderCoveragePct =
-  totalOrders > 0 ? Math.round((ordersCovered / totalOrders) * 100) : 0;
-
-  
-
   function openCostModal(product: CatalogProduct) {
+    setEditingRule(null);
     setSelectedProduct(product);
+    setCurrency("USD");
+    setMutationError(null);
     setProductType(inferProductType(product));
     setPackageQuantity(inferPackageQuantity(product.name || ""));
     setPackageCost("");
     setShippingCost("");
+    setShippingPerOrder(false);
   }
 
   async function saveCostRule() {
+    if (!canManage) return;
+    setMutationError(null);
+    if (!packageCost.trim() || !Number.isFinite(Number(packageCost)) || Number(packageCost) < 0 || !isProductCostCurrency(currency)) { setMutationError("Enter a valid package cost and currency. Missing costs cannot be saved as zero."); return; }
+    if (!shippingCost.trim() || !Number.isFinite(Number(shippingCost)) || Number(shippingCost) < 0) {
+      setMutationError("Enter an explicit shipping cost, including 0 when verified. Blank shipping is unavailable and cannot be saved as zero."); return;
+    }
+    if (!Number.isSafeInteger(packageQuantity) || packageQuantity <= 0) { setMutationError("Enter a positive whole package quantity."); return; }
 	  if (!selectedProduct && !editingRule) return;
-	
+
 	  setSaving(true);
-	
+
 	  try {
 	    const isEditing = Boolean(editingRule);
-	
+
 	    await fetchApi(
 	      isEditing
 	        ? "/v1/product-costs/rules/update"
@@ -353,49 +322,51 @@ const orderCoveragePct =
 	          product_type: productType,
 	          package_quantity: packageQuantity,
 	          package_cost: Number(packageCost || 0),
-	          shipping_cost: shouldShowShipping(productType)
-	            ? Number(shippingCost || 0)
-	            : 0,
+	          shipping_cost: Number(shippingCost),
+              shipping_basis: shippingPerOrder ? "per_order" : null,
 	          allow_unit_fallback: false,
-	          currency: "USD",
+	          currency,
 	          is_active: true,
 	        }),
 	      },
 	    );
-	
+
 	    setSelectedProduct(null);
 	    setEditingRule(null);
 	    await load();
-	  } finally {
+	  } catch { setMutationError("Cost save failed or its outcome is unconfirmed. No automatic retry was made."); } finally {
 	    setSaving(false);
 	  }
 	}
-  
+
   async function deleteCostRule(id: number) {
+    if (!canManage) return;
 	  const confirmed = window.confirm(
 	    "Delete this cost rule? This cannot be undone.",
 	  );
-	
+
 	  if (!confirmed) return;
-	
+
 	  await fetchApi("/v1/product-costs/rules/delete", {
 	    method: "POST",
 	    body: JSON.stringify({ id }),
 	  });
-	
+
 	  await load();
 	}
 
   return (
-    <div className="p-6 space-y-6">
+    <fieldset disabled={!canManage} className="p-6 space-y-6 min-w-0">
       <div>
         <h1 className="text-2xl font-semibold">Product Costs</h1>
         <p className="text-sm text-slate-500">
-          Configure product cost rules used for profit calculations.
+          Maintain organization-owned product and package cost inputs. These inputs do not certify profit or financial completeness.
         </p>
       </div>
 
-      {loading ? (
+      {mutationError && !selectedProduct && !editingRule && <p role="alert">{mutationError}</p>}
+      {!canManage && <p>Read-only product costs. Cost management requires an explicit Organization permission.</p>}
+      {loadError ? <p role="alert">{loadError}</p> : loading ? (
         <div className="rounded-xl border p-6">Loading...</div>
       ) : (
         <>
@@ -403,22 +374,22 @@ const orderCoveragePct =
             <MetricCard label="Products Discovered" value={totalProducts} />
             <MetricCard label="With Cost Rules" value={configuredCount} />
             <MetricCard label="Missing Cost Rules" value={missingCount} />
-            <MetricCard label="Revenue Coverage" value={`${revenueCoveragePct}%`} />
+            <MetricCard label="Existing Cost Rules" value={rules.length} />
           </div>
-		  
+
 		  <div className="rounded-xl border p-4">
 			  <div className="flex items-center justify-between">
 			    <div>
 			      <h2 className="text-lg font-semibold">
 			        Bulk Import Product Costs
 			      </h2>
-			
+
 			      <p className="text-sm text-slate-500">
 			        Upload a CSV and import hundreds of product
 			        cost rules at once.
 			      </p>
 			    </div>
-			
+
 			    <button
 			      className="rounded-md border px-3 py-2 text-sm"
 			      onClick={downloadCsvTemplate}
@@ -426,7 +397,7 @@ const orderCoveragePct =
 			      Download Template
 			    </button>
 			  </div>
-			
+
 			  <div className="mt-4">
 			    <input
 			      type="file"
@@ -439,13 +410,13 @@ const orderCoveragePct =
 			      }}
 			    />
 			  </div>
-			
+
 			  {csvError && (
 			    <div className="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700">
 			      {csvError}
 			    </div>
 			  )}
-			
+
 			  {csvText && (
 			    <div className="mt-4 flex gap-2">
 			      <button
@@ -454,7 +425,7 @@ const orderCoveragePct =
 			      >
 			        Preview Import
 			      </button>
-			
+
 			      <button
 			        className="rounded-md bg-black px-3 py-2 text-sm text-white"
 			        onClick={importCsvCosts}
@@ -464,19 +435,19 @@ const orderCoveragePct =
 			      </button>
 			    </div>
 			  )}
-			
+
 			  {csvPreview && (
 			    <div className="mt-4 rounded-md border p-3 text-sm">
 			      <div>
 			        Rows Found:{" "}
 			        <strong>{csvPreview.total_rows}</strong>
 			      </div>
-			
+
 			      <div>
 			        New Rules:{" "}
 			        <strong>{csvPreview.new_rules}</strong>
 			      </div>
-			
+
 			      <div>
 			        Updates:{" "}
 			        <strong>{csvPreview.updates}</strong>
@@ -484,11 +455,11 @@ const orderCoveragePct =
 			    </div>
 			  )}
 			</div>
-		  
+
           <div className="rounded-xl border p-4">
             <h2 className="mb-1 text-lg font-semibold">Product Catalog</h2>
             <p className="mb-4 text-sm text-slate-500">
-              Products discovered from platform orders. Add cost rules to enable profit calculations.
+              Organization-scoped observed products. Costs are inputs; financial results require separate reconciliation.
             </p>
 
             <div className="overflow-auto">
@@ -498,12 +469,12 @@ const orderCoveragePct =
 				    <th className="text-left p-2">Platform</th>
 				    <th className="text-left p-2">Product</th>
 				    <th className="text-left p-2">SKU</th>
-				    <th className="text-left p-2">Orders</th>
-				    <th className="text-left p-2">Revenue</th>
-				    <th className="text-left p-2">COGS</th>
+
+
+				    <th className="text-left p-2">Package Cost</th>
 				    <th className="text-left p-2">Shipping</th>
-				    <th className="text-left p-2">Gross Profit</th>
-				    <th className="text-left p-2">Margin</th>
+
+
 				    <th className="text-left p-2">Status</th>
 				    <th className="text-left p-2">Action</th>
 				  </tr>
@@ -511,7 +482,7 @@ const orderCoveragePct =
 
                 <tbody>
                   {groupedProducts.map((p) => {
-				  
+
 				  return (
                       <tr
 						  key={p.key || `${p.platform}-${p.sku || ""}-${p.name || ""}`}
@@ -520,16 +491,12 @@ const orderCoveragePct =
                         <td className="p-2">{p.platform}</td>
 						<td className="p-2">{p.name}</td>
 						<td className="p-2">{p.sku || "—"}</td>
-						<td className="p-2">{p.order_count}</td>
-						<td className="p-2">{money(p.revenue)}</td>
-						<td className="p-2">{money(p.estimated_cogs)}</td>
-						<td className="p-2">{money(p.estimated_shipping)}</td>
-						<td className="p-2">{money(p.estimated_profit)}</td>
-						<td className="p-2">
-						  {p.revenue > 0
-						    ? `${((p.estimated_profit / p.revenue) * 100).toFixed(1)}%`
-						    : "—"}
-						</td>
+
+
+						<td className="p-2">{p.products[0]?.cost_rule ? `${p.products[0].cost_rule.currency} ${p.products[0].cost_rule.package_cost}` : "Unavailable"}</td>
+						<td className="p-2">{p.products[0]?.cost_rule ? `${p.products[0].cost_rule.currency} ${p.products[0].cost_rule.shipping_cost ?? "Unavailable"}` : "Unavailable"}</td>
+
+
 						<td className="p-2">
 						  {p.has_cost ? (
 						    <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">
@@ -544,7 +511,10 @@ const orderCoveragePct =
                         <td className="p-2">
                           <button
 							  className="rounded-md border px-3 py-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
-							  onClick={() => openCostModal(p)}
+							  onClick={() => {
+                              const configured = p.products.find((product: any) => product.cost_rule)?.cost_rule;
+                              if (configured) openEditRule(configured); else openCostModal(p.products[0]);
+                            }}
 							>
 							  {p.has_cost ? "Edit Cost" : "Set Cost"}
 						  </button>
@@ -559,6 +529,7 @@ const orderCoveragePct =
 
           <div className="rounded-xl border p-4">
             <h2 className="mb-4 text-lg font-semibold">Existing Cost Rules</h2>
+            <p>Only organization-owned rules are shown. Unassigned legacy rules are not included.</p>
 
             <div className="overflow-auto">
               <table className="min-w-full text-sm">
@@ -581,8 +552,8 @@ const orderCoveragePct =
 				    <td className="p-2">{rule.sku || "—"}</td>
 				    <td className="p-2">{formatProductType(rule.product_type)}</td>
 				    <td className="p-2">{rule.package_quantity}x</td>
-				    <td className="p-2">${Number(rule.package_cost).toFixed(2)}</td>
-				    <td className="p-2">${Number(rule.shipping_cost || 0).toFixed(2)}</td>
+				    <td className="p-2">{rule.currency} {Number(rule.package_cost).toFixed(2)}</td>
+				    <td className="p-2">{rule.currency} {rule.shipping_cost == null ? "Unavailable" : Number(rule.shipping_cost).toFixed(2)}</td>
 				    <td className="p-2">
 					  <button
 					    className="mr-2 rounded-md border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800"
@@ -590,7 +561,7 @@ const orderCoveragePct =
 					  >
 					    Edit
 					  </button>
-					
+
 					  <button
 					    className="rounded-md border border-red-300 px-3 py-1 text-sm text-red-600 hover:bg-red-50"
 					    onClick={() => deleteCostRule(rule.id)}
@@ -609,7 +580,7 @@ const orderCoveragePct =
 
       {(selectedProduct || editingRule) && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-xl rounded-xl border bg-white p-6 shadow-xl dark:bg-ink">
+          <div role="dialog" aria-modal="true" aria-label="Product cost" className="w-full max-w-xl rounded-xl border bg-white p-6 shadow-xl dark:bg-ink">
             <div className="mb-4">
               <h2 className="text-xl font-semibold">
 				  {editingRule ? "Edit Product Cost" : "Set Product Cost"}
@@ -619,6 +590,15 @@ const orderCoveragePct =
               </p>
             </div>
 
+            <label className="mb-4 grid gap-1 text-sm">
+              Currency
+              <select aria-label="Currency" className="rounded-md border px-3 py-2 dark:bg-ink" value={isProductCostCurrency(currency) ? currency : ""} onChange={event => setCurrency(event.target.value)}>
+                {!isProductCostCurrency(currency) && <option value="" disabled>Select a supported currency</option>}
+                {PRODUCT_COST_CURRENCIES.map(option => <option key={option.code} value={option.code}>{option.label}</option>)}
+              </select>
+              {!isProductCostCurrency(currency) && <span>Saved currency: {currency || "Unavailable"}. It has not been changed. Select USD, GBP or EUR to save an edit.</span>}
+            </label>
+            {mutationError && <p role="alert" className="mb-4 text-sm text-red-600">{mutationError}</p>}
             <div className="mb-4 rounded-lg border p-3 text-sm">
               <div className="font-semibold">
 				  {selectedProduct?.name ||
@@ -674,20 +654,25 @@ const orderCoveragePct =
                 />
               </label>
 
-              {shouldShowShipping(productType) && (
+              {(
                 <label className="grid gap-1 text-sm">
-                  Shipping Cost
+                  Shipping expense per order
                   <input
                     className="rounded-md border px-3 py-2"
                     type="number"
                     min="0"
                     step="0.01"
-                    placeholder="0.00"
+                    placeholder="Required; enter 0 only when verified"
                     value={shippingCost}
                     onChange={(e) => setShippingCost(e.target.value)}
                   />
                 </label>
               )}
+              <label className="text-sm">
+                    <input type="checkbox" checked={shippingPerOrder} onChange={(e) => setShippingPerOrder(e.target.checked)} />{" "}
+                    Apply this expense once per order
+              </label>
+              <p className="text-xs">A positive expense needs a confirmed basis to appear in reporting. For orders with multiple products, the highest configured shipping expense applies once.</p>
             </div>
 
             <div className="mt-6 flex justify-end gap-2">
@@ -717,7 +702,7 @@ const orderCoveragePct =
           </div>
         </div>
       )}
-    </div>
+    </fieldset>
   );
 }
 
@@ -734,28 +719,6 @@ function MetricCard({
       <div className="mt-2 text-2xl font-semibold">{value}</div>
     </div>
   );
-}
-
-async function fetchApi(path: string, init?: RequestInit) {
-  const base =
-    process.env.NEXT_PUBLIC_API_BASE ||
-    "https://tracekit-api.anthony-d15.workers.dev";
-
-  const res = await fetch(`${base}${path}`, {
-    ...init,
-    headers: {
-      "content-type": "application/json",
-      ...(init?.headers || {}),
-    },
-  });
-
-  const json = await res.json();
-
-  if (!res.ok || json?.ok === false) {
-    throw new Error(json?.message || "Request failed");
-  }
-
-  return json;
 }
 
 function shouldShowShipping(type: ProductType) {

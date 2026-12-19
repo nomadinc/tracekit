@@ -37,7 +37,6 @@ import {
   type FinancialWorkQueueItem,
 } from "@/lib/financial-reconciliation";
 
-const WORKSPACE_ID = "default";
 const EVENT_TYPES = ["all", "refund", "chargeback", "chargeback_fee", "chargeback_reversal", "chargeback_fee_reversal"];
 const STATES = ["all", "automatic", "manual", "ignored", "removed", "unmatched", "ambiguous"];
 const CONFIDENCE = ["all", "exact", "high", "medium", "conflict", "none"];
@@ -271,7 +270,7 @@ function Filters({ range, platform, account, eventType, state, confidence, needs
   }, [account, confidence, eventType, needsReview, platform, range.from, range.to, state]);
 
   function apply() {
-    const query = new URLSearchParams({ workspace_id: WORKSPACE_ID });
+    const query = new URLSearchParams();
     if (form.from) query.set("from", form.from);
     if (form.to) query.set("to", form.to);
     if (form.platform) query.set("platform", form.platform);
@@ -483,7 +482,7 @@ function FinancialImpact({ data }: { data: FinancialReconciliationResponse }) {
         </div>
         <div className="rounded-lg border bg-slate-50 px-4 py-3 text-right dark:border-white/10 dark:bg-white/5">
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{net.label}</div>
-          <div className="mt-1 text-xl font-semibold">{net.mixed_currency ? "Multiple currencies" : money(net.amount || 0, net.currency)}</div>
+          <div className="mt-1 text-xl font-semibold">{net.label === "Restricted" ? "Restricted" : net.mixed_currency ? "Multiple currencies" : net.amount === null ? "Unavailable" : money(net.amount, net.currency)}</div>
         </div>
       </div>
       <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
@@ -493,7 +492,7 @@ function FinancialImpact({ data }: { data: FinancialReconciliationResponse }) {
               <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{row.label}</div>
               <Banknote className="h-4 w-4 text-slate-400" />
             </div>
-            <div className="mt-2 text-lg font-semibold">{money(row.amount, row.currency, row.mixed_currency)}</div>
+            <div className="mt-2 text-lg font-semibold">{data.financial_coverage?.state === "restricted" ? "Restricted" : row.amount === null ? "Unavailable" : money(row.amount, row.currency, row.mixed_currency)}</div>
             <div className="mt-1 text-xs text-slate-500">{count(row.count)} event{row.count === 1 ? "" : "s"}</div>
           </div>
         ))}
@@ -568,7 +567,6 @@ function DetailPanel({
       setSaving(true);
       setMessage(null);
       const response = await sameOriginPostJson<any>("/api/financial-reconciliation/matches", {
-        workspace_id: WORKSPACE_ID,
         financial_event_id: item.id,
         decision_type: decisionType,
         matched_platform_order_id: decisionType === "confirm_match" ? matchedPlatformOrderId : null,
@@ -754,7 +752,6 @@ export default function FinancialReconciliationClient() {
   React.useEffect(() => {
     let cancelled = false;
     const query = financialReconciliationQuery({
-      workspace_id: WORKSPACE_ID,
       from: range.from,
       to: range.to,
       platform,

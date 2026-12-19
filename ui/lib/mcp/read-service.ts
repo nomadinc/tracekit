@@ -1,3 +1,4 @@
+import type { McpFinancialSeries } from './financial-series';
 import { projectCoreCustomerRead } from "../identity/core-read-projection";
 import { requireResourceScope } from "../identity/authorization-gateway";
 import type { TraceKitSessionContext } from "@/lib/identity/persistent-types";
@@ -39,8 +40,13 @@ export class TraceKitMcpReadService {
   constructor(
     private readonly session: TraceKitSessionContext,
     private readonly repositories: McpReadRepositories,
-    private readonly runtimeContext: { appOrigin?: string } = {},
+    private readonly runtimeContext: { appOrigin?: string; financialSeries?: McpFinancialSeries } = {},
   ) {}
+
+  getFinancialSeries(args: Record<string, unknown>) {
+    if (!this.runtimeContext.financialSeries) throw Error('financial_scope_unavailable');
+    return this.runtimeContext.financialSeries(args);
+  }
 
   private async audited<T>(
     tool: string,
@@ -191,7 +197,7 @@ export class TraceKitMcpReadService {
       return results.slice(0, limit);
     });
   }
-  inspectCommasTestDeliveryReadiness(){return this.audited("inspect_commas_test_delivery_readiness","customers.view","organization",this.session.activeOrganization!.id,async()=>inspectCommasTestDeliveryReadiness(this.session));}
+  inspectCommasTestDeliveryReadiness(){return this.audited("inspect_commas_test_delivery_readiness","actions.execute","organization",this.session.activeOrganization!.id,async()=>inspectCommasTestDeliveryReadiness(this.session));}
   inspectRemediationSignals(){return this.audited("inspect_remediation_signals","connectors.view","organization",this.session.activeOrganization!.id,async()=>inspectLiveRemediationSignals(this.session,this.runtimeContext.appOrigin));}
   inspectEverflowSyncRemediation(){return this.audited("inspect_everflow_sync_remediation","connectors.view","organization",this.session.activeOrganization!.id,async()=>inspectLiveEverflowSyncRemediation(this.session));}
   inspectShopifyWebhookRemediation(){return this.audited("inspect_shopify_webhook_remediation","connectors.view","organization",this.session.activeOrganization!.id,async()=>inspectLiveShopifyWebhookRemediation(this.session,this.runtimeContext.appOrigin));}

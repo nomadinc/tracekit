@@ -1,0 +1,11 @@
+✔ new orders flow through canonical writer, customer association and native publisher into the selected client (4497.638292ms)
+✔ ambiguous, revoked and foreign customer identities stop before customer mutation (0.196333ms)
+✔ shared foreign-source person is rejected before contact mutation (0.087625ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4637.826958

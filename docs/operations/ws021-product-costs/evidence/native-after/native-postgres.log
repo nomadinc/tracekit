@@ -1,0 +1,130 @@
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /workspace/scratch/8fcad6ecceba/pc-corrected-final/pc-native-data-final ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... America/Los_Angeles
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /workspace/scratch/8fcad6ecceba/pc-corrected-final/pc-python/pgserver/pginstall/bin/pg_ctl -D /workspace/scratch/8fcad6ecceba/pc-corrected-final/pc-native-data-final -l logfile start
+
+2026-11-22 20:37:49.043 PST [20] LOG:  starting PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+2026-11-22 20:37:49.043 PST [20] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-11-22 20:37:49.045 PST [23] LOG:  database system was shut down at 2026-11-22 20:37:48 PST
+2026-11-22 20:37:49.046 PST [20] LOG:  database system is ready to accept connections
+2026-11-22 20:37:49.215 PST [31] ERROR:  Unavailable
+2026-11-22 20:37:49.215 PST [31] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 14 at RAISE
+2026-11-22 20:37:49.215 PST [31] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.220 PST [32] ERROR:  Unavailable
+2026-11-22 20:37:49.220 PST [32] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 22 at RAISE
+2026-11-22 20:37:49.220 PST [32] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.224 PST [33] ERROR:  Unavailable
+2026-11-22 20:37:49.224 PST [33] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 9 at RAISE
+2026-11-22 20:37:49.224 PST [33] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.229 PST [34] ERROR:  Unavailable
+2026-11-22 20:37:49.229 PST [34] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 22 at RAISE
+2026-11-22 20:37:49.229 PST [34] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.235 PST [35] ERROR:  Unavailable
+2026-11-22 20:37:49.235 PST [35] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 22 at RAISE
+2026-11-22 20:37:49.235 PST [35] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.253 PST [38] ERROR:  Resource unavailable
+2026-11-22 20:37:49.253 PST [38] CONTEXT:  PL/pgSQL function public.ws021_assert_admin(uuid,text,text) line 16 at RAISE
+	SQL statement "SELECT public.ws021_assert_admin(p_actor,p_identity,'users.manage_permissions')"
+	PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 4 at PERFORM
+2026-11-22 20:37:49.253 PST [38] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.258 PST [39] ERROR:  Unavailable
+2026-11-22 20:37:49.258 PST [39] CONTEXT:  PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 5 at RAISE
+2026-11-22 20:37:49.258 PST [39] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.268 PST [41] ERROR:  Existing denial requires separate reconciliation
+2026-11-22 20:37:49.268 PST [41] CONTEXT:  PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 10 at RAISE
+2026-11-22 20:37:49.268 PST [41] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.273 PST [42] ERROR:  Unavailable
+2026-11-22 20:37:49.273 PST [42] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 22 at RAISE
+2026-11-22 20:37:49.273 PST [42] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.280 PST [43] ERROR:  synthetic audit unavailable
+2026-11-22 20:37:49.280 PST [43] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	 values(p_actor,p_identity,p_account,p_org,'product_costs.manager.changed','membership',v_m.id::text,'success','users.manage_permissions',p_correlation,jsonb_build_object('enabled',p_enabled))"
+	PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 19 at SQL statement
+2026-11-22 20:37:49.280 PST [43] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.287 PST [44] ERROR:  synthetic audit unavailable
+2026-11-22 20:37:49.287 PST [44] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	 values(p_actor,p_identity,p_account,p_org,'product_costs.manager.changed','membership',v_m.id::text,'success','users.manage_permissions',p_correlation,jsonb_build_object('enabled',p_enabled))"
+	PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 19 at SQL statement
+2026-11-22 20:37:49.287 PST [44] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.348 PST [53] ERROR:  Invalid row
+2026-11-22 20:37:49.348 PST [53] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 49 at RAISE
+2026-11-22 20:37:49.348 PST [53] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.353 PST [54] ERROR:  Invalid row
+2026-11-22 20:37:49.353 PST [54] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 49 at RAISE
+2026-11-22 20:37:49.353 PST [54] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.359 PST [55] ERROR:  Invalid row
+2026-11-22 20:37:49.359 PST [55] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 49 at RAISE
+2026-11-22 20:37:49.359 PST [55] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.364 PST [56] ERROR:  Invalid row
+2026-11-22 20:37:49.364 PST [56] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 49 at RAISE
+2026-11-22 20:37:49.364 PST [56] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.369 PST [57] ERROR:  Invalid row
+2026-11-22 20:37:49.369 PST [57] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 49 at RAISE
+2026-11-22 20:37:49.369 PST [57] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.374 PST [58] ERROR:  Invalid row
+2026-11-22 20:37:49.374 PST [58] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 49 at RAISE
+2026-11-22 20:37:49.374 PST [58] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.379 PST [59] ERROR:  invalid input syntax for type numeric: "not-a-number"
+2026-11-22 20:37:49.379 PST [59] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 45 at assignment
+2026-11-22 20:37:49.379 PST [59] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.386 PST [60] ERROR:  synthetic audit unavailable
+2026-11-22 20:37:49.386 PST [60] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	  select p_actor,p_identity,o.owning_account_id,p_organization,'product_costs.'||p_operation,'organization',p_organization::text,'success',v_capability,p_correlation,jsonb_build_object('rows',jsonb_array_length(p_rows)) from public.tracekit_organizations o where o.id=p_organization"
+	PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 71 at SQL statement
+2026-11-22 20:37:49.386 PST [60] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.393 PST [61] ERROR:  synthetic audit unavailable
+2026-11-22 20:37:49.393 PST [61] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	  select p_actor,p_identity,o.owning_account_id,p_organization,'product_costs.'||p_operation,'organization',p_organization::text,'success',v_capability,p_correlation,jsonb_build_object('rows',jsonb_array_length(p_rows)) from public.tracekit_organizations o where o.id=p_organization"
+	PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 71 at SQL statement
+2026-11-22 20:37:49.393 PST [61] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.402 PST [62] ERROR:  synthetic audit unavailable
+2026-11-22 20:37:49.402 PST [62] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	  select p_actor,p_identity,o.owning_account_id,p_organization,'product_costs.'||p_operation,'organization',p_organization::text,'success',v_capability,p_correlation,jsonb_build_object('rows',jsonb_array_length(p_rows)) from public.tracekit_organizations o where o.id=p_organization"
+	PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 71 at SQL statement
+2026-11-22 20:37:49.402 PST [62] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.409 PST [63] ERROR:  synthetic audit unavailable
+2026-11-22 20:37:49.409 PST [63] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	  select p_actor,p_identity,o.owning_account_id,p_organization,'product_costs.'||p_operation,'organization',p_organization::text,'success',v_capability,p_correlation,jsonb_build_object('rows',jsonb_array_length(p_rows)) from public.tracekit_organizations o where o.id=p_organization"
+	PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 71 at SQL statement
+2026-11-22 20:37:49.409 PST [63] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.421 PST [65] ERROR:  Unavailable
+2026-11-22 20:37:49.421 PST [65] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 56 at RAISE
+2026-11-22 20:37:49.421 PST [65] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.426 PST [66] ERROR:  Unavailable
+2026-11-22 20:37:49.426 PST [66] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 39 at RAISE
+2026-11-22 20:37:49.426 PST [66] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.468 PST [75] ERROR:  Unavailable
+2026-11-22 20:37:49.468 PST [75] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 39 at RAISE
+2026-11-22 20:37:49.468 PST [75] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:37:49.481 PST [20] LOG:  received fast shutdown request
+2026-11-22 20:37:49.481 PST [20] LOG:  aborting any active transactions
+2026-11-22 20:37:49.481 PST [28] FATAL:  terminating connection due to administrator command
+2026-11-22 20:37:49.482 PST [20] LOG:  background worker "logical replication launcher" (PID 26) exited with exit code 1
+2026-11-22 20:37:49.482 PST [21] LOG:  shutting down
+2026-11-22 20:37:49.483 PST [21] LOG:  checkpoint starting: shutdown immediate
+2026-11-22 20:37:49.608 PST [21] LOG:  checkpoint complete: wrote 1011 buffers (6.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.019 s, sync=0.105 s, total=0.126 s; sync files=387, longest=0.003 s, average=0.001 s; distance=4676 kB, estimate=4676 kB; lsn=0/1927F10, redo lsn=0/1927F10
+2026-11-22 20:37:49.610 PST [20] LOG:  database system is shut down

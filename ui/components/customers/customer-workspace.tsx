@@ -1,5 +1,7 @@
 "use client";
+import { withExplorerReadMode } from "@/lib/identity/explorer-read-scope";
 import * as React from "react";
+import { formatObservedMoney } from "@/lib/reporting/observed-money";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
@@ -38,9 +40,14 @@ const money = (v: number) =>
     maximumFractionDigits: 0,
   }).format(v);
 export function CustomerWorkspace() {
+  const { session } = useIdentity();
+  const params = useSearchParams();
+  const owner = JSON.stringify([session.authenticated, session.identity.id,
+    session.activeOrganizationId, session.activeBusinessContextId,
+    params.get("customer_id"), params.get("scope_mode")]);
   return (
     <AccessBoundary permission="customers.view" variants={["client", "agency"]}>
-      <CustomerWorkspaceContent />
+      <CustomerWorkspaceContent key={owner} />
     </AccessBoundary>
   );
 }
@@ -51,7 +58,18 @@ function CustomerWorkspaceContent() {
   const { session, organizations, setActiveOrganization, setActiveBusinessContext } =
     useIdentity();
   const activeOrganization = organizations.find((organization) => organization.id === session.activeOrganizationId) || organizations[0] || null;
-  const scope = React.useMemo(() => ({ authenticated: session.authenticated, workspaceId: session.activeOrganizationId || "", organizationId: session.activeOrganizationId, businessContextId: session.activeBusinessContextId, session }), [session]);
+  const { authenticated, activeOrganizationId, activeBusinessContextId } = session;
+  const readMode = params.get("scope_mode") === "legacy_organization" ? "legacy_organization" as const : "business_context" as const;
+  const scope = React.useMemo(() => ({
+    authenticated, readMode, workspaceId: readMode === "legacy_organization" ? activeOrganizationId || "" : activeBusinessContextId || "",
+    organizationId: activeOrganizationId, businessContextId: readMode === "legacy_organization" ? null : activeBusinessContextId, session,
+  }), [session, authenticated, activeOrganizationId, activeBusinessContextId, readMode]);
+  const mounted = React.useRef(true);
+  const inspectionRequest = React.useRef(0);
+  React.useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const requested = React.useMemo(
     () => parseCustomerDeepLink(params),
     [params],
@@ -63,27 +81,48 @@ function CustomerWorkspaceContent() {
     [filter, setFilter] = React.useState<CustomerListFilter>({ state: "all" }),
     [loading, setLoading] = React.useState(true),
     [error, setError] = React.useState<string | null>(null),
+    [detailPending, setDetailPending] = React.useState(false),
+    [detailFailed, setDetailFailed] = React.useState(false),
     [listOpen, setListOpen] = React.useState(false),
     [replaying, setReplaying] = React.useState(false),
     [replayIndex, setReplayIndex] = React.useState(0);
+  // R1 render-time owner fence: never paint a prior customer or tenant while
+  // a new authenticated scope/record selection is resolving.
+  const snapshotOwner = React.useMemo(() => ({
+    organizationId: scope.organizationId,
+    businessContextId: scope.businessContextId,
+    customerId: requested.customerId,
+  }), [scope.organizationId, scope.businessContextId, requested.customerId]);
+  const [ownedSnapshot, setOwnedSnapshot] = React.useState<{
+    owner: typeof snapshotOwner; value: CustomerWorkspaceSnapshot | null;
+  } | null>(null);
+  const ownerRef = React.useRef(snapshotOwner);
+  ownerRef.current = snapshotOwner;
+  const visibleSnapshot = ownedSnapshot?.owner === snapshotOwner &&
+    ownedSnapshot.value?.customer.id === (requested.customerId || ownedSnapshot.value?.customer.id) &&
+    ownedSnapshot.value?.customer.organizationId === scope.organizationId;
+  const invalidRequestedId = params.has("customer_id") && !requested.customerId;
   const normalized = React.useMemo(
-    () => normalizeCustomerDeepLink(requested, customers, snapshot),
-    [requested, customers, snapshot],
+    () => invalidRequestedId
+      ? { ...normalizeCustomerDeepLink(requested, customers, snapshot), customerId: null }
+      : normalizeCustomerDeepLink(requested, customers, snapshot),
+    [requested, customers, snapshot, invalidRequestedId],
   );
   const go = React.useCallback(
     (next: Partial<CustomerDeepLinkState>) =>
       router.push(
         withDevelopmentIdentity(
-          customerDeepLinkHref({ ...normalized, ...next }),
+          withExplorerReadMode(customerDeepLinkHref({ ...normalized, ...next }), readMode),
           session.identity.id,
         ),
         { scroll: false },
       ),
-    [normalized, router, session.identity.id],
+    [normalized, router, session.identity.id, readMode],
   );
   React.useEffect(() => {
     let on = true;
     setLoading(true);
+    setError(null);
     customerRepository
       .listCustomers(scope, { ...filter, offerId: requested.offerId })
       .then((v) => on && setCustomers(v))
@@ -98,6 +137,8 @@ function CustomerWorkspaceContent() {
     };
   }, [filter, requested.offerId, scope]);
   React.useEffect(() => {
+    // R1: do not resolve a record URL into a persistent scope mutation.
+    if (!session.developmentOnly) return;
     if (
       !requested.customerId ||
       customers.some((c) => c.id === requested.customerId)
@@ -125,17 +166,24 @@ function CustomerWorkspaceContent() {
   ]);
   React.useEffect(() => {
     if (!normalized.customerId) {
+      setDetailPending(false);
+      setDetailFailed(false);
       setSnapshot(null);
       return;
     }
     let on = true;
+    setDetailPending(true);
+    setDetailFailed(false);
+    setSnapshot(null);
     customerRepository
       .loadWorkspace(scope, normalized.customerId)
-      .then((v) => on && setSnapshot(v));
+      .then((v) => { if (on && ownerRef.current === snapshotOwner) { setSnapshot(v); setOwnedSnapshot({ owner: snapshotOwner, value: v }); } })
+      .catch(() => { if (on) { setSnapshot(null); setDetailFailed(true); } })
+      .finally(() => { if (on) setDetailPending(false); });
     return () => {
       on = false;
     };
-  }, [normalized.customerId, scope]);
+  }, [normalized.customerId, scope, snapshotOwner]);
   React.useEffect(() => {
     setReplaying(false);
     setReplayIndex(0);
@@ -149,12 +197,13 @@ function CustomerWorkspaceContent() {
         : normalized.orderId
           ? `order:${normalized.orderId}`
           : null);
-    if (!id || !snapshot) return;
+    const request = ++inspectionRequest.current;
+    if (!id || !snapshot || !visibleSnapshot) return;
     let on = true;
     customerRepository.loadDrawer(scope, snapshot.customer.id, id).then((r) => {
-      if (on && r)
+      if (on && mounted.current && request === inspectionRequest.current && r)
         drawer.openDrawer(<CustomerDrawerContent record={r} />, r.title, { onDismiss: () => router.push(withDevelopmentIdentity(customerDeepLinkHref({ ...normalized, drawer: null, drawerId: null, eventId: null, identifierRef: null, orderId: null }), session.identity.id), { scroll: false }) });
-    });
+    }).catch(() => { /* A failed inspector must not open stale or fabricated content. */ });
     return () => {
       on = false;
     };
@@ -168,6 +217,7 @@ function CustomerWorkspaceContent() {
     session.identity.id,
     scope,
     snapshot,
+    visibleSnapshot,
   ]);
   React.useEffect(() => {
     if (!replaying || !snapshot) return;
@@ -182,18 +232,26 @@ function CustomerWorkspaceContent() {
   }, [replaying, snapshot]);
   const inspect = async (id: string) => {
     if (!snapshot) return;
-    const r = await customerRepository.loadDrawer(
-      scope,
-      snapshot.customer.id,
-      id,
-    );
-    if (r) drawer.openDrawer(<CustomerDrawerContent record={r} />, r.title);
+    const request = ++inspectionRequest.current;
+    drawer.closeDrawer();
+    try {
+      const r = await customerRepository.loadDrawer(scope, snapshot.customer.id, id);
+      if (mounted.current && request === inspectionRequest.current && r)
+        drawer.openDrawer(<CustomerDrawerContent record={r} />, r.title);
+    } catch {
+      // A failed inspector cannot revive earlier evidence.
+    }
   };
-  if (loading && !snapshot)
+  if (invalidRequestedId) return <State title="Customer unavailable in the active workspace" />;
+  if (snapshot && !visibleSnapshot)
     return <State title="Loading Customer Workspace…" />;
-  if (error)
-    return <State title="Customer Workspace unavailable" detail={error} />;
-  if (!customers.length && !String(filter.query || "").trim())
+  if ((loading || detailPending) && !snapshot)
+    return <State title="Loading Customer Workspace…" />;
+  if (error || detailFailed)
+    return <State title="Customer Workspace unavailable" detail="Refresh to try again." />;
+  if (requested.customerId && !visibleSnapshot)
+    return <State title="Customer unavailable in the active workspace" />;
+  if (!snapshot && !customers.length && !String(filter.query || "").trim())
     return <State title="No customers available" detail="There are no customers available in the current workspace." />;
   if (!snapshot && customers.length) return <State title="Customer not found" />;
   const active = snapshot?.journey[replayIndex] || null;
@@ -220,6 +278,7 @@ function CustomerWorkspaceContent() {
         close={() => setListOpen(false)}
       />
       <main className="min-w-0 flex-1 overflow-y-auto">
+        {readMode === "legacy_organization" && <p role="status" className="border-b p-3 text-sm">Legacy organization records · Business Context unassigned</p>}
         {!snapshot ? (
           <div className="p-8 text-sm text-slate-500">No customer is selected. Refine or clear the search to continue.</div>
         ) : (
@@ -261,7 +320,7 @@ function CustomerWorkspaceContent() {
           </div>
           <div className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-3 lg:grid-cols-6 dark:border-white/10">
             {[
-              ["Observed revenue", money(snapshot.lifetimeRevenue)],
+              ["Observed revenue", snapshot.lifetimeRevenueAvailable === false ? "Unavailable" : formatObservedMoney(snapshot.lifetimeRevenue, snapshot.revenueCurrency)],
               ["First observed", snapshot.customerSince],
               ["Attribution evidence", snapshot.firstTouch],
               ["Last linked purchase", snapshot.lastPurchase],
@@ -407,7 +466,7 @@ function CustomerWorkspaceContent() {
                   </span>
                 </span>
                 <span className="text-right text-xs">
-                  <strong>{money(o.amount)}</strong>
+                  <strong>{o.amountAvailable === false ? "Unavailable" : formatObservedMoney(o.amount, o.currency)}</strong>
                   <span className="block">
                     {o.profit === null ? "Profit not available" : money(o.profit)}
                   </span>
@@ -417,7 +476,7 @@ function CustomerWorkspaceContent() {
             <button
               onClick={() =>
                 router.push(
-                  withDevelopmentIdentity(PRODUCTION_ROUTES.orders({ orderId: snapshot.orders[0]?.id || null, customerId: snapshot.customer.id, focus: "timeline" }), session.identity.id),
+                  withDevelopmentIdentity(withExplorerReadMode(PRODUCTION_ROUTES.orders({ orderId: snapshot.orders[0]?.id || null, customerId: snapshot.customer.id, focus: "timeline" }), readMode), session.identity.id),
                 )
               }
               className="p-4 text-xs font-semibold"

@@ -5,6 +5,12 @@ import type { CommerceEvidenceStore } from "./evidence-store";
 import { decryptCommerceCredential, encryptCommerceCredential, type EncryptedCommerceCredential } from "./credential-crypto";
 
 export type ConnectionStatus = "draft" | "connected" | "degraded" | "disabled" | "revoked";
+function requireExecutionEnabled(connection: CommerceConnection) {
+  if (connection.status === "disabled" || connection.status === "revoked") {
+    throw new Error("Provider connection execution is disabled.");
+  }
+}
+
 export type RepositoryMode = "mock" | "shadow" | "live_beta" | "live";
 export type Workspace = "mission_control" | "offers" | "customers" | "orders" | "money" | "operations" | "settings";
 export type CommerceScope = { actorUserId: string; accountId: string; organizationId: string; correlationId: string };
@@ -17,12 +23,15 @@ export type SourceMapping = { id: string; organizationId: string; connectionId: 
 export type ReadinessEvidence = Record<string, { passed: boolean; evidence: string }>;
 export type Activation = { organizationId: string; workspace: Workspace; mode: RepositoryMode; connectionId: string | null; readinessEvidence: ReadinessEvidence };
 
+export type CommerceConnectionPatch = Partial<Pick<CommerceConnection, "displayName" | "status" | "lastSuccessAt" | "lastErrorAt" | "lastErrorCode" | "capabilities">>;
+
 export interface CommerceControlRepository {
   createConnection(input: Omit<CommerceConnection, "id" | "status">): Promise<CommerceConnection>;
   connectionById(id: string): Promise<CommerceConnection | null>;
   connectionBySetupRequest(organizationId: string, setupRequestId: string): Promise<CommerceConnection | null>;
   listConnections(organizationId: string): Promise<CommerceConnection[]>;
-  updateConnection(id: string, organizationId: string, patch: Partial<Pick<CommerceConnection, "displayName" | "status" | "lastSuccessAt" | "lastErrorAt" | "lastErrorCode" | "capabilities">>): Promise<CommerceConnection>;
+  updateConnection(id: string, organizationId: string, patch: CommerceConnectionPatch): Promise<CommerceConnection>;
+  updateExecutionEnabledConnection(id: string, organizationId: string, patch: CommerceConnectionPatch): Promise<CommerceConnection | null>;
   upsertProviderAccount(input: Omit<ProviderAccount, "id">): Promise<ProviderAccount>;
   listProviderAccounts(connectionId: string, organizationId: string): Promise<ProviderAccount[]>;
   disableProviderAccount(id: string, connectionId: string, organizationId: string): Promise<ProviderAccount>;
@@ -208,7 +217,8 @@ export class CommerceControlPlane {
   }
 
   async resolveCredentialForExecution(session: TraceKitSessionContext, connectionId: string) {
-    const { scope } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "imports.manage");
+    const { scope, connection } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "imports.manage");
+    requireExecutionEnabled(connection);
     const credential = await this.repository.activeCredential(connectionId, scope.organizationId);
     if (!credential?.encrypted || credential.revokedAt) throw new Error("The commerce credential is unavailable.");
     return decryptCommerceCredential(credential.encrypted, this.key.bytes);
@@ -216,7 +226,9 @@ export class CommerceControlPlane {
 
   async verifyConnection(session: TraceKitSessionContext, connectionId: string) {
     const { scope, connection } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "connectors.manage");
+    requireExecutionEnabled(connection);
     if (!this.verifier) throw new Error("Connection verification is unavailable.");
+    let result: Awaited<ReturnType<CommerceConnectionVerifier["verify"]>>;
     try {
       const secret = await this.resolveCredentialForExecution(session, connectionId);
       let expectedProviderAccountId: string | undefined;
@@ -225,26 +237,30 @@ export class CommerceControlPlane {
         if (accounts.length !== 1) throw new CommerceVerificationError("everflow_account_scope_unavailable", 409, false);
         expectedProviderAccountId = accounts[0].externalId;
       }
-      const result = await this.verifier.verify({ provider: connection.provider, environment: connection.environment, secret, correlationId: scope.correlationId, expectedProviderAccountId });
-      await this.repository.updateConnection(connectionId, scope.organizationId, { status: "connected", lastSuccessAt: new Date().toISOString(), lastErrorAt: null, lastErrorCode: null, capabilities: { ...(connection.capabilities || {}), verified: result.capabilities } });
-      await this.audit(scope, "provider_connection.updated", "commerce_provider_connection", connectionId, { verification: "succeeded", capabilities: result.capabilities });
-      return { status: "connected" as const, ...result };
+      result = await this.verifier.verify({ provider: connection.provider, environment: connection.environment, secret, correlationId: scope.correlationId, expectedProviderAccountId });
     } catch (error) {
       const failureCode = error instanceof CommerceVerificationError ? error.code : "provider_verification_failed";
-      await this.repository.updateConnection(connectionId, scope.organizationId, { status: "degraded", lastErrorAt: new Date().toISOString(), lastErrorCode: failureCode });
+      const updated = await this.repository.updateExecutionEnabledConnection(connectionId, scope.organizationId, { status: "degraded", lastErrorAt: new Date().toISOString(), lastErrorCode: failureCode });
+      if (!updated) throw new CommerceVerificationError("connection_verification_superseded", 409, false);
       await this.audit(scope, "provider_connection.updated", "commerce_provider_connection", connectionId, { verification: "failed", failureCode, ...(error instanceof CommerceVerificationError ? {providerStatus:error.providerStatus} : {}) });
       if (error instanceof CommerceVerificationError) throw error;
       throw new Error("Connection verification failed.");
     }
+    const updated = await this.repository.updateExecutionEnabledConnection(connectionId, scope.organizationId, { status: "connected", lastSuccessAt: new Date().toISOString(), lastErrorAt: null, lastErrorCode: null, capabilities: { ...(connection.capabilities || {}), verified: result.capabilities } });
+    if (!updated) throw new CommerceVerificationError("connection_verification_superseded", 409, false);
+    await this.audit(scope, "provider_connection.updated", "commerce_provider_connection", connectionId, { verification: "succeeded", capabilities: result.capabilities });
+    return { status: "connected" as const, ...result };
   }
 
   async createSyncRun(session: TraceKitSessionContext, connectionId: string, providerAccountId: string, mode: "discovery" | "shadow" | "reconciliation" | "historical_backfill", syncType: string) {
-    const { scope } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "imports.manage");
+    const { scope, connection } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "imports.manage");
+    requireExecutionEnabled(connection);
     return this.repository.createSyncRun({ organizationId: scope.organizationId, connectionId, providerAccountId, syncType, mode, leaseOwner: null, leaseExpiresAt: null });
   }
 
   async claimSyncRun(session: TraceKitSessionContext, connectionId: string, runId: string, owner: string, leaseSeconds = 60) {
-    const { scope } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "imports.manage");
+    const { scope, connection } = await authorizeCommerceConnectionAccess(this.repository, session, connectionId, "imports.manage");
+    requireExecutionEnabled(connection);
     const run = await this.repository.claimSyncRun({ runId, organizationId: scope.organizationId, connectionId, owner, leaseSeconds });
     if (run) await this.audit(scope, "commerce_sync.started", "commerce_sync_run", runId);
     return run;

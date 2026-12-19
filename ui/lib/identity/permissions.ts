@@ -15,6 +15,8 @@ export const PERMISSIONS = [
   "orders.view_financials",
   "financials.view",
   "financials.reconcile",
+  "product_costs.view",
+  "product_costs.manage",
   "connectors.view",
   "connectors.manage",
   "actions.execute",
@@ -42,12 +44,12 @@ export const ROLE_PERMISSIONS = {
   "agency-admin": ["organizations.view", "organizations.manage", "users.view", "users.invite", "offers.view", "offers.manage", "customers.view", "customers.export", "orders.view", "orders.export", "orders.view_financials", "financials.view", "connectors.view", "imports.view", "branding.view", "branding.manage", "billing.view"],
   "team-member": ["organizations.view", "offers.view", "customers.view", "orders.view", "orders.view_financials", "financials.view", "connectors.view", "imports.view", "branding.view"],
   "agency-read-only": ["organizations.view", "offers.view", "customers.view", "orders.view", "financials.view", "connectors.view", "imports.view", "branding.view"],
-  "organization-owner": ["organizations.view", "organizations.manage", "users.view", "users.invite", "users.remove", "users.manage_permissions", "offers.view", "offers.manage", "customers.view", "customers.export", "customers.view_sensitive_data", "orders.view", "orders.export", "orders.view_financials", "financials.view", "financials.reconcile", "connectors.view", "connectors.manage", "actions.execute", "imports.view", "imports.manage", "audit_logs.view", "branding.view", "branding.manage", "billing.view", "billing.manage"],
-  "organization-admin": ["organizations.view", "organizations.manage", "users.view", "users.invite", "offers.view", "offers.manage", "customers.view", "customers.export", "customers.view_sensitive_data", "orders.view", "orders.export", "orders.view_financials", "financials.view", "financials.reconcile", "connectors.view", "connectors.manage", "imports.view", "imports.manage", "audit_logs.view", "branding.view", "billing.view"],
+  "organization-owner": ["organizations.view", "product_costs.view", "organizations.manage", "users.view", "users.invite", "users.remove", "users.manage_permissions", "offers.view", "offers.manage", "customers.view", "customers.export", "customers.view_sensitive_data", "orders.view", "orders.export", "orders.view_financials", "financials.view", "financials.reconcile", "connectors.view", "connectors.manage", "actions.execute", "imports.view", "imports.manage", "audit_logs.view", "branding.view", "branding.manage", "billing.view", "billing.manage"],
+  "organization-admin": ["organizations.view", "product_costs.view", "organizations.manage", "users.view", "users.invite", "offers.view", "offers.manage", "customers.view", "customers.export", "customers.view_sensitive_data", "orders.view", "orders.export", "orders.view_financials", "financials.view", "financials.reconcile", "connectors.view", "connectors.manage", "imports.view", "imports.manage", "audit_logs.view", "branding.view", "billing.view"],
   "analyst-operator": ["organizations.view", "offers.view", "customers.view", "customers.export", "orders.view", "orders.export", "orders.view_financials", "financials.view", "connectors.view", "imports.view"],
   finance: ["organizations.view", "offers.view", "customers.view", "orders.view", "orders.export", "orders.view_financials", "financials.view", "financials.reconcile", "imports.view"],
   "customer-support": ["organizations.view", "offers.view", "customers.view", "customers.view_sensitive_data", "orders.view", "connectors.view"],
-  "client-read-only": ["organizations.view", "offers.view", "customers.view", "orders.view", "financials.view", "connectors.view", "imports.view"],
+  "client-read-only": ["organizations.view", "product_costs.view", "offers.view", "customers.view", "orders.view", "financials.view", "connectors.view", "imports.view"],
 } as const satisfies Record<string, readonly Permission[]>;
 
 export type Role = keyof typeof ROLE_PERMISSIONS;

@@ -1,0 +1,21 @@
+test_canonical_application_name_is_stored_exactly_and_nonce_bound (__main__.LockBrokerTests) ... ok
+test_catalog_tampering_and_broad_privileges_fail_closed (__main__.LockBrokerTests) ... ok
+test_direct_maintenance_and_blanket_mutation_denied (__main__.LockBrokerTests) ... ok
+test_exact_ten_locks_and_full_row_sequence_without_maintenance (__main__.LockBrokerTests) ... ok
+test_inherited_owner_and_inheritance_catalog_rejected (__main__.LockBrokerTests) ... ok
+test_missing_or_forged_ack_stops_before_lock_acquisition (__main__.LockBrokerTests) ... ok
+test_missing_row_privilege_and_catalog_guard_still_reject (__main__.LockBrokerTests) ... ok
+test_no_arbitrary_relation_lock_or_owner_impersonation (__main__.LockBrokerTests) ... ok
+test_no_permit_or_replayed_transaction (__main__.LockBrokerTests) ... ok
+test_permit_revocation_while_waiting_for_lock_is_rechecked (__main__.LockBrokerTests) ... ok
+test_real_adapter_journals_transaction_request_and_requires_ack (__main__.LockBrokerTests) ... ok
+test_rls_and_concurrent_candidate_source_identity_ddl_protections (__main__.LockBrokerTests) ... ok
+test_temporary_shadowing_does_not_redirect_locks (__main__.LockBrokerTests) ... ok
+test_unauthorized_caller_and_missing_execute (__main__.LockBrokerTests) ... ok
+test_wrong_scope_stale_stop_and_authority_rejected (__main__.LockBrokerTests) ... ok
+test_wrong_transaction_isolation_rejected (__main__.LockBrokerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.826s
+
+OK

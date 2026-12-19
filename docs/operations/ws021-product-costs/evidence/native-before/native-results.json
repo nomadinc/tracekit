@@ -1,0 +1,128 @@
+[
+  {
+    "case": "valid client-read-only native read",
+    "result": "FAIL",
+    "sqlstate": "42702",
+    "error": "column reference \"capability\" is ambiguous\nLINE 3: ...des o where o.membership_id=m.id and o.capability=capability...\n                                                             ^\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\nQUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')\n or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))\n or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))\n or not (\n  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))\n  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)\n )\nCONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF"
+  },
+  {
+    "case": "foreign organization membership rejected",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "unknown operation rejected",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "ACL and invoker boundaries",
+    "result": "PASS",
+    "evidence": "anon/authenticated RPC + table denied; both functions SECURITY INVOKER"
+  },
+  {
+    "case": "wrong external identity rejected",
+    "result": "FAIL",
+    "sqlstate": null,
+    "error": "('42702', 'column reference \"capability\" is ambiguous\\nLINE 3: ...des o where o.membership_id=m.id and o.capability=capability...\\n                                                             ^\\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\\nQUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status=\\'active\\')\\n or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status=\\'active\\' and a.status=\\'active\\' and (m.account_id is null or m.account_id=a.id))\\n or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect=\\'deny\\' and (o.organization_id is null or o.organization_id=p_organization))\\n or not (\\n  (p_operation=\\'read\\' and role_key in (\\'organization-owner\\',\\'organization-admin\\',\\'client-read-only\\'))\\n  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect=\\'allow\\' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)\\n )\\nCONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF')"
+  },
+  {
+    "case": "readonly save rejected",
+    "result": "FAIL",
+    "sqlstate": null,
+    "error": "('42702', 'column reference \"capability\" is ambiguous\\nLINE 3: ...des o where o.membership_id=m.id and o.capability=capability...\\n                                                             ^\\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\\nQUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status=\\'active\\')\\n or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status=\\'active\\' and a.status=\\'active\\' and (m.account_id is null or m.account_id=a.id))\\n or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect=\\'deny\\' and (o.organization_id is null or o.organization_id=p_organization))\\n or not (\\n  (p_operation=\\'read\\' and role_key in (\\'organization-owner\\',\\'organization-admin\\',\\'client-read-only\\'))\\n  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect=\\'allow\\' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)\\n )\\nCONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF')"
+  },
+  {
+    "case": "fresh guarded cost-manager grant",
+    "result": "FAIL",
+    "sqlstate": "23502",
+    "error": "null value in column \"reason\" of relation \"tracekit_permission_overrides\" violates not-null constraint\nDETAIL:  Failing row contains (d78df6d3-5738-4fca-b271-209a6fb0320c, 00000000-0000-0000-0000-000000000031, product_costs.manage, allow, 00000000-0000-0000-0000-000000000011, null, null, 00000000-0000-0000-0000-000000000023, null, 2026-11-22 20:33:22.332396-08, 2026-11-22 20:33:22.332396-08).\nCONTEXT:  SQL statement \"insert into public.tracekit_permission_overrides(membership_id,organization_id,capability,effect,created_by_user_id) values(m.id,p_org,'product_costs.manage','allow',p_actor)\"\nPL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 13 at SQL statement"
+  },
+  {
+    "case": "failed grant rollback",
+    "result": "PASS",
+    "evidence": "failed native grant left zero management overrides"
+  },
+  {
+    "case": "customer cannot mint manager grant",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "foreign target org/account rejected",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "guarded revoke returns success and commits",
+    "result": "PASS",
+    "evidence": {
+      "ok": true
+    }
+  },
+  {
+    "case": "revocation effective state",
+    "result": "PASS",
+    "evidence": "deny"
+  },
+  {
+    "case": "existing denial cannot be silently re-enabled",
+    "result": "PASS",
+    "evidence": {
+      "deniedSQLSTATE": "42501"
+    }
+  },
+  {
+    "case": "manager revoke audit committed",
+    "result": "PASS",
+    "evidence": [
+      [
+        "product_costs.manager.changed",
+        "false"
+      ]
+    ]
+  },
+  {
+    "case": "existing scoped manager allow idempotent success",
+    "result": "PASS",
+    "evidence": {
+      "ok": true
+    }
+  },
+  {
+    "case": "grant workflow mutation/audit atomicity",
+    "result": "PASS",
+    "evidence": "failed audit rolls revocation back"
+  },
+  {
+    "case": "valid manager save explicit zero",
+    "result": "FAIL",
+    "sqlstate": "42702",
+    "error": "column reference \"capability\" is ambiguous\nLINE 3: ...des o where o.membership_id=m.id and o.capability=capability...\n                                                             ^\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\nQUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')\n or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))\n or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))\n or not (\n  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))\n  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)\n )\nCONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF"
+  },
+  {
+    "case": "CSV import all-or-nothing valid first invalid last",
+    "result": "FAIL",
+    "sqlstate": "42702",
+    "error": "column reference \"capability\" is ambiguous\nLINE 3: ...des o where o.membership_id=m.id and o.capability=capability...\n                                                             ^\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\nQUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')\n or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))\n or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))\n or not (\n  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))\n  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)\n )\nCONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF"
+  },
+  {
+    "case": "supplied native-acceptance.sql unchanged",
+    "result": "FAIL",
+    "exit": 3,
+    "evidence": "psql:/workspace/scratch/8fcad6ecceba/pc-baseline-run/pc-package/docs/operations/ws021-product-costs/native-acceptance.sql:44: ERROR:  column reference \"capability\" is ambiguous\nLINE 3: ...des o where o.membership_id=m.id and o.capability=capability...\n                                                             ^\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\nQUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')\n or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))\n or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))\n or not (\n  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))\n  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)\n )\nCONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF\nPL/pgSQL function inline_code_block line 9 at assignment\n"
+  },
+  {
+    "case": "legacy unowned rows not attributed",
+    "result": "PASS",
+    "evidence": "all four synthetic unowned rows unchanged; zero scoped rules"
+  }
+]

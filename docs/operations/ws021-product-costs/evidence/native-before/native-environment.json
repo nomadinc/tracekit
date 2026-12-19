@@ -1,0 +1,9 @@
+{
+  "server": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+  "plpgsqlVariableConflict": "error",
+  "database": "ws021_product_cost_acceptance",
+  "identityFixture": "R1 038 except optional CREATE EXTENSION pgcrypto omitted; built-in gen_random_uuid",
+  "adminDependency": "exact R1 20261007055158",
+  "commerceFixture": "representative typed dependency tables; not full migration chain",
+  "nativeCandidateSQL": "unmodified install-review.sql"
+}

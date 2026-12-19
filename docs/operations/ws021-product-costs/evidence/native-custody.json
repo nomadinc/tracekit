@@ -1,0 +1,9 @@
+{
+  "originalReviewArchiveSHA256": "83118be8ced380ac602a20397b7ebbe2f5eaa24e6b9c951975d5edfe5214fd80",
+  "originalCandidate": "56a289a468bcb1623012a577fbe743ce6789de5c",
+  "reviewInternalManifest": "all entries verified",
+  "fixtureSources": {
+    "supabase/migrations/038_persistent_identity_and_tenancy.sql": "ea090bfdd422f07fea6bcf542c846bca1f1c7c21d335a04201149689ca6cbfb4",
+    "supabase/migrations/20261007055158_ws021_platform_admin_provisioning.sql": "284d1ed135632009265fe3f4324687aa2a1255e36c3de5e42a51486370176f02"
+  }
+}

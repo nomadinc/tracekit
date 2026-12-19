@@ -103,7 +103,7 @@ export function createShopifyAdminPageReader(config: ShopifyAdminReaderConfig) {
 function queryFor(resource: ShopifyResource) { if (resource === "orders") return ORDERS_QUERY; if (resource === "products") return PRODUCTS_QUERY; return CUSTOMERS_QUERY; }
 const MONEY_FIELDS = `shopMoney { amount currencyCode }`;
 const ORDER_FIELDS = `
-  id name createdAt processedAt updatedAt displayFinancialStatus cancelledAt email phone
+  id name createdAt processedAt updatedAt displayFinancialStatus cancelledAt email phone test sourceName app { id name } paymentGatewayNames
   customer { id email phone }
   shippingAddress { phone }
   billingAddress { phone }
@@ -117,7 +117,7 @@ const ORDER_FIELDS = `
   totalShippingPriceSet { ${MONEY_FIELDS} }
   currentTotalTaxSet { ${MONEY_FIELDS} }
   transactions(first: 250) { id kind status amountSet { ${MONEY_FIELDS} } }
-  lineItems(first: 250) { nodes { id quantity title sku product { id } variant { id } discountedTotalSet { ${MONEY_FIELDS} } originalTotalSet { ${MONEY_FIELDS} } } }
+  lineItems(first: 250) { nodes { id quantity title sku product { id } variant { id } customAttributes { key value } discountedTotalSet { ${MONEY_FIELDS} } originalTotalSet { ${MONEY_FIELDS} } } pageInfo { hasNextPage } }
   refunds { id createdAt processedAt updatedAt totalRefundedSet { ${MONEY_FIELDS} } transactions(first: 250) { nodes { id status amountSet { ${MONEY_FIELDS} } } } }
 `;
 const ORDERS_QUERY = `#graphql

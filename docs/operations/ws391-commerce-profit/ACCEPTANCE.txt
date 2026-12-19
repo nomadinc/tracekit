@@ -1,0 +1,61 @@
+Prompt 391 consolidated local acceptance
+
+LOCAL NATIVE ACCEPTANCE: PASS. BROADER RELEASE DISPOSITION: HOLD.
+The compiled build 87tYu1Twvs0FhU8HifKUh returned all six expected qualified
+Commerce Profit / Profit Margin results through the authenticated native route.
+Current / previous: All 1486.34 / 1384.72; Next29 807.34 / 611.37;
+Shopify 718.52 / 773.35. Exact six-decimal margins and identity/scope are in
+NATIVE-PRODUCTION-MODE-PASS.json. Final request durations were 13.748, 6.904
+and 11.139 seconds. Earlier cold identity resolution exceeded the 20-second UI
+budget; no timeout or authentication bypass was introduced.
+
+111 focused regressions and 27 mounted UI tests passed. Production-mode build,
+application typecheck and supplemental script typecheck passed. Negative/zero
+UI cases are isolated mounted tests, not fabricated original fixture responses.
+Desktop/mobile screenshots show actual qualified development-mode responses;
+the same application source was subsequently compiled and all six requests
+rechecked with the compiled BUILD_ID verified. Current/prior, platform, USD,
+workspace and unavailable-currency controls were exercised. Existing Net Profit
+and Affiliate Cash Paid remain separate; profit calculation stays server-side.
+
+The authorized local amendment installed exactly three new private evidence
+objects and three metadata rows, with deterministic synthetic capture/operation
+links and explicit newly authored synthetic provenance. It fabricated no provider
+runs. The manifest and journal retain every new identity/path/version/size/hash.
+Independent checks verified original 544 rows / 7451 values and all original108
+retained bytes. Across215 table preimages,213 were unchanged after excluding
+only the three additions. The two expected auth activity changes were user
+last-seen/audit activity; memberships, overrides, role defaults, existing financial
+records and retained objects were preserved. All eleven provider-work/credential
+scopes remained empty. No production mutation, deployment or provider request
+was performed. Closed provisioning acceptance is not reopened.
+
+Product Costs: 4 rules / 4 discovered products / 2 configured / 2 missing is a
+presentation counter mismatch between strict identity counting and row fallback.
+It is not a demonstrated financial COGS qualification gap. Native Commerce Profit
+qualifies required costs. No cosmetic redesign, production rule or financial
+matching change was made.
+
+Concrete outstanding boundaries:
+1. Local synthetic source proofs expire 2026-12-02T05:43:36.759Z. They are not
+   indefinite acceptance. Expiry/change/supersession withholds profit. Any refresh
+   needs an explicit immutable evidence supersession operation; do not backdate.
+2. Broad real-provider recognition-window production is not complete: Next29 and
+   Everflow terminal/progress records do not themselves supply the exact financial
+   basis/currency/recognition interval needed for universal coverage. Shopify now
+   records terminal paging but updated-at cursors are not falsely certified as
+   recognition-period coverage. Existing fully scoped completed records are
+   consumed; the six local comparisons qualify through the explicitly authorized
+   sealed synthetic reconciliation evidence. This does not claim all Prompt391
+   section4 real-provider writer integration is complete.
+3. Supplemental production preparation, evidence installation and integrated
+   application deployment were not executed or authorized here. Prepared tools
+   default deny and require fresh target-specific receipts, owner authorization
+   and independent WS024 production verification. Local physical snapshot hashes
+   must not be transplanted to production.
+4. MCP integration and final external release acceptance remain separate gates.
+
+Independent WS022 review is retained separately. Its final disposition must be
+read with these scope/freshness limitations. Source custody is recorded in
+SOURCE-CUSTODY.json. Historical HOLD receipts remain as journal history; final
+compiled native receipt is the current numeric acceptance evidence.

@@ -1,0 +1,6 @@
+first_observed_utc,run_id,run_status,error_code,distinct_orders
+2026-12-11T07:30:52Z,21d63951-7d86-4b53-b4f7-22670f8102fc,failed,next29_live_validation_failed,24
+2026-12-11T07:35:48Z,7186156b-698b-4f5a-9da0-96398d1c19f9,failed,next29_live_validation_failed,24
+2026-12-11T07:40:48Z,8c8b110f-c0fd-449b-bf8d-805142e2c232,failed,next29_live_validation_failed,24
+2026-12-11T07:50:48Z,545e0a5e-f665-4f9e-98ad-a7df6d9d13f3,failed,next29_live_validation_failed,24
+2026-12-11T07:55:48Z,1c488f3a-6c80-425b-8496-dee7c7fd8433,failed,next29_live_validation_failed,24

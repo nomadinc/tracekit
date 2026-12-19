@@ -1,3 +1,5 @@
+import { adminSupportReadKey, adminSupportReadStillCurrent } from "./admin-support-read";
+import { sessionExplorerScope, explorerHintsMatch, assertExplorerReadBody } from "./explorer-read-scope";
 import { requireResourceScope } from "./authorization-gateway";
 import type { Permission } from "./permissions";
 import type { TraceKitSessionContext } from "./persistent-types";
@@ -50,19 +52,37 @@ async function scopedCoreGet(
   requestUrl: string,
   permission: Permission | readonly Permission[],
   project?: (body: any, session: TraceKitSessionContext) => unknown,
+  preflight?: (session: TraceKitSessionContext) => Promise<void>,
 ) {
   const scope = await authorizedScope(permission);
   if (!scope) return unavailable();
 
+  const supportKey = adminSupportReadKey(scope.session);
+  if (scope.session.assurance?.verifiedAdminViewOrganizationId && !supportKey) return unavailable();
+  const explorer = /^\/v1\/(customers(?:\/|$)|customer-orders$)/.test(upstreamPath);
   const incoming = new URL(requestUrl);
   const params = new URLSearchParams(incoming.searchParams);
-  if (!queryMatchesScope(params, scope.workspaceId)) return unavailable();
+  const context = explorer ? sessionExplorerScope(scope.session, params, typeof permission === "string" ? [permission] : permission) : null;
+  if (explorer && !context) return unavailable();
+  if (context ? !explorerHintsMatch(params, context) : !queryMatchesScope(params, scope.workspaceId)) return unavailable();
+  if (context && ACTOR_HINT_KEYS.some(key => params.getAll(key).length > 1 || params.getAll(key).some(value => value !== scope.session.user.id))) return unavailable();
+  if (context) for (const key of ACTOR_HINT_KEYS) params.delete(key);
   // Tenant scope is authoritative from the authenticated TraceKit session.
   // Browser-supplied workspace_id is never forwarded.
   for (const key of TENANT_HINT_KEYS) params.delete(key);
-  params.set("workspace_id", scope.workspaceId);
+  if (context) {
+    for (const key of ["business_context_id", "businessContextId", "context_id", "contextId"]) params.delete(key);
+    params.set("organization_id", context.organizationId);
+    if (context.mode === "legacy_organization") {
+      params.set("scope_mode", "legacy_organization");
+      params.set("scope_membership_id", scope.session.membership.id);
+      params.set("scope_user_id", scope.session.user.id);
+    } else params.set("business_context_id", context.businessContextId!);
+  }
+  params.set("workspace_id", context?.mode === "legacy_organization" ? context.organizationId : context?.businessContextId || scope.workspaceId);
   const query = params.toString();
 
+  if (preflight) await preflight(scope.session);
   const secret = dependencies.adminSecret();
   if (!secret) {
     return { status: 500, body: { ok: false, error: "admin_auth_not_configured", message: "TraceKit Core authentication is unavailable." } };
@@ -75,8 +95,19 @@ async function scopedCoreGet(
     headers: { accept: "application/json", "x-tk-secret": secret },
   });
   } catch { return { status: 503, body: { error: "The requested data is unavailable." } }; }
-  if (!res.ok) return { status: res.status, body: { error: "The requested resource is unavailable." } };
+  if (!res.ok) {
+    if (context && res.status === 503) {
+      const failure = await readJsonSafe(res);
+      if (failure.error === "enrichment_filter_unavailable") return { status: 503, body: { error: "enrichment_filter_unavailable", message: "The selected enrichment filter is unavailable." } };
+    }
+    return { status: res.status, body: { error: "The requested resource is unavailable." } };
+  }
   const body = await readJsonSafe(res);
+  if (context) {
+    try { assertExplorerReadBody(body, context); }
+    catch { return { status: 503, body: { error: "The requested data is unavailable." } }; }
+  }
+  if (supportKey && !(await adminSupportReadStillCurrent(supportKey, dependencies.resolveSession).catch(() => false))) return unavailable();
   return { status: res.status, body: res.ok && project ? project(body, scope.session) : body };
 }
 

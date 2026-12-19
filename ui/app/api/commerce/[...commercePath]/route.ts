@@ -129,7 +129,7 @@ export async function POST(request: Request, context: { params: Promise<{ commer
         return success(requestId, { verified: true, status: result.status, verification: { providerStatus: result.providerStatus ?? null, providerRequestIdPresent: result.providerRequestIdPresent ?? false, rateLimitRemaining: result.rateLimitRemaining ?? null } });
       } catch (error) {
         if (error instanceof CommerceVerificationError)
-          return failure(requestId, 502, error.code, error.message, error.retryable);
+          return failure(requestId, error.code === "connection_verification_superseded" ? 409 : 502, error.code, error.message, error.retryable);
         return failure(requestId, 502, "provider_verification_failed", "Connection verification did not succeed.", true);
       }
     }

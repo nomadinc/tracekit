@@ -1,0 +1,4 @@
+__pycache__/
+*.private-stderr
+private-records.json
+rollback-records.json

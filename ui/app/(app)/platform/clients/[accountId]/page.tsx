@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {OrderFinancialReaderControl} from '@/components/platform/order-financial-reader-control';
 import { notFound } from "next/navigation";
 import { platformSession } from "@/lib/platform/admin-server";
 import { loadClientDetail, type Row } from "@/lib/platform/admin-repository";
@@ -89,6 +90,7 @@ export default async function ClientDetailPage({
                         <span className="rounded-full border border-white/15 px-2 py-1 text-xs">{String(row.status)}</span>
                       </div>
                       <p className="text-xs text-slate-400">{roles.find(candidate => candidate.role_key === role?.role_key)?.name || String(role?.role_key)}</p>
+                      {writable && orgActive && row.status === 'active' && role?.role_key==='client-read-only' && group.organizationId && session.effectivePermissions.includes('users.manage_permissions') ? <OrderFinancialReaderControl key={`${group.organizationId}:${row.id}`} accountId={accountId} organizationId={group.organizationId} membershipId={String(row.id)}/> : null}
                       {writable && orgActive && row.status === "active" ? (
                         <div className="flex flex-wrap gap-4">
                           {session.effectivePermissions.includes(
@@ -126,7 +128,7 @@ export default async function ClientDetailPage({
               <h3 className="mb-1 text-lg font-semibold">Invitations</h3>
               <p className="mb-4 text-sm text-slate-400">Invite new users and review invitation history.</p>
               {writable && orgActive && group.organizationId && group.invitationContexts !== null ? (
-                <InviteClientUser organizationId={group.organizationId} contexts={group.invitationContexts} />
+                <InviteClientUser organizationId={group.organizationId} contexts={group.invitationContexts} canRestrictFinancials={session.effectivePermissions.includes("users.manage_permissions")} />
               ) : null}
               {group.invitations === null ? (
                 <p>Access required.</p>
@@ -158,6 +160,12 @@ export default async function ClientDetailPage({
                   <h3 className="mb-2 font-semibold">
                     Offer workspaces and offers
                   </h3>
+                  {writable && orgActive && group.contexts?.length === 0 && session.effectivePermissions.includes("organizations.manage") ? (
+                    <div className="mb-3 space-y-2">
+                      <p className="text-sm text-slate-400">Set up the first workspace for this client before inviting a customer.</p>
+                      <AdminForm action="prepare-context" accountId={accountId} organizationId={group.organizationId} />
+                    </div>
+                  ) : null}
                   {group.contexts === null ? (
                     <p>Access required.</p>
                   ) : (

@@ -1,0 +1,20 @@
+BEGIN
+SET
+              set_config              | set_config  |              set_config              |              set_config              |              set_config              | set_config  |              set_config              |              set_config              |    set_config     | set_config 
+--------------------------------------+-------------+--------------------------------------+--------------------------------------+--------------------------------------+-------------+--------------------------------------+--------------------------------------+-------------------+------------
+ 00000000-0000-0000-0000-000000000021 | synthetic-1 | 00000000-0000-0000-0000-000000000031 | 00000000-0000-0000-0000-000000000011 | 00000000-0000-0000-0000-000000000022 | synthetic-2 | 00000000-0000-0000-0000-000000000032 | 00000000-0000-0000-0000-000000000012 | Synthetic Product | next29
+(1 row)
+
+psql:/workspace/scratch/8fcad6ecceba/pc-baseline-run/pc-package/docs/operations/ws021-product-costs/native-acceptance.sql:44: ERROR:  column reference "capability" is ambiguous
+LINE 3: ...des o where o.membership_id=m.id and o.capability=capability...
+                                                             ^
+DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+ or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+ or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+ or not (
+  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+ )
+CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+PL/pgSQL function inline_code_block line 9 at assignment
