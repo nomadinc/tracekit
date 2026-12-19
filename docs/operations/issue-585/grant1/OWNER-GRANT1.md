@@ -1,3 +1,5 @@
+> **BLOCKED G2-P01-R01:** [full-plan reproduction and precise limitation](G2-P01-R01.md). Early validation permits COMMIT after revocation/expiry. No completion-fence fix is claimed; do not install Grant2. Alternative contract requires separate independent and owner acceptance.
+
 # Grant 1 owner decision package — preparation complete, execution not authorized
 
 G2-P01 correction: [bounded database-authorization package](G2-P01.md) supersedes the earlier Grant2 direct-DML proposal. Grant1A remains offline-design accepted only; Grant2 guard correction awaits independent acceptance. Guard installation is mandatory before ACL grants; independent issuer must bind an exact protected mutation plan before ACK. No production execution is authorized.

@@ -1,3 +1,7 @@
+# Current R01 evidence — defect reproduced, not fixed
+
+See [R01 limitation/contract return](../G2-P01-R01.md), r01-native-tests.log and r01-results.json. Test assertion PASS includes two observed unauthorized COMMIT outcomes; it is not acceptance of the security property. No replacement guard exists. Earlier evidence below is historical.
+
 # G2-P01 final focused evidence
 
 See [bounded correction](../G2-P01.md) and g2-p01-native-tests.log / g2-p01-offline-tests.log / g2-p01-native-catalog.json for the current correction. Earlier logs and observations below are retained historical evidence; provider/host capabilities have not been re-probed in this offline correction. No production operations were performed.

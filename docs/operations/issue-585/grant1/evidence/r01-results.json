@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "case": "early_validation_then_expiry",
+      "commit_sqlstate": "00000",
+      "commit_succeeded": true,
+      "consumed_before_commit": 476,
+      "database_poststate": {
+        "approvals": 158,
+        "consumed_transitions": 476,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1
+      },
+      "early_constraint_sqlstate": "00000",
+      "expected_security_property_satisfied": false,
+      "permit_before_commit": {
+        "action": "publish",
+        "active": true,
+        "backend_pid": 65118,
+        "backend_start": "2026-12-19T18:06:55.608433+01:00",
+        "expired": true,
+        "plan_entries": 476,
+        "transaction_id": "459763"
+      },
+      "precommit_external_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "private_capture_records": 475,
+      "private_receipt_sha256": "a9e44196f8a3a86e1417d75a29ac1bc71a76a504b76d894d44ca1843bc1e0f54",
+      "receipt_file_sha256": "a9e44196f8a3a86e1417d75a29ac1bc71a76a504b76d894d44ca1843bc1e0f54",
+      "server_version_num": "170011",
+      "session_user": "tracekit_issue585_release"
+    },
+    {
+      "case": "early_validation_then_revocation",
+      "commit_sqlstate": "00000",
+      "commit_succeeded": true,
+      "consumed_before_commit": 476,
+      "database_poststate": {
+        "approvals": 158,
+        "consumed_transitions": 476,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1
+      },
+      "early_constraint_sqlstate": "00000",
+      "expected_security_property_satisfied": false,
+      "permit_before_commit": {
+        "action": "publish",
+        "active": false,
+        "backend_pid": 65138,
+        "backend_start": "2026-12-19T18:07:04.427352+01:00",
+        "expired": false,
+        "plan_entries": 476,
+        "transaction_id": "460613"
+      },
+      "precommit_external_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "private_capture_records": 475,
+      "private_receipt_sha256": "3ba68cee2b81a224102ad6eaf1ef645c83c9732b3b1098245cba4f6c9e9c17f5",
+      "receipt_file_sha256": "3ba68cee2b81a224102ad6eaf1ef645c83c9732b3b1098245cba4f6c9e9c17f5",
+      "server_version_num": "170011",
+      "session_user": "tracekit_issue585_release"
+    },
+    {
+      "case": "normal_full_plan_expiry",
+      "commit_sqlstate": "42501",
+      "commit_succeeded": false,
+      "consumed_before_commit": 476,
+      "database_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "early_constraint_sqlstate": "not_requested",
+      "expected_security_property_satisfied": true,
+      "permit_before_commit": {
+        "action": "publish",
+        "active": true,
+        "backend_pid": 65159,
+        "backend_start": "2026-12-19T18:07:07.636863+01:00",
+        "expired": true,
+        "plan_entries": 476,
+        "transaction_id": "461463"
+      },
+      "precommit_external_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "private_capture_records": 475,
+      "private_receipt_sha256": "ca50ccfa52a32f70373345e4667713eb8dd59740407561b94507ede9b3fc0eca",
+      "receipt_file_sha256": "ca50ccfa52a32f70373345e4667713eb8dd59740407561b94507ede9b3fc0eca",
+      "server_version_num": "170011",
+      "session_user": "tracekit_issue585_release"
+    },
+    {
+      "case": "normal_full_plan_revocation",
+      "commit_sqlstate": "42501",
+      "commit_succeeded": false,
+      "consumed_before_commit": 476,
+      "database_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "early_constraint_sqlstate": "not_requested",
+      "expected_security_property_satisfied": true,
+      "permit_before_commit": {
+        "action": "publish",
+        "active": false,
+        "backend_pid": 65180,
+        "backend_start": "2026-12-19T18:07:16.294724+01:00",
+        "expired": false,
+        "plan_entries": 476,
+        "transaction_id": "462314"
+      },
+      "precommit_external_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "private_capture_records": 475,
+      "private_receipt_sha256": "240ac4ef15fd3eabfb21821c7cc834129aa3e2ec626ed273f063dcd6eefaea03",
+      "receipt_file_sha256": "240ac4ef15fd3eabfb21821c7cc834129aa3e2ec626ed273f063dcd6eefaea03",
+      "server_version_num": "170011",
+      "session_user": "tracekit_issue585_release"
+    },
+    {
+      "case": "full_plan_success",
+      "commit_sqlstate": "00000",
+      "commit_succeeded": true,
+      "consumed_before_commit": 476,
+      "database_poststate": {
+        "approvals": 158,
+        "consumed_transitions": 476,
+        "enabled_routes": 1,
+        "orders_in_context": 158,
+        "people": 155,
+        "publications": 158,
+        "routes": 1
+      },
+      "early_constraint_sqlstate": "not_requested",
+      "expected_security_property_satisfied": true,
+      "permit_before_commit": {
+        "action": "publish",
+        "active": true,
+        "backend_pid": 65198,
+        "backend_start": "2026-12-19T18:07:19.486675+01:00",
+        "expired": false,
+        "plan_entries": 476,
+        "transaction_id": "463164"
+      },
+      "precommit_external_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "private_capture_records": 475,
+      "private_receipt_sha256": "603b70edb27d311b63c122332c226edce9f9e8f1c7f924b1d187cb5175b06e16",
+      "receipt_file_sha256": "603b70edb27d311b63c122332c226edce9f9e8f1c7f924b1d187cb5175b06e16",
+      "server_version_num": "170011",
+      "session_user": "tracekit_issue585_release"
+    },
+    {
+      "captures": 475,
+      "case": "unchanged_publication_rollback_replay_reconcile",
+      "database_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 951,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 1
+      },
+      "idempotent_replays": 158,
+      "orders": 158,
+      "people": 155,
+      "reconciliation_writes": 0,
+      "rollback_records": 475
+    },
+    {
+      "case": "unauthorized_trigger_disable_and_replication_bypass",
+      "database_poststate": {
+        "approvals": 0,
+        "consumed_transitions": 0,
+        "enabled_routes": 0,
+        "orders_in_context": 0,
+        "people": 0,
+        "publications": 0,
+        "routes": 0
+      },
+      "replacement_guard_tested": false,
+      "sqlstates": [
+        "42501",
+        "42501"
+      ]
+    }
+  ],
+  "production_operations": 0,
+  "purpose": "G2-P01-R01 defect reproduction; NOT a fixed guard",
+  "replacement_guard_implemented": false
+}
