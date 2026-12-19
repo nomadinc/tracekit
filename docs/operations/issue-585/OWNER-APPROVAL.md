@@ -1,3 +1,9 @@
+# Current owner-ready Grant 1
+
+All bounded technical source acceptance is closed by Development Master7863736513. The current [Grant1 owner decision package](grant1/OWNER-GRANT1.md) contains exact inactive role SQL, deferred ACL/RLS/helper installation, direct TLS configuration, tests and checksums. No second human is required: automated permit custody is proposed subject to bounded security acceptance of real isolation. Historical pending-source statements below are superseded; production grants remain unissued.
+
+---
+
 # Current production-adapter package — preparation only
 
 Use [production-adapter/APPROVAL-PACKAGE.md](production-adapter/APPROVAL-PACKAGE.md) as the single controlling package for the three sequential grants confirmed by Development Master: identity/transport; unseeded schema/protected candidate creation; final publication/host-first cutover. Anthony / nomadinc is release owner only. All six operator/transport prerequisites remain unresolved. Do not demand candidate IDs before authorizing their creation. No grant is requested for blanks; the adapter remains disabled.

@@ -1,3 +1,11 @@
+# Current owner decision: Grant 1 setup
+
+Development Master7863736513 confirms all bounded offline technical acceptance at a4b59a33c11c259b00730c3d629644d32e6561fb. Pending A01/C01 statements below are historical and superseded. No accepted runtime source changed.
+
+Use [../grant1/OWNER-GRANT1.md](../grant1/OWNER-GRANT1.md) for the concrete current setup decision, identities, exact SQL/configuration/checksums and commands. Grant1A is inactive-only; automated-custodian/actual isolation acceptance precedes any1B credential activation. Managed Supabase broker-owner isolation/installation remains a separate provider-authority prerequisite. No production execution is authorized by this preparation.
+
+---
+
 # Issue 585 — three sequential bounded grants; none issued
 
 Anthony / nomadinc is release owner, not automatically any provider's execution identity. All six identity/operator prerequisites in binding-proposal.json remain explicitly unresolved. That disabled proposal is not an authorization. No grant is requested for null names, credentials or unknown deployment IDs. Adapter independent review can proceed now; resolving these prerequisites must not be disguised as authority already held.

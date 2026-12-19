@@ -1,0 +1,60 @@
+{
+  "accepted_source": "a4b59a33c11c259b00730c3d629644d32e6561fb",
+  "authorized": false,
+  "broker_installer": {
+    "execution_channel": "not established; managed-operation request supplied",
+    "provider_role": "supabase_admin"
+  },
+  "broker_owner": "tracekit_issue585_lock_owner",
+  "cloudflare": {
+    "account": "d1517c73e346286969b2ca57d7af7abf",
+    "current_auth": "expired/unavailable",
+    "human": "Anthony McCabe / nomadinc"
+  },
+  "grant1A": {
+    "business_row_mutations": 0,
+    "helper_installation": false,
+    "inactive_roles": 4,
+    "passwords": 0,
+    "permits": false,
+    "source_permissions": 0
+  },
+  "maximum_setup_lifetime_minutes": 120,
+  "owner_decisions": [
+    "Approve exact inactive-only identity bundle and expiry after inspection",
+    "Accept automated-custodian/real isolation only after bounded independent security verdict",
+    "Confirm managed Supabase privileged installation operation",
+    "Keep Grants2 and3 separate"
+  ],
+  "permit_custodian": {
+    "authority_group": "tracekit_issue585_permit_writer",
+    "database_role": "tracekit_issue585_permit_operator",
+    "host_user_nomination": "nomadpermit585",
+    "requires_bounded_independent_acceptance": true,
+    "service": "tracekit-issue585-permit.service",
+    "type": "dedicated automated service; no additional human"
+  },
+  "proposed_setup_lifetime_minutes": 60,
+  "publication": {
+    "activation": "NOLOGIN/password NULL until explicit grant and accepted isolated runtime",
+    "database_role": "tracekit_issue585_release",
+    "host_nomination": "nomad-agent-01"
+  },
+  "stop_custodian": {
+    "authority_path": "/etc/nomad-control/STOP",
+    "existing_operator": "nomadadmin",
+    "human": "Anthony McCabe",
+    "release_authorized": false
+  },
+  "supabase_schema_operator": {
+    "database_role": "postgres",
+    "existing_authenticated_capability": "project metadata and read-only SQL verified; DDL not authorized",
+    "human": "Anthony McCabe / nomadinc"
+  },
+  "vercel": {
+    "human": "Anthony McCabe",
+    "role": "OWNER",
+    "team": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+    "user": "anthony-6363"
+  }
+}

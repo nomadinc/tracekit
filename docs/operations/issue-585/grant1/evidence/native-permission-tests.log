@@ -1,0 +1,11 @@
+test_full_nonprivileged_publication_475_capture_and_rollback (__main__.GrantTests) ... ok
+test_inactive_identities_and_missing_approval_parameter (__main__.GrantTests) ... ok
+test_no_blanket_source_or_permit_authority (__main__.GrantTests) ... ok
+test_rls_complete_memberships_foreign_tenant_and_full_drain_visibility (__main__.GrantTests) ... ok
+test_rowlock_privilege_does_not_allow_source_metadata_mutation (__main__.GrantTests) ... ok
+test_scoped_permit_observer_redacts_and_rejects_other_sessions (__main__.GrantTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.240s
+
+OK
