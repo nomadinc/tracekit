@@ -1,0 +1,13 @@
+{
+  "all_158_historical_guards_pass_after_resume": true,
+  "code": "next29_live_validation_failed",
+  "completed_resources": [
+    "subscriptions",
+    "disputes"
+  ],
+  "cursors_preserved": true,
+  "missed_data_replayed_manually": false,
+  "orders_catchup_complete": false,
+  "source": "existing normal serving UI / scheduled Orders",
+  "summary": "29Next financial persistence: evidence, ownership or identity conflict."
+}

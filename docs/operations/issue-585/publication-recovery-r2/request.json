@@ -1,0 +1,30 @@
+{
+  "authority_sha256": "d184910ade61afbd6e4a2f6ae1d310b13d98ba747834aa7b4d74377256b571f5",
+  "authorized": false,
+  "binding_sha256": "4bdb6e7acb64d624b780e987733a3442c4770e311c868d458fa580219dbff872",
+  "capture_records": 475,
+  "cutoff_gap_orders_at_snapshot": 0,
+  "exclusions": 87,
+  "execution_blockers": [
+    "A new publication/cutover/hold authorization has not been granted; original one expired.",
+    "Fresh exact three-schedule preimages/hold restoration signatures and real stage evidence must be captured and bound before any database invocation.",
+    "Owner direction is to retain accepted new UI. Its immutable runtime disables webhook POST; enabling production mode alone is insufficient because its processor requires schedules disabled. Do not silently activate or change this path.",
+    "Actual Orders ingestion still fails its financial evidence/ownership/identity invariant. Do not classify catch-up or automatic new-order acceptance as passed."
+  ],
+  "execution_ready": false,
+  "execution_sql_sha256": "3ffbccd33f0cf16d18bec0c44729e8873ba0c77fcbf39ebda8920840765f9f98",
+  "manifest_sha256": "ea00b6fdab81f1a6a92739e0de104ea56bc43747ac4b5f057878fd129b7b268d",
+  "no_action_taken": "No root binding installed, no new writer hold/traffic change, no grant signed and no publication retried. This bounded prepared artifact is not offered as an executable approval while those gates remain unresolved.",
+  "nonce": "be2acc262f39bb681d88eb0f45fab17df03e7b77bc3f94ca8754141877a23165",
+  "orders": 158,
+  "people": 155,
+  "plan_sha256": "c98e2e1b8a108d0a0df2b264e480bae0231619d143e7c6bd4ae56516e60288db",
+  "post_index_catalog_fingerprint": "5382156e984746c85a598cda3d5c60a4b9448ef0786cf6962e5f015c08625f02",
+  "publication_statement_timeout": 10,
+  "request_id": "issue585-publication-recovery-r2",
+  "requires_new_explicit_authorization": true,
+  "source_functions_or_security_controls_changed": false,
+  "supervisor_deadline": 90,
+  "window_end": "2026-12-21T23:38:45Z",
+  "window_start": "2026-12-21T22:38:45Z"
+}
