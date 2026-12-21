@@ -10,6 +10,8 @@ export type Next29IncrementalResourceState = {
   activeWindowStart: string | null;
   activeWindowEnd: string | null;
   resumeCursor: string | null;
+  /** Only from a persisted, authorized onboarding binding, never a browser cursor. */
+  importFrom?: string | null;
 };
 
 export type Next29IncrementalControl = {
@@ -72,9 +74,12 @@ export async function runNext29IncrementalCycle(args: Next29IncrementalRequest):
     if (!heartbeatOk) throw new Error("29Next incremental schedule lease heartbeat failed before provider read.");
 
     try {
+      if (state.importFrom && state.activeWindowStart && new Date(validIso(state.activeWindowStart, "activeWindowStart")).getTime() < new Date(validIso(state.importFrom, "importFrom")).getTime()) {
+        throw new Error("29Next stored window predates the authorized onboarding import floor.");
+      }
       const window = state.activeWindowStart && state.activeWindowEnd
         ? { start: validIso(state.activeWindowStart, "activeWindowStart"), end: validIso(state.activeWindowEnd, "activeWindowEnd") }
-        : next29IncrementalWindow({ successfulThrough: state.successfulThrough, now, overlapDays, bootstrapLookbackDays, maxCatchupDays });
+        : next29IncrementalWindow({ successfulThrough: state.successfulThrough, now, overlapDays, bootstrapLookbackDays, maxCatchupDays, importFrom: state.importFrom });
       const query = state.resumeCursor ? undefined : next29IncrementalQuery(resource, window.start, window.end);
       const run = await runNext29BoundedBackfill({
         ...scope,
@@ -111,11 +116,20 @@ export async function runNext29IncrementalCycle(args: Next29IncrementalRequest):
   return output;
 }
 
-export function next29IncrementalWindow(input: { successfulThrough: string | null; now: string; overlapDays?: number; bootstrapLookbackDays?: number; maxCatchupDays?: number }) {
+export function next29IncrementalWindow(input: { successfulThrough: string | null; now: string; overlapDays?: number; bootstrapLookbackDays?: number; maxCatchupDays?: number; importFrom?: string | null }) {
   const now = new Date(validIso(input.now, "now"));
   const overlapDays = boundedInt(input.overlapDays, 1, 1, 7, "overlapDays");
   const bootstrapDays = boundedInt(input.bootstrapLookbackDays, 2, 1, 31, "bootstrapLookbackDays");
   const maxCatchupDays = boundedInt(input.maxCatchupDays, 7, 1, 31, "maxCatchupDays");
+  if (input.importFrom) {
+    if (overlapDays >= maxCatchupDays) throw new Error("29Next onboarding overlap must allow forward progress.");
+    const floor = new Date(validIso(input.importFrom, "importFrom")).getTime();
+    if (floor > now.getTime()) throw new Error("29Next onboarding import floor is in the future.");
+    const checkpoint = input.successfulThrough ? new Date(validIso(input.successfulThrough, "successfulThrough")).getTime() : null;
+    if (checkpoint !== null && checkpoint > now.getTime()) throw new Error("29Next incremental successful-through checkpoint is in the future.");
+    const start = Math.max(floor, checkpoint === null ? floor : checkpoint - overlapDays * 86400000);
+    return {start: new Date(start).toISOString(), end: new Date(Math.min(now.getTime(), start + maxCatchupDays * 86400000)).toISOString(), bounded: true as const};
+  }
   const floor = new Date(now.getTime() - maxCatchupDays * 86400000);
   const baseline = input.successfulThrough
     ? new Date(validIso(input.successfulThrough, "successfulThrough")).getTime() - overlapDays * 86400000

@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { resolveApplicationSession } from "@/lib/identity/application-session";
+import { requirePermission } from "@/lib/identity/authorization-gateway";
+import { commercePersistenceRequest } from "@/lib/commerce/supabase-control-repository";
+import { publicationOnboardingScope, bindVerifiedPublication } from "@/lib/commerce/publication-onboarding";
+
+async function scoped(params: Promise<{connectionId: string}>) {
+  const resolution = await resolveApplicationSession();
+  if (resolution.kind !== "authenticated" || !resolution.session.activeOrganization) throw new Error("unavailable");
+  const session = resolution.session;
+  requirePermission(session, "connectors.manage");
+  if (session.assurance.impersonated) throw new Error("unavailable");
+  const { connectionId } = await params;
+  const rows = await commercePersistenceRequest(`commerce_provider_connections?id=eq.${encodeURIComponent(connectionId)}&organization_id=eq.${encodeURIComponent(session.activeOrganization!.id)}&account_id=eq.${encodeURIComponent(session.activeAccount.id)}&select=id,provider,status&limit=2`);
+  if (rows.length !== 1 || !["next29", "shopify"].includes(String(rows[0].provider)) || rows[0].status !== "connected") throw new Error("unavailable");
+  return { session, connectionId };
+}
+
+export async function GET(_request: Request, context: {params: Promise<{connectionId: string}>}) {
+  try {
+    const {session, connectionId} = await scoped(context.params);
+    const accounts = await commercePersistenceRequest(`commerce_provider_accounts?connection_id=eq.${encodeURIComponent(connectionId)}&organization_id=eq.${encodeURIComponent(session.activeOrganization!.id)}&status=eq.active&select=id,provider_account_external_id`);
+    return NextResponse.json({ok: true, accounts: accounts.filter(a => !String(a.provider_account_external_id).startsWith("provisional:")),
+      contexts: session.accessibleBusinessContexts.filter(c => c.organizationId === session.activeOrganization!.id).map(c => ({id:c.id,name:c.name})),
+      enabled: process.env.COMMERCE_PUBLICATION_ONBOARDING_ENABLED === "true"});
+  } catch { return NextResponse.json({ok:false,message:"Connection unavailable."},{status:404}); }
+}
+
+export async function POST(request: Request, context: {params: Promise<{connectionId: string}>}) {
+  const origin=request.headers.get("origin"), site=request.headers.get("sec-fetch-site");
+  if ((origin && origin!==new URL(request.url).origin) || (site && site!=="same-origin")) return NextResponse.json({ok:false},{status:403});
+  try {
+    if (process.env.COMMERCE_PUBLICATION_ONBOARDING_ENABLED !== "true") return NextResponse.json({ok:false,message:"Publication onboarding is awaiting release approval."},{status:409});
+    const {session,connectionId}=await scoped(context.params);
+    const requestId=request.headers.get("idempotency-key") || "";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)) throw new Error("invalid_request");
+    const body=await request.json();
+    const scope=publicationOnboardingScope(session,{businessContextId:body.businessContextId,importFrom:body.importFrom,requestId});
+    if (typeof body.providerAccountId!=="string") throw new Error("invalid_request");
+    const publication=await bindVerifiedPublication(commercePersistenceRequest,scope,connectionId,body.providerAccountId,process.env.COMMERCE_PUBLICATION_RUNTIME_REVISION || "");
+    return NextResponse.json({ok:true,publication});
+  } catch { return NextResponse.json({ok:false,message:"Workspace setup could not complete. Check the selected workspace, store and import date."},{status:409}); }
+}
