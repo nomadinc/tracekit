@@ -1,0 +1,178 @@
+{
+  "request_id": "issue585-option-a-cli-cleanup-20261221-r3",
+  "request_sha256": "e82e4784d519384be40e4001907fae7de089f67cb1df0ad0e2ed3db4bba4be1d",
+  "owner_authorization": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7918253387",
+  "approved_utc_window": [
+    "2026-12-21T15:52:19Z",
+    "2026-12-21T17:52:19Z"
+  ],
+  "disposition": "SUCCESS_VERIFIED",
+  "operator_user_id": "5af5ca3e-c4b4-416f-a95d-1089308752a1",
+  "project": "uoeosoiegatlqtzemsfv",
+  "intent_sealed_utc": "2026-12-21T16:05:10.680809Z",
+  "oldest_sql_precondition_utc": "2026-12-21T16:04:52.431306Z",
+  "maximum_sql_precondition_age_at_intent_seconds": 18.249503,
+  "http": {
+    "method": "DELETE",
+    "url": "https://api.supabase.com/v1/projects/uoeosoiegatlqtzemsfv/cli/login-role",
+    "attempts": 1,
+    "redirects": 0,
+    "retries": 0,
+    "status": 200,
+    "response_utc": "2026-12-21T16:05:10.880876Z",
+    "raw_response_body": "{\"message\":\"ok\"}"
+  },
+  "poststate": {
+    "cli_roles": [],
+    "observed_at": "2026-12-21T16:05:17.488964+00:00",
+    "current_user": "postgres",
+    "grant1_roles": 0,
+    "session_user": "postgres",
+    "administrators": [
+      {
+        "oid": "10",
+        "name": "supabase_admin",
+        "login": true,
+        "super": true,
+        "inherit": true,
+        "createdb": true,
+        "bypassrls": true,
+        "createrole": true,
+        "replication": true,
+        "valid_until": null
+      },
+      {
+        "oid": "16384",
+        "name": "postgres",
+        "login": true,
+        "super": false,
+        "inherit": true,
+        "createdb": true,
+        "bypassrls": true,
+        "createrole": true,
+        "replication": true,
+        "valid_until": null
+      }
+    ],
+    "obsolete_memberships": 0,
+    "obsolete_oid_present": false,
+    "admin_memberships_excluding_obsolete_cli": [
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "3373",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "4200",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "6181",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "6304",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "16480",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "16481",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "16482",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": true,
+        "member": "16384",
+        "roleid": "16483",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": true,
+        "admin": false,
+        "member": "16384",
+        "roleid": "163701",
+        "grantor": "10",
+        "inherit": true
+      },
+      {
+        "set": false,
+        "admin": false,
+        "member": "16384",
+        "roleid": "202983",
+        "grantor": "10",
+        "inherit": false
+      }
+    ]
+  },
+  "collateral_verification": {
+    "other_roles_unchanged": true,
+    "other_role_count": 31,
+    "other_memberships_unchanged": true,
+    "other_membership_count": 22,
+    "schema_relation_function_policy_security_metadata_unchanged": true,
+    "object_security_fingerprint": "d0f80048a51994c8f68ec172f421dd99",
+    "query_completed_utc": "2026-12-21T16:05:18.675583+00:00",
+    "scope_limit": "Catalog/security comparison; business/customer row contents not enumerated. No business-row SQL issued."
+  },
+  "post_management_api_checks": {
+    "profile": 200,
+    "organization_members": 200,
+    "owner_unchanged": true,
+    "project": 200,
+    "health": "ACTIVE_HEALTHY"
+  },
+  "private_evidence": {
+    "directory": "/private/tmp/issue585-option-a-r3-execution",
+    "preflight_sha256": "a694e2424fecf9ce27327c4206b5ce78dc72e499ba477f3d28fd9b658fcb14bc",
+    "intent_sha256": "6123db74b8d0511e602cf8f210586cf0484586fc03ff54ec3cd3714339dab63b",
+    "delete_response_sha256": "73a2affcd7668e490717ea0fd238862683489ac2a720b41fbe82a0b699a5a665",
+    "poststate_sha256": "2555fa02423ad079cb340dc88155b1a04723bdea39b05e51d434421aaa9936f1",
+    "manifest_sha256": "4980e8b512f210b64a082d0812d3247740135d9112e2b4f8770595ebaa0623c2"
+  },
+  "restrictions_preserved": {
+    "fallback_sql": false,
+    "credentials_changed": false,
+    "other_production_mutations": false,
+    "grant1a_roles_created": 0,
+    "installation": false,
+    "deployment": false,
+    "publication": false,
+    "stop_change": false
+  },
+  "accepted_installer_sha256": "973ef081afc979995ae1ba00af9611e5d186b755448b7583fda8289948acbf43"
+}
