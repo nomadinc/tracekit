@@ -1,0 +1,33 @@
+{
+  "authorized": false,
+  "draft_change": "Update only conditionGroup on the one existing unpublished rule. Add the same3exacthostexclusions to both existing ORgroups. Preserve id/name/active/action and all other settings. Do not discard/recreate.",
+  "exact_new_host_exclusions": [
+    "app.trace-kit.io",
+    "tracekit-eta.vercel.app",
+    "tracekit-1u9l3bjn6-tracekit.vercel.app"
+  ],
+  "existing_draft_rule_id": "rule_issue585_fixed_release_next29_webhook_hold_vFumYC",
+  "expected_active_configured": false,
+  "expected_draft_version": 1,
+  "forbidden": [
+    "No publishbyagent",
+    "No fullconfigoverwrite/discard",
+    "No unrelatedsettings/managedrules/bypasses",
+    "No paidfeatureorpermissionupgrade",
+    "No credential/STOPchange",
+    "No automaticruledelete/rollback",
+    "No data/trafficchanges underthissupplementalone"
+  ],
+  "impact": "MainNext29webhookPOSTs on legacydeploymentURLs/aliases acrossthisproject held; existingglobalNext29holdimpactotherwise unchanged;3newhostexceptions backedbydisabledruntime and postcutover deploymentproof. Otherpaths/methods/providers/readsunmatched.",
+  "owner_publish_checkpoint": "After agent stages/inspects exactdraft, owner publishes actualeffectsdigest locally. Prior r1publish command retired. Expectedhistorycontains initialrules.insert plus one rules.update for sameID, finalcustomrulecount1. No other effect permitted.",
+  "parent_release_request": "issue585-final-publication-cutover-20261221-r1",
+  "project_id": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+  "reason": "Initialdraftwoulddeny newproductionwebhook before accepted stagevalidator can observe required404. Newcandidate independently returns404webhook_runtime_unavailable. Excluded productiondomains must be proven on that exact candidate before publication; legacyhosts remain denied. No acceptedsource/validatorchange.",
+  "release_resume": "Only after verifiedlegacy403withautomationbypass and exactnewcandidate404; approvedhold/Core/UIpromotion then fresh productionapp404fromexactnewdeployment and allotheroriginalGrantPgates. PrivateDBsignaturestillrequired.",
+  "request_id": "issue585-legacy-webhook-hold-20261221-r2",
+  "rule_sha256": "ee01f98f686ad4bf5de47829618898b996322ccf570c832027d9de127b9afcb1",
+  "supersedes_unpublished_draft_request": "issue585-legacy-webhook-hold-20261221-r1",
+  "team_id": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+  "window_end": "2026-12-21T22:12:27Z",
+  "window_start": "2026-12-21T21:31:35Z"
+}

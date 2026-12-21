@@ -1,0 +1,10 @@
+PASS: legacy exact
+PASS: legacy alternatealias
+PASS: legacy routevariant
+PASS: app excluded
+PASS: eta excluded
+PASS: candidate excluded
+PASS: GET unchanged
+PASS: other provider
+PASS: client read
+9/9offlinepredicatechecksPASS; actualWAFdenialandnewhost404proofstillrequiredafterownerpublish/cutover.
