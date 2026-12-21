@@ -1,0 +1,31 @@
+{
+  "request_id": "issue585-publication-acl-correction-20261221",
+  "request_sha256": "68c7af6b0f1d4cf72ef91c14a3d2e8ba37ff030a38bd1d4fcd4719f85ac45afb",
+  "sql_sha256": "e5a54f7e4330e37ec66fffc6970dace123aecf12e3ca627f659c00ef3a5b6556",
+  "project": "uoeosoiegatlqtzemsfv",
+  "dispatch_utc": "2026-12-21T19:12:10.173879Z",
+  "window": ["2026-12-21T17:35:26Z", "2026-12-21T19:35:26Z"],
+  "precheck_age_seconds": 27.0009,
+  "attempts": 1,
+  "retries": 0,
+  "provider_success": true,
+  "ledger_version": "20261221191210",
+  "ledger_name": "publication_service_acl_boundary",
+  "disposition": "SUCCESS_RESTRICTED_EMPTY_SCHEMA_VERIFIED",
+  "postchecks": {
+    "relations_selectable_by_service_role": 13,
+    "insert_update_only_on_published_orders": true,
+    "excess_relation_privileges": false,
+    "publisher_execute": true,
+    "latch_execute": false,
+    "public_anon_authenticated_acl_entries": 0,
+    "publication_table_rows": 0,
+    "default_acls_unchanged": true,
+    "four_inactive_roles_and_five_memberships_unchanged": true,
+    "administrator_access_preserved": true,
+    "private_controller_schema_absent": true
+  },
+  "private_evidence_manifest_sha256": "857c7b9a6c83957d8b2649a727402d175e2c7effbb468083a618f7e6dcf20c3a",
+  "scope": "ACL correction only; no source/data/default privilege/credential/deployment/STOP changes",
+  "supersedes_blocker": "schema-execution-20261221 service-role ACL drift; original receipt retained"
+}
