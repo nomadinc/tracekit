@@ -1,0 +1,99 @@
+{
+  "cron": {
+    "definitions": [
+      {
+        "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+        "path": "/api/cron/commas-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+        "path": "/api/cron/everflow-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+        "path": "/api/cron/google-ads-scheduler",
+        "schedule": "17 8 * * *"
+      },
+      {
+        "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+        "path": "/api/cron/next29-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+        "path": "/api/cron/shopify-scheduler",
+        "schedule": "*/5 * * * *"
+      }
+    ],
+    "deploymentId": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+    "disabledAt": null,
+    "enabledAt": 1785132913838,
+    "updatedAt": 1796244383198
+  },
+  "cron_unchanged": true,
+  "deployment": {
+    "alias": [],
+    "aliasAssigned": true,
+    "aliasError": null,
+    "autoAssignCustomDomains": false,
+    "buildingAt": 1797883753076,
+    "createdAt": 1797883752026,
+    "errorCode": null,
+    "errorLink": null,
+    "errorMessage": null,
+    "id": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "meta": {
+      "actor": "codex",
+      "gitCommitAuthorName": "Anthony McCabe",
+      "gitCommitMessage": "Correct fresh release cutoff and shared financial-source onboarding boundaries",
+      "gitCommitRef": "HEAD",
+      "gitCommitSha": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+      "gitRootDirectory": "ui",
+      "githubCommitSha": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+      "issue585Request": "issue585-compatible-candidates-20261221-r1",
+      "lambdaRuntimeStats": "{\"nodejs\":5}"
+    },
+    "projectSettings": {
+      "buildCommand": null,
+      "commandForIgnoringBuildStep": "if [ \"$VERCEL_ENV\" = \"production\" ]; then exit 1; else exit 0; fi",
+      "devCommand": null,
+      "framework": "nextjs",
+      "installCommand": null,
+      "nodeVersion": "24.x",
+      "outputDirectory": null,
+      "speedInsights": {
+        "hasData": false,
+        "id": "H7MkyceGhqAQwvYEjbXoOKEWrn3"
+      },
+      "webAnalytics": {
+        "id": "TjITfF8buOGH5bVuiV3YquVVB"
+      }
+    },
+    "ready": 1797883846235,
+    "readyState": "READY",
+    "readySubstate": "STAGED",
+    "source": "cli",
+    "target": "production",
+    "url": "tracekit-1u9l3bjn6-tracekit.vercel.app"
+  },
+  "global_ignore_rule": "if [ \"$VERCEL_ENV\" = \"production\" ]; then exit 1; else exit 0; fi",
+  "global_ignore_rule_unchanged": true,
+  "live_alias_unchanged": true,
+  "observed_at": "2026-12-21T20:32:36.791634+00:00",
+  "production_alias": {
+    "alias": "app.trace-kit.io",
+    "deploymentId": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+  },
+  "production_target": {
+    "id": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+    "readyState": "READY",
+    "url": "tracekit-nva51nuhh-tracekit.vercel.app"
+  },
+  "production_target_unchanged": true,
+  "project_protection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "protection_unchanged": true
+}

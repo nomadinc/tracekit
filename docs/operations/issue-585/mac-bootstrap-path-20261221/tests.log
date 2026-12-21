@@ -1,0 +1,11 @@
+test_actual_mac_etc_alias_is_rejected_but_canonical_root_public_file_is_readable (__main__.BootstrapPathTests) ... ok
+test_caller_environment_cannot_redirect_bootstrap (__main__.BootstrapPathTests) ... ok
+test_cli_still_disabled_by_default (__main__.BootstrapPathTests) ... ok
+test_darwin_uses_one_fixed_canonical_private_etc_path (__main__.BootstrapPathTests) ... ok
+test_direct_symlink_and_nonroot_source_remain_rejected (__main__.BootstrapPathTests) ... ok
+test_linux_path_is_unchanged (__main__.BootstrapPathTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.177s
+
+OK

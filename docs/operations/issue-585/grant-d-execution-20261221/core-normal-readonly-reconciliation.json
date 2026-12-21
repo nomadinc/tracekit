@@ -1,0 +1,64 @@
+{
+  "active_deployment": {
+    "annotations": {
+      "workers/message": "",
+      "workers/triggered_by": "deployment"
+    },
+    "created_on": "2026-11-30T05:32:53.551982Z",
+    "id": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "versions": [
+      {
+        "percentage": 100,
+        "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+      }
+    ]
+  },
+  "after_changed_fields": {
+    "annotations": {
+      "workers/message": "issue585-compatible-candidates-20261221-r1 source=9631c339e40e82d3b54a58e9b5ee7c683aa3bc40 bundle=a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83 variant=normal",
+      "workers/tag": "585-9631-normal",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  "before_changed_fields": {
+    "annotations": {
+      "workers/message": "WS019 commit=dfbaa38a7614e587ee748334f6934288e8593adb tree=ece5de60c15bb1b1e268b73fac1bd798c08324c7 bundle_sha256=55b1454d9b0ba3fd7006bb6dd35b5575d8c7b5cae35d4f3650a0379cbe1bf6a4",
+      "workers/tag": "ws019-dfbaa38a7614",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  "created_tag": {
+    "workers/message": "issue585-compatible-candidates-20261221-r1 source=9631c339e40e82d3b54a58e9b5ee7c683aa3bc40 bundle=a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83 variant=normal",
+    "workers/tag": "585-9631-normal",
+    "workers/triggered_by": "version_upload"
+  },
+  "created_version": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+  "mutations": 0,
+  "old_serving_configuration_identical": true,
+  "old_serving_configuration_metadata_sha256": "20690e638cf931fed585640d284d6e0b11845366b749763c92ce3e449bf9c4e2",
+  "read_only": true,
+  "schedules": {
+    "schedules": [
+      {
+        "created_on": "2026-08-22T17:14:46.830367Z",
+        "cron": "*/5 * * * *",
+        "modified_on": "2026-10-13T18:50:31.512642Z"
+      }
+    ]
+  },
+  "settings_after_sha256": "a899012f8e7728af92404770f35e5e0440b0e53c86315c0ebc1bc7617bd054a8",
+  "settings_before_sha256": "be9a537f942c6b5e27030e6141238eef23ece85e9f867507db9870c48072b298",
+  "settings_bindings_equal_before": true,
+  "settings_changed_keys": [
+    "annotations"
+  ],
+  "uploaded_bindings_equal_serving": true,
+  "uploaded_runtime_equal_serving": true,
+  "utc": "2026-12-21T20:15:30.706504+00:00",
+  "worker_subdomain": {
+    "enabled": false,
+    "previews_enabled": false
+  }
+}

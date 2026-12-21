@@ -1,0 +1,17 @@
+[
+  {
+    "after_protected_probes": {
+      "approval_rows": 0,
+      "binding_rows": 0,
+      "enabled_schedules": 3,
+      "financial_source_rows": 0,
+      "journey_rows": 0,
+      "leased_schedules": 0,
+      "migration_rows": 1,
+      "observed_at": "2026-12-21T20:32:37.197118+00:00",
+      "published_order_rows": 0,
+      "route_rows": 0,
+      "runtime_rows": 0
+    }
+  }
+]

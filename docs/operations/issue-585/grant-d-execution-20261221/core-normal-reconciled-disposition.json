@@ -1,0 +1,8 @@
+{
+  "explanation": "/settings annotations describe latest uploaded version; exact active version metadata/configuration and traffic are unchanged",
+  "original_outcome_preserved": true,
+  "proof_sha256": "ef9c52dffc6d448e15262f1c9149dfa6aa5ebecd80840d54f77b0397c147da60",
+  "retry": false,
+  "status": "INACTIVE_UPLOAD_VERIFIED_BY_READONLY_RECONCILIATION",
+  "version_id": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+}

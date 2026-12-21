@@ -1,0 +1,74 @@
+{
+  "alias": {
+    "alias": "app.trace-kit.io",
+    "deployment": {
+      "id": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+      "url": "tracekit-nva51nuhh-tracekit.vercel.app"
+    },
+    "deploymentId": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+    "projectId": "prj_vHEklwWR4NABtKnmlasXrDNbudfH"
+  },
+  "eligible": true,
+  "git_link": {
+    "org": "nomadinc",
+    "productionBranch": "main",
+    "repo": "tracekit",
+    "repoId": 1231312336,
+    "type": "github"
+  },
+  "observed_at": "2026-12-21T20:08:30.276479+00:00",
+  "project": {
+    "accountId": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+    "autoAssignCustomDomains": true,
+    "buildCommand": null,
+    "commandForIgnoringBuildStep": "if [ \"$VERCEL_ENV\" = \"production\" ]; then exit 1; else exit 0; fi",
+    "crons": {
+      "definitions": [
+        {
+          "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+          "path": "/api/cron/commas-scheduler",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+          "path": "/api/cron/everflow-scheduler",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+          "path": "/api/cron/google-ads-scheduler",
+          "schedule": "17 8 * * *"
+        },
+        {
+          "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+          "path": "/api/cron/next29-scheduler",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+          "path": "/api/cron/shopify-scheduler",
+          "schedule": "*/5 * * * *"
+        }
+      ],
+      "deploymentId": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+      "disabledAt": null,
+      "enabledAt": 1785132913838,
+      "updatedAt": 1796244383198
+    },
+    "framework": "nextjs",
+    "id": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "installCommand": null,
+    "name": "tracekit",
+    "nodeVersion": "24.x",
+    "passwordProtection": null,
+    "rootDirectory": "ui",
+    "ssoProtection": {
+      "deploymentType": "all_except_custom_domains"
+    },
+    "trustedIps": null
+  },
+  "user": {
+    "id": "yYkJWuzoYO445j0SJQxGpEnT",
+    "username": "anthony-6363"
+  }
+}

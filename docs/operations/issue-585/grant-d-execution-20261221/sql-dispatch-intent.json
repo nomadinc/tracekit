@@ -1,0 +1,25 @@
+{
+  "attempt_limit": 1,
+  "dispatch_utc": "2026-12-21 20:07:20 UTC",
+  "precheck": {
+    "absent": true,
+    "approvals": 0,
+    "current_user": "postgres",
+    "journeys": 0,
+    "observed_at": "2026-12-21T20:07:08.503452+00:00",
+    "operator_oid": "16384",
+    "orders": 0,
+    "prior_migration": 0,
+    "routes": 0,
+    "session_user": "postgres",
+    "source_control_counts": {
+      "active_runs": 0,
+      "enabled": 3,
+      "schedules": 3
+    }
+  },
+  "request_id": "issue585-compatible-candidates-20261221-r1",
+  "request_sha256": "998e28307d1c8046478a2064703ed38c71f8c10af496f57f41bbefed5fe18685",
+  "source": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "sql_sha256": "8a4a7bea3e09e601b3f2a2ab58d288097b04fafae1f7b8a5decb5bcfda05fcc7"
+}

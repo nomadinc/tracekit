@@ -1,0 +1,21 @@
+[
+  {
+    "fresh_precheck": {
+      "absent": true,
+      "approvals": 0,
+      "current_user": "postgres",
+      "journeys": 0,
+      "observed_at": "2026-12-21T20:07:08.503452+00:00",
+      "operator_oid": "16384",
+      "orders": 0,
+      "prior_migration": 0,
+      "routes": 0,
+      "session_user": "postgres",
+      "source_control_counts": {
+        "active_runs": 0,
+        "enabled": 3,
+        "schedules": 3
+      }
+    }
+  }
+]

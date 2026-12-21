@@ -1,0 +1,28 @@
+[
+  {
+    "grantd_preflight": {
+      "current_user": "postgres",
+      "inactive_onboarding_absent": true,
+      "observed_at": "2026-12-21T20:05:42.340368+00:00",
+      "obsolete_cli_absent": true,
+      "operator_oid": "16384",
+      "prior_same_migration": 0,
+      "private_guard_absent": true,
+      "role_oids": {
+        "tracekit_issue585_lock_owner": "58205504",
+        "tracekit_issue585_permit_operator": "58205508",
+        "tracekit_issue585_permit_writer": "58205506",
+        "tracekit_issue585_release": "58205502"
+      },
+      "roles_inactive": true,
+      "rows": {
+        "approvals": 0,
+        "journeys": 0,
+        "orders": 0,
+        "routes": 0
+      },
+      "server_version": "170006",
+      "session_user": "postgres"
+    }
+  }
+]

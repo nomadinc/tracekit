@@ -1,0 +1,22 @@
+{
+  "attempt": 1,
+  "bundle_sha256": "a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83",
+  "command": [
+    "/Users/nomadm/.npm/_npx/fc23813621ce8aaa/node_modules/node/bin/node",
+    "/Users/nomadm/Projects/tracekit-main/.issue585-release/api/node_modules/wrangler/bin/wrangler.js",
+    "versions",
+    "upload",
+    "--config",
+    "/private/tmp/issue585-grantd-execution-20261221-200508/core-normal-config.json",
+    "--no-bundle",
+    "--tag",
+    "585-9631-normal",
+    "--message",
+    "issue585-compatible-candidates-20261221-r1 source=9631c339e40e82d3b54a58e9b5ee7c683aa3bc40 bundle=a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83 variant=normal"
+  ],
+  "config_sha256": "b3d8101e82adbc736a923393daf19ae9293216b0a1a1bf827e6dc1d7ed57d79f",
+  "preserve_live_deployment": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+  "request_id": "issue585-compatible-candidates-20261221-r1",
+  "source": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "utc": "2026-12-21T20:13:22.832475+00:00"
+}

@@ -1,10 +1,10 @@
 """Offline review candidate. Fixed root-owned bootstrap; no credentials are provisioned."""
-import configparser,json,os,socket,stat,subprocess,time
+import configparser,json,os,socket,stat,subprocess,time,sys
 from pathlib import Path
 from authorization import Denied,PROJECT,HOST,SCOPE,COHORT,KERNEL,sha,canonical,utc
 from operation import CONTRACT,plan_digest
 from execution_artifact import cutoff,verify as verify_execution
-BOOTSTRAP=Path('/etc/tracekit-owner-release/issue585-admin.json')
+BOOTSTRAP=Path('/private/etc/tracekit-owner-release/issue585-admin.json' if sys.platform=='darwin' else '/etc/tracekit-owner-release/issue585-admin.json')
 
 def root_file(path):
  p=Path(path)
