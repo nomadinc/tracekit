@@ -1,0 +1,23 @@
+{
+  "authoritative_manual_control": "Anthony retains administrator connection and COMMIT authority; fixed stop/revoke control enters accepted durable decision ledger; supervisor observes local indicator and deadline.",
+  "contract": "issue585-manual-stop-handoff-v1",
+  "custodian": "Anthony McCabe",
+  "enabled_for_publication": false,
+  "existing_authority_host": "nomad-agent-01",
+  "existing_authority_path": "/etc/nomad-control/STOP",
+  "existing_controller_emergency_stop": true,
+  "existing_operator": "nomadadmin",
+  "existing_stop_changed": false,
+  "handoff_does_not_claim_remote_replication": true,
+  "indicator_created_or_removed": false,
+  "local_stop_indicator": "/etc/nomad-control/STOP",
+  "manual_execution_host": "Mac",
+  "manual_execution_uid": 501,
+  "manual_scope": "Exact separately signed Issue585 fixed-operation administrator release only; not autonomous controller assignments",
+  "owner_confirmation": "Its documented scope permits this separately authorized manual Mac recovery; Anthony accepts the handoff while the existing STOP remains set.",
+  "postdecision_stop": "TOO_LATE_OR_UNKNOWN; physical COMMIT cannot be guaranteed prevented",
+  "predecision_stop": "ABORT",
+  "publication_requires_separate_grant": true,
+  "schema_version": 1,
+  "uncertain_outcome": "Exact reconciliation; no automatic retry"
+}
