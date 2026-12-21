@@ -1,0 +1,24 @@
+{
+  "attempts": 1,
+  "business_acceptance": "BLOCKED",
+  "capture_records": 0,
+  "commit_dispatch_receipt_present": false,
+  "nonce": "91c2fcc81f240970abb4ee67d41741b6d7ad84b73a01a29b4c7d98709915a2d4",
+  "poststate_receipt_sha256": "7b6cef3ec4efea836aa64cac590f78d2f864ef668eb61d83b14a6927625c8773",
+  "private_file_checksums": {
+    "database.private-stderr": "7aae648d3c21ff542be8bb9a17824bb92230c2f3353ef53f3bb7020682416c6f",
+    "decision.private-stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt/administrator-outcome.json": "61118c5fe4e3bf7ed78f5951b48efe190601f6b915f0aba5ee46d10abe631bd6",
+    "receipt/backend-identity.json": "6d6bdd29f7119767b5e90c4f19af778f2b5dfb12055668e508d7812cc914e5b6",
+    "receipt/decision-request.json": "6d6bdd29f7119767b5e90c4f19af778f2b5dfb12055668e508d7812cc914e5b6",
+    "supervisor-context.json": "0d3d01e90a3cc7941f781e31fba6d94227ab0f6bd6dbd2d105393ee15ceac416",
+    "supervisor-outcome.json": "1d1d969ca156d6afc64e952be660b6e167e2a9a31cb7026b6d441d77bd657fc8",
+    "worker-context.json": "e0632a2f5e1ff7af68a07fa3e6d54a20e5496c778a9d0495fe95bc8db081434c",
+    "worker.private-stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker.private-stdout": "4e6e58c4ed55f0404b4bd39d9d26bf49bd9e410dc47e8014b2e79040c6928187"
+  },
+  "retry": false,
+  "sqlstate": "57014",
+  "status": "WORKER_ABORTED_POSTSTATE_EMPTY_SUPERVISOR_UNKNOWN_PRESERVED",
+  "stop_changed": false
+}
