@@ -1,0 +1,49 @@
+{
+  "bypass_created": false,
+  "checks": [
+    {
+      "body_sha256": "93a022e473be2b5d5537f43cf4275f2cd4979be3dd15a22b76e7806b468480a7",
+      "bytes": 8618,
+      "method": "GET",
+      "path": "/auth/signed-out",
+      "set_cookie_values_retained": false,
+      "status": 200
+    },
+    {
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "bytes": 15,
+      "method": "GET",
+      "path": "/api/commerce/connections/00000000-0000-4000-8000-000000000001/publication",
+      "set_cookie_values_retained": false,
+      "status": 307
+    }
+  ],
+  "existing_automation_bypass_present": true,
+  "mac_acceptance": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7926134075",
+  "publication_performed": false,
+  "secret_printed": false,
+  "share_link_created": false,
+  "stop_modified": false,
+  "traffic_switched": false,
+  "utc": "2026-12-21T20:52:21.771982+00:00",
+  "workos": {
+    "invalid_callback": false,
+    "login_performed": false,
+    "origin": "https://venerable-dome-10-staging.authkit.app",
+    "path": "/bootstrap",
+    "status": 302
+  },
+  "workos_change": {
+    "after_count": 66,
+    "application": "app_01KZ1RW86NFKPDAG16GW5FJTRA",
+    "before_count": 65,
+    "callback_added": "https://tracekit-1u9l3bjn6-tracekit.vercel.app/auth/callback",
+    "client_id": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+    "default_changed": false,
+    "environment": "environment_01KZ1RW7BEJ57BNJNPP5JRQD7G",
+    "existing_callbacks_removed": false,
+    "method": "existing authenticated dashboard; Add then Save changes once",
+    "other_changes_requested_or_performed": false,
+    "wildcard_added": false
+  }
+}

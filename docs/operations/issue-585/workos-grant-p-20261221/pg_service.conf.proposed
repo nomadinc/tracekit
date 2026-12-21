@@ -1,0 +1,9 @@
+[issue585-admin]
+host=db.uoeosoiegatlqtzemsfv.supabase.co
+port=5432
+dbname=postgres
+user=postgres
+sslmode=verify-full
+sslrootcert=/private/tmp/tk585/ca.crt
+passfile=/private/tmp/tk585/pgpass
+connect_timeout=5
