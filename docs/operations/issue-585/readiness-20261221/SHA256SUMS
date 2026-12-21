@@ -1,7 +1,7 @@
 ba653376438e6f97809fb8bc0539c54c07a69f468c1458ae83c9e342db92c12f  docs/operations/issue-585/readiness-20261221/RECEIPT.md
 e4a58a9fc595926a068ea0ff6b83f9d397596442dc24af5f633c6257bd9d56e6  docs/operations/issue-585/readiness-20261221/evidence/direct-tls.json
-6e1d25003d37c4a4d42ff50b1e79ceb29aafa55d223b8e14788d6fcfca92af2b  docs/operations/issue-585/readiness-20261221/evidence/host-ssh.stderr
-e2173b2e316be8be77cfc6ec0230e703cbe1328e7d78aab9a64ca750c944f545  docs/operations/issue-585/readiness-20261221/evidence/host-status.json
+e39a10608dcd54f4e5e0d1c1cb9a80e20b988c5c5ec8ea6deaca052a0c81947d  docs/operations/issue-585/readiness-20261221/evidence/host-ssh.stderr.b64
+263e1168f4bea503291466415efdc776350028cf08def4b25102da48075aee09  docs/operations/issue-585/readiness-20261221/evidence/host-status.json
 0cce0649956a4118ebf03d88ac0ab0eba932b727215ee7888852b01ab671b36f  docs/operations/issue-585/readiness-20261221/evidence/precreation.json
 1706248611ab1583495f7e0ee79826d68fdab2c7c393ccd5633354eaff54ec12  docs/operations/issue-585/readiness-20261221/evidence/precreation.sql
 ff254e317e78bfdd9713e1cb96dff01c0313e4b34642eeddcc5eb9d05e7254a1  docs/operations/issue-585/readiness-20261221/evidence/preflight.json

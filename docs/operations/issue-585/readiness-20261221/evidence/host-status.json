@@ -7,6 +7,8 @@
   "observed_date": "2026-12-21",
   "operator": "nomadadmin",
   "previous_restricted_probe_comment": 7872291285,
+  "raw_stderr_encoding": "base64; original bytes preserved including CRLF",
+  "raw_stderr_sha256": "6e1d25003d37c4a4d42ff50b1e79ceb29aafa55d223b8e14788d6fcfca92af2b",
   "remote_commands_executed": 0,
   "ssh_exit": 255
 }
