@@ -1,0 +1,74 @@
+{
+  "request_id": "issue585-option-a-cli-cleanup-20261221-r2",
+  "authorization_status": "PENDING_EXPLICIT_OWNER_APPROVAL",
+  "valid_from_utc": "2026-12-21T16:30:00Z",
+  "valid_until_utc": "2026-12-21T18:30:00Z",
+  "source_baseline": "6bfa1e3cc6fe8e530817d5ad3ff2090bfeabc62c",
+  "release_owner": "Anthony / nomadinc",
+  "execution_environment": "Existing owner Mac; delegated Mac Codex under Anthony's existing Keychain-backed Management API authentication",
+  "operator_user_id": "5af5ca3e-c4b4-416f-a95d-1089308752a1",
+  "organization": "pwnnohsqotoaquarqqvr",
+  "project": "uoeosoiegatlqtzemsfv",
+  "http": {
+    "method": "DELETE",
+    "url": "https://api.supabase.com/v1/projects/uoeosoiegatlqtzemsfv/cli/login-role",
+    "body": null,
+    "maximum_requests": 1,
+    "automatic_retry": false,
+    "follow_redirects": false,
+    "tls_certificate_verification": true,
+    "timeout_seconds": 30
+  },
+  "expected_role": {
+    "name": "cli_login_postgres",
+    "oid": 196434,
+    "role": "postgres",
+    "role_oid": 16384,
+    "grantor": "supabase_admin",
+    "grantor_oid": 10,
+    "admin": false,
+    "inherit": false,
+    "set": true
+  },
+  "required_preconditions": {
+    "fresh_catalog_max_age_seconds": 60,
+    "cli_role_count": 1,
+    "cli_session_count": 0,
+    "cli_object_dependencies": 0,
+    "cli_owned_relations_functions_schemas": 0,
+    "cli_granted_memberships": 0,
+    "cli_database_settings": 0,
+    "cli_cron_jobs": 0,
+    "owner_profile_and_organization_role_match": true,
+    "project_status": "ACTIVE_HEALTHY",
+    "independent_postgres_read_access_confirmed": true,
+    "no_concurrent_passwordless_cli_or_cli_role_lifecycle_operations": true
+  },
+  "expected_change": {
+    "removed_cli_roles": 1,
+    "removed_incoming_postgres_memberships": 1,
+    "business_rows": 0,
+    "administrator_role_changes": 0,
+    "credential_changes": 0,
+    "installer_changes": 0
+  },
+  "denied_actions": [
+    "SQL REVOKE/DROP/ALTER fallback",
+    "CASCADE",
+    "credential creation/reset/scope expansion",
+    "session termination",
+    "role recreation",
+    "installer exception",
+    "Grant1A execution",
+    "deployment/publication/writer hold/STOP change"
+  ],
+  "on_any_denial_drift_or_uncertainty": "STOP; preserve evidence; read-only reconcile; no blind retry or alternative mutation",
+  "rollback": "No automatic role recreation. Provider role deletion has no transaction rollback. Unexpected loss of administrator access or collateral changes requires owner-authorized Supabase support recovery; preserve remaining access.",
+  "supersedes": {
+    "request_id": "issue585-option-a-cli-cleanup-20261221",
+    "sha256": "6767860ba7ed28113012c8a2f255f0d7fd06f5b77c4b5a6938943e8ea37df501",
+    "status": "INVALID_DO_NOT_EXECUTE"
+  },
+  "preparation_utc": "2026-12-21T15:26:45Z"
+}
+
