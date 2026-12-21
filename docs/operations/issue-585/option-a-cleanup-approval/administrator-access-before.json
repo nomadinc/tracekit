@@ -1,0 +1,126 @@
+[
+  {
+    "administrator_access_check": {
+      "cli_roles": [
+        {
+          "oid": "196434",
+          "name": "cli_login_postgres"
+        }
+      ],
+      "observed_at": "2026-12-21T14:11:34.19439+00:00",
+      "current_user": "postgres",
+      "grant1_roles": 0,
+      "session_user": "postgres",
+      "administrators": [
+        {
+          "oid": "10",
+          "name": "supabase_admin",
+          "login": true,
+          "super": true,
+          "inherit": true,
+          "createdb": true,
+          "bypassrls": true,
+          "createrole": true,
+          "replication": true,
+          "valid_until": null
+        },
+        {
+          "oid": "16384",
+          "name": "postgres",
+          "login": true,
+          "super": false,
+          "inherit": true,
+          "createdb": true,
+          "bypassrls": true,
+          "createrole": true,
+          "replication": true,
+          "valid_until": null
+        }
+      ],
+      "obsolete_memberships": 1,
+      "obsolete_oid_present": true,
+      "admin_memberships_excluding_obsolete_cli": [
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "3373",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "4200",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "6181",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "6304",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "16480",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "16481",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "16482",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": true,
+          "member": "16384",
+          "roleid": "16483",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": true,
+          "admin": false,
+          "member": "16384",
+          "roleid": "163701",
+          "grantor": "10",
+          "inherit": true
+        },
+        {
+          "set": false,
+          "admin": false,
+          "member": "16384",
+          "roleid": "202983",
+          "grantor": "10",
+          "inherit": false
+        }
+      ]
+    }
+  }
+]
