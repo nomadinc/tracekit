@@ -1,0 +1,73 @@
+{
+  "request_id": "issue585-unseeded-schema-20261221",
+  "authorized": false,
+  "prepared_utc": "2026-12-21T17:01:02Z",
+  "expires_utc": "2026-12-21T19:01:02Z",
+  "accepted_source": "6bfa1e3cc6fe8e530817d5ad3ff2090bfeabc62c",
+  "project": "uoeosoiegatlqtzemsfv",
+  "operator": "Anthony / Mac Codex via existing authorized Supabase postgres migration channel",
+  "current_user": "postgres",
+  "session_user": "postgres",
+  "operator_oid": 16384,
+  "operation": {
+    "tool": "supabase.apply_migration",
+    "name": "business_context_publication",
+    "project_id": "uoeosoiegatlqtzemsfv",
+    "query_file": "migration.sql",
+    "query_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+    "maximum_attempts": 1,
+    "automatic_retry": false,
+    "provider_generated_migration_history_row_allowed": true
+  },
+  "expected": {
+    "new_tables": 4,
+    "new_views": 9,
+    "new_functions": 2,
+    "new_explicit_indexes": 2,
+    "new_user_triggers": 1,
+    "new_foreign_keys": 10,
+    "new_table_rows": 0,
+    "source_business_row_changes": 0,
+    "routes_seeded": 0,
+    "role_or_credential_changes": 0,
+    "private_controller_schema": false
+  },
+  "roles": {
+    "tracekit_issue585_release": 58205502,
+    "tracekit_issue585_lock_owner": 58205504,
+    "tracekit_issue585_permit_writer": 58205506,
+    "tracekit_issue585_permit_operator": 58205508
+  },
+  "preconditions": [
+    "Fresh exact project/operator/tenant/catalog match",
+    "Grant1A roles/OIDs remain NOLOGIN/NOINHERIT/PASSWORD NULL and exact five-edge membership",
+    "No obsolete CLI role or incoming postgres membership",
+    "All target publication objects/functions absent and migration not recorded",
+    "Existing required source columns/owners/indexes/FK/trigger guards match captured metadata",
+    "Independent postgres access and TLS preserved",
+    "Owner explicitly approves this exact request and window"
+  ],
+  "postconditions": [
+    "Four new tables empty, RLS enabled, expected FK/index/trigger/view/function definitions and ACLs match accepted migration",
+    "No route or historical approval seeded; no publication RPC invoked",
+    "Independent postgres access and exact inactive role graph preserved",
+    "Only expected DDL/FK parent-trigger metadata and one provider-managed migration ledger entry added",
+    "Capture actual generated ledger version/name and submitted SQL checksum; do not rewrite local migration history"
+  ],
+  "excluded": [
+    "Ordinary-postgres private broker/controller installer",
+    "Grant1B or runtime source/publication/permit grants",
+    "Credentials/login activation or renewal",
+    "Controller/issuer host operations",
+    "Deployments or aliases",
+    "Route creation/activation/cutoff",
+    "Historical publication",
+    "Writer holds",
+    "STOP changes",
+    "Role revocation",
+    "Fallback SQL or blind retry"
+  ],
+  "failure_policy": "UNKNOWN/partial/error stops; read-only inspect exact objects and migration ledger; no automatic reapply, DROP, CASCADE or recovery mutation.",
+  "rollback": "Before commit: transaction rollback. After a successful empty installation: retain inert additive schema; any removal needs separate exact-object owner approval. Do not DROP shared source data."
+}
+
