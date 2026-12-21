@@ -1,0 +1,22 @@
+{
+  "expression": "Cross-source identity conflict predicate on person_source_identities.person_id, OR current published orders from another Business Context",
+  "failed_backend_pid": 2535365,
+  "limitation": "The server context does not identify the loop ordinal or prove the complete time distribution. Index is the demonstrated targeted access-path correction; production full-publication performance remains to be measured only under a fresh signed grant.",
+  "limits_unchanged": true,
+  "lock_timeout_reported": false,
+  "lock_timeout_seconds": 2,
+  "postgres_statement_timeout_seconds": 10,
+  "production_readonly_membership_blocks_read": 3793,
+  "production_readonly_membership_execution_ms": 1748.208,
+  "production_readonly_projection_planning_ms": 2444.861,
+  "root_cause": "The whole 158-call DO statement exhausted its cumulative 10-second budget. Server context identifies membership-conflict IF. Production has no leading person_id index; observed lookup uses the trailing column of a composite index and reads 3793 blocks.",
+  "server_error_utc": "2026-12-21T22:01:18.837Z",
+  "server_message": "canceling statement due to statement timeout",
+  "sqlstate": "57014",
+  "stage": "Publication loop after route activation and 158 approval inserts, inside tracekit_publish_commerce_order line 82 IF / inline_code_block line 39 IF. All these changes were uncommitted and aborted.",
+  "statement": "DO $guard$ ... END $guard$; immutable execution SQL SHA 831b2c887a2779b4826dfabb231bd5c467205a2759186a4fa817a8a3ff4b706d",
+  "supervisor_deadline_fired": false,
+  "supervisor_deadline_seconds": 90,
+  "supervisor_elapsed_seconds": 14.361,
+  "transaction_id": "10119299"
+}

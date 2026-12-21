@@ -1,0 +1,7 @@
+test_supporting_index_publication_and_rollback (__main__.SupportingIndexTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.119s
+
+OK
+{"synthetic_only": true, "unrelated_identity_rows": 50000, "index_used": true, "before_execution_ms": 1.154, "after_execution_ms": 0.007, "publication_seconds": 2.293, "captured_records": 475, "rollback_exact": true, "publication_statement_timeout_seconds": 10}

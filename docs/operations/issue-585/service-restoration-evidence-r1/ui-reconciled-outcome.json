@@ -1,0 +1,6 @@
+{
+  "cron_only_metadata_difference": "updatedAt reflects actual rollback time",
+  "retry": false,
+  "status": "RESTORED_VERIFIED",
+  "ui": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+}

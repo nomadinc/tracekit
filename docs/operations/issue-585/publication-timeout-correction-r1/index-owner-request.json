@@ -1,0 +1,29 @@
+{
+  "authorized": false,
+  "business_rows_changed": 0,
+  "ddl_lock_timeout_seconds": 2,
+  "ddl_statement_timeout_seconds": 60,
+  "failure": "Stop on cancellation, denial or unknown result. Inspect pg_index read-only; no retry, automatic DROP or fallback. Incomplete concurrent index cleanup needs separate exact approval.",
+  "native_test": "PASS: 50000 unrelated identities, leading-person_id index plan, full 158 synthetic publication in 2.293s, exact 475 private capture/rollback, unchanged 10s publication timeout",
+  "operation": "One CREATE INDEX CONCURRENTLY public.person_source_identities_person_id_idx ON public.person_source_identities USING btree(person_id)",
+  "operator": "Anthony / existing private verify-full TLS postgres OID16384 / Mac nomadm UID501",
+  "postchecks": [
+    "Exact pg_get_indexdef; btree(person_id), nonunique, no predicate or expression; indisvalid and indisready",
+    "Capture post-install catalog fingerprint read-only for subsequent explicitly signed publication binding",
+    "Read-only EXPLAIN same predicate; no weakening of all-connection identity visibility"
+  ],
+  "preconditions": [
+    "Existing verified project/TLS/operator identity",
+    "Exact existing catalog fingerprint 89f49e2711e6c85537128ea928a8340f3c21c48145c4b0bdb771129a6cd78412; no unexpected index/object drift",
+    "Expected index name absent, no leading-person_id equivalent newly present",
+    "Normal service and STOP preserved; no publication transaction active"
+  ],
+  "project": "uoeosoiegatlqtzemsfv",
+  "publication_or_hold_or_deployment_authorized": false,
+  "publication_statement_timeout_unchanged": 10,
+  "request_id": "issue585-person-membership-index-r1",
+  "scope": "Supporting access-path correction only. No source DML, business records, credential, STOP, deployment, writer-hold or publication changes.",
+  "source_function_or_rls_or_role_changes": 0,
+  "sql_sha256": "e0c77ce9552b4d8d06925241ba5269f5f802af7b8801ebebe1d6a83dfb890169",
+  "window": "Immediately upon explicit owner approval, for two hours"
+}
