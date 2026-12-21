@@ -1,0 +1,14 @@
+{
+  "credential_changed": false,
+  "identity": {
+    "current_user": "postgres",
+    "database": "postgres",
+    "operator_oid": "16384",
+    "server_version_num": "170006",
+    "session_user": "postgres",
+    "ssl": true
+  },
+  "publication": false,
+  "status": "READ_ONLY_TLS_IDENTITY_PASS",
+  "utc": "2026-12-21T21:07:47.749412+00:00"
+}

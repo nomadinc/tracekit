@@ -1,0 +1,6 @@
+PASS 1: ordinary synthetic table-owner holds exactly3rows; exact private capture shapes
+PASS 2: exact3postimage CAS rollback; drift rejection leaves database poststate unchanged
+PASS 3: wrong full-preimage guard rejected with zero committed control changes
+PASS 4: unexpected trigger side effect rejected with exact baseline poststate
+PASS 5: exact1readiness row; nonempty-preimage rejection preserves committed row
+RESULT 5/5 PASS; PostgreSQL17; synthetic ordinary-role scope only; production credentials never used
