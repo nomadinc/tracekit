@@ -29,6 +29,7 @@ class AdministratorDecision:
  def observe(self,b):
   if b['current_user']!='postgres' or b['session_user']!='postgres' or b['contract']!=CONTRACT or b['nonce']!=self.c['grant']['nonce'] or b['authorization_sha256']!=self.c['authorization_sha256'] or b['plan_sha256']!=self.c['grant']['plan_sha256']:raise Denied('BACKEND_BINDING')
   if b['authority_sha256']!=self.c['grant']['authority_sha256'] or b['cohort_sha256']!=self.c['authority']['cohort_sha256'] or b['action']!=self.c['grant']['action'] or b['expires_at']!=utc(self.c['authority']['window_end']) or b['application_name']!=application_name(b['nonce'],b['authorization_sha256']):raise Denied('AUTHORITY_BINDING')
+  if b['forward_from']!=self.c['authority']['forward_from'] or b['execution_sql_sha256']!=self.c['authority']['execution_sql_sha256']:raise Denied('EXECUTION_CUTOFF_BINDING')
   k=self.k
   predicate='pid='+str(int(b['backend_pid']))+' AND backend_start='+k.literal(b['backend_start'])+'::timestamptz AND usename=\'postgres\' AND application_name='+k.literal(b['application_name'])+" AND backend_type='client backend' AND (backend_xid::text)::numeric=("+k.literal(b['transaction_id'])+'::numeric % 4294967296)'
   if self.db.value('SELECT to_jsonb(count(*)=1) FROM pg_stat_activity WHERE '+predicate) is not True:raise Denied('BACKEND_NOT_CURRENT')

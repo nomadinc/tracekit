@@ -12,6 +12,7 @@ from decision import AdministratorDecision,RemoteLedger
 from ledger import Ledger
 from authorization import canonical,sha
 from backend_identity import application_name
+from execution_artifact import verify as verify_execution
 
 class OfflineTests(unittest.TestCase):
  @classmethod
@@ -20,10 +21,11 @@ class OfflineTests(unittest.TestCase):
  def tearDownClass(cls):GrantTests.tearDownClass()
  def setUp(self):
   self.f=GrantTests();self.f.setUp();self.root=self.f.work
-  self.package=self.root/'candidate';build(self.package)
+  self.forward=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
+  self.package=self.root/'candidate';build(self.package,self.forward)
   self.db=self.f.local('postgres');self.control=self.f.local('postgres');self.f.sessions.extend([self.db,self.control])
   self.raw=canonical({'guards':self.f.f.guards,'verified_orders':158,'verified_people':155,'excluded_count':87})
-  self.context={'package':str(self.package),'authorization_sha256':'b'*64,'binding':{'stop_path':str(self.root/'STOP')},'authority':{'window_end':(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5)).isoformat(),'cohort_sha256':sha(self.raw)},'grant':{'nonce':uuid.uuid4().hex*2,'authority_sha256':'a'*64,'action':'publish'}}
+  self.context={'package':str(self.package),'authorization_sha256':'b'*64,'binding':{'stop_path':str(self.root/'STOP')},'authority':{'window_start':self.forward,'window_end':(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5)).isoformat(),'forward_from':self.forward,'execution_sql_sha256':sha((self.package/'admin_release/guarded-apply.sql').read_bytes()),'cohort_sha256':sha(self.raw)},'grant':{'nonce':uuid.uuid4().hex*2,'authority_sha256':'a'*64,'action':'publish'}}
   self.context['grant']['plan_sha256']=plan_digest(self.context,self.raw)
   self.db.sql('SET application_name='+k.literal(application_name(self.context['grant']['nonce'],self.context['authorization_sha256'])))
   self.ledger=Ledger(self.root/'decision.sqlite')
@@ -44,6 +46,7 @@ class OfflineTests(unittest.TestCase):
   return execute(session,self.context,k,custody,remote,self.raw,deadline,lambda d:None,prior),custody
  def test_publication_replay_reconcile_exact_rollback(self):
   result,c=self.run_operation();self.assertEqual(result['records'],475);self.assertEqual(self.f.f.state()['publications'],158)
+  self.assertEqual(self.db.value("SELECT to_jsonb(forward_from::text) FROM tracekit_context_publication_routes"),self.db.value('SELECT to_jsonb('+k.literal(self.forward)+'::timestamptz::text)'))
   receipt=result['receipt_sha256']
   # A completed nonce is never dispatched again. Explicit signed reconciliation
   # is the idempotent response, rather than replaying historical mutation SQL.
@@ -101,5 +104,19 @@ class OfflineTests(unittest.TestCase):
   self.assertTrue(r['ordinary_trusted_admin']);self.assertTrue(r['publisher_body']);self.assertTrue(r['inactive_roles'])
   self.assertTrue(r['publication_rls']);self.assertTrue(r['obsolete_cli_absent'])
   self.assertFalse(r['ssl']) # Unix socket evidence is never production TLS proof.
+ def test_stale_future_unauthorized_or_artifact_mismatched_cutoffs_rejected(self):
+  original=self.context['authority'].copy()
+  for bad in ('2026-12-18T09:00:00Z',(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat().replace('+00:00','Z')):
+   self.context['authority']['forward_from']=bad
+   with self.assertRaisesRegex(Exception,'STALE_OR_FUTURE_PUBLICATION_CUTOFF'):verify_execution(self.context,time.time())
+  self.context['authority']=original.copy();self.context['authority']['execution_sql_sha256']='f'*64
+  with self.assertRaisesRegex(Exception,'EXECUTION_CUTOFF_OR_SQL_MISMATCH'):verify_execution(self.context,time.time())
+  self.context['authority']=original.copy()
+  self.context['authority']['forward_from']=(datetime.datetime.fromisoformat(self.forward.replace('Z','+00:00'))-datetime.timedelta(seconds=1)).isoformat().replace('+00:00','Z')
+  with self.assertRaisesRegex(Exception,'EXECUTION_CUTOFF_OR_SQL_MISMATCH'):verify_execution(self.context,time.time())
+  self.context['authority']=original
+  self.context['grant']['plan_sha256']='e'*64
+  with self.assertRaisesRegex(Exception,'PLAN_MISMATCH'):self.run_operation()
+  self.f.f.empty()
 
 if __name__=='__main__':unittest.main(defaultTest='OfflineTests',verbosity=2)

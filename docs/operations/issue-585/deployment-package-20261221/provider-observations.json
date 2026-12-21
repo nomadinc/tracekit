@@ -1,0 +1,1828 @@
+{
+  "observed_at": "2026-12-21T19:32:00Z",
+  "read_only": true,
+  "vercel": {
+    "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "team": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+    "operator": "anthony-6363",
+    "operator_uid": "yYkJWuzoYO445j0SJQxGpEnT",
+    "role": "OWNER",
+    "protection": "all_except_custom_domains",
+    "live_alias": "app.trace-kit.io",
+    "live": {
+      "id": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+      "name": "tracekit",
+      "url": "tracekit-nva51nuhh-tracekit.vercel.app",
+      "type": "LAMBDAS",
+      "state": "READY",
+      "createdAt": 1796242376386,
+      "creator": {
+        "uid": "yYkJWuzoYO445j0SJQxGpEnT",
+        "username": "anthony-6363"
+      },
+      "project": {
+        "id": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+        "name": "tracekit",
+        "framework": "nextjs"
+      },
+      "meta": {},
+      "alias": [],
+      "target": "production",
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1796242377515,
+      "ready": 1796242440821,
+      "readyState": "READY",
+      "source": "cli",
+      "aliasError": null
+    },
+    "canceled": {
+      "id": "dpl_HPrYSFKoQYnMTTu3bbKFEoyjAWjw",
+      "name": "tracekit",
+      "url": "tracekit-fvouh5qv5-tracekit.vercel.app",
+      "type": "LAMBDAS",
+      "state": "CANCELED",
+      "createdAt": 1797881283537,
+      "creator": {
+        "uid": "yYkJWuzoYO445j0SJQxGpEnT",
+        "username": "anthony-6363"
+      },
+      "project": {
+        "id": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+        "name": "tracekit",
+        "framework": "nextjs"
+      },
+      "meta": {
+        "githubCommitRef": "implement/585-stem-labs-beta",
+        "githubCommitSha": "4ec28eb26e86f4d8c2f72887f7ed0afea02addc1",
+        "githubCommitMessage": "Add disabled owner-supervised release and scoped commerce onboarding candidates",
+        "githubRepo": "tracekit",
+        "githubOrg": "nomadinc"
+      },
+      "alias": [
+        "tracekit-git-implement-585-stem-labs-beta-tracekit.vercel.app"
+      ],
+      "target": null,
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1797881284470,
+      "ready": 1797881285510,
+      "readyState": "CANCELED",
+      "source": "git",
+      "errorLink": "https://vercel.com/docs/platform/projects#ignored-build-step"
+    },
+    "envs": [
+      {
+        "key": "TRACEKIT_SYNTHETIC_FINANCIAL_AUTHORITY_JSON",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "o8kpp4vzL28oiocp",
+        "updatedAt": 1796242250899
+      },
+      {
+        "key": "TRACEKIT_SYNTHETIC_FINANCIAL_AUTHORITY_SHA256",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "KyI850DE45cBaYnd",
+        "updatedAt": 1796242250899
+      },
+      {
+        "key": "SUPABASE_SECRET_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "review/ws024-r1-872d51f",
+        "id": "MZl7Lol5xKp8jGML",
+        "updatedAt": 1794796760999
+      },
+      {
+        "key": "SUPABASE_SERVICE_ROLE_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "review/ws024-r1-872d51f",
+        "id": "k7iQfTVKwTCzIn80",
+        "updatedAt": 1794796700260
+      },
+      {
+        "key": "WORKOS_API_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "review/ws024-r1-872d51f",
+        "id": "uKeZen2rkX49ieRP",
+        "updatedAt": 1794795563023
+      },
+      {
+        "key": "WORKOS_CLIENT_ID",
+        "target": [
+          "preview"
+        ],
+        "type": "encrypted",
+        "gitBranch": "review/ws024-r1-872d51f",
+        "id": "zKrtGCUhBDn99Emq",
+        "updatedAt": 1794795341238
+      },
+      {
+        "key": "SUPABASE_SECRET_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "recovery/ws024-combined-c599063e",
+        "id": "SkYpnFsJ0SC4rRSE",
+        "updatedAt": 1794552155968
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "target": [
+          "preview"
+        ],
+        "type": "plain",
+        "gitBranch": "recovery/ws024-combined-c599063e",
+        "id": "uwZ7dm53wP1WStVz",
+        "updatedAt": 1794551937913
+      },
+      {
+        "key": "TRACEKIT_WS023_READONLY_CORE_PREVIEW",
+        "target": [
+          "preview"
+        ],
+        "type": "plain",
+        "gitBranch": "recovery/ws024-combined-c599063e",
+        "id": "jAwIshVDh3Y4vaBf",
+        "updatedAt": 1794551937913
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "target": [
+          "preview"
+        ],
+        "type": "plain",
+        "gitBranch": "repair/ws023-commerce-journey-evidence",
+        "id": "06aceRt9XcsZy5pd",
+        "updatedAt": 1794544991249
+      },
+      {
+        "key": "SUPABASE_SECRET_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "repair/ws023-commerce-journey-evidence",
+        "id": "ESIdqZewdr5nq4mM",
+        "updatedAt": 1794543801166
+      },
+      {
+        "key": "TRACEKIT_WS023_READONLY_CORE_PREVIEW",
+        "target": [
+          "preview"
+        ],
+        "type": "encrypted",
+        "gitBranch": "repair/ws023-commerce-journey-evidence",
+        "id": "wIj5ZiuR5tW4gPZ3",
+        "updatedAt": 1794540982005
+      },
+      {
+        "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "5XI7gYmCWXieb4Rp",
+        "updatedAt": 1791607440465
+      },
+      {
+        "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "IJkS1EK7YeyKtlyQ",
+        "updatedAt": 1791607440465
+      },
+      {
+        "key": "TRACEKIT_INTELLIGENCE_ACTION_SHOPIFY_CONTROLLED_WEBHOOK_CREATE_DELETE_PROOF",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "Ly2lTm0rC4RvJ6uL",
+        "updatedAt": 1791433597760
+      },
+      {
+        "key": "GOOGLE_ADS_OAUTH_STATE_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "gZ6UdxOjCinIAlnd",
+        "updatedAt": 1791069743653
+      },
+      {
+        "key": "GOOGLE_ADS_OAUTH_REDIRECT_URI",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "xlmVAhCU4ROmfWnl",
+        "updatedAt": 1791069693781
+      },
+      {
+        "key": "GOOGLE_ADS_CLIENT_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "IpSSfA6Jis9gRWj4",
+        "updatedAt": 1791069665458
+      },
+      {
+        "key": "GOOGLE_ADS_CLIENT_ID",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "4TbGO1K8EmUU59Tx",
+        "updatedAt": 1791069632223
+      },
+      {
+        "key": "META_OAUTH_STATE_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "3gKXNY33fdjlpu4U",
+        "updatedAt": 1790911230806
+      },
+      {
+        "key": "META_APP_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "ScY6yOQe1c3mz3kA",
+        "updatedAt": 1790911151303
+      },
+      {
+        "key": "META_OAUTH_REDIRECT_URI",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "kmFpgfM5b2d2o8Zh",
+        "updatedAt": 1790911132385
+      },
+      {
+        "key": "META_LOGIN_CONFIG_ID",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "Q2bDm3aI1JM6fy62",
+        "updatedAt": 1790911108112
+      },
+      {
+        "key": "META_APP_ID",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "aqdAeR7yeX1teJ9x",
+        "updatedAt": 1790911071386
+      },
+      {
+        "key": "TKID_ORIGIN_DNS_VERIFICATION_ENABLED",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "nYVsTKMfSPBAV6hN",
+        "updatedAt": 1790401185509
+      },
+      {
+        "key": "WORKOS_AUTHKIT_DOMAIN",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "Y7xDccBkvisVJlIa",
+        "updatedAt": 1790219129080
+      },
+      {
+        "key": "TRACEKIT_NEXT29_CREDENTIAL_REPAIR_TOKEN",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "G2GkirjIx8PYnwT7",
+        "updatedAt": 1789622202690
+      },
+      {
+        "key": "TRACEKIT_NEXT29_WEBHOOK_RUNTIME_ENV",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "eym9z8SCiAobb9Ey",
+        "updatedAt": 1789620300419
+      },
+      {
+        "key": "POSTGRES_URL",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "vlwfnzKTfC8TUqr6",
+        "updatedAt": 1795900629888
+      },
+      {
+        "key": "POSTGRES_PRISMA_URL",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "G6Wg0pqP4WbQJsBq",
+        "updatedAt": 1795900629888
+      },
+      {
+        "key": "POSTGRES_URL_NON_POOLING",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "SJCf0IcEQao5wowi",
+        "updatedAt": 1795900629888
+      },
+      {
+        "key": "POSTGRES_USER",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "SGXUydIYO2JvXIUV",
+        "updatedAt": 1789318363767
+      },
+      {
+        "key": "POSTGRES_HOST",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "rrf3Ew39XSSNkDbA",
+        "updatedAt": 1789318363767
+      },
+      {
+        "key": "POSTGRES_PASSWORD",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "HMuATpHuXLIHJnxs",
+        "updatedAt": 1795900629888
+      },
+      {
+        "key": "POSTGRES_DATABASE",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "D6LKJYjB7XqaztnT",
+        "updatedAt": 1789318363767
+      },
+      {
+        "key": "SUPABASE_URL",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "lQwBVWfvazNA8hBz",
+        "updatedAt": 1789318363767
+      },
+      {
+        "key": "SUPABASE_JWT_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "UqCi7FVD6t9GfIvG",
+        "updatedAt": 1793154825372
+      },
+      {
+        "key": "SUPABASE_PUBLISHABLE_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "4cn201z3h5V9ylQG",
+        "updatedAt": 1793154942992
+      },
+      {
+        "key": "SUPABASE_SECRET_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "QmzxVpJuMm2AcAzc",
+        "updatedAt": 1793154942992
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "sdcojfeFPe894bkW",
+        "updatedAt": 1793154942992
+      },
+      {
+        "key": "TRACEKIT_BROWSER_WRITE_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "oTb3DeUylL12MzQU",
+        "updatedAt": 1788845047809
+      },
+      {
+        "key": "SHOPIFY_OAUTH_REDIRECT_URI",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "nOUPG2BlbWF0nxS7",
+        "updatedAt": 1788145225668
+      },
+      {
+        "key": "SHOPIFY_CLIENT_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "68s2Gn4Xl9WKjLCM",
+        "updatedAt": 1788145123134
+      },
+      {
+        "key": "SHOPIFY_CLIENT_ID",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "97szsrJ9LaVrqR7D",
+        "updatedAt": 1788145101818
+      },
+      {
+        "key": "CRON_SECRET",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "t3xmiw9UErdqNxO7",
+        "updatedAt": 1787984613162
+      },
+      {
+        "key": "COMMERCE_CREDENTIALS_ENC_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "xaVeqscqAaFB0C45",
+        "updatedAt": 1787629758755
+      },
+      {
+        "key": "COMMERCE_CREDENTIALS_KEY_ID",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "Pq54bznYN0qZFFAA",
+        "updatedAt": 1787629727122
+      },
+      {
+        "key": "NEXT_PUBLIC_WORKOS_REDIRECT_URI",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "SmHOcO9uI4lY9BBx",
+        "updatedAt": 1787629688124
+      },
+      {
+        "key": "WORKOS_COOKIE_PASSWORD",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "RKteXFgzBaBcatxo",
+        "updatedAt": 1787629660322
+      },
+      {
+        "key": "WORKOS_CLIENT_ID",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "sKZFSevwDnPiOLaB",
+        "updatedAt": 1787629636077
+      },
+      {
+        "key": "WORKOS_API_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "8ThMEIWfqkCk2MkZ",
+        "updatedAt": 1787629601126
+      },
+      {
+        "key": "SUPABASE_SERVICE_ROLE_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "mKhaXbepZpjvoept",
+        "updatedAt": 1787629575767
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "target": [
+          "production"
+        ],
+        "type": "encrypted",
+        "id": "Ura232NKCKAP5IY0",
+        "updatedAt": 1787629534255
+      },
+      {
+        "key": "TK_SECRET_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "feature/tenancy-team-invitations",
+        "id": "kWN9NaIkwJa08V5F",
+        "updatedAt": 1787540118149
+      },
+      {
+        "key": "TRACEKIT_API_BASE_URL",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "gitBranch": "feature/tenancy-team-invitations",
+        "id": "A7cXfjA0mHHk6PLD",
+        "updatedAt": 1787539737716
+      },
+      {
+        "key": "NEXT_PUBLIC_WORKOS_REDIRECT_URI",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "01cR0e9AADdzn90I",
+        "updatedAt": 1787427700041
+      },
+      {
+        "key": "COMMERCE_CREDENTIALS_KEY_ID",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "DmsxQpBglHfHRlXA",
+        "updatedAt": 1787201416397
+      },
+      {
+        "key": "COMMERCE_CREDENTIALS_ENC_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "2yJJlru6WYAWPWYE",
+        "updatedAt": 1787201413142
+      },
+      {
+        "key": "WORKOS_COOKIE_PASSWORD",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "Xt3EyiPVgthElVw1",
+        "updatedAt": 1787201409670
+      },
+      {
+        "key": "WORKOS_API_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "PGReVvcOHZtMBqmn",
+        "updatedAt": 1787201406487
+      },
+      {
+        "key": "WORKOS_CLIENT_ID",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "k7iZ1VnZUg8BorhO",
+        "updatedAt": 1787201403315
+      },
+      {
+        "key": "SUPABASE_SERVICE_ROLE_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "9DG0uRv5FrIlOYv7",
+        "updatedAt": 1795835673595
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "a4ny7u5PhYV7iYUJ",
+        "updatedAt": 1787430534157
+      },
+      {
+        "key": "NEXT_PUBLIC_API_BASE_URL",
+        "target": [
+          "preview",
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "7W5JzaH0kQR34ai3",
+        "updatedAt": 1785183013980
+      },
+      {
+        "key": "TK_SECRET_KEY",
+        "target": [
+          "preview"
+        ],
+        "type": "sensitive",
+        "id": "AbIvZMzkVjldnr4a",
+        "updatedAt": 1785182373012
+      },
+      {
+        "key": "TRACEKIT_API_BASE_URL",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "OM6i1blEhuur18rl",
+        "updatedAt": 1787713239672
+      },
+      {
+        "key": "TK_SECRET_KEY",
+        "target": [
+          "production"
+        ],
+        "type": "sensitive",
+        "id": "5mcyCT5M8z1MJ4Mk",
+        "updatedAt": 1785133165694
+      }
+    ],
+    "public_supabase_url": "https://uoeosoiegatlqtzemsfv.supabase.co",
+    "public_workos_callback": "https://app.trace-kit.io/auth/callback",
+    "secret_values_verified": false,
+    "synthetic_registry_validation": "connector response not JSON-complete; no new financial certification claimed"
+  },
+  "supabase": {
+    "columns": [
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_connection_pauses",
+        "column": "connection_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_connection_pauses",
+        "column": "organization_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_connection_pauses",
+        "column": "account_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "bool",
+        "type": "boolean",
+        "table": "commerce_connection_pauses",
+        "column": "paused",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_connection_pauses",
+        "column": "reason_code",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_connection_pauses",
+        "column": "paused_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_connection_pauses",
+        "column": "resumed_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_connection_pauses",
+        "column": "actor_context",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_connection_pauses",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_provider_accounts",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_provider_accounts",
+        "column": "connection_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_provider_accounts",
+        "column": "organization_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_provider_accounts",
+        "column": "provider_account_external_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_provider_accounts",
+        "column": "provider_account_label",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_provider_accounts",
+        "column": "status",
+        "nullable": "NO"
+      },
+      {
+        "udt": "jsonb",
+        "type": "jsonb",
+        "table": "commerce_provider_accounts",
+        "column": "metadata",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_provider_accounts",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_provider_accounts",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_sync_schedules",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_sync_schedules",
+        "column": "account_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_sync_schedules",
+        "column": "organization_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_sync_schedules",
+        "column": "connection_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_sync_schedules",
+        "column": "provider_account_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "resource",
+        "nullable": "NO"
+      },
+      {
+        "udt": "bool",
+        "type": "boolean",
+        "table": "commerce_sync_schedules",
+        "column": "enabled",
+        "nullable": "NO"
+      },
+      {
+        "udt": "interval",
+        "type": "interval",
+        "table": "commerce_sync_schedules",
+        "column": "overlap_interval",
+        "nullable": "NO"
+      },
+      {
+        "udt": "interval",
+        "type": "interval",
+        "table": "commerce_sync_schedules",
+        "column": "deep_reconciliation_interval",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "next_overlap_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "next_deep_reconciliation_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "last_enqueued_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "activation_state",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "paused_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "pause_reason_code",
+        "nullable": "YES"
+      },
+      {
+        "udt": "int4",
+        "type": "integer",
+        "table": "commerce_sync_schedules",
+        "column": "quota_minimum_remaining",
+        "nullable": "NO"
+      },
+      {
+        "udt": "int4",
+        "type": "integer",
+        "table": "commerce_sync_schedules",
+        "column": "deep_request_budget",
+        "nullable": "NO"
+      },
+      {
+        "udt": "int4",
+        "type": "integer",
+        "table": "commerce_sync_schedules",
+        "column": "max_execution_seconds",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "sync_frequency",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "lease_owner",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "lease_expires_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "lease_heartbeat_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "int8",
+        "type": "bigint",
+        "table": "commerce_sync_schedules",
+        "column": "schedule_version",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "last_deep_reconciliation_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "commerce_sync_schedules",
+        "column": "last_deep_reconciliation_run_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "successful_through_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "active_window_start_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "active_window_end_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "resume_cursor",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "last_completed_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "commerce_sync_schedules",
+        "column": "last_failed_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "commerce_sync_schedules",
+        "column": "last_error_code",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_accounts",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_accounts",
+        "column": "account_type",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_accounts",
+        "column": "name",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_accounts",
+        "column": "status",
+        "nullable": "NO"
+      },
+      {
+        "udt": "jsonb",
+        "type": "jsonb",
+        "table": "tracekit_accounts",
+        "column": "white_label_configuration",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_accounts",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_accounts",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_audit_events",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_audit_events",
+        "column": "actor_user_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "authenticated_identity_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_audit_events",
+        "column": "account_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_audit_events",
+        "column": "organization_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "action",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "target_type",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "target_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "result",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "permission_evaluated",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "correlation_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "inet",
+        "type": "inet",
+        "table": "tracekit_audit_events",
+        "column": "ip_address",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_audit_events",
+        "column": "user_agent",
+        "nullable": "YES"
+      },
+      {
+        "udt": "jsonb",
+        "type": "jsonb",
+        "table": "tracekit_audit_events",
+        "column": "metadata",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_audit_events",
+        "column": "occurred_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_business_context_access",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_business_context_access",
+        "column": "membership_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_business_context_access",
+        "column": "organization_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_business_context_access",
+        "column": "business_context_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_business_context_access",
+        "column": "status",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_business_context_access",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_memberships",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_memberships",
+        "column": "user_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_memberships",
+        "column": "account_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_memberships",
+        "column": "organization_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_memberships",
+        "column": "role_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_memberships",
+        "column": "invitation_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_memberships",
+        "column": "status",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_memberships",
+        "column": "effective_from",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_memberships",
+        "column": "effective_until",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_memberships",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_memberships",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_organizations",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_organizations",
+        "column": "owning_account_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_organizations",
+        "column": "agency_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_organizations",
+        "column": "workos_organization_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_organizations",
+        "column": "name",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_organizations",
+        "column": "status",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_organizations",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_organizations",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_permission_overrides",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_permission_overrides",
+        "column": "membership_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_permission_overrides",
+        "column": "capability",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_permission_overrides",
+        "column": "effect",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_permission_overrides",
+        "column": "organization_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_permission_overrides",
+        "column": "resource_type",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_permission_overrides",
+        "column": "resource_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_permission_overrides",
+        "column": "created_by_user_id",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_permission_overrides",
+        "column": "reason",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_permission_overrides",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_permission_overrides",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_production_controls",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_production_controls",
+        "column": "account_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_production_controls",
+        "column": "organization_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_production_controls",
+        "column": "capability",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_production_controls",
+        "column": "activation_state",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_production_controls",
+        "column": "reason_code",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_production_controls",
+        "column": "changed_by_context",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_production_controls",
+        "column": "changed_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "jsonb",
+        "type": "jsonb",
+        "table": "tracekit_production_controls",
+        "column": "metadata",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_roles",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_roles",
+        "column": "role_key",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_roles",
+        "column": "name",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_roles",
+        "column": "account_type",
+        "nullable": "NO"
+      },
+      {
+        "udt": "_text",
+        "type": "ARRAY",
+        "table": "tracekit_roles",
+        "column": "permissions",
+        "nullable": "NO"
+      },
+      {
+        "udt": "bool",
+        "type": "boolean",
+        "table": "tracekit_roles",
+        "column": "system_role",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_roles",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_roles",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "uuid",
+        "type": "uuid",
+        "table": "tracekit_users",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_users",
+        "column": "workos_user_id",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_users",
+        "column": "primary_email",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_users",
+        "column": "display_name",
+        "nullable": "NO"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_users",
+        "column": "avatar_url",
+        "nullable": "YES"
+      },
+      {
+        "udt": "text",
+        "type": "text",
+        "table": "tracekit_users",
+        "column": "status",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_users",
+        "column": "last_sign_in_at",
+        "nullable": "YES"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_users",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "udt": "timestamptz",
+        "type": "timestamp with time zone",
+        "table": "tracekit_users",
+        "column": "updated_at",
+        "nullable": "NO"
+      }
+    ],
+    "version": "170006",
+    "constraints": [
+      {
+        "table": "tracekit_audit_events",
+        "definition": "CHECK ((result = ANY (ARRAY['success'::text, 'denied'::text, 'failure'::text])))"
+      },
+      {
+        "table": "tracekit_audit_events",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table": "tracekit_audit_events",
+        "definition": "FOREIGN KEY (actor_user_id) REFERENCES tracekit_users(id)"
+      },
+      {
+        "table": "tracekit_audit_events",
+        "definition": "FOREIGN KEY (account_id) REFERENCES tracekit_accounts(id)"
+      },
+      {
+        "table": "tracekit_audit_events",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES tracekit_organizations(id)"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((resource ~ '^[a-z][a-z0-9_]*$'::text))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK (((overlap_interval >= '00:01:00'::interval) AND (deep_reconciliation_interval >= '1 day'::interval)))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "UNIQUE (connection_id, provider_account_id, resource)"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "FOREIGN KEY (organization_id, account_id) REFERENCES tracekit_organizations(id, owning_account_id)"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((activation_state = ANY (ARRAY['disabled'::text, 'ready'::text, 'enabled'::text, 'paused'::text])))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK (((activation_state = 'paused'::text) = (paused_at IS NOT NULL)))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((((quota_minimum_remaining >= 100) AND (quota_minimum_remaining <= 9000)) AND ((deep_request_budget >= 1) AND (deep_request_budget <= 5000)) AND ((max_execution_seconds >= 30) AND (max_execution_seconds <= 900))))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((sync_frequency = ANY (ARRAY['hourly'::text, '30_minutes'::text, '15_minutes'::text, '5_minutes'::text, 'manual'::text])))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((((lease_owner IS NULL) AND (lease_expires_at IS NULL) AND (lease_heartbeat_at IS NULL)) OR ((NULLIF(btrim(lease_owner), ''::text) IS NOT NULL) AND (lease_expires_at IS NOT NULL) AND (lease_heartbeat_at IS NOT NULL))))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((schedule_version >= 1))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "FOREIGN KEY (last_deep_reconciliation_run_id) REFERENCES commerce_sync_runs(id)"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK ((((active_window_start_at IS NULL) AND (active_window_end_at IS NULL) AND (resume_cursor IS NULL)) OR ((active_window_start_at IS NOT NULL) AND (active_window_end_at IS NOT NULL) AND (active_window_end_at >= active_window_start_at))))"
+      },
+      {
+        "table": "commerce_sync_schedules",
+        "definition": "CHECK (((last_error_code IS NULL) OR (last_error_code ~ '^[A-Za-z0-9_.-]{1,80}$'::text)))"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "CHECK ((capability = ANY (ARRAY['commerce_scheduler'::text, 'commerce_deep_reconciliation'::text, 'investigation_candidate_evaluation'::text, 'investigation_refresh'::text, 'tkid_ingestion'::text, 'investigation_tkid_consumption'::text])))"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "CHECK ((activation_state = ANY (ARRAY['disabled'::text, 'ready'::text, 'enabled'::text, 'paused'::text, 'shadow'::text, 'review_only'::text, 'approved'::text])))"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "CHECK ((changed_by_context = ANY (ARRAY['server'::text, 'product_admin'::text, 'background_job'::text])))"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "CHECK (((jsonb_typeof(metadata) = 'object'::text) AND financial_reconciliation_metadata_is_safe(metadata)))"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "UNIQUE (organization_id, capability)"
+      },
+      {
+        "table": "tracekit_production_controls",
+        "definition": "FOREIGN KEY (organization_id, account_id) REFERENCES tracekit_organizations(id, owning_account_id)"
+      }
+    ],
+    "observed_at": "2026-12-21T19:32:29.829217+00:00",
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "onboarding_binding": null,
+    "onboarding_runtime": null,
+    "publication_counts": {
+      "orders": 0,
+      "routes": 0,
+      "journeys": 0,
+      "approvals": 0
+    },
+    "private_guard_schema": null
+  },
+  "cloudflare": {
+    "account": "d1517c73e346286969b2ca57d7af7abf",
+    "worker": "tracekit-api",
+    "last_read_utc": "2026-12-21T19:35:36.340347Z",
+    "http_status": 401,
+    "current_serving_identity_verified": false,
+    "credential_refreshed": false,
+    "last_verified_snapshot": "cloudflare-rollback-current.json dated 2026-12-17"
+  },
+  "mitch": {
+    "user_id": "2fe5079b-4fc0-47af-bb51-380b08e7ed42",
+    "membership_id": "af0a151d-1738-4474-8ee0-79c01626af49",
+    "active": true,
+    "workos_identity_present": true,
+    "role": "client-read-only",
+    "context_access_count": 1,
+    "financial_allow": [
+      "orders.view_financials"
+    ],
+    "permissions_changed": false,
+    "actual_client_session_tested": false
+  },
+  "stem_schedules": [
+    {
+      "id": "25690c9f-e251-4716-b75f-3b8f789a7a48",
+      "resource": "next29_subscriptions",
+      "enabled": true,
+      "activation_state": "enabled",
+      "frequency": "hourly",
+      "leased": false
+    },
+    {
+      "id": "5cd312a5-8905-4fbc-a748-b79030a21e58",
+      "resource": "next29_orders",
+      "enabled": true,
+      "activation_state": "enabled",
+      "frequency": "hourly",
+      "leased": false
+    },
+    {
+      "id": "e03a8074-049b-4cda-9388-c8b670d47bff",
+      "resource": "next29_disputes",
+      "enabled": true,
+      "activation_state": "enabled",
+      "frequency": "hourly",
+      "leased": false
+    }
+  ],
+  "active_runs": 0,
+  "all_production_mutations": 0
+}

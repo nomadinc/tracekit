@@ -8,11 +8,13 @@ from pathlib import Path
 from authorization import Denied,COHORT,SCOPE,canonical,sha,utc
 from backend_identity import application_name
 from ledger import Ledger
+from execution_artifact import verify as verify_execution
 CONTRACT='issue585-administrator-supervised-v1'
 
 def plan_digest(context,cohort_bytes):
  return sha(canonical({'contract':CONTRACT,'scope':SCOPE,'cohort_sha256':sha(cohort_bytes),
-  'authority_sha256':context['grant']['authority_sha256'],'forward_from':'2026-12-18T09:00:00Z',
+  'authority_sha256':context['grant']['authority_sha256'],'forward_from':context['authority']['forward_from'],
+  'execution_sql_sha256':context['authority']['execution_sql_sha256'],
   'publication_transitions':476,'capture_records':475,'lock_mode':'candidate-row'}))
 
 def check_deadline(context,deadline):
@@ -33,6 +35,7 @@ class CommitGate:
   binding={'nonce':self.c['grant']['nonce'],'authorization_sha256':self.c['authorization_sha256'],
    'authority_sha256':self.c['grant']['authority_sha256'],'plan_sha256':self.c['grant']['plan_sha256'],
    'cohort_sha256':self.c['authority']['cohort_sha256'],'action':self.c['grant']['action'],
+   'forward_from':self.c['authority']['forward_from'],'execution_sql_sha256':self.c['authority']['execution_sql_sha256'],
    'expires_at':utc(self.c['authority']['window_end']),'contract':CONTRACT,**self.backend}
   self.binding=binding
   self.ledger.register(binding);self.registered=True
@@ -78,6 +81,12 @@ def execute(db,context,kernel,custody,ledger,cohort_bytes,deadline,preflight,pri
  cohort=json.loads(cohort_bytes);guards=cohort['guards']
  if sha(cohort_bytes)!=context['authority']['cohort_sha256'] or len(guards)!=158 or cohort['verified_orders']!=158 or cohort['verified_people']!=155 or cohort['excluded_count']!=87:raise Denied('EXACT_COHORT_REQUIRED')
  if g['plan_sha256']!=plan_digest(context,cohort_bytes):raise Denied('PLAN_MISMATCH')
+ execution_sql=verify_execution(context,time.time())
+ if action!='publish':
+  if prior is None:raise Denied('PRIOR_CUSTODY_REQUIRED')
+  original=kernel.read_records(prior,g['receipt_sha256'])
+  route=next(r for r in original['records'] if r['kind']=='route')
+  if utc(json.loads(route['post_text'])['forward_from'])!=utc(context['authority']['forward_from']):raise Denied('PRIOR_CUTOFF_MISMATCH')
  gate=CommitGate(db,context,kernel,custody,ledger,deadline,preflight)
  result=None
  try:
@@ -100,7 +109,7 @@ def execute(db,context,kernel,custody,ledger,cohort_bytes,deadline,preflight,pri
    db.sql('SET LOCAL tracekit.issue585.authority_sha256='+kernel.literal(g['authority_sha256']))
    db.sql('CREATE TEMP TABLE issue585_guard ON COMMIT DROP AS SELECT value g FROM jsonb_array_elements('+kernel.literal(kernel.encoded(guards).decode())+'::jsonb)')
    db.sql('CREATE TEMP TABLE issue585_rollback ON COMMIT DROP AS SELECT o.id,to_jsonb(o) order_before,NULL::jsonb order_after FROM public.platform_orders o JOIN issue585_guard c ON o.id=(c.g->>\'id\')::bigint')
-   db.sql((Path(context['package'])/'kernel/guarded-apply.sql').read_text())
+   db.sql(execution_sql.decode())
    records=kernel.capture(db);kernel.validate_records(records,guards)
    receipt=custody.seal(records,guards,'candidate-row')
    if kernel.encoded(kernel.capture(db))!=kernel.encoded(records):raise Denied('POSTIMAGE_CHANGED')

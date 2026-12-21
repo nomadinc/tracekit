@@ -1,0 +1,48 @@
+{
+  "approval_inserts_and_rollback_deletes": 158,
+  "authorized": false,
+  "automatic_retry": false,
+  "cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+  "excluded": 87,
+  "executable": false,
+  "fixed_lock_mode": "candidate-row",
+  "fresh_cutoff_contract": "explicit owner-signed UTC no more than 300 seconds before publication window start; exact immutable SQL/plan/manifest/decision binding",
+  "guarded_predecessor_sha256": "d343ddda95c18acf3f80a125fe5c738da252cd040b3f3421033ab29cf7d008c0",
+  "kernel_sha256": "20de3480099d8cf1d70e3e8ad9484d511659e839c8650cb0670ef83fd3864b88",
+  "orders": 158,
+  "orders_restore": 158,
+  "people": 155,
+  "private_capture_and_rollback_records": 475,
+  "production_writes_executed": 0,
+  "publication_inserts_and_rollback_deletes": 158,
+  "publication_transitions": 476,
+  "remaining_exact_bindings_required": [
+    "WS-022 correction acceptance receipt hash",
+    "owner signature and full nonce",
+    "fresh cutoff and specialized execution SQL SHA256",
+    "held and normal Core immutable IDs and fresh rollback settings",
+    "protected production-target Vercel ID and unchanged original alias target",
+    "named operators and root-owned manual bootstrap/direct TLS custody",
+    "STOP authority applicability and custodian handoff",
+    "writer-control preimages, all three schedule holds, old/new webhook/manual hold, two zero-inflight observations",
+    "fresh guarded 158-record revalidation and 475-record private capture receipt",
+    "fresh serving host-first stage evidence and authority digest"
+  ],
+  "rollback_route": "disable sticky route",
+  "rollback_sha256": "6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b",
+  "route_transitions": [
+    "insert disabled",
+    "activate once"
+  ],
+  "scope": {
+    "account_id": "4dcad1a0-48af-4c5c-8b32-15c1c89ccd1d",
+    "business_context_id": "stem-labs-8f6bb14b",
+    "connection_id": "4e644c93-7839-4a82-8470-1c6f25825f26",
+    "organization_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+    "provider": "next29",
+    "provider_account_id": "e7c2b1e5-8465-4341-8f8c-89bc05cca367",
+    "purpose": "sales"
+  },
+  "storage_downloads_required": false,
+  "window_contract": "one hour beginning immediately at signed owner authorization; independently supervised deadline at most 90 seconds"
+}

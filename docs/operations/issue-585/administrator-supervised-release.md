@@ -4,9 +4,13 @@ This is the offline implementation of the owner's administrator-supervised trust
 
 The trusted administrator owns the postgres credential, connection, fixed SQL and commit decision. The ephemeral decision subprocess is **not an independent issuer** and is not isolated from that administrator. No second human is assumed. Ordinary runtime identities receive no additional authority. The unsafe mutation guard remains DO NOT INSTALL; this lane requires the private guard schema to be absent. It installs no replacement SQL guard because its trusted connection owner, rather than an untrusted release-role session, controls COMMIT.
 
+## A-S01 correction
+
+The disabled template has23files and no executable historical SQL. Offline builder specialization adds a24th immutable artifact with the exact owner-approved UTC cutoff; it changes only the one timestamp literal from the hash-pinned guarded predecessor. Signed authority, manifest, transaction plan and decision identity bind that artifact and cutoff. Publication rejects cutoffs more than five minutes before its immediately effective signed window, future cutoffs, stale windows, altered SQL or mismatched plans. Rollback/reconcile verify the original captured cutoff. The accepted kernel and predecessor SQL remain byte-identical.
+
 ## Fixed operation and decision boundary
 
-`scripts/issue585/admin_release` exposes inspect, supervise, and restrictive stop/revoke commands. Worker and decision modes require exact parent/custody binding. There is no arbitrary SQL, relation selection, credential export, connection forwarding or STOP-release endpoint. The publisher supplies only a signed publish, rollback or reconcile grant bound to the immutable 22-file candidate, full nonce, authority, exact cohort and operation plan.
+`scripts/issue585/admin_release` exposes inspect, supervise, and restrictive stop/revoke commands. Worker and decision modes require exact parent/custody binding. There is no arbitrary SQL, relation selection, credential export, connection forwarding or STOP-release endpoint. The publisher supplies only a signed publish, rollback or reconcile grant bound to the immutable 24-file cutoff-bound execution candidate, full nonce, authority, exact cohort and operation plan.
 
 The unchanged kernel acquires the ten accepted candidate-row locks, revalidates all 158 records, performs the 476 transitions and seals 475 transaction-returned private preimages/postimages before authorization. The worker rechecks exact transaction-visible capture, backend PID/start/xid/role/application name, source catalog, writer holds, STOP and deadline. The ephemeral administrator decision helper independently observes the backend identity using the same trusted administrator access; this is defense against mistakes, not independence from that owner.
 

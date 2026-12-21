@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     let onboarding: ReturnType<typeof publicationOnboardingScope> | null = null;
     if (onboardingEnabled) {
       try { onboarding = publicationOnboardingScope(resolution.session, {
-        businessContextId: body.businessContextId, importFrom: body.importFrom, requestId: setupRequestId,
+        businessContextId: body.businessContextId, importFrom: body.importFrom, requestId: setupRequestId, financialPurpose:body.financialPurpose,
       }); } catch { return failure(requestId, 400, "invalid_publication_scope", "Select an available workspace and valid import start date."); }
     }
 

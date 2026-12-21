@@ -1,0 +1,15 @@
+test_catalog_executes_as_ordinary_admin_and_denies_local_transport (__main__.OfflineTests) ... ok
+test_expiry_before_decision_aborts (__main__.OfflineTests) ... ok
+test_fixed_request_methods_and_default_cli (__main__.OfflineTests) ... ok
+test_forged_dispatch_never_sends_commit (__main__.OfflineTests) ... ok
+test_late_revocation_is_reported_too_late (__main__.OfflineTests) ... ok
+test_lost_commit_ack_is_unknown_and_not_retried (__main__.OfflineTests) ... ok
+test_publication_replay_reconcile_exact_rollback (__main__.OfflineTests) ... ok
+test_revocation_before_decision_aborts_complete_plan (__main__.OfflineTests) ... ok
+test_stale_future_unauthorized_or_artifact_mismatched_cutoffs_rejected (__main__.OfflineTests) ... ok
+test_stop_before_decision_aborts (__main__.OfflineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 21.415s
+
+OK

@@ -3,6 +3,7 @@ import configparser,json,os,socket,stat,subprocess,time
 from pathlib import Path
 from authorization import Denied,PROJECT,HOST,SCOPE,COHORT,KERNEL,sha,canonical,utc
 from operation import CONTRACT,plan_digest
+from execution_artifact import cutoff,verify as verify_execution
 BOOTSTRAP=Path('/etc/tracekit-owner-release/issue585-admin.json')
 
 def root_file(path):
@@ -32,7 +33,9 @@ def validate(g,b,m,now):
  if g.get('binding_sha256')!=sha(canonical(b)) or g.get('manifest_sha256')!=sha(m):raise Denied('SOURCE_BINDING')
  a=g['authority']
  if g.get('authority_sha256')!=sha(canonical(a)) or a.get('project')!=PROJECT or a.get('scope')!=SCOPE or a.get('cohort_sha256')!=COHORT or a.get('accepted_head')!='6bfa1e3cc6fe8e530817d5ad3ff2090bfeabc62c':raise Denied('EXACT_AUTHORITY')
- if a.get('forward_from')!='2026-12-18T09:00:00Z' or a.get('lock_mode')!='candidate-row':raise Denied('NO_CUTOFF_OR_LOCK_FALLBACK')
+ cutoff(a.get('forward_from'))
+ if a.get('lock_mode')!='candidate-row':raise Denied('NO_LOCK_FALLBACK')
+ if g['action']=='publish' and not 0<=utc(a['window_start'])-utc(a['forward_from'])<=300:raise Denied('STALE_OR_FUTURE_PUBLICATION_CUTOFF')
  if not utc(a['window_start'])<=now<utc(a['window_end']) or not 0<utc(a['window_end'])-utc(a['window_start'])<=3600:raise Denied('WINDOW')
  if type(a.get('deadline_seconds')) is not int or not 5<=a['deadline_seconds']<=90 or now+a['deadline_seconds']>utc(a['window_end']):raise Denied('DEADLINE')
  if b.get('project')!=PROJECT or b.get('host')!=HOST or b.get('port')!=5432 or b.get('database')!='postgres' or b.get('database_role')!='postgres' or b.get('transport')!='direct-libpq-tls-verify-full' or b.get('operator_oid')!=16384:raise Denied('EXACT_ADMIN_TRANSPORT')
@@ -68,9 +71,10 @@ def authorize(grant_path,expected,signature_path):
  if manifest.get('accepted_kernel_sha256')!=KERNEL or manifest.get('files',{}).get('kernel/private_operation.py')!=KERNEL or manifest['files'].get('cohort/current-cohort.json')!=COHORT:raise Denied('ACCEPTED_KERNEL_COHORT')
  required={'production/'+n for n in ('authorization.py','transport.py','supervisor.py','engine.py','cli.py','catalog.sql','lock_broker.py','lock-broker.sql','lock-broker-catalog.sql','backend_identity.py')}
  required|={'kernel/'+n for n in ('private_operation.py','guarded-apply.sql','rollback.sql')}
- required|={'admin_release/'+n for n in ('operation.py','admin_authority.py','cli.py','builder.py','decision.py','catalog.sql','ledger.py','protocol.py')}
+ required|={'admin_release/'+n for n in ('operation.py','admin_authority.py','cli.py','builder.py','decision.py','execution_artifact.py','guarded-apply.sql','catalog.sql','ledger.py','protocol.py')}
  required.add('cohort/current-cohort.json')
  if set(manifest['files'])!=required:raise Denied('COMPLETE_SOURCE_MANIFEST_REQUIRED')
+ if manifest.get('forward_from')!=a['forward_from'] or manifest['files']['admin_release/guarded-apply.sql']!=a.get('execution_sql_sha256'):raise Denied('IMMUTABLE_CUTOFF_BINDING')
  if manifest['files']['kernel/guarded-apply.sql']!='d343ddda95c18acf3f80a125fe5c738da252cd040b3f3421033ab29cf7d008c0' or manifest['files']['kernel/rollback.sql']!='6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b':raise Denied('ACCEPTED_FIXED_SQL')
  if manifest['files']['admin_release/ledger.py']!='1d00553ba3089a15e568d0926c518953b5f9adb5976a1c2b4c7391910e50ad8a':raise Denied('ACCEPTED_DECISION_LEDGER')
  for name,digest in manifest['files'].items():
@@ -79,5 +83,6 @@ def authorize(grant_path,expected,signature_path):
  for path,key in [(b['python'],'python_sha256'),(b['psql'],'psql_sha256')]:
   if sha(root_file(path))!=b[key]:raise Denied('EXECUTABLE_PIN')
  c={'grant':g,'binding':b,'authority':a,'authorization_sha256':expected,'package':str(package)}
+ verify_execution(c,time.time())
  if plan_digest(c,root_file(package/'cohort/current-cohort.json'))!=g['plan_sha256']:raise Denied('MUTATION_PLAN')
  return c

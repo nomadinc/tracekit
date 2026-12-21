@@ -13,14 +13,14 @@ async function scoped(params: Promise<{connectionId: string}>) {
   const { connectionId } = await params;
   const rows = await commercePersistenceRequest(`commerce_provider_connections?id=eq.${encodeURIComponent(connectionId)}&organization_id=eq.${encodeURIComponent(session.activeOrganization!.id)}&account_id=eq.${encodeURIComponent(session.activeAccount.id)}&select=id,provider,status&limit=2`);
   if (rows.length !== 1 || !["next29", "shopify"].includes(String(rows[0].provider)) || rows[0].status !== "connected") throw new Error("unavailable");
-  return { session, connectionId };
+  return { session, connectionId, provider:String(rows[0].provider) };
 }
 
 export async function GET(_request: Request, context: {params: Promise<{connectionId: string}>}) {
   try {
-    const {session, connectionId} = await scoped(context.params);
+    const {session, connectionId,provider} = await scoped(context.params);
     const accounts = await commercePersistenceRequest(`commerce_provider_accounts?connection_id=eq.${encodeURIComponent(connectionId)}&organization_id=eq.${encodeURIComponent(session.activeOrganization!.id)}&status=eq.active&select=id,provider_account_external_id`);
-    return NextResponse.json({ok: true, accounts: accounts.filter(a => !String(a.provider_account_external_id).startsWith("provisional:")),
+    return NextResponse.json({ok: true,provider, accounts: accounts.filter(a => !String(a.provider_account_external_id).startsWith("provisional:")),
       contexts: session.accessibleBusinessContexts.filter(c => c.organizationId === session.activeOrganization!.id).map(c => ({id:c.id,name:c.name})),
       enabled: process.env.COMMERCE_PUBLICATION_ONBOARDING_ENABLED === "true"});
   } catch { return NextResponse.json({ok:false,message:"Connection unavailable."},{status:404}); }
@@ -31,11 +31,12 @@ export async function POST(request: Request, context: {params: Promise<{connecti
   if ((origin && origin!==new URL(request.url).origin) || (site && site!=="same-origin")) return NextResponse.json({ok:false},{status:403});
   try {
     if (process.env.COMMERCE_PUBLICATION_ONBOARDING_ENABLED !== "true") return NextResponse.json({ok:false,message:"Publication onboarding is awaiting release approval."},{status:409});
-    const {session,connectionId}=await scoped(context.params);
+    const {session,connectionId,provider}=await scoped(context.params);
     const requestId=request.headers.get("idempotency-key") || "";
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)) throw new Error("invalid_request");
     const body=await request.json();
-    const scope=publicationOnboardingScope(session,{businessContextId:body.businessContextId,importFrom:body.importFrom,requestId});
+    if ((provider==="shopify" && body.financialPurpose==="sales") || (provider==="next29" && body.financialPurpose==="fulfillment")) return NextResponse.json({ok:false,code:"unsupported_financial_source",message:"This financial-source configuration has no supported guarded publication path. No workspace or sales authority was changed."},{status:422});
+    const scope=publicationOnboardingScope(session,{businessContextId:body.businessContextId,importFrom:body.importFrom,requestId,financialPurpose:body.financialPurpose});
     if (typeof body.providerAccountId!=="string") throw new Error("invalid_request");
     const publication=await bindVerifiedPublication(commercePersistenceRequest,scope,connectionId,body.providerAccountId,process.env.COMMERCE_PUBLICATION_RUNTIME_REVISION || "");
     return NextResponse.json({ok:true,publication});
