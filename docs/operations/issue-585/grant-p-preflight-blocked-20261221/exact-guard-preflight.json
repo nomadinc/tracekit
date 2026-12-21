@@ -1,0 +1,13 @@
+{
+  "approved_kernel_guard_loop_sha256": "e48f7d1141dd3b13193738f253b6c18ab0206c6f01842c8c4968c16e6f53e987",
+  "cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+  "exit_code": 0,
+  "full245metadata_query_retried": false,
+  "guards_passed": true,
+  "orders": 158,
+  "people": 155,
+  "persistent_mutations": 0,
+  "read_only": true,
+  "timeout_seconds": 20,
+  "utc": "2026-12-21T21:21:54.752761+00:00"
+}

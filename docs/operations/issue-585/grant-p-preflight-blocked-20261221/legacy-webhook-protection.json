@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "automation_bypass_supplied": false,
+      "body_sha256": "368d5409f1a60f149cf7b64da0abadf93fd36286e3681c6e0d0d33eaa2df99eb",
+      "host": "tracekit-nva51nuhh-tracekit.vercel.app",
+      "method": "POST",
+      "path": "/api/next29/webhook/4e644c93-7839-4a82-8470-1c6f25825f26",
+      "status": 401
+    }
+  ],
+  "no_valid_signature_or_payload_supplied": true,
+  "persistent_mutations": 0,
+  "utc": "2026-12-21T21:24:01.289517+00:00",
+  "with_existing_automation_bypass_observed": {
+    "body_sha256": "7e13022e244bf50001c02177937f263ebff25526f06c4f51f747eb03f9b7906e",
+    "code": "signature_missing",
+    "status": 400
+  }
+}

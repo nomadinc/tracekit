@@ -1,0 +1,37 @@
+{
+  "blocker": "Old immutable Vercel deployment webhook executes when existing automation bypass is supplied:400signature_missing; platform401withoutbypass is authentication, not an enforced producer hold. Hostname promotion does not disable the old immutable deployment.",
+  "core_traffic_changes": 0,
+  "diagnostics": {
+    "broad245metadata_read": "20sread-only statementtimeout; no repeat of failedquery",
+    "cloudflare_initial_read": "401 from expired local OAuth token; normal whoami refresh preserved account/scopes; no deployment request dispatched",
+    "exact_guard_corrected": "Same approved comparison body over JSON iterator; no DDL; readonlyPASS; not a source/kernel change",
+    "exact_guard_harness_initial": "25006 because temporary-table DDL is rejected inside read-only transaction; no persistent data change"
+  },
+  "firewall_read_only": {
+    "active": null,
+    "configured": false,
+    "draft_created": false,
+    "rule_published": false,
+    "system_bypass_rules": 0
+  },
+  "historical_records_published": 0,
+  "onboarding_readiness_inserts": 0,
+  "read_only_preconditions": {
+    "catalog": "PASS",
+    "exact158guard_loop": "PASS;158orders155people;20sdiagnosticdeadline unchanged",
+    "old_webhook_producer_hold": "FAIL",
+    "provider_identity_versions_configuration_domains_cron": "PASS after normal existingOAuthrefresh",
+    "request_and_package_hashes": "PASS",
+    "time": "PASS"
+  },
+  "request": "issue585-final-publication-cutover-20261221-r1",
+  "request_sha256": "3f6df4dac97e32d71391cf7cfabc89bf7c565863564835792f4e6ee854b738df",
+  "required_next_authority": "Explicit additional legacy webhook ingress hold, then fresh gate verification within original GrantPwindow; no automatic resumption.",
+  "root_bootstrap_enabled": false,
+  "schedule_rows_changed": 0,
+  "signatures_requested_or_created": 0,
+  "status": "STOPPED_BEFORE_FIRST_PRODUCTION_MUTATION",
+  "stop_changes": 0,
+  "utc": "2026-12-21T21:26:07.511867+00:00",
+  "vercel_promotions": 0
+}
