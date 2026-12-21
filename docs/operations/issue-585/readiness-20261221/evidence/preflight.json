@@ -1,0 +1,378 @@
+{
+  "createrole_self_grant": "",
+  "current_user": "postgres",
+  "database": "postgres",
+  "database_create": true,
+  "database_owner": "postgres",
+  "memberships": [
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "pg_monitor",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "supabase_etl_admin",
+      "role": "pg_monitor",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "supabase_read_only_user",
+      "role": "pg_monitor",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "pg_monitor",
+      "role": "pg_read_all_settings",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "pg_monitor",
+      "role": "pg_read_all_stats",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "pg_monitor",
+      "role": "pg_stat_scan_tables",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "pg_signal_backend",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "pg_read_all_data",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "supabase_etl_admin",
+      "role": "pg_read_all_data",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "supabase_read_only_user",
+      "role": "pg_read_all_data",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "pg_create_subscription",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "cli_login_postgres",
+      "role": "postgres",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "anon",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "authenticator",
+      "role": "anon",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "authenticated",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "authenticator",
+      "role": "authenticated",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "service_role",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "authenticator",
+      "role": "service_role",
+      "set": true
+    },
+    {
+      "admin": true,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "authenticator",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "supabase_storage_admin",
+      "role": "authenticator",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "postgres",
+      "role": "supabase_privileged_role",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": true,
+      "member": "supabase_etl_admin",
+      "role": "supabase_privileged_role",
+      "set": true
+    },
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "postgres",
+      "role": "tracekit_migration_auditor",
+      "set": false
+    }
+  ],
+  "monitor": {
+    "pg_monitor_member": true,
+    "read_all_stats_usage": true
+  },
+  "observed_at": "2026-12-21T13:08:21.152213+00:00",
+  "operator_roles": [
+    {
+      "bypassrls": true,
+      "createdb": true,
+      "createrole": true,
+      "login": true,
+      "name": "postgres",
+      "oid": "16384",
+      "replication": true,
+      "super": false
+    },
+    {
+      "bypassrls": true,
+      "createdb": true,
+      "createrole": true,
+      "login": true,
+      "name": "supabase_admin",
+      "oid": "10",
+      "replication": true,
+      "super": true
+    }
+  ],
+  "private_objects": null,
+  "private_schema": null,
+  "public_schema_create": true,
+  "public_schema_owner": "pg_database_owner",
+  "publication_functions": null,
+  "row_security": "on",
+  "server_version_num": "170006",
+  "session_user": "postgres",
+  "ssl": {
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "ssl": true,
+    "version": "TLSv1.3"
+  },
+  "tables": [
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "commerce_evidence_records",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "commerce_provider_accounts",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "commerce_provider_connections",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "commerce_source_mappings",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "commerce_sync_runs",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "commerce_sync_schedules",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "people",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "person_source_identities",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "platform_orders",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    },
+    {
+      "force_rls": false,
+      "grant_maintain": true,
+      "grant_select": true,
+      "grant_update": true,
+      "kind": "r",
+      "name": "tracekit_business_contexts",
+      "owner": "postgres",
+      "policies": 0,
+      "rls": true,
+      "select": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "ca_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+  "certificate_not_after": "May 17 02:49:13 2031 GMT",
+  "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+  "credentials_sent": false,
+  "dns": [
+    "34.233.229.137"
+  ],
+  "host": "db.uoeosoiegatlqtzemsfv.supabase.co",
+  "observed_at": "2026-12-21T13:10:28.990263+00:00",
+  "port": 5432,
+  "postgres_ssl_response": "S",
+  "tls": "TLSv1.2",
+  "verified_hostname_and_chain": true
+}

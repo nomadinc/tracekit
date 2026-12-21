@@ -1,0 +1,28 @@
+{
+  "accepted_files_unchanged": true,
+  "accepted_implementation": "6bfa1e3cc6fe8e530817d5ad3ff2090bfeabc62c",
+  "approval_window_utc": {
+    "end": "2026-12-21T14:11:35.813768+00:00",
+    "start": "2026-12-21T13:11:35.813768+00:00"
+  },
+  "controlling_decision_comment": 7912929131,
+  "direct_tls": "PASS_CREDENTIAL_FREE_MAC_ONLY",
+  "grant1a_executed": false,
+  "grant1a_owner_request_sha256": "617c3a63d493ab4f839c5853520e191ff6910c199010e1f0e8440a3c5df5ce3f",
+  "grant1a_sql_sha256": "586a3b7098c1699c2fdf2492b2bab48a96f4c330acdc12d49a1cac3a129a7997",
+  "historical_cohort_preserved": {
+    "exclusions": 87,
+    "orders": 158,
+    "people": 155
+  },
+  "host": "BLOCKED_SSH_PUBLICKEY_REJECTED",
+  "later_installer_preflight": "BLOCKED_EXISTING_CLI_SET_DELEGATION",
+  "next_owner_authorizable_mutation": "Only explicitly approved4NOLOGIN-role Grant1A; later installation remains blocked",
+  "next_owner_read_only_action": "Run exact host-probe command in existing authenticated nomadadmin session",
+  "precreation_checks": "PASS",
+  "production_mutations": 0,
+  "production_readiness": "BLOCKED",
+  "production_sql_reads": 2,
+  "roles_created": 0,
+  "runtime_role_memberships": "NOT_YET_CREATED_NOT_VERIFIED"
+}
