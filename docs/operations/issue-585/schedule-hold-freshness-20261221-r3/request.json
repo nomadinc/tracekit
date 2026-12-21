@@ -1,0 +1,80 @@
+{
+  "authorized": false,
+  "changes_since_r2": [
+    {
+      "changed_fields": [],
+      "id": "25690c9f-e251-4716-b75f-3b8f789a7a48"
+    },
+    {
+      "changed_fields": [
+        "last_enqueued_at",
+        "last_failed_at",
+        "next_overlap_at",
+        "updated_at"
+      ],
+      "id": "5cd312a5-8905-4fbc-a748-b79030a21e58"
+    },
+    {
+      "changed_fields": [],
+      "id": "e03a8074-049b-4cda-9388-c8b670d47bff"
+    }
+  ],
+  "direct_schedule_version_update_forbidden": true,
+  "existing_trigger_body_sha256": "187e795a2522d1320402350ae93d157af0ef92ceb94a32f56af31de55686288f",
+  "expected_enabled_before": true,
+  "forbidden": [
+    "No lease/cursor/activation changes",
+    "No triggerchange/bypass",
+    "No generic enabled=true update",
+    "No historicalSQL/kernel/application/migration change",
+    "No rollbackwithoutseparatelysignedexactreceipt",
+    "No automaticretry/rebase ondrift"
+  ],
+  "historical_cohort_unchanged": "158orders155people87exclusions;475privatepublicationcapture/rollbackrecords",
+  "native_schedule_versions": {
+    "25690c9f-e251-4716-b75f-3b8f789a7a48": {
+      "before": 2,
+      "held": 3,
+      "normal_resume": 4
+    },
+    "5cd312a5-8905-4fbc-a748-b79030a21e58": {
+      "before": 2,
+      "held": 3,
+      "normal_resume": 4
+    },
+    "e03a8074-049b-4cda-9388-c8b670d47bff": {
+      "before": 2,
+      "held": 3,
+      "normal_resume": 4
+    }
+  },
+  "native_tests": "6/6PASS synthetic PG17 actualtriggerbody; negativefullCAS/version/trigger cases verifydatabasepoststate",
+  "observed_active_runs": 0,
+  "old_attempt": {
+    "commit_dispatched": false,
+    "committed_schedule_rows": 0,
+    "outcome": "R1/R2bothABORTED_BEFORE_COMMIT"
+  },
+  "parent_plan_unchanged": "43b2a0839f9027ceca4f55ecbec9f0f01e079d93567274b98e89aa254a947a00",
+  "parent_publication_authority_unchanged": "56a6938aea56485f9befd366f6ba5701d159700adb7621fe2e0d3fd0f7e91121",
+  "parent_release": "issue585-final-publication-cutover-20261221-r1",
+  "permitted_changes": "Hold enabled=false plus native schedule_version+1 only; successful normalresume restores captured enabled bool with native schedule_version+1 again. Every other field unchanged. Capture exact3fullpre/postimages before eachsingleCOMMIT.",
+  "preserve_trigger": true,
+  "private_control_preimages_path": "/private/tmp/tk585/p-execution-r1/controls-r3-before.private.json",
+  "private_control_preimages_sha256": "c66c14713234cf4a63c5b8ee7f4b4e5f77932009041d9bbf490cdf4738114364",
+  "reason": "R2 safely aborted beforeCOMMIT: normal Orders retrytick changed4operationaltimestampfields after approval snapshot; no schedule/config/sourcepublication change. Freshness-only fullhash rebind afterlatesttick; trigger-aware SQL logicunchanged.",
+  "request_id": "issue585-schedule-hold-20261221-r3",
+  "rows": 3,
+  "schedule_guards": {
+    "25690c9f-e251-4716-b75f-3b8f789a7a48": "ad21916f9f6f2d5b80c637b017178574de58d2cba2a9f9f01ab0c70f93b2272e",
+    "5cd312a5-8905-4fbc-a748-b79030a21e58": "4dbe7931630dd8583f4cdf91646bc72ee6309052fec47bdd9ddc54d7b72f9a91",
+    "e03a8074-049b-4cda-9388-c8b670d47bff": "e5380f3539a423aff7ef623c792ae6c34019efcae694b733ba210791363c5460"
+  },
+  "scope_connection": "4e644c93-7839-4a82-8470-1c6f25825f26",
+  "source_application_unchanged": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "sql_sha256": "109218e99d62a2dfa9a0e4ae712b54b351bd8656b73f22380f36fd2f6ad28642",
+  "stop_contract_unchanged": "4f489d03d34c85ddec3966edd6530d2966e325c26d834dd82bd0ce50af6c4b21",
+  "supersedes_control_attempt": "issue585-schedule-hold-20261221-r2",
+  "window_end": "2026-12-21T22:12:27Z",
+  "window_start": "2026-12-21T21:42:30Z"
+}

@@ -1,0 +1,23 @@
+{
+  "approved_parent_binding_sha256": "ccf0f2c2d341551b37ea655d433922a09e0e45683c25b74224034e7a572ae88b",
+  "corrected_binding_sha256": "2ab579fe7a9d6f45efedfbacef70dfe9b6dd12dbbd7de65e5db8e49c005eb0be",
+  "ipc_root": "/private/tmp/tk585/i",
+  "new_credentials_permissions_services": false,
+  "owner_approval": "Explicitly disclosed and bound into exact private grant for owner signature at same checkpoint; no publication before signed correction/grant.",
+  "parent_request": "issue585-final-publication-cutover-20261221-r1",
+  "parent_request_sha256": "3f6df4dac97e32d71391cf7cfabc89bf7c565863564835792f4e6ee854b738df",
+  "private_ipc_mode": "0700",
+  "private_root": "/private/tmp/tk585",
+  "reason": "Accepted supervisor first creates receipt run/private_root/nonce, then creates ipc_root/nonce. Same roots collide. Separate private0700child preserves acceptedcode and Darwin socketlength.",
+  "request_id": "issue585-private-ipc-binding-correction-20261221",
+  "sole_field_change": {
+    "ipc_root": {
+      "after": "/private/tmp/tk585/i",
+      "before": "/private/tmp/tk585"
+    }
+  },
+  "source_or_sql_change": false,
+  "stop_change": false,
+  "uid": 501,
+  "window_end": "2026-12-21T22:12:27Z"
+}

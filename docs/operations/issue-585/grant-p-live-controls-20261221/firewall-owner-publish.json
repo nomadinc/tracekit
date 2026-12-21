@@ -1,0 +1,10 @@
+{
+  "attempts": 1,
+  "effects_digest": "a1ebc89299cd1698",
+  "exit_code": 0,
+  "retry": false,
+  "rule_id": "rule_issue585_fixed_release_next29_webhook_hold_vFumYC",
+  "status": "ACTIVE_RULE_READBACK_VERIFIED",
+  "utc": "2026-12-21T21:33:50.860156+00:00",
+  "version": 1
+}

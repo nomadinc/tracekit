@@ -1,0 +1,7 @@
+PASS1: exact3hold captures native managedversion7->8; otherfields unchanged
+PASS2: stale heldpostimage CAS rejected; exact databasepoststate preserved
+PASS3: exact3resume restores enabled/config/cursors; native version8->9; no versionreset
+PASS4: direct managedversion change rejected; zero committedchanges
+PASS5: wrong fullpreimage rejected beforeCOMMIT
+PASS6: unexpected trigger/capability rejected; zero committedchanges
+RESULT6/6PASS: syntheticordinaryrole/PG17; actualproductiontriggerbody; no productionconnection or credentials
