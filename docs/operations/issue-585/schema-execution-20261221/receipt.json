@@ -1,0 +1,507 @@
+{
+  "request_id": "issue585-unseeded-schema-20261221",
+  "request_sha256": "32bf746f2c200ec985b5b2902d58145b8bd02ec1c3017e0de35eb74a214b0190",
+  "package_sha256": "94f0df60d243265b9d5aed090ac1111b88b6dbbb9adcc925b84d24f8fcef97e4",
+  "migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+  "project": "uoeosoiegatlqtzemsfv",
+  "window": [
+    "2026-12-21T17:01:02Z",
+    "2026-12-21T19:01:02Z"
+  ],
+  "intent_utc": "2026-12-21T17:08:10.151290Z",
+  "precheck_age_seconds": 20.712175,
+  "mutation_attempts": 1,
+  "retries": 0,
+  "provider_result": {
+    "success": true
+  },
+  "migration_ledger": {
+    "version": "20261221170810",
+    "name": "business_context_publication"
+  },
+  "disposition": "COMMITTED_BUT_BLOCKED_SERVICE_ROLE_ACL_DRIFT",
+  "poststate": [
+    {
+      "unseeded_installation": {
+        "rows": {
+          "orders": 0,
+          "routes": 0,
+          "approvals": 0,
+          "journey_records": 0
+        },
+        "views": [
+          {
+            "name": "tracekit_active_publication_routes",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_current_published_orders",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_explorer_published_journey_events",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_explorer_published_journeys",
+            "options": [
+              "security_invoker=true",
+              "security_barrier=true"
+            ]
+          },
+          {
+            "name": "tracekit_explorer_published_orders",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_explorer_published_people",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_financial_publication_gaps",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_financial_published_orders",
+            "options": [
+              "security_invoker=true"
+            ]
+          },
+          {
+            "name": "tracekit_publication_people",
+            "options": [
+              "security_invoker=true"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "rls": true,
+            "name": "tracekit_context_publication_routes",
+            "owner": "postgres",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "name": "tracekit_historical_publication_approvals",
+            "owner": "postgres",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "name": "tracekit_published_journey_records",
+            "owner": "postgres",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "name": "tracekit_published_orders",
+            "owner": "postgres",
+            "force_rls": false
+          }
+        ],
+        "functions": [
+          {
+            "acl": [
+              "postgres=X/postgres",
+              "service_role=X/postgres"
+            ],
+            "name": "tracekit_latch_publication_route",
+            "owner": "postgres",
+            "config": [
+              "search_path=pg_catalog, public"
+            ],
+            "body_digest": "84842e0dd3d79c149f59163fd4496239",
+            "security_definer": false
+          },
+          {
+            "acl": [
+              "postgres=X/postgres",
+              "service_role=X/postgres"
+            ],
+            "name": "tracekit_publish_commerce_order",
+            "owner": "postgres",
+            "config": [
+              "search_path=pg_catalog, public"
+            ],
+            "body_digest": "dfbd35b20a396cd5d1c996de8cf9c57c",
+            "security_definer": false
+          }
+        ],
+        "observed_at": "2026-12-21T17:08:28.795288+00:00",
+        "current_user": "postgres",
+        "foreign_keys": [
+          {
+            "name": "tracekit_context_publication__organization_id_business_con_fkey",
+            "table": "tracekit_context_publication_routes",
+            "validated": true,
+            "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id)"
+          },
+          {
+            "name": "tracekit_context_publication__organization_id_connection_i_fkey",
+            "table": "tracekit_context_publication_routes",
+            "validated": true,
+            "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+          },
+          {
+            "name": "tracekit_historical_publicati_organization_id_business_con_fkey",
+            "table": "tracekit_historical_publication_approvals",
+            "validated": true,
+            "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id)"
+          },
+          {
+            "name": "tracekit_historical_publication_approvals_order_id_fkey",
+            "table": "tracekit_historical_publication_approvals",
+            "validated": true,
+            "definition": "FOREIGN KEY (order_id) REFERENCES platform_orders(id)"
+          },
+          {
+            "name": "tracekit_published_orders_order_id_fkey",
+            "table": "tracekit_published_orders",
+            "validated": true,
+            "definition": "FOREIGN KEY (order_id) REFERENCES platform_orders(id)"
+          },
+          {
+            "name": "tracekit_published_orders_organization_id_business_context_fkey",
+            "table": "tracekit_published_orders",
+            "validated": true,
+            "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id)"
+          },
+          {
+            "name": "tracekit_published_orders_person_id_fkey",
+            "table": "tracekit_published_orders",
+            "validated": true,
+            "definition": "FOREIGN KEY (person_id) REFERENCES people(id)"
+          },
+          {
+            "name": "tracekit_published_journey_re_organization_id_business_con_fkey",
+            "table": "tracekit_published_journey_records",
+            "validated": true,
+            "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id)"
+          },
+          {
+            "name": "tracekit_published_journey_records_event_id_fkey",
+            "table": "tracekit_published_journey_records",
+            "validated": true,
+            "definition": "FOREIGN KEY (event_id) REFERENCES journey_events(id)"
+          },
+          {
+            "name": "tracekit_published_journey_records_journey_id_fkey",
+            "table": "tracekit_published_journey_records",
+            "validated": true,
+            "definition": "FOREIGN KEY (journey_id) REFERENCES journeys(id)"
+          }
+        ],
+        "session_user": "postgres",
+        "private_schema": null,
+        "anon_rpc_execute": false,
+        "service_rpc_execute": true,
+        "service_route_insert": true,
+        "service_route_update": true,
+        "authenticated_rpc_execute": false
+      }
+    }
+  ],
+  "roles": [
+    {
+      "exact_created_identity_evidence": {
+        "edges": [
+          {
+            "set": false,
+            "role": "tracekit_issue585_release",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205502",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_lock_owner",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205504",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_permit_writer",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205506",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "tracekit_issue585_permit_writer",
+            "admin": false,
+            "member": "tracekit_issue585_permit_operator",
+            "grantor": "postgres",
+            "inherit": false,
+            "role_oid": "58205506",
+            "member_oid": "58205508",
+            "grantor_oid": "16384"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_permit_operator",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205508",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          }
+        ],
+        "roles": [
+          {
+            "oid": "58205504",
+            "name": "tracekit_issue585_lock_owner",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": null,
+            "bypassrls": false,
+            "connlimit": -1,
+            "createrole": false,
+            "replication": false,
+            "valid_until": null
+          },
+          {
+            "oid": "58205508",
+            "name": "tracekit_issue585_permit_operator",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": [
+              "search_path=pg_catalog",
+              "row_security=on",
+              "statement_timeout=5s",
+              "lock_timeout=2s"
+            ],
+            "bypassrls": false,
+            "connlimit": 2,
+            "createrole": false,
+            "replication": false,
+            "valid_until": "2026-12-21T18:43:44.911592+00:00"
+          },
+          {
+            "oid": "58205506",
+            "name": "tracekit_issue585_permit_writer",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": null,
+            "bypassrls": false,
+            "connlimit": -1,
+            "createrole": false,
+            "replication": false,
+            "valid_until": null
+          },
+          {
+            "oid": "58205502",
+            "name": "tracekit_issue585_release",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": [
+              "search_path=pg_catalog, public",
+              "row_security=on",
+              "statement_timeout=10s",
+              "lock_timeout=2s",
+              "idle_in_transaction_session_timeout=15s"
+            ],
+            "bypassrls": false,
+            "connlimit": 3,
+            "createrole": false,
+            "replication": false,
+            "valid_until": "2026-12-21T18:43:44.911592+00:00"
+          }
+        ],
+        "cli_roles": 0,
+        "observed_at": "2026-12-21T17:08:29.626934+00:00",
+        "current_user": "postgres",
+        "session_user": "postgres",
+        "incoming_postgres_memberships": 0
+      }
+    }
+  ],
+  "observed_acl": [
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206762",
+      "kind": "v",
+      "name": "tracekit_active_publication_routes",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206739",
+      "kind": "r",
+      "name": "tracekit_context_publication_routes",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206811",
+      "kind": "v",
+      "name": "tracekit_current_published_orders",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206862",
+      "kind": "v",
+      "name": "tracekit_explorer_published_journey_events",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206857",
+      "kind": "v",
+      "name": "tracekit_explorer_published_journeys",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206852",
+      "kind": "v",
+      "name": "tracekit_explorer_published_orders",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206847",
+      "kind": "v",
+      "name": "tracekit_explorer_published_people",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206872",
+      "kind": "v",
+      "name": "tracekit_financial_publication_gaps",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206867",
+      "kind": "v",
+      "name": "tracekit_financial_published_orders",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206767",
+      "kind": "r",
+      "name": "tracekit_historical_publication_approvals",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206818",
+      "kind": "v",
+      "name": "tracekit_publication_people",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206823",
+      "kind": "r",
+      "name": "tracekit_published_journey_records",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "58206786",
+      "kind": "r",
+      "name": "tracekit_published_orders",
+      "owner": "postgres"
+    }
+  ],
+  "client_public_acl_entries": 0,
+  "existing_source_shape_index_ownership_preserved": true,
+  "function_bodies_match_frozen_migration": true,
+  "blocker": {
+    "cause": "Existing postgres public default ACL gives service_role ALL on new relations/functions. GRANT SELECT does not remove inherited default object grants.",
+    "route_insert": true,
+    "route_update": true,
+    "affected_relations": 13,
+    "extra_latch_execute": true,
+    "corrective_mutation_executed": false,
+    "production_followup": "STOPPED; separate exact owner authorization required to normalize only new publication object ACLs."
+  },
+  "private_evidence": {
+    "directory": "/private/tmp/issue585-schema-execution-20261221",
+    "preflight_sha256": "6374cc0ffa2dbf65b1badb48354cef2ce7717b3ed1ea326dceb463f498cad55d",
+    "intent_sha256": "fa29be25972c5291abdee0074af2f36f276d55003bd2c563ba550bdde57b0ede",
+    "response_sha256": "5ec9e6a0ce0b96e161f07551da8f1bbeb018126662aa02019835691dcee6a386",
+    "poststate_sha256": "8348dfcf8fc335ba4e3c4548c40e0e8875b685ee7f4e99b3741de412d8a84651",
+    "manifest_sha256": "5c6e4e67f477280228390289589397c39cffaa7085618de11b3bc31457e80a3b"
+  },
+  "excluded_operations_executed": false
+}
