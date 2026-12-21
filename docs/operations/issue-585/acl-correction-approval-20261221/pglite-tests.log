@@ -1,0 +1,10 @@
+✔ actual provider default ALL grants reproduce the production defect; narrow postlude closes it without changing bodies or defaults (477.057333ms)
+✔ runtime caller and inherited broad service privileges fail closed; failed correction leaves original ACL poststate (297.34175ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1229.184

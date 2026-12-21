@@ -6,7 +6,7 @@ import { publishCompletedNext29Order } from "../../lib/commerce/next29-order-pub
 import { persistNext29CustomerIdentity } from "../../lib/commerce/next29-customer-identity";
 
 // Synthetic test fixture only: never imports environment files or contacts providers.
-export async function createStemBetaFixture() {
+export async function createStemBetaFixture(options: {seedPublicationRoute?: boolean; providerDefaults?: boolean} = {}) {
   const db = new PGlite();
   const ids = Array.from({length:14}, (_,i)=>`00000000-0000-4000-8000-${String(i+1).padStart(12,"0")}`);
   const [org,account,conn,store,order,map,proof,person,journey,event,foreignOrg,otherEvent,nextProof,secondOrder]=ids;
@@ -46,12 +46,14 @@ export async function createStemBetaFixture() {
   await db.exec(`    alter table people add column display_name text, add column primary_email text, add column primary_phone text,
       add column first_seen_at timestamptz, add column last_seen_at timestamptz, add column updated_at timestamptz, add column metadata jsonb;
 `);
+  if (options.providerDefaults) await db.exec(`alter default privileges in schema public grant all on tables to service_role; alter default privileges in schema public grant all on functions to service_role;`);
   await db.exec(await readFile(new URL("../../../supabase/migrations/20261211200000_business_context_publication.sql",import.meta.url),"utf8"));
 
   await db.exec(`
     alter table person_source_identities add column confidence numeric, add column first_seen_at timestamptz,
       add column last_seen_at timestamptz, add column metadata jsonb;
-    insert into tracekit_context_publication_routes
+  `);
+  if (options.seedPublicationRoute !== false) await db.exec(`insert into tracekit_context_publication_routes
       (organization_id,account_id,business_context_id,connection_id,provider_account_id,purpose,enabled,forward_from,authority_sha256)
       values ('${org}','${account}','workspace','${conn}','${store}','sales',true,'2026-12-01T00:00:00Z','${digest}');
   `);
