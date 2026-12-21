@@ -1,0 +1,17 @@
+{
+  "action": "Preserve current configuration. Do not assert generic Core credential-writing compatibility or activate/change key versions under Grant D. Obtain explicit operational disposition before a broader live Core credential-write release; no source/credential fix performed.",
+  "observed_existing_binding_facts": {
+    "explicit_write_version_present": false,
+    "version1_key_names_present": false,
+    "version2_key_name_present": true
+  },
+  "production_values_changed": false,
+  "scope": "Existing generic Core integration credential-write configuration; not a new A-S01/U-C01/U-C02 finding or a failed Mitch read test",
+  "synthetic_source_probe": {
+    "effective_unconfigured_write_version": 1,
+    "production_access": false,
+    "result_with_version2_binding_name_only": "integration_encryption_key_missing",
+    "source": "api/src/integration-credential-crypto.ts at9631c339e",
+    "synthetic_only": true
+  }
+}
