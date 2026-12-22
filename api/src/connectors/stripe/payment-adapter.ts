@@ -37,9 +37,10 @@ function validateEnvironment(secret: string, environment: PaymentScope['environm
   if (!prefix || !secret.startsWith(prefix)) throw new StripeReadError('stripe_key_environment_mismatch');
 }
 function window(scope: PaymentScope, cursor: PaymentCursor) {
-  if (!cursor || !Number.isSafeInteger(cursor.page) || cursor.page < 0 ||
+  if (!cursor || !Number.isSafeInteger(cursor.page) || cursor.page < 1 || cursor.page > 100000 ||
       typeof cursor.from !== 'string' || typeof cursor.to !== 'string') throw new StripeReadError('invalid_window');
   const from = Date.parse(cursor.from) / 1000, to = Date.parse(cursor.to) / 1000;
+  if (to - from > 86400) throw new StripeReadError('invalid_window');
   const checkpoint = initialCheckpoint(binding(scope), from, to);
   return { ...checkpoint, after: cursor.after };
 }
@@ -76,12 +77,16 @@ export class StripePaymentAdapter implements PaymentProviderAdapter {
     }
     return { externalAccountId: expectedExternalAccountId, capabilities, unavailable };
   }
-  async readPage(scope: PaymentScope, secret: string, cursor: PaymentCursor): Promise<PaymentPage> {
+  async readPage(scope: PaymentScope, secret: string, cursor: PaymentCursor, retainEvidence?: (evidence: unknown) => Promise<void>): Promise<PaymentPage> {
     const b = binding(scope), checkpoint = window(scope, cursor);
     validateEnvironment(secret, scope.environment);
     const reader = stripeReader(secret, this.transport, this.apiVersion);
     await reader.verifyAccount(scope.externalAccountId);
-    const page = await reader.page(b, checkpoint, this.pageSize);
+    // Retain even malformed provider pages before any validation/enrichment can fail.
+    const page = await reader.page(b, checkpoint, this.pageSize, async rawPage => {
+      await retainEvidence?.({ provider: 'stripe', externalAccountId: scope.externalAccountId,
+        apiVersion: this.apiVersion, window: { from: cursor.from, to: cursor.to }, page: rawPage });
+    });
     const sources: Record<string, Source> = {};
     const unavailableSources: Array<{ sourceId: string; code: string }> = [];
     for (const transaction of page.data) {

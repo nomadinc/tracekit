@@ -8,7 +8,7 @@ This handoff supersedes the standalone preparation plan in ASSESSMENT.md. It doe
 - Coordinator: Codex task `01a29dab-624f-7d72-934e-63a9231b80d5` (Accelerate PayPal and NMI onboarding).
 - Integration worktree/branch: `/private/tmp/tracekit-shared-payment-providers`, `feature/shared-payment-providers`.
 - Exact common integration baseline: `dd6c3c420ed685d38559a149084194a9c645ae42`, plus replay of ONLY the initial Stripe commit as `549508e3d`. The Stripe branch's older ancestry must not replace the shared baseline.
-- Agreed contract: `a1f46f61aa7d4c1ada72a5570e239ecea387b763`, `api/src/connectors/payments/contracts.ts`; exact cherry-pick on Stripe branch is `23850a957`.
+- Agreed contract: `a1f46f61aa7d4c1ada72a5570e239ecea387b763`, `api/src/connectors/payments/contracts.ts`; exact cherry-pick on Stripe branch is `23850a957`. Evidence-first amendment `f8395281f827bce8c57780b7a91b69ea5ee93523` is applied as `151482207`.
 - Coordinator owns `api/src/connectors/payments/*`, shared migrations/RPCs, `ui/lib/commerce/payment-*`, payment UI/API/cron/health and minimal existing-surface registrations; also PayPal and NMI adapters.
 - Stripe owns `api/src/connectors/stripe/*`, Stripe tests and this documentation. No shared deficiency is independently corrected here.
 
@@ -19,7 +19,7 @@ Direct coordination was performed via the named existing Codex task. The source 
 `StripePaymentAdapter` implements the agreed `PaymentProviderAdapter`:
 
 - `verify(secret, expectedExternalAccountId, environment)`: environment-bound restricted-key format, verified account identity, real read permission probes for Balance Transactions, Charges, Refunds and Disputes. Empty accounts can qualify read access; they never establish import completeness. A 403 on an optional resource becomes an unavailable capability. Account/balance access, auth and transient failures remain errors. Prefix alone never proves least privilege.
-- `readPage(scope, secret, cursor)`: validates the full supplied scope shape/provider, verifies the expected Stripe account, requests one finite `[from,to)` balance page, enriches exact charge/refund/dispute references, returns evidence and the next shared cursor. The shared host must authenticate/authorize that supplied scope; the adapter cannot establish TraceKit ownership itself.
+- `readPage(scope, secret, cursor)`: validates the full supplied scope shape/provider, verifies the expected Stripe account, requests one finite `[from,to)` balance page (at most one day, matching the shared runtime), enriches exact charge/refund/dispute references, returns evidence and the next shared cursor. The shared host must authenticate/authorize that supplied scope; the adapter cannot establish TraceKit ownership itself.
 - Default 25/max 50 balance records; sequential bounded source reads, fixed Stripe host, GET only, redirect refusal and request timeout. At most page-size + 2 calls per normal page. Shared runtime owns pacing, Retry-After/backoff and resume.
 - Payment principal remains reconciliation evidence with `salesRevenue:false`. Separate fee observations use the actual balance `fee`, negative for a cost and positive for a fee recovery. Refund/chargeback/reversal values use balance evidence, never a case status or nominal disputed amount.
 - Stable `stripe:<external-account>:<balance-transaction>:principal|fee` source event IDs survive overlapping windows and replay. Shared host adds authoritative tenant/connection/provider-account dimensions and owns atomic dedupe plus cross-source financial authority. These provider IDs alone do not prevent a commerce mirror from double-booking.
@@ -34,7 +34,7 @@ No Stripe database, credential store, onboarding endpoint, scheduler, report eng
 1. Baseline PayPal global credential lookup and `workspace_id:"default"` cannot serve as a new universal tenant path. NMI baseline is diagnostic-only. The coordinator owns their scoped corrections; existing legacy behavior is preserved here.
 2. Shared host must resolve credentials only after authoritative organization/Business Context/connection/provider-account authorization, preserve pauses and disabled controls, and transactionally/resumably finish onboarding.
 3. Shared host must atomically retain evidence, persist payment observations, apply exact source-authority/mirror dedupe and advance a durable checkpoint. Payment principal must never become sales. Refund/dispute/fee observations must not become economic events until their authority is proven.
-4. Contract gap reported: a transient enrichment failure after fetching a balance page currently throws before `PaymentPage.evidence` is returned. Shared host/contract needs an agreed evidence-retention boundary or failure-with-evidence convention. No separate Stripe evidence service was created.
+4. Evidence-first gap resolved through the coordinator-owned optional fourth `readPage` argument. Stripe invokes the shared retention callback immediately after fetching a raw page, before page validation or source enrichment. Tests prove retention on malformed evidence and enrichment failure, plus no enrichment when retention fails. No separate Stripe evidence service was created.
 5. Existing shared reporting rounds to two decimals; initial qualified currency coverage is explicitly bounded. Unsupported denominations must remain operationally visible and prevent a false full financial readiness claim.
 
 ## Integration sequence and 24-hour target
@@ -56,7 +56,7 @@ Node v22.22.1. All HTTP transports synthetic; no live keys, provider calls, data
 
 ```sh
 node --experimental-transform-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test api/src/stripe-offline-adapter.test.ts api/src/stripe-payment-adapter.test.ts api/src/paypal.test.ts api/src/nmi-refunds.test.ts api/src/nmi-refund-dry-run.test.ts api/src/nmi-lifecycle-diagnostics.test.ts api/src/connector-runtime.test.ts api/src/financial-reconciliation.test.ts api/src/financial-import-monitor.test.ts api/src/gateway-classic-admin.test.ts api/src/integration-run-now.test.ts api/src/profit.test.ts
-# 238 passed, 0 failed before the final additional Stripe compatibility checks.
+# 241 passed, 0 failed in the final run, including 24 Stripe tests.
 
 /Users/nomadm/Projects/tracekit-main/api/node_modules/.bin/tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions --lib es2022,dom api/src/connectors/stripe/payment-adapter.ts
 # passed

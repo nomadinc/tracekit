@@ -127,3 +127,33 @@ test('shared cursor pins window and advances page/after; invalid windows cannot 
     await assert.rejects(denied.readPage(scope, 'rk_test_fixture', { ...cursor, ...patch }), /invalid_window/);
   }
 });
+
+test('shared evidence callback retains fetched page before enrichment fails; retry preserves event identity', async () => {
+  const scope = scopes[0], normal = transport(scope, [payment()]);
+  const retained: unknown[] = [];
+  const adapter = new StripePaymentAdapter({ transport: async (url, init) => new URL(url).pathname === '/v1/charges/ch_overlap' ? json({}, 503) : normal(url, init) });
+  await assert.rejects(adapter.readPage(scope, 'rk_test_fixture', cursor, async evidence => { retained.push(evidence); }), /stripe_read_failed/);
+  assert.equal(retained.length, 1);
+  assert.equal((retained[0] as any).page.data[0].id, 'txn_overlap');
+  const replay = await new StripePaymentAdapter({ transport: normal }).readPage(scope, 'rk_test_fixture', cursor, async evidence => { retained.push(evidence); });
+  assert.equal(replay.observations[0].sourceEventId, 'stripe:acct_first:txn_overlap:principal');
+  assert.equal(retained.length, 2);
+});
+
+test('failed shared evidence retention prevents source enrichment and checkpoint result', async () => {
+  const scope = scopes[0], normal = transport(scope, [payment()]); let sourceCalls = 0;
+  const adapter = new StripePaymentAdapter({ transport: async (url, init) => {
+    if (new URL(url).pathname === '/v1/charges/ch_overlap') sourceCalls++;
+    return normal(url, init);
+  } });
+  await assert.rejects(adapter.readPage(scope, 'rk_test_fixture', cursor, async () => { throw Error('evidence_unavailable'); }), /evidence_unavailable/);
+  assert.equal(sourceCalls, 0);
+});
+
+test('malformed financial page is retained by the shared host before rejection', async () => {
+  const scope = scopes[0], retained: unknown[] = [];
+  const malformed = payment({ fee: undefined as any });
+  const adapter = new StripePaymentAdapter({ transport: transport(scope, [malformed]) });
+  await assert.rejects(adapter.readPage(scope, 'rk_test_fixture', cursor, async evidence => { retained.push(evidence); }), /invalid_balance_evidence/);
+  assert.equal(retained.length, 1); assert.equal((retained[0] as any).page.data[0].id, 'txn_overlap');
+});

@@ -104,7 +104,7 @@ export function stripeReader(key: string, transport: Transport, apiVersion: stri
       if (account.object !== 'account' || !/^acct_[A-Za-z0-9_]+$/.test(account.id) || account.id !== expectedAccount) throw new StripeReadError('account_identity_mismatch');
       return { accountId: account.id as string, permissions: 'not_introspectable' as const };
     },
-    async page(b: Binding, checkpoint: Checkpoint, limit = 100) {
+    async page(b: Binding, checkpoint: Checkpoint, limit = 100, retainRawPage?: (page: unknown) => Promise<void>) {
       if (checkpoint.scope !== scopeKey(b) || checkpoint.complete) throw new StripeReadError('checkpoint_scope_or_state');
       initialCheckpoint(b, checkpoint.from, checkpoint.to);
       if (checkpoint.after !== null && !/^txn_[A-Za-z0-9_]+$/.test(checkpoint.after)) throw new StripeReadError('invalid_cursor');
@@ -112,7 +112,8 @@ export function stripeReader(key: string, transport: Transport, apiVersion: stri
       const query = new URLSearchParams({ limit: String(limit), 'created[gte]': String(checkpoint.from), 'created[lt]': String(checkpoint.to), 'expand[]': 'data.source' });
       if (checkpoint.after) query.set('starting_after', checkpoint.after);
       const page = await get('balance_transactions', query);
-      if (page.object !== 'list' || !Array.isArray(page.data) || page.data.length > limit || typeof page.has_more !== 'boolean' || page.has_more && !page.data.length) throw new StripeReadError('invalid_stripe_page');
+      await retainRawPage?.(page);
+      if (page?.object !== 'list' || !Array.isArray(page.data) || page.data.length > limit || typeof page.has_more !== 'boolean' || page.has_more && !page.data.length) throw new StripeReadError('invalid_stripe_page');
       for (const t of page.data) {
         normalizeBalance(b, t);
         if (t.created < checkpoint.from || t.created >= checkpoint.to || t.id === checkpoint.after) throw new StripeReadError('invalid_page_window_or_cursor');
