@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: healthy metadata is private, non-mutating and never claims retained byte proof
+ok 1 - healthy metadata is private, non-mutating and never claims retained byte proof
+  ---
+  duration_ms: 1.730834
+  type: 'test'
+  ...
+# Subtest: platform accounts are exempt from client workspace requirements
+ok 2 - platform accounts are exempt from client workspace requirements
+  ---
+  duration_ms: 0.36225
+  type: 'test'
+  ...
+# Subtest: legacy context alone is neither onboarding nor financial configuration
+ok 3 - legacy context alone is neither onboarding nor financial configuration
+  ---
+  duration_ms: 0.448625
+  type: 'test'
+  ...
+# Subtest: wrong account and webhook destination are rejected
+ok 4 - wrong account and webhook destination are rejected
+  ---
+  duration_ms: 0.115875
+  type: 'test'
+  ...
+# Subtest: a signed delivery does not certify registration inventory
+ok 5 - a signed delivery does not certify registration inventory
+  ---
+  duration_ms: 0.059375
+  type: 'test'
+  ...
+# Subtest: failed and overdue ingestion alerts while STOP remains deliberately held
+ok 6 - failed and overdue ingestion alerts while STOP remains deliberately held
+  ---
+  duration_ms: 0.300167
+  type: 'test'
+  ...
+# Subtest: publication drift and duplicate financial identities alert
+ok 7 - publication drift and duplicate financial identities alert
+  ---
+  duration_ms: 0.126208
+  type: 'test'
+  ...
+# Subtest: historical pending candidates never become forward authority
+ok 8 - historical pending candidates never become forward authority
+  ---
+  duration_ms: 0.098833
+  type: 'test'
+  ...
+# Subtest: Shopify roles are explicit and fulfillment must have a verified origin
+ok 9 - Shopify roles are explicit and fulfillment must have a verified origin
+  ---
+  duration_ms: 0.191708
+  type: 'test'
+  ...
+# Subtest: stale and incomplete snapshots fail closed
+ok 10 - stale and incomplete snapshots fail closed
+  ---
+  duration_ms: 0.451791
+  type: 'test'
+  ...
+# Subtest: health CLI returns nonzero shell status and private report on failure
+ok 11 - health CLI returns nonzero shell status and private report on failure
+  ---
+  duration_ms: 107.172625
+  type: 'test'
+  ...
+# Subtest: live health CLI collects coverage in one read-only consistent snapshot
+ok 12 - live health CLI collects coverage in one read-only consistent snapshot
+  ---
+  duration_ms: 355.91775
+  type: 'test'
+  ...
+# Subtest: database-enforced connection pause overrides an enabled overdue schedule
+ok 13 - database-enforced connection pause overrides an enabled overdue schedule
+  ---
+  duration_ms: 0.290875
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 645.287375

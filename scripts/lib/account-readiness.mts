@@ -49,7 +49,7 @@ export function auditAccountReadiness(s:ReadinessSnapshot,now=Date.now()){
   const c=s.connections.find(c=>c.id===sch.connection_id);if(!c)continue;
   const control=s.controls.find(p=>p.organization_id===sch.organization_id&&p.capability==='commerce_scheduler');
   const controlled=/^(next29_|shopify_)/.test(sch.resource);
-  if(!sch.enabled||sch.activation_state!=='enabled'||['disabled','revoked'].includes(c.status)||(controlled&&control?.activation_state!=='enabled')){add('scheduler_intentionally_held','held',c.account_id,c.id);continue;}
+  if(sch.schedule_permitted===false||!sch.enabled||sch.activation_state!=='enabled'||['disabled','revoked'].includes(c.status)||(controlled&&control?.activation_state!=='enabled')){add('scheduler_intentionally_held','held',c.account_id,c.id);continue;}
   if(epoch(sch.last_failed_at)>epoch(sch.last_completed_at)||sch.last_error_code&& !Number.isFinite(epoch(sch.last_completed_at)))add('ingestion_failed_since_success','error',c.account_id,c.id);
   if(Number.isFinite(epoch(sch.next_overlap_at))&&epoch(sch.next_overlap_at)+10*60_000<now)add('scheduled_ingestion_overdue','error',c.account_id,c.id);
   if(sch.lease_expires_at&&epoch(sch.lease_expires_at)<now)add('ingestion_lease_expired','warning',c.account_id,c.id);

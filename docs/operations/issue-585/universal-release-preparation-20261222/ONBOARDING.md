@@ -1,0 +1,24 @@
+# Minimum shared onboarding actions for all five client organizations
+
+Account keys are pseudonymous SHA-256 prefixes from the read-only inventory. Exact existing tuples are preserved in the owner-private local matrix; no names, provider credentials or customer payloads are needed in public evidence. All five already have an active Business Context; do not create replacement contexts.
+
+| Account key | Current supported state | Minimum shared action / boundary |
+| --- | --- | --- |
+| b79968a6412d (Stem Labs) | Active Next29 sales route; active Shopify mirror; active Everflow | Connections → existing Next29 → Set up workspace: select existing context/provider account, confirm sales and explicit import floor; ownership GET must succeed. This adopts missing financial-source/binding/audit records while retaining route authority/cutoff and schedule states. Then existing Shopify → Set up workspace: select same context, verified fulfillment, import floor; exactly one originating Next29 route must exist. Preserve Everflow authority. No historical republication. |
+| 03c89d8090ba | Active Next29, Everflow and payment/other connections; no sales route/config | Verify account's actual originating source and provider account. If Next29 is confirmed authoritative, use the same setup UI with its own context and owner-selected floor, after webhook inventory verification. It creates only that tenant's scoped supported route/config/binding. Do not assume NMI/PayPal settlement records are independent sales or infer authority from shared upstream identifiers. Unsupported combinations stay unavailable. Existing degraded-provider remediation is not granted by this release. |
+| 9fe11ea98991 | Active Everflow and CheckoutChamp; Next29/Shopify disabled | No eligible active Next29/Shopify registry setup; do not manufacture bindings or relabel revenue. Preserve existing connection pause on Everflow and disabled commerce connections. CheckoutChamp is not a supported guarded-sales provider in this setup RPC. Resume or extension requires a separate explicit product/configuration decision, not manual SQL or account-specific code. |
+| b6689d4ee433 | Active Commas; Everflow disabled | No eligible active Next29/Shopify setup. Keep existing connector-specific authority and held states. Commas lifecycle and existing test exception are not certified by this UI correction; no fictional commerce bindings. |
+| 5cfe57232517 | Next29/Shopify disabled, Everflow revoked | No setup/activation while inactive. If owner later reconnects an eligible provider, reuse normal verified new/legacy onboarding with its own context, source-role choice and import floor. No implicit reactivation. |
+
+Thus **three eligible connected tuples across two organizations**, not five identical writes. The other three organizations receive a truthful scoped unsupported/inactive disposition. This satisfies a universal configurable approach without claiming all providers are already operational.
+
+## Required owner choices and normal UI flow
+
+1. Use existing authorized membership with `connectors.manage`, actual organization/context access and no impersonation. For new finance authority, use the accepted `financials.reconcile` authority; do not broaden permissions.
+2. Confirm correct account/context/provider account, source purpose, and initial import start date. The previous route can supply existing authority, never a cross-tenant store/email guess.
+3. Next29 verifier resolves that connection's credential server-side and performs bounded read-only provider registration GETs. It rejects wrong/duplicate/foreign TraceKit destinations, topic drift and denied read access. It never changes provider settings. `not_configured` is distinct from verified active automatic ingress; do not claim full lifecycle readiness in that state.
+4. Submit once with an idempotency key; save acknowledgement/request ID and scoped audit/binding/config receipts privately. Wait for a live import lease to finish before setup; a lease conflict is not permission to clear it.
+5. Verify exact route authority/cutoff and enabled/paused state preservation. First binding authorizes its explicit floor and captures prior checkpoint; it may restart bounded import from that floor. Do not silently reset an active lease or existing bound floor.
+6. Require separate truthful states: Connected → Initial Import Complete → Automatic Sync Enabled → Dashboard Ready. Existing import gaps or provider pause prevent the corresponding readiness claim. Confirm customer/order visibility under real tenant permissions and naturally ingested eligible data.
+
+No generic account-specific repair SQL is proposed. For unsupported providers, expose their actual supported capabilities and track a shared adapter/onboarding extension only when qualified scope/access exists under FDCS; do not start a new five-day cycle for already-supported Next29/Shopify setup.

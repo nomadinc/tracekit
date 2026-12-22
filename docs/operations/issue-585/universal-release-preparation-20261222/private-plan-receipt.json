@@ -1,0 +1,8 @@
+{
+  "path": "/private/tmp/tk585/universal-readiness-20261222/deployment-prep-onboarding-plan.private.json",
+  "sha256": "553a56b8955f691add296a7b20323ff4d51c50d2ea7ddc0c11e5241c8418c7f6",
+  "account_count": 5,
+  "eligible_connection_tuples": 3,
+  "execution_authorized": false,
+  "missing_owner_choices": "Explicit import floors for all selected tuples; verified source-role choice for the other active Next29 account. No inferred ownership."
+}
