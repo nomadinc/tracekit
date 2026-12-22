@@ -2,7 +2,7 @@ import { resolveApplicationSession } from "@/lib/identity/application-session";
 import { onboardPaymentProvider, type PaymentSetup } from "@/lib/commerce/payment-service";
 import { paymentAdapters, paymentEncryptionKey } from "@/lib/commerce/payment-providers";
 import { commercePersistenceRequest } from "@/lib/commerce/supabase-control-repository";
-import { requirePermission } from "@/lib/identity/authorization-gateway";
+import { listAuthorizedPaymentConnections } from "@/lib/commerce/payment-list-authorization";
 export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin || (request.headers.get("sec-fetch-site") && request.headers.get("sec-fetch-site") !== "same-origin")) return Response.json({ ok: false }, { status: 403 });
@@ -25,8 +25,7 @@ export async function GET() {
   try {
     const resolution = await resolveApplicationSession();
     if (resolution.kind !== "authenticated" || !resolution.session.activeOrganization) return Response.json({ ok: false }, { status: 404 });
-    requirePermission(resolution.session, "connectors.view");
-    const rows = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(resolution.session.activeOrganization.id)}&provider=in.(paypal,nmi,stripe)&metadata->>payment_onboarding_version=eq.1&select=id,provider,display_name,status,capabilities,last_error_code`);
+    const rows = await listAuthorizedPaymentConnections(resolution.session, commercePersistenceRequest);
     return Response.json({ ok: true, connections: rows }, { headers: { "cache-control": "no-store, private" } });
   } catch { return Response.json({ ok: false }, { status: 404 }); }
 }
