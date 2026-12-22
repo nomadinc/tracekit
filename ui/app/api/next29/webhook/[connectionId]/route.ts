@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { runNext29OrderCreatedWebhook } from "@/lib/commerce/next29-webhook-canary";
+import { runNext29ScheduledOrderCreatedWebhook } from "@/lib/commerce/next29-webhook-canary";
 import { resolveNext29WebhookSigningSecret } from "@/lib/commerce/next29-webhook-signing-secret";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const MAX_BODY_BYTES = 256_000;
 
@@ -44,8 +45,7 @@ export async function POST(request: Request, context: { params: Promise<{ connec
     const { connectionId } = await context.params;
     const signingSecret = await resolveNext29WebhookSigningSecret({ connectionId });
 
-    // Reuse the M13-proven order.created processor without the M13 environment gate.
-    const result = await runNext29OrderCreatedWebhook({ connectionId, rawBody, signature, signingSecret });
+    const result = await runNext29ScheduledOrderCreatedWebhook({ connectionId, rawBody, signature, signingSecret });
 
     console.info("next29_webhook_runtime", {
       requestId,
@@ -80,8 +80,10 @@ export async function POST(request: Request, context: { params: Promise<{ connec
 
     if (/signature verification failed/i.test(message)) return fail(requestId, 401, "signature_unverified", "29Next webhook signature verification failed.");
     if (/accepts only order\.created/i.test(message)) return fail(requestId, 422, "event_not_enabled", "This webhook runtime currently accepts only order.created events.");
-    if (/unavailable|requires exactly one active provider account|schedules to remain disabled|another commerce sync/i.test(message)) {
-      return fail(requestId, 409, "webhook_runtime_gate_failed", "29Next webhook runtime safety gate failed.");
+    if (/unavailable|requires exactly one active provider account|schedules to remain disabled|another commerce sync|webhook order schedule|receipt identity mismatch/i.test(message)) {
+      const response=fail(requestId, 409, "webhook_runtime_gate_failed", "29Next webhook runtime safety gate failed.");
+      response.headers.set("retry-after","60");
+      return response;
     }
     return fail(requestId, 500, "webhook_runtime_failed", "29Next webhook runtime failed.");
   }

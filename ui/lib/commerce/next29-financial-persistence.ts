@@ -59,7 +59,7 @@ async function lineage(request: FinancialRequest, input: Next29FinancialInput, a
 /** No merge-upsert: both unique indexes must agree on an already scoped identity.
  * A single insert race may be reconciled by an exact read; no blind retry occurs.
  */
-async function persist(request: FinancialRequest, table: string, identity: Row, body: Row, validate: (row: Row) => void | Promise<void>, replay?: (row: Row) => {body:Row;guards:Row}|null, writeIdentity: Row = identity) {
+async function persist(request: FinancialRequest, table: string, identity: Row, body: Row, validate: (row: Row) => void | Promise<void>, replay?: (row: Row) => {body:Row;guards:Row}|null, writeIdentity: Row | ((row:Row)=>Row) = identity) {
   const path = `${table}?${filters(identity)}`;
   const select=projection(table);
   const verify=async (row:Row)=>{exactRepresentation(table,row);await validate(row);};
@@ -88,7 +88,7 @@ async function persist(request: FinancialRequest, table: string, identity: Row, 
   opaque(String(existing.id));
   // Never update ownership/primary identity. Preserve historical scoped refund IDs.
   const {id: _newId,...update} = plan.body;
-  const patchPath = `${table}?${filters(writeIdentity)}&${eq("id",existing.id)}${Object.keys(plan.guards).length ? `&${filters(plan.guards)}` : ""}&select=${select}`;
+  const patchPath = `${table}?${filters(typeof writeIdentity === "function" ? writeIdentity(existing) : writeIdentity)}&${eq("id",existing.id)}${Object.keys(plan.guards).length ? `&${filters(plan.guards)}` : ""}&select=${select}`;
   if (patchPath.length > 6000) throw failure(); // do not replace a bounded native CAS with an unguarded update
   const updated = exactly(await request(patchPath,{method:"PATCH",body:JSON.stringify(update)}));
   if (updated.id !== existing.id) throw failure();
@@ -127,7 +127,7 @@ function refundTuple(refund: Next29CanonicalRefund) {
   if (amount===null) throw failure();
   return JSON.stringify([amount,refund.currency,time(refund.occurredAt),Array.from(new Set(refund.transactionIds)).sort()]);
 }
-async function retainedRefund(request: FinancialRequest, input: Next29FinancialInput, order: Row, evidence: Row, refundId: string) {
+async function retainedOrder(request: FinancialRequest, input: Next29FinancialInput, order: Row, evidence: Row) {
   const reference = `commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/next29_order/${evidence.payload_hash}`;
   if (evidence.storage_reference !== reference) throw failure();
   const read = request.readEvidence ?? (args => new SupabaseCommerceEvidenceStore().getAuthorized(args));
@@ -137,6 +137,10 @@ async function retainedRefund(request: FinancialRequest, input: Next29FinancialI
   try { envelope=object(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))); } catch { throw failure(); }
   const payload=object(envelope.payload);
   if (envelope.provider!=="next29" || envelope.resource!=="order" || envelope.sourceObjectId!==order.provider_order_id || String(payload.number??"")!==order.provider_order_id) throw failure();
+  return payload;
+}
+async function retainedRefund(request: FinancialRequest, input: Next29FinancialInput, order: Row, evidence: Row, refundId: string) {
+  const payload=await retainedOrder(request,input,order,evidence);
   const refunds=expandNext29Order(payload).refunds.filter(r=>r.providerRefundId===refundId);
   if (refunds.length!==1) throw failure();
   // The existing normalizer's Number contract must not silently round a retained
@@ -218,7 +222,8 @@ export async function persistNext29Refunds(request: FinancialRequest, accountId:
 
 export async function persistNext29Payments(request: FinancialRequest, accountId: string, input: Next29FinancialInput) {
   if (!input.expansion.transactions.length) return;
-  const {order} = await lineage(request,input,accountId);
+  const {order,evidence} = await lineage(request,input,accountId);
+  let retained:Promise<Row>|undefined;
   for (const tx of input.expansion.transactions) {
     // The normalized Next29 contract supplies no fee/net observations. A new financial
     // observation needs its own validated evidence/ordering contract, not an extra JS field.
@@ -228,6 +233,7 @@ export async function persistNext29Payments(request: FinancialRequest, accountId
     const eventKey = {platform:"next29",account_id:accountId,transaction_id:tx.providerTransactionId,event_type:eventType};
     const key = {...eventKey,workspace_id:input.organizationId};
     const provenance = {organization_id:input.organizationId,connection_id:input.connectionId,provider_account_id:input.providerAccountId,canonical_order_id:input.canonicalOrderId};
+    let legacy=false;
     const guards = {...key,external_record_id:tx.externalId,matched_platform_order_id:order.platform_order_id,...Object.fromEntries(Object.entries({...provenance,source_mapping_id:input.sourceMappingId}).map(([k,v]) => [`raw_json->>${k}`,v]))};
     const body = {...key,parent_transaction_id:tx.parentTransactionId,order_id:order.order_id ?? order.provider_order_id,status:tx.status,amount:tx.amount,currency:tx.currency,payment_method:tx.paymentMethod,processor:tx.gatewayName,transaction_ts:tx.occurredAt,external_record_id:tx.externalId,transaction_event_code:tx.type,transaction_updated_at:tx.occurredAt,matched_platform_order_id:order.platform_order_id,
       fee_amount:null,net_amount:null,
@@ -236,17 +242,34 @@ export async function persistNext29Payments(request: FinancialRequest, accountId
       if (!uuid.test(String(row.id))) throw failure();
       for (const [k,v] of Object.entries(key)) if (row[k] !== v) throw failure();
       const raw = object(row.raw_json);
-      for (const [k,v] of Object.entries(provenance)) if (raw[k] !== v) throw failure();
-      if (raw.source_mapping_id !== input.sourceMappingId || !uuid.test(String(raw.evidence_id))) throw failure();
-      await priorEvidence(request,input,order,raw.evidence_id);
       if (row.external_record_id !== tx.externalId || row.matched_platform_order_id !== order.platform_order_id ||
           row.order_id !== body.order_id || row.parent_transaction_id !== tx.parentTransactionId) throw failure();
+      const lineageKeys=[...Object.keys(provenance),"source_mapping_id","evidence_id"];
+      if (lineageKeys.every(k=>!Object.hasOwn(raw,k))) {
+        // The original shared Next29 writer emitted only these observation flags.
+        // Adopt no partial/foreign provenance or unrecognized financial metadata.
+        const flags=["is_test","is_disputed","is_external","auth_code_present"];
+        if (raw.provider!=="next29" || Object.keys(raw).some(k=>!["provider","network_transaction_id",...flags].includes(k)) ||
+            flags.some(k=>typeof raw[k]!=="boolean") || !(raw.network_transaction_id===null || typeof raw.network_transaction_id==="string")) throw failure();
+        const payload=await (retained??=retainedOrder(request,input,order,evidence));
+        const source=Array.isArray(payload.transactions) ? payload.transactions.map(object).filter(t=>String(t.id)==tx.providerTransactionId && (t.type||"transaction")===eventType) : [];
+        const authoritative=expandNext29Order(payload).transactions.filter(t=>t.providerTransactionId===tx.providerTransactionId && (t.type||"transaction")===eventType);
+        if (source.length!==1 || authoritative.length!==1 || JSON.stringify(authoritative[0])!==JSON.stringify(tx) ||
+            (source[0].amount!==null && source[0].amount!==undefined && (typeof source[0].amount!=="string" || decimal(source[0].amount)!==decimal(tx.amount))) ||
+            decimal(row.amount)!==decimal(tx.amount) || row.currency!==tx.currency) throw failure();
+        legacy=true;
+      } else {
+        for (const [k,v] of Object.entries(provenance)) if (raw[k] !== v) throw failure();
+        if (raw.source_mapping_id !== input.sourceMappingId || !uuid.test(String(raw.evidence_id))) throw failure();
+        await priorEvidence(request,input,order,raw.evidence_id);
+      }
     },existing => {
       if (tx.amount!==null && existing.amount!==null && decimal(tx.amount)!==decimal(existing.amount)) throw failure();
       if (tx.currency!==null && existing.currency!==null && tx.currency!==existing.currency) throw failure();
       // Defaults belong to INSERT only. Preserve fee/net and enriched JSON (including
       // its original financial provenance/completeness) verbatim on missing-evidence replay.
       const {fee_amount:_fee,net_amount:_net,raw_json:_raw,...update}=body;
+      if (legacy) (update as Row).raw_json={...object(existing.raw_json),...body.raw_json};
       if (tx.amount===null) delete (update as Row).amount;
       if (tx.currency===null) delete (update as Row).currency;
       const guards:Row={};
@@ -255,6 +278,7 @@ export async function persistNext29Payments(request: FinancialRequest, accountId
         guards[field]=field==="raw_json" && existing[field]!==null ? JSON.stringify(existing[field]) : existing[field];
       }
       return {body:update,guards};
-    },guards);
+    },()=>legacy ? {...key,external_record_id:tx.externalId,matched_platform_order_id:order.platform_order_id,
+      ...Object.fromEntries([...Object.keys(provenance),"source_mapping_id","evidence_id"].map(k=>[`raw_json->>${k}`,null]))} : guards);
   }
 }

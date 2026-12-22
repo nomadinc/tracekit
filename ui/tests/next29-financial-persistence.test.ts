@@ -30,7 +30,7 @@ async function fixture(t: {after(fn:()=>Promise<void>):void}, refundReferences:s
   const input:Next29FinancialInput={organizationId:randomUUID(),connectionId:randomUUID(),providerAccountId:randomUUID(),canonicalOrderId:randomUUID(),evidenceId:randomUUID(),sourceMappingId:randomUUID(),expansion:expandNext29Order({transactions:[{id:"tx",type:"debit",status:"succeeded",amount:"10",currency:"USD",external_id:"capture",date_created:"2026-10-01T00:00:00Z"}],refunds:[{id:7,total_refund_amount:"1",report_values:{currency:"USD"},created_at:"2026-10-02T00:00:00Z",transactions:[]}]})};
   input.expansion.refunds[0].transactionIds=refundReferences;
   input.expansion.refunds[0].amount=Number(refundAmount);
-  const envelope={provider:"next29",resource:"order",sourceObjectId:"order",payload:{number:"order",refunds:[{id:7,total_refund_amount:refundAmount,report_values:{currency:"USD"},created_at:"2026-10-02T00:00:00Z",transactions:refundReferences.map(id=>({id}))}]}};
+  const envelope={provider:"next29",resource:"order",sourceObjectId:"order",payload:{number:"order",transactions:[{id:"tx",type:"debit",status:"succeeded",amount:"10",currency:"USD",external_id:"capture",date_created:"2026-10-01T00:00:00Z"}],refunds:[{id:7,total_refund_amount:refundAmount,report_values:{currency:"USD"},created_at:"2026-10-02T00:00:00Z",transactions:refundReferences.map(id=>({id}))}]}};
   const bytes=new TextEncoder().encode(JSON.stringify(envelope));
   const payloadHash=createHash("sha256").update(bytes).digest("hex");
   const storageReference=`commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/next29_order/${payloadHash}`;
@@ -338,4 +338,48 @@ test("mutation acknowledgments with unsupported numeric representations are not 
   const f=await fixture(t);let posts=0;
   const invalid:FinancialRequest=async(path,init)=>{const rows=await f.request(path,init);if(init?.method==="POST"&&path.startsWith("payment_transactions")){posts++;return rows.map(row=>({...row,amount:Number(row.amount)}));}return rows;};
   await assert.rejects(()=>persistNext29Payments(invalid,f.accountId,f.input));assert.equal(posts,1);assert.equal(f.traces.some(x=>x.method==="PATCH"),false);
+});
+
+async function legacyPayment(t: {after(fn:()=>Promise<void>):void}) {
+  const f=await fixture(t);await persistNext29Payments(f.request,f.accountId,f.input);
+  const observation={provider:"next29",is_test:false,is_disputed:false,is_external:false,auth_code_present:false,network_transaction_id:null};
+  await f.db.query("update payment_transactions set raw_json=$1,fee_amount=2,net_amount=8",[JSON.stringify(observation)]);
+  const before=(await f.db.query<any>("select * from payment_transactions")).rows[0];return {...f,before,observation};
+}
+test("legacy replay verifies retained source and adds lineage in place without duplicate revenue",async t=>{
+ const f=await legacyPayment(t);await persistNext29Payments(f.request,f.accountId,f.input);await persistNext29Payments(f.request,f.accountId,f.input);
+ const rows=(await f.db.query<any>("select * from payment_transactions")).rows;assert.equal(rows.length,1);const row=rows[0];assert.equal(row.id,f.before.id);assert.equal(row.amount,10);assert.equal(row.fee_amount,2);assert.equal(row.net_amount,8);assert.equal(row.raw_json.organization_id,f.input.organizationId);assert.equal(row.raw_json.canonical_order_id,f.input.canonicalOrderId);assert.equal(row.raw_json.evidence_id,f.input.evidenceId);assert.deepEqual(row.raw_json.financial_completeness,{fee:"unavailable",net:"unavailable"});
+ assert.ok(f.traces.some(x=>x.method==="PATCH"&&x.path.includes("raw_json->>organization_id=is.null")));
+});
+for(const defect of ["foreign-lineage","partial-lineage","foreign-workspace","wrong-order","unknown-metadata","invalid-flags"])
+ test(`legacy replay rejects ${defect} without mutation`,async t=>{
+ const f=await legacyPayment(t);
+ if(defect==="foreign-lineage"||defect==="partial-lineage")await f.db.query("update payment_transactions set raw_json=raw_json||$1",[JSON.stringify({organization_id:defect==="foreign-lineage"?randomUUID():f.input.organizationId})]);
+ if(defect==="foreign-workspace")await f.db.query("update payment_transactions set workspace_id=$1",[randomUUID()]);
+ if(defect==="wrong-order")await f.db.exec("update payment_transactions set matched_platform_order_id='other-order'");
+ if(defect==="unknown-metadata")await f.db.exec("update payment_transactions set raw_json=raw_json||'{\"fee_authority\":\"unverified\"}'::jsonb");
+ if(defect==="invalid-flags")await f.db.exec("update payment_transactions set raw_json=raw_json||'{\"is_test\":\"false\"}'::jsonb");
+ const before=(await f.db.query("select * from payment_transactions")).rows;await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));assert.deepEqual((await f.db.query("select * from payment_transactions")).rows,before);
+});
+test("legacy replay requires exact retained bytes and rejects forged normalized amount",async t=>{
+ const f=await legacyPayment(t);const read=f.request.readEvidence;f.request.readEvidence=async()=>new Uint8Array([0]);await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));f.request.readEvidence=read;
+ const forged=structuredClone(f.input);forged.expansion.transactions[0].amount=11;await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,forged));assert.deepEqual((await f.db.query("select * from payment_transactions")).rows,[f.before]);
+});
+test("legacy replay full-image CAS rejects concurrent provenance change",async t=>{
+ const f=await legacyPayment(t);let raced=false;const request:FinancialRequest=async(path,init)=>{if(init?.method==="PATCH"&&!raced){raced=true;await f.db.query("update payment_transactions set raw_json=raw_json||$1",[JSON.stringify({organization_id:randomUUID()})]);}return f.request(path,init);};request.readEvidence=f.request.readEvidence;
+ await assert.rejects(()=>persistNext29Payments(request,f.accountId,f.input));const row=(await f.db.query<any>("select * from payment_transactions")).rows[0];assert.equal(row.id,f.before.id);assert.notEqual(row.raw_json.organization_id,f.input.organizationId);assert.equal(row.amount,10);
+});
+
+test("legacy reconciliation handles independent accounts with identical provider event IDs without cross-tenant adoption",async t=>{
+ const f=await legacyPayment(t),account2=randomUUID();const second={...f.input,organizationId:randomUUID(),connectionId:randomUUID(),providerAccountId:randomUUID(),canonicalOrderId:randomUUID(),sourceMappingId:randomUUID(),evidenceId:randomUUID()};
+ const s={organization_id:second.organizationId,connection_id:second.connectionId,provider_account_id:second.providerAccountId};
+ const ref=`commerce-evidence/${second.organizationId}/${second.connectionId}/${second.providerAccountId}/next29_order/${f.payloadHash}`;
+ await f.insert('platform_orders',{...f.order,...s,account_id:account2,workspace_id:second.organizationId,platform_order_id:'next29:independent-store',canonical_order_id:second.canonicalOrderId,source_mapping_id:second.sourceMappingId,evidence_id:second.evidenceId});
+ await f.insert('commerce_source_mappings',{...s,id:second.sourceMappingId,canonical_object_id:second.canonicalOrderId,canonical_object_type:'order',source_object_type:'next29_order',source_object_id:'order',payload_hash:f.payloadHash});
+ await f.insert('commerce_evidence_records',{...s,id:second.evidenceId,source_object_type:'next29_order',source_object_id:'order',payload_hash:f.payloadHash,storage_reference:ref,deleted_at:null});
+ await f.insert('payment_transactions',{...f.before,id:randomUUID(),account_id:account2,workspace_id:second.organizationId,matched_platform_order_id:'next29:independent-store'});
+ f.evidenceBlobs.set(ref,f.bytes);f.request.readEvidence=async args=>[f.input.organizationId,second.organizationId].includes(args.organizationId)&&args.storageReference.startsWith(`commerce-evidence/${args.organizationId}/`)?f.evidenceBlobs.get(args.storageReference)?.slice()??null:null;
+ await persistNext29Payments(f.request,f.accountId,f.input);await persistNext29Payments(f.request,account2,second);
+ const rows=(await f.db.query<any>('select * from payment_transactions order by account_id')).rows;assert.equal(rows.length,2);for(const row of rows)assert.equal(row.raw_json.organization_id,row.workspace_id);
+ const before=structuredClone(rows);await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,second));assert.deepEqual((await f.db.query('select * from payment_transactions order by account_id')).rows,before);
 });

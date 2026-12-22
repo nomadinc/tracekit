@@ -7,6 +7,7 @@ import { Next29Client } from "../../../api/src/connectors/next29/client.ts";
 import { next29OrderEvidence, persistNext29Evidence } from "../../../api/src/connectors/next29/evidence.ts";
 import { expandNext29Order, type Next29CanonicalExpansion } from "../../../api/src/connectors/next29/expansion.ts";
 import { persistNext29Order, persistNext29Payments, persistNext29Refunds, type Next29FinancialInput } from "./next29-financial-persistence";
+import { claimNext29WebhookOrderLease } from "./next29-webhook-schedule-lease";
 import { normalizeNext29Order } from "../../../api/src/connectors/next29/normalize.ts";
 import { createNext29HistoricalPersistence, next29PlatformOrderRow } from "../../../api/src/connectors/next29/repository.ts";
 import { createNext29WebhookIdempotency, next29WebhookReceiptInsert } from "../../../api/src/connectors/next29/webhook-repository.ts";
@@ -51,6 +52,14 @@ export async function runNext29OrderCreatedWebhook(input: {
   signature: string | null;
   signingSecret: string;
 }): Promise<Next29WebhookCanaryResult> {
+  return processOrderCreated(input, false);
+}
+
+export async function runNext29ScheduledOrderCreatedWebhook(input: Parameters<typeof runNext29OrderCreatedWebhook>[0]) {
+  return processOrderCreated(input, true);
+}
+
+async function processOrderCreated(input: Parameters<typeof runNext29OrderCreatedWebhook>[0], scheduled: boolean): Promise<Next29WebhookCanaryResult> {
   if (input.rawBody.byteLength < 1 || input.rawBody.byteLength > MAX_BODY_BYTES) throw new Error("29Next webhook payload size is outside the canary limit.");
   if (!(await verifyNext29WebhookSignature({ rawBody: input.rawBody, signature: input.signature, signingSecret: input.signingSecret }))) {
     throw new Error("29Next webhook signature verification failed.");
@@ -62,7 +71,15 @@ export async function runNext29OrderCreatedWebhook(input: {
   }
 
   const context = await resolveContext(input.connectionId);
-  await assertExecutionDisabled(context.connectionId);
+  let release:(()=>Promise<void>)|undefined;
+  if (!scheduled) await assertExecutionDisabled(context.connectionId);
+  else {
+    const receipts=await commercePersistenceRequest(`commerce_webhook_receipts?organization_id=eq.${encodeURIComponent(context.organizationId)}&connection_id=eq.${encodeURIComponent(context.connectionId)}&provider_account_id=eq.${encodeURIComponent(context.providerAccountId)}&provider=eq.next29&provider_event_id=eq.${encodeURIComponent(envelope.event_id)}&select=status,event_type,api_version&limit=2`);
+    if (receipts.length>1 || receipts[0] && (receipts[0].event_type!==envelope.event_type || receipts[0].api_version!==envelope.api_version)) throw new Error("29Next webhook receipt identity mismatch.");
+    if (receipts[0]?.status==="completed") return {accepted:true,duplicate:true,eventId:envelope.event_id,orderNumber:null};
+    release=await claimNext29WebhookOrderLease(commercePersistenceRequest,context);
+  }
+  try {
   const persistence = createOrderPersistence(context);
   let orderNumber: string | null = null;
 
@@ -107,6 +124,9 @@ export async function runNext29OrderCreatedWebhook(input: {
   });
 
   return { accepted: true, duplicate: result.duplicate, eventId: result.eventId, orderNumber };
+  } finally {
+    await release?.();
+  }
 }
 
 function assertCanaryEnvironment() {
