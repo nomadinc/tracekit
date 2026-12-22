@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { runNext29ScheduledOrderCreatedWebhook } from "@/lib/commerce/next29-webhook-canary";
 import { resolveNext29WebhookSigningSecret } from "@/lib/commerce/next29-webhook-signing-secret";
+import { next29ProductionWebhookReady } from "@/lib/commerce/next29-webhook-readiness";
+import { commercePersistenceRequest } from "@/lib/commerce/supabase-control-repository";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -31,6 +33,9 @@ export async function POST(request: Request, context: { params: Promise<{ connec
         (configured === "production" && vercelEnvironment === "production")
       )
     ) {
+      return fail(requestId, 404, "webhook_runtime_unavailable", "29Next webhook runtime is unavailable in this environment.");
+    }
+    if (configured === "production" && !(await next29ProductionWebhookReady(commercePersistenceRequest,process.env.COMMERCE_PUBLICATION_ONBOARDING_ENABLED,process.env.COMMERCE_PUBLICATION_RUNTIME_REVISION))) {
       return fail(requestId, 404, "webhook_runtime_unavailable", "29Next webhook runtime is unavailable in this environment.");
     }
 
