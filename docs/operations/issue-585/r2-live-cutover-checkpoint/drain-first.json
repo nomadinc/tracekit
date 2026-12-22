@@ -1,0 +1,12 @@
+{
+  "active_runs": 0,
+  "connection_id": "4e644c93-7839-4a82-8470-1c6f25825f26",
+  "enabled_schedules": 0,
+  "exact_hold_postimages_match": true,
+  "leased_schedules": 0,
+  "observed_at": "2026-12-22T01:21:35.572403+00:00",
+  "observed_at_epoch": 1797902495.572403,
+  "phase": "first",
+  "schedule_rows": 3,
+  "scope": "Stem Labs Next29 order/subscription/dispute producers; complete accepted row/FK/identity recheck still required in publication transaction"
+}

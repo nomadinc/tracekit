@@ -1,0 +1,22 @@
+{
+  "control_resume_private_request_sha256": "6282f768c890f5e002a19ce6f310b66130c5b8591931c655799192f5e997af10",
+  "current_core": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+  "current_ui": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "deadline_utc": "2026-12-22T02:04:21Z",
+  "firewall_active_version": 3,
+  "firewall_rule": "rule_issue585_fixed_release_next29_webhook_hold_YfvArB",
+  "held_schedules": 3,
+  "historical_publication_dispatched": false,
+  "mitch_actual_client_acceptance": "PENDING",
+  "original_unknown_evidence_unchanged": true,
+  "owner_command": "zsh /private/tmp/sn",
+  "owner_command_behavior": "Read-only stage refresh at invocation, preserves original unsigned evidence; displays actual private digests before SIGN/key passphrase; executes no historical SQL.",
+  "request_id": "issue585-final-publication-cutover-20261222-r2",
+  "root_manifest_sha256": "fdfef27ce286dfbf0f606213918878b3933fe8aacdc37e64c3f718a27f412e8e",
+  "schedule_private_capture_sha256": "1bcb4efdcd046585ccfba8fc8c2c107cda983e51e40ec16e77a1739543a9172e",
+  "signature_ready": false,
+  "status": "CUTOVER_AND_HOLDS_VERIFIED_AWAITING_OWNER_LOCAL_SIGNATURE",
+  "stop_changed": false,
+  "supplement": "issue585-r2-control-freshness-r1",
+  "utc": "2026-12-22T01:36:34.676234+00:00"
+}
