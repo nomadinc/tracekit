@@ -23,7 +23,7 @@ export async function paymentConnectionView(session: TraceKitSessionContext, con
     request("rpc/commerce_schedule_permitted", { method: "POST", body: JSON.stringify({ p_organization_id: session.activeOrganization.id, p_connection_id: connectionId }) }),
   ]);
   const s = schedules[0] || {}, capabilities = c.capabilities as { unavailable?: PaymentCapability[] };
-  const health = paymentHealth({ connected: c.status === "connected", credentialActive: credentials.length === 1, scopeBound: bindings.length === 1,
+  const health = paymentHealth({ provider: String(c.provider), connected: c.status === "connected", credentialActive: credentials.length === 1, scopeBound: bindings.length === 1,
     enabled: s.enabled === true && s.activation_state === "enabled", permitted: (gate[0] as unknown) === true,
     watermark: s.successful_through_at ? String(s.successful_through_at) : null, initialTarget: s.payment_initial_through ? String(s.payment_initial_through) : null, lastSuccessAt: s.last_completed_at ? String(s.last_completed_at) : null,
     errorCode: s.last_error_code ? String(s.last_error_code) : null, unavailable: capabilities.unavailable || [] });
@@ -41,5 +41,5 @@ export async function paymentConnectionView(session: TraceKitSessionContext, con
     } catch { canonicalReportingStatus = "unavailable"; }
   }
   return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations, canonicalFinancialEvents, canonicalReportingStatus,
-    financialAuthority: "reconciliation_only", salesRevenue: false, economicProjection: "unavailable", attempts: Number(s.payment_attempts || 0) };
+    providerReportingDelay: c.provider === "paypal" ? "up_to_3_hours" : "not_measured", financialAuthority: "reconciliation_only", salesRevenue: false, economicProjection: "unavailable", attempts: Number(s.payment_attempts || 0) };
 }

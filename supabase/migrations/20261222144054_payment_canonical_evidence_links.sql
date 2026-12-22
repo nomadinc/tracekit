@@ -80,3 +80,40 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION public.payment_canonical_events(uuid,text,uuid,uuid,text,uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.payment_canonical_events(uuid,text,uuid,uuid,text,uuid) TO service_role;
+
+-- PayPal documents up to three hours of reporting visibility delay. Four-hour
+-- overlap prevents a transaction first appearing after one hour being skipped.
+CREATE OR REPLACE FUNCTION public.payment_claim_schedule(p_schedule uuid,p_owner text,p_now timestamptz)
+RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
+DECLARE s public.commerce_sync_schedules%ROWTYPE; c public.commerce_provider_connections%ROWTYPE;
+ pa public.commerce_provider_accounts%ROWTYPE; k uuid; run_id uuid; cursor_value jsonb;
+BEGIN
+ IF nullif(p_owner,'') IS NULL OR p_now IS NULL THEN RAISE EXCEPTION 'payment_lease_invalid'; END IF;
+ SELECT * INTO s FROM public.commerce_sync_schedules WHERE id=p_schedule AND resource='payment_transactions' FOR UPDATE;
+ IF NOT FOUND OR NOT s.enabled OR s.activation_state<>'enabled' OR s.next_overlap_at>p_now
+ OR s.payment_attempts>=4 OR (s.lease_owner IS NOT NULL AND s.lease_expires_at>p_now) OR NOT public.commerce_schedule_permitted(s.organization_id,s.connection_id) THEN RETURN NULL; END IF;
+ SELECT * INTO c FROM public.commerce_provider_connections WHERE id=s.connection_id AND organization_id=s.organization_id
+ AND account_id=s.account_id AND status='connected' AND provider IN('paypal','nmi','stripe') AND metadata->>'payment_onboarding_version'='1' FOR SHARE;
+ IF NOT FOUND THEN RETURN NULL; END IF;
+ SELECT * INTO pa FROM public.commerce_provider_accounts WHERE id=s.provider_account_id AND connection_id=c.id AND organization_id=c.organization_id AND status='active' FOR SHARE;
+ IF NOT FOUND OR NOT EXISTS(SELECT 1 FROM public.tracekit_business_contexts WHERE id=pa.metadata->>'payment_context_id' AND organization_id=c.organization_id AND account_id=c.account_id AND status='active')
+ OR NOT EXISTS(SELECT 1 FROM public.commerce_provider_account_bindings b WHERE b.connection_id=c.id AND b.provider_account_id=pa.id AND b.organization_id=c.organization_id AND b.account_id=c.account_id AND b.external_account_id=pa.provider_account_external_id AND b.provider=c.provider AND b.state='active')
+ THEN RETURN NULL; END IF;
+ SELECT id INTO k FROM public.commerce_provider_credentials WHERE connection_id=c.id AND organization_id=c.organization_id AND credential_type='api_key' AND revoked_at IS NULL;
+ IF NOT FOUND THEN RETURN NULL; END IF;
+ cursor_value:=CASE WHEN s.resume_cursor IS NOT NULL THEN s.resume_cursor::jsonb ELSE jsonb_build_object(
+ 'from',greatest((pa.metadata->>'payment_import_from')::timestamptz,coalesce(s.successful_through_at-CASE WHEN c.provider='paypal' THEN interval '4 hours' ELSE interval '1 hour' END,(pa.metadata->>'payment_import_from')::timestamptz)),
+ 'to',least(p_now,greatest((pa.metadata->>'payment_import_from')::timestamptz,coalesce(s.successful_through_at-CASE WHEN c.provider='paypal' THEN interval '4 hours' ELSE interval '1 hour' END,(pa.metadata->>'payment_import_from')::timestamptz))+interval '1 day'),
+ 'page',1,'after',NULL) END;
+ UPDATE public.commerce_sync_runs SET status='failed',completed_at=p_now,last_error_code='payment_lease_expired'
+ WHERE connection_id=c.id AND organization_id=c.organization_id AND provider_account_id=pa.id AND sync_type='payment_transactions'
+ AND status='running' AND metadata->>'schedule_id'=s.id::text;
+ UPDATE public.commerce_sync_schedules SET lease_owner=p_owner,lease_expires_at=p_now+interval '5 minutes',last_enqueued_at=p_now,payment_attempts=payment_attempts+1,
+ active_window_start_at=(cursor_value->>'from')::timestamptz,active_window_end_at=(cursor_value->>'to')::timestamptz,resume_cursor=cursor_value::text WHERE id=s.id;
+ INSERT INTO public.commerce_sync_runs(organization_id,connection_id,provider_account_id,sync_type,mode,status,started_at,metadata)
+ VALUES(c.organization_id,c.id,pa.id,'payment_transactions','reconciliation','running',p_now,jsonb_build_object('schedule_id',s.id,'version_id',k)) RETURNING id INTO run_id;
+ RETURN jsonb_build_object('scheduleId',s.id,'runId',run_id,'leaseOwner',p_owner,'credentialId',k,'cursor',cursor_value,
+ 'scope',jsonb_build_object('accountId',c.account_id,'organizationId',c.organization_id,'connectionId',c.id,'providerAccountId',pa.id,
+ 'businessContextId',pa.metadata->>'payment_context_id','externalAccountId',pa.metadata->>'payment_external_id','provider',c.provider,
+ 'environment',CASE WHEN c.environment='production' THEN 'live' ELSE 'sandbox' END));
+END $$;

@@ -54,3 +54,13 @@ test("PayPal and Stripe connection status survives unavailable canonical reporti
     assert.ok(paths.every(path => !path.startsWith("payment_transactions?") && path!=="rpc/payment_canonical_events"));
   }
 });
+
+
+test("PayPal initial completion waits for a successful sweep after reporting delay", () => {
+  const input = {provider:"paypal",connected:true,credentialActive:true,scopeBound:true,enabled:true,permitted:true,watermark:new Date(now).toISOString(),initialTarget:new Date(now).toISOString(),lastSuccessAt:new Date(now).toISOString(),errorCode:null,unavailable:[]};
+  assert.equal(paymentHealth(input,now).initialImportComplete,false);
+  assert.equal(paymentHealth({...input,provider:"stripe"},now).initialImportComplete,true);
+  assert.equal(paymentHealth(input,now+4*3600000).initialImportComplete,false,'elapsed time without a new successful sweep is insufficient');
+  assert.equal(paymentHealth({...input,watermark:new Date(now+3*3600000).toISOString(),lastSuccessAt:new Date(now+3*3600000).toISOString()},now+3*3600000).initialImportComplete,true);
+  assert.equal(paymentHealth(input,now).automaticSyncEnabled,true);
+});

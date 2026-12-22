@@ -220,8 +220,8 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
       assert.equal((await runPaymentSchedule(id, { [provider]: adapter }, host)).state, "completed");
       assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE connection_id=$1", [connection.connectionId])).rows[0].n, facts.length * 2);
       const state = (await db.query<{ successful_through_at: string; payment_initial_through: string; last_completed_at: string }>("SELECT successful_through_at,payment_initial_through,last_completed_at FROM commerce_sync_schedules WHERE id=$1", [id])).rows[0];
-      const lifecycle = paymentHealth({ connected: true, credentialActive: true, scopeBound: true, enabled: true, permitted: true, watermark: String(state.successful_through_at), initialTarget: String(state.payment_initial_through), lastSuccessAt: String(state.last_completed_at), errorCode: null, unavailable: [] });
-      assert.equal(lifecycle.connected, true); assert.equal(lifecycle.initialImportComplete, true); assert.equal(lifecycle.automaticSyncEnabled, true); assert.equal(lifecycle.dashboardReady, false);
+      const lifecycle = paymentHealth({ provider, connected: true, credentialActive: true, scopeBound: true, enabled: true, permitted: true, watermark: String(state.successful_through_at), initialTarget: String(state.payment_initial_through), lastSuccessAt: String(state.last_completed_at), errorCode: null, unavailable: [] });
+      assert.equal(lifecycle.connected, true); assert.equal(lifecycle.initialImportComplete, provider !== "paypal"); assert.equal(lifecycle.automaticSyncEnabled, true); assert.equal(lifecycle.dashboardReady, false);
       const evidence = (await db.query<{ n: number }>("SELECT count(*)::int AS n FROM commerce_evidence_records WHERE connection_id=$1", [connection.connectionId])).rows[0].n;
       assert.ok(evidence > 0);
     }
@@ -361,5 +361,21 @@ test("canonical evidence reuses one monetary event with exact lineage, isolated 
     await assert.rejects(link(a,c.connectionId,held,canonicalIds[0]),/payment_permission_denied/);
     assert.equal(JSON.stringify((await db.query("SELECT * FROM conversions ORDER BY id")).rows),before);
     assert.equal((await db.query<{allowed:boolean}>("SELECT has_function_privilege('authenticated','payment_link_canonical_event(uuid,text,uuid,uuid,text,uuid,uuid,uuid,text)','EXECUTE') allowed")).rows[0].allowed,false);
+  } finally { await db.close(); }
+});
+
+
+test("provider visibility delay is covered by replay without changing Stripe or NMI windows", async () => {
+  const db = await database();
+  try {
+    const t = await tenant(db), at = new Date();
+    for (const provider of ["paypal","nmi","stripe"]) {
+      const c = await onboard(db,t,provider,`lag-${provider}`), id = await schedule(db,c.connectionId);
+      await db.query("UPDATE commerce_sync_schedules SET successful_through_at=$2,next_overlap_at=$2 WHERE id=$1",[id,at.toISOString()]);
+      const result = await db.query<{value:any}>("SELECT payment_claim_schedule($1,'visibility-proof',$2) value",[id,at.toISOString()]);
+      const cursor = result.rows[0].value.cursor;
+      assert.equal(Date.parse(cursor.from),at.getTime()-(provider==='paypal'?4:1)*3600000);
+      if (provider==='paypal') assert.ok(Date.parse(cursor.from)<at.getTime()-3*3600000,'late-visible PayPal transaction stays in automatic replay');
+    }
   } finally { await db.close(); }
 });
