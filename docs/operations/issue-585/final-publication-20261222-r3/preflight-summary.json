@@ -1,0 +1,31 @@
+{
+  "active_runs": 0,
+  "approvals": 0,
+  "core": [
+    {
+      "percentage": 100,
+      "version_id": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+    }
+  ],
+  "current_user": "postgres",
+  "firewall_version": 4,
+  "five_crons_preserved": true,
+  "guards_matching": 158,
+  "people": 155,
+  "production_mutations": 0,
+  "published": 0,
+  "readiness": [
+    {
+      "allow_scheduler_controls": true,
+      "enabled": true,
+      "revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+      "singleton": true
+    }
+  ],
+  "routes": 0,
+  "session_user": "postgres",
+  "source_receipt_sha256": "6540f126fe6e40a06f99817545edefee7d1c94342805c3514c4f7fe0353e9650",
+  "ui": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "utc": "2026-12-22T02:15:24.128015+00:00",
+  "webhook_receipts": 1
+}
