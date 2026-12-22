@@ -1,0 +1,86 @@
+{
+  "authorized": false,
+  "business_record_rollback_or_deletion_authorized": false,
+  "configuration_schema_permission_credential_or_stop_changes": 0,
+  "core": {
+    "attempt_limit": 1,
+    "config_or_binding_edits": 0,
+    "expected_deployment": "a0a160bf-3d03-42b4-a408-3633dbdb6cd2",
+    "expected_version": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+    "preserve_continuous_runtime": "263ec9e9-b1f6-40ae-8d3b-2ad4e59c26b9",
+    "restore_metadata_sha256": "1785aeae61af0e0c5e0663ce811a87f6005643e0d71e334a53fbc87b9528f5bf",
+    "restore_normal_version": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+  },
+  "database_project": "uoeosoiegatlqtzemsfv",
+  "firewall": {
+    "expected_active_version": 3,
+    "owner_publish_checkpoint_required": true,
+    "preserve_other_rules_managed_settings_and_bypasses": true,
+    "remove_only": "rule_issue585_fixed_release_next29_webhook_hold_YfvArB"
+  },
+  "historical_publication_authorized": false,
+  "known_state": {
+    "approvals": 0,
+    "durable_commit_decision": false,
+    "ledger": "ABORTED",
+    "original_frozen_orders": 158,
+    "people": 155,
+    "private475capture_created": false,
+    "published": 0,
+    "routes": 0,
+    "source_context_null": 158,
+    "source_guard_exceptions": 0
+  },
+  "manual_business_dml": 0,
+  "manual_stop_handoff": "Exact separately signed manual Mac service recovery; existing nomad-agent-01 /etc/nomad-control/STOP remains set and unchanged",
+  "nonce": "c8916fbc301ca231e492a5b5d5a715f0da99c5950dcffcb4daba2ef3d8f9b7d7",
+  "normal_eligible_ingestion_authorized": true,
+  "on_drift_denial_or_unknown": "Stop, preserve evidence, no blind retry or fallback mutation",
+  "operator": "Anthony McCabe / existing postgres OID16384 / verified direct TLS Mac UID501",
+  "parent_r2_request_sha256": "f370f7e68486974a5d0afdb1060c331e492cf582ea3c502270c91068454744b5",
+  "reason": "R2 publication definitively reconciled NOT_COMMITTED; restore normal service before publication diagnosis/client historical acceptance",
+  "reconciliation_receipt_sha256": "a1127cd8dae9aad43316dba7eaa822f1114e522e3acf545be3f36a033e72003c",
+  "remaining_beta_blocker": "Historical publication requires separately corrected/reviewed execution and a new owner grant/signature. Actual Mitch historical/new-order visibility not yet accepted.",
+  "request_id": "issue585-reconciled-service-restoration-r1",
+  "root_binding_sha256": "1462d65865aabc3dc3ed1779d4327120f7e2b51be4769e356ddd4867309cfc1a",
+  "root_stop_contract_sha256": "4f489d03d34c85ddec3966edd6530d2966e325c26d834dd82bd0ce50af6c4b21",
+  "runtime": {
+    "allow_scheduler_controls": true,
+    "enabled": true,
+    "explicit_new_owner_decision": "Permit accepted webhook/universal-onboarding runtime activation for service restoration BEFORE historical publication or Mitch historical acceptance. Do not claim those are complete.",
+    "operation": "INSERT exact one empty-preimage readiness row",
+    "revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+    "rows": 1,
+    "sql_sha256": "8aa71bd449da198e4c1672758be5e467514b232a529905a4f6818fcd5c72286d"
+  },
+  "schedules": {
+    "capture_path": "/private/tmp/tk585/final-publication-cutover-r2-execution/schedule-hold/private-records.json",
+    "capture_required_before_commit": true,
+    "captured_receipt_sha256": "1bcb4efdcd046585ccfba8fc8c2c107cda983e51e40ec16e77a1739543a9172e",
+    "cas": "Exact complete held postimages, including all timestamps; enabled restored to captured preimage; existing trigger manages version5to6; preserve all other fields/cursors/watermarks",
+    "ids": [
+      "25690c9f-e251-4716-b75f-3b8f789a7a48",
+      "5cd312a5-8905-4fbc-a748-b79030a21e58",
+      "e03a8074-049b-4cda-9388-c8b670d47bff"
+    ],
+    "restore_sql_path": "/private/tmp/tk585/final-publication-cutover-r2-execution/control-resume.sql",
+    "restore_sql_sha256": "9a463908274a2b8c09a6c7c3328f3e9850eedc51af838b3b69b79fe3cd962bc0",
+    "rows": 3
+  },
+  "signature_requirement": "Fresh owner signature of this exact request binds existing3record private capture and exact restore SQL. Existing unused6282control signature conditions are NOT reinterpreted.",
+  "source_guards_receipt_sha256": "c03dc4fb2c7f9ac5b313b9950ed4f4fd4c7e38a6c9e26f5b7153f21ee83d1371",
+  "supersedes_unused_control_resume_request_sha256": "6282f768c890f5e002a19ce6f310b66130c5b8591931c655799192f5e997af10",
+  "ui": {
+    "aliases": [
+      "app.trace-kit.io",
+      "tracekit-eta.vercel.app"
+    ],
+    "deployments": 0,
+    "preserve_five_cron_paths_cadences_and_target": true,
+    "preserve_preview": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "retain": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L"
+  },
+  "webhook102": "Preserve corrected URL, active state, order.created, existing signing secret and all other settings; no provider edit",
+  "window_end": "2026-12-22T03:47:24Z",
+  "window_start": "2026-12-22T01:47:24Z"
+}

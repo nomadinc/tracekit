@@ -1,0 +1,19 @@
+{
+  "approvals": 0,
+  "backend_present": 0,
+  "commit_dispatch_event": false,
+  "durable_commit_decision": false,
+  "ledger_state": "ABORTED",
+  "original_aborted_receipt_preserved": true,
+  "original_unknown_receipt_preserved": true,
+  "persistent_writes": 0,
+  "private475capture_created": false,
+  "published": 0,
+  "readiness_rows": 0,
+  "routes": 0,
+  "schedules_held": 3,
+  "source_context_null": 158,
+  "status": "RECONCILED_NOT_COMMITTED_NO_RETRY",
+  "stop_changed": false,
+  "utc": "2026-12-22T01:40:59.078353+00:00"
+}
