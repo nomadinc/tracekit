@@ -1,7 +1,7 @@
 {
   "source_candidate": "a8fef17102050080c58ed7236b31222e04ec4bca",
   "serving_base": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
-  "primary_corrections": "818e6dedd9f7abe47d4ec6977aaed8a53301be70",
+  "primary_corrections": "a8fef17102050080c58ed7236b31222e04ec4bca",
   "pr586_observed_head": "add150793494ac4395f467d0c49788776443f474",
   "created_at": "2026-12-22T16:21:53.513971+00:00",
   "original_intake_at": "2026-12-22T12:13:47.936000+00:00",
@@ -122,7 +122,7 @@
     "20261222144054_payment_canonical_evidence_links.sql": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512",
     "20261222154713_nmi_merchant_key_access_binding.sql": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771"
   },
-  "optional_nmi_candidate": "ec31851c2491f6fcbe7c190b561814f31152840b",
+  "optional_nmi_candidate": null,
   "pr586_latest_observed_head": "e5ae1536607c142a68ff5ffed54fc93273dc6d75",
   "staging_request_at": "2026-12-22T15:05:45.111Z",
   "nmi_merchant_key_clarification_at": "2026-12-22T15:37:04.752Z",
@@ -159,13 +159,10 @@
     "partner_access_required": false,
     "ownership": "explicit credential-scoped provisional identity; claimed Gateway ID not verified",
     "canonical_publication": "HELD; no automatic assurance promotion",
-    "self_service_claim_correction": "implemented without changing key, assurance or scheduling controls"
+    "self_service_claim_correction": "implemented without changing key, assurance or scheduling controls",
+    "evidence_scope": "HISTORICAL_ONLY; current NMI AMEND must be resolved before release"
   },
   "packaged_at": "2026-12-22T16:26:42.143511+00:00",
-  "cleanup": {
-    "isolated_postgresql_cluster": "stopped; retained disposable on-disk proof databases",
-    "temporary_nmi_dependency_symlinks": "unlinked; dependency targets preserved"
-  },
   "historical_source_candidate": "88b6e35058adff9b9bbbb340ee45304212a780e1",
   "historical_checks": {
     "ui": {
@@ -213,5 +210,15 @@
   },
   "corrected_source_receipt": "current-source.json",
   "required_customer_order_source": "7d8b1391bf928df07b802e547632343f9f1ab906",
-  "optional_nmi_status": "HOLD; separate AMEND corrections, not an accepted release target"
+  "optional_nmi_status": "HOLD; separate AMEND corrections, not an accepted release target",
+  "historical_primary_corrections": "818e6dedd9f7abe47d4ec6977aaed8a53301be70",
+  "historical_optional_nmi_candidate": "ec31851c2491f6fcbe7c190b561814f31152840b",
+  "historical_cleanup": {
+    "isolated_postgresql_cluster": "stopped; retained disposable on-disk proof databases",
+    "temporary_nmi_dependency_symlinks": "unlinked; dependency targets preserved"
+  },
+  "cleanup": {
+    "native_focused_tests": "Fresh fixture databases dropped; private local cluster retained for existing NMI workstream, TCP disabled",
+    "production_operations": 0
+  }
 }
