@@ -1,5 +1,7 @@
 # Shared payment providers: consolidated acceptance and release package
 
+**Current owner-ready release disposition:** see [Independent release readiness](RELEASE_READINESS.md) for the follow-up candidate, canonical corroboration bridge, NMI assessment and elapsed time from original intake. The receipts below preserve the earlier `bbb62543a` checkpoint; they are not a claim that the current release is deployed.
+
 Captured 2026-12-22. Branch `feature/shared-payment-providers`. Tested source candidate **b66c7053a5bcf09217980b6b121fc8172ff20854**; documentation receipts are committed subsequently. This is an offline candidate, **not production acceptance**.
 
 ## Owner decision
