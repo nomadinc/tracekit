@@ -1,0 +1,27 @@
+{
+  "authorized": false,
+  "executionIncluded": false,
+  "sourceSha": "88b6e35058adff9b9bbbb340ee45304212a780e1",
+  "projectId": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+  "deploymentId": null,
+  "state": "PENDING_NEW_DEPLOYMENT_ID_ORIGIN_AND_REGISTRY_SNAPSHOT",
+  "workos": {
+    "clientId": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+    "callback": null,
+    "existingCount": null,
+    "registrySnapshotSha256": null,
+    "proposedAction": "none_pending_exact_identity",
+    "proposedBody": null,
+    "preserveExistingRedirects": true,
+    "preserveDefaultRedirect": true,
+    "preserveClientAndEnvironment": true,
+    "wildcards": false
+  },
+  "deploymentControls": {
+    "productionAliasChange": false,
+    "stopChanges": false,
+    "credentialActivation": false,
+    "liveImports": false,
+    "ignoredBuildStep": "Preserve project default. A per-deployment override, if needed, requires an exact separate authorization; no retry or global change."
+  }
+}

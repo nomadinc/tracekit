@@ -1,0 +1,162 @@
+TAP version 13
+# Subtest: financial reconciliation route constants are canonical
+ok 1 - financial reconciliation route constants are canonical
+  ---
+  duration_ms: 0.600875
+  type: 'test'
+  ...
+# Subtest: deterministic matching prefers seller transaction id and never uses amount/date only
+ok 2 - deterministic matching prefers seller transaction id and never uses amount/date only
+  ---
+  duration_ms: 0.957791
+  type: 'test'
+  ...
+# Subtest: generic ledger transaction_id is not treated as buyer or seller evidence
+ok 3 - generic ledger transaction_id is not treated as buyer or seller evidence
+  ---
+  duration_ms: 0.149333
+  type: 'test'
+  ...
+# Subtest: matching priority supports parent transaction, platform order, commerce reference, and explicit custom order reference
+ok 4 - matching priority supports parent transaction, platform order, commerce reference, and explicit custom order reference
+  ---
+  duration_ms: 1.559208
+  type: 'test'
+  ...
+# Subtest: multiple same-workspace deterministic candidates produce conflict without arbitrary suggestion
+ok 5 - multiple same-workspace deterministic candidates produce conflict without arbitrary suggestion
+  ---
+  duration_ms: 0.325917
+  type: 'test'
+  ...
+# Subtest: reconciliation state precedence honors ignored, manual, removed, automatic, ambiguous, and unmatched
+ok 6 - reconciliation state precedence honors ignored, manual, removed, automatic, ambiguous, and unmatched
+  ---
+  duration_ms: 0.963459
+  type: 'test'
+  ...
+# Subtest: migration-disabled reads keep diagnostics available and disable manual controls
+ok 7 - migration-disabled reads keep diagnostics available and disable manual controls
+  ---
+  duration_ms: 0.134791
+  type: 'test'
+  ...
+# Subtest: double debit diagnostics use same deterministic order, same currency, and seven-day window
+ok 8 - double debit diagnostics use same deterministic order, same currency, and seven-day window
+  ---
+  duration_ms: 0.329792
+  type: 'test'
+  ...
+# Subtest: duplicate diagnostics distinguish stored duplicate evidence and conflicting ledger duplicates
+ok 9 - duplicate diagnostics distinguish stored duplicate evidence and conflicting ledger duplicates
+  ---
+  duration_ms: 0.2995
+  type: 'test'
+  ...
+# Subtest: broken chains detect fee, reversal, mixed currency, and unmatched refund or chargeback issues
+ok 10 - broken chains detect fee, reversal, mixed currency, and unmatched refund or chargeback issues
+  ---
+  duration_ms: 0.40525
+  type: 'test'
+  ...
+# Subtest: broken chains do not join chargebacks and fees across processor accounts
+ok 11 - broken chains do not join chargebacks and fees across processor accounts
+  ---
+  duration_ms: 0.120792
+  type: 'test'
+  ...
+# Subtest: summary marks capped result sets as partial instead of silently capping totals
+ok 12 - summary marks capped result sets as partial instead of silently capping totals
+  ---
+  duration_ms: 0.111167
+  type: 'test'
+  ...
+# Subtest: decision normalization requires safe target/reason/idempotency fields and allowlists metadata
+ok 13 - decision normalization requires safe target/reason/idempotency fields and allowlists metadata
+  ---
+  duration_ms: 0.386083
+  type: 'test'
+  ...
+# Subtest: apply decision distinguishes missing migration, missing RPC, idempotency conflict, and transient database errors
+ok 14 - apply decision distinguishes missing migration, missing RPC, idempotency conflict, and transient database errors
+  ---
+  duration_ms: 0.269209
+  type: 'test'
+  ...
+# Subtest: migration source enforces idempotency, concurrency, immutable history, and metadata safety
+ok 15 - migration source enforces idempotency, concurrency, immutable history, and metadata safety
+  ---
+  duration_ms: 0.405583
+  type: 'test'
+  ...
+# Subtest: route error redaction suppresses credentials and PII
+ok 16 - route error redaction suppresses credentials and PII
+  ---
+  duration_ms: 0.069
+  type: 'test'
+  ...
+# Subtest: financial health derivation handles healthy, no-events, review, critical, and partial states
+ok 17 - financial health derivation handles healthy, no-events, review, critical, and partial states
+  ---
+  duration_ms: 21.353375
+  type: 'test'
+  ...
+# Subtest: financial issue cards and work queue expose narrative review counts and priority
+ok 18 - financial issue cards and work queue expose narrative review counts and priority
+  ---
+  duration_ms: 1.1825
+  type: 'test'
+  ...
+# Subtest: financial work queue omits operator-resolved items and merges multiple diagnostics per event
+ok 19 - financial work queue omits operator-resolved items and merges multiple diagnostics per event
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: financial event display labels distinguish orders, references, and repeated-looking ledger rows
+ok 20 - financial event display labels distinguish orders, references, and repeated-looking ledger rows
+  ---
+  duration_ms: 0.239666
+  type: 'test'
+  ...
+# Subtest: financial impact keeps ledger types separate and calculates signed net totals
+not ok 21 - financial impact keeps ledger types separate and calculates signed net totals
+  ---
+  duration_ms: 3.149042
+  type: 'test'
+  location: '/private/tmp/payment-serving-baseline-api/api/src/financial-reconciliation.test.ts:2:28237'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== -10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: -10
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/payment-serving-baseline-api/api/src/financial-reconciliation.test.ts:603:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: recent financial activity uses honest lifecycle labels without inventing state
+ok 22 - recent financial activity uses honest lifecycle labels without inventing state
+  ---
+  duration_ms: 0.789625
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 21
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195.810792

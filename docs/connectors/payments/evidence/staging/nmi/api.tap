@@ -1,0 +1,1296 @@
+TAP version 13
+# Subtest: creates compact runtime progress for durable connector jobs
+ok 1 - creates compact runtime progress for durable connector jobs
+  ---
+  duration_ms: 0.628792
+  type: 'test'
+  ...
+# Subtest: runtime metadata marks Connector Runtime v1 jobs durably
+ok 2 - runtime metadata marks Connector Runtime v1 jobs durably
+  ---
+  duration_ms: 0.472167
+  type: 'test'
+  ...
+# Subtest: runtime status helpers preserve paused retrying and completed_with_errors
+ok 3 - runtime status helpers preserve paused retrying and completed_with_errors
+  ---
+  duration_ms: 0.092709
+  type: 'test'
+  ...
+# Subtest: legacy synchronous jobs are never auto-reused by Connector Runtime v1
+ok 4 - legacy synchronous jobs are never auto-reused by Connector Runtime v1
+  ---
+  duration_ms: 0.097167
+  type: 'test'
+  ...
+# Subtest: active matching runtime jobs can be deduped
+ok 5 - active matching runtime jobs can be deduped
+  ---
+  duration_ms: 0.06775
+  type: 'test'
+  ...
+# Subtest: force_new_job always bypasses runtime job reuse
+ok 6 - force_new_job always bypasses runtime job reuse
+  ---
+  duration_ms: 0.044625
+  type: 'test'
+  ...
+# Subtest: explicit runtime job_id resumes only marked runtime jobs
+ok 7 - explicit runtime job_id resumes only marked runtime jobs
+  ---
+  duration_ms: 0.062125
+  type: 'test'
+  ...
+# Subtest: terminal runtime jobs are not reused implicitly
+ok 8 - terminal runtime jobs are not reused implicitly
+  ---
+  duration_ms: 0.058292
+  type: 'test'
+  ...
+# Subtest: replacement runtime job starts at export staging page one with null cursor
+ok 9 - replacement runtime job starts at export staging page one with null cursor
+  ---
+  duration_ms: 0.158542
+  type: 'test'
+  ...
+# Subtest: task dedupe key is deterministic and payload order independent
+ok 10 - task dedupe key is deterministic and payload order independent
+  ---
+  duration_ms: 0.367166
+  type: 'test'
+  ...
+# Subtest: queue messages contain identifiers only
+ok 11 - queue messages contain identifiers only
+  ---
+  duration_ms: 0.221125
+  type: 'test'
+  ...
+# Subtest: queue enqueue succeeds immediately without retries
+ok 12 - queue enqueue succeeds immediately without retries
+  ---
+  duration_ms: 1.06325
+  type: 'test'
+  ...
+# Subtest: queue enqueue retries one 429 then succeeds without duplicating the task message
+ok 13 - queue enqueue retries one 429 then succeeds without duplicating the task message
+  ---
+  duration_ms: 0.322208
+  type: 'test'
+  ...
+# Subtest: queue enqueue uses exponential delays for multiple 429s before success
+ok 14 - queue enqueue uses exponential delays for multiple 429s before success
+  ---
+  duration_ms: 0.212625
+  type: 'test'
+  ...
+# Subtest: queue enqueue respects Retry-After for 429 retry delays
+ok 15 - queue enqueue respects Retry-After for 429 retry delays
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: queue enqueue exhausts 429s as transient retryable state without duplicating continuation message
+ok 16 - queue enqueue exhausts 429s as transient retryable state without duplicating continuation message
+  ---
+  duration_ms: 0.497291
+  type: 'test'
+  ...
+# Subtest: queue enqueue does not retry permanent queue failures
+ok 17 - queue enqueue does not retry permanent queue failures
+  ---
+  duration_ms: 0.1665
+  type: 'test'
+  ...
+# Subtest: admin requeue publishes queued task message without creating duplicate task row
+ok 18 - admin requeue publishes queued task message without creating duplicate task row
+  ---
+  duration_ms: 0.097667
+  type: 'test'
+  ...
+# Subtest: admin requeue rejects missing or non-queued tasks
+ok 19 - admin requeue rejects missing or non-queued tasks
+  ---
+  duration_ms: 0.047625
+  type: 'test'
+  ...
+# Subtest: admin requeue reopens completed_with_errors job while preserving metadata
+ok 20 - admin requeue reopens completed_with_errors job while preserving metadata
+  ---
+  duration_ms: 0.100292
+  type: 'test'
+  ...
+# Subtest: task diagnostics append bounded heartbeat breadcrumbs
+ok 21 - task diagnostics append bounded heartbeat breadcrumbs
+  ---
+  duration_ms: 0.115792
+  type: 'test'
+  ...
+# Subtest: task diagnostic samples do not count as durable heartbeats
+ok 22 - task diagnostic samples do not count as durable heartbeats
+  ---
+  duration_ms: 0.172667
+  type: 'test'
+  ...
+# Subtest: task diagnostic batch preserves event order with one durable heartbeat
+ok 23 - task diagnostic batch preserves event order with one durable heartbeat
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: inline debug diagnostics compact buffered target events and subrequest totals
+ok 24 - inline debug diagnostics compact buffered target events and subrequest totals
+  ---
+  duration_ms: 0.196125
+  type: 'test'
+  ...
+# Subtest: detects Cloudflare Worker subrequest-limit errors
+ok 25 - detects Cloudflare Worker subrequest-limit errors
+  ---
+  duration_ms: 0.093667
+  type: 'test'
+  ...
+# Subtest: durable heartbeat throttle writes only on interval or force
+ok 26 - durable heartbeat throttle writes only on interval or force
+  ---
+  duration_ms: 0.063333
+  type: 'test'
+  ...
+# Subtest: task stale detection uses the newest heartbeat lock or update timestamp
+ok 27 - task stale detection uses the newest heartbeat lock or update timestamp
+  ---
+  duration_ms: 0.145875
+  type: 'test'
+  ...
+# Subtest: stale running task recovery leaves active tasks untouched
+ok 28 - stale running task recovery leaves active tasks untouched
+  ---
+  duration_ms: 2.7735
+  type: 'test'
+  ...
+# Subtest: stale running task recovery atomically prepares a reclaim patch with preserved cursor and payload
+ok 29 - stale running task recovery atomically prepares a reclaim patch with preserved cursor and payload
+  ---
+  duration_ms: 0.146125
+  type: 'test'
+  ...
+# Subtest: stale running task recovery fails exhausted tasks with useful diagnostics
+ok 30 - stale running task recovery fails exhausted tasks with useful diagnostics
+  ---
+  duration_ms: 0.081459
+  type: 'test'
+  ...
+# Subtest: queued task republish decision ignores fresh or unavailable tasks and republishes old queued tasks
+ok 31 - queued task republish decision ignores fresh or unavailable tasks and republishes old queued tasks
+  ---
+  duration_ms: 0.112042
+  type: 'test'
+  ...
+# Subtest: force republish allows a queued task to be published immediately
+ok 32 - force republish allows a queued task to be published immediately
+  ---
+  duration_ms: 0.041375
+  type: 'test'
+  ...
+# Subtest: stale running task requeue decision republishes exact task state without changing cursor or payload
+ok 33 - stale running task requeue decision republishes exact task state without changing cursor or payload
+  ---
+  duration_ms: 0.13575
+  type: 'test'
+  ...
+# Subtest: stale running task requeue decision fails max-attempt tasks without republishing
+ok 34 - stale running task requeue decision fails max-attempt tasks without republishing
+  ---
+  duration_ms: 0.04825
+  type: 'test'
+  ...
+# Subtest: failure classifier separates transient permanent and blocking errors
+ok 35 - failure classifier separates transient permanent and blocking errors
+  ---
+  duration_ms: 0.411334
+  type: 'test'
+  ...
+# Subtest: runtime error summaries preserve message and stack for storage
+ok 36 - runtime error summaries preserve message and stack for storage
+  ---
+  duration_ms: 0.245916
+  type: 'test'
+  ...
+# Subtest: finalize summary failure marks progress completed_with_errors
+ok 37 - finalize summary failure marks progress completed_with_errors
+  ---
+  duration_ms: 0.251667
+  type: 'test'
+  ...
+# Subtest: successful finalize path completes from deterministic count results
+ok 38 - successful finalize path completes from deterministic count results
+  ---
+  duration_ms: 0.197041
+  type: 'test'
+  ...
+# Subtest: rerun finalize resets only finalize state and is idempotent
+ok 39 - rerun finalize resets only finalize state and is idempotent
+  ---
+  duration_ms: 0.204625
+  type: 'test'
+  ...
+# Subtest: retry delay uses exponential backoff with a cap
+ok 40 - retry delay uses exponential backoff with a cap
+  ---
+  duration_ms: 0.172583
+  type: 'test'
+  ...
+# Subtest: counter merges keep large histories out of job JSON
+ok 41 - counter merges keep large histories out of job JSON
+  ---
+  duration_ms: 0.599583
+  type: 'test'
+  ...
+# Subtest: public runtime payload is compact by default
+ok 42 - public runtime payload is compact by default
+  ---
+  duration_ms: 0.72775
+  type: 'test'
+  ...
+# Subtest: failed runtime task diagnostics are surfaced without exposing full progress
+ok 43 - failed runtime task diagnostics are surfaced without exposing full progress
+  ---
+  duration_ms: 0.118083
+  type: 'test'
+  ...
+# Subtest: financial import monitor route constant is the canonical API path
+ok 44 - financial import monitor route constant is the canonical API path
+  ---
+  duration_ms: 0.541875
+  type: 'test'
+  ...
+# Subtest: configured PayPal account defaults to disabled without exposing credential secrets
+ok 45 - configured PayPal account defaults to disabled without exposing credential secrets
+  ---
+  duration_ms: 0.765333
+  type: 'test'
+  ...
+# Subtest: explicitly enabled PayPal account with no history shows Never run
+ok 46 - explicitly enabled PayPal account with no history shows Never run
+  ---
+  duration_ms: 0.229083
+  type: 'test'
+  ...
+# Subtest: customer-facing Financial Imports hides WowPay while preserving WowBoost PayPal and NMI labels
+ok 47 - customer-facing Financial Imports hides WowPay while preserving WowBoost PayPal and NMI labels
+  ---
+  duration_ms: 16.998416
+  type: 'test'
+  ...
+# Subtest: NMI and PayDiverse accounts are default-disabled and diagnostic-only when enabled
+ok 48 - NMI and PayDiverse accounts are default-disabled and diagnostic-only when enabled
+  ---
+  duration_ms: 0.61375
+  type: 'test'
+  ...
+# Subtest: WowBoost commerce snapshot jobs are monitored separately from financial ledger totals
+ok 49 - WowBoost commerce snapshot jobs are monitored separately from financial ledger totals
+  ---
+  duration_ms: 0.873709
+  type: 'test'
+  ...
+# Subtest: WowBoost commerce snapshot monitor reports stale source-order evidence
+ok 50 - WowBoost commerce snapshot monitor reports stale source-order evidence
+  ---
+  duration_ms: 0.354292
+  type: 'test'
+  ...
+# Subtest: WowBoost commerce snapshot monitor does not treat missing source-order evidence as fresh
+ok 51 - WowBoost commerce snapshot monitor does not treat missing source-order evidence as fresh
+  ---
+  duration_ms: 0.166625
+  type: 'test'
+  ...
+# Subtest: financial import health presentation derives no-connectors healthy running review critical and partial states
+ok 52 - financial import health presentation derives no-connectors healthy running review critical and partial states
+  ---
+  duration_ms: 1.579
+  type: 'test'
+  ...
+# Subtest: diagnostic-only NMI account remains diagnostic and inserts no financial events
+ok 53 - diagnostic-only NMI account remains diagnostic and inserts no financial events
+  ---
+  duration_ms: 4.615542
+  type: 'test'
+  ...
+# Subtest: diagnostic-only import errors are separate from intentional diagnostic-only mode
+ok 54 - diagnostic-only import errors are separate from intentional diagnostic-only mode
+  ---
+  duration_ms: 0.248333
+  type: 'test'
+  ...
+# Subtest: active task shows Running and stale task shows Attention
+ok 55 - active task shows Running and stale task shows Attention
+  ---
+  duration_ms: 0.217375
+  type: 'test'
+  ...
+# Subtest: most recent failed job shows Failed while later successful job supersedes failure
+ok 56 - most recent failed job shows Failed while later successful job supersedes failure
+  ---
+  duration_ms: 0.202792
+  type: 'test'
+  ...
+# Subtest: unmatched events and missing affiliate attribution show Attention without dropping totals
+ok 57 - unmatched events and missing affiliate attribution show Attention without dropping totals
+  ---
+  duration_ms: 0.182833
+  type: 'test'
+  ...
+# Subtest: disabled connector shows Disabled
+ok 58 - disabled connector shows Disabled
+  ---
+  duration_ms: 0.052
+  type: 'test'
+  ...
+# Subtest: refund and chargeback event amounts remain separate from fees and reversals
+ok 59 - refund and chargeback event amounts remain separate from fees and reversals
+  ---
+  duration_ms: 0.113375
+  type: 'test'
+  ...
+# Subtest: workspace isolation excludes credentials from other workspaces
+ok 60 - workspace isolation excludes credentials from other workspaces
+  ---
+  duration_ms: 0.043583
+  type: 'test'
+  ...
+# Subtest: filters can limit status, connector, mode, and attention-only views
+ok 61 - filters can limit status, connector, mode, and attention-only views
+  ---
+  duration_ms: 0.147583
+  type: 'test'
+  ...
+# Subtest: financial import issue cards summarize actionable and intentional import states
+ok 62 - financial import issue cards summarize actionable and intentional import states
+  ---
+  duration_ms: 0.26425
+  type: 'test'
+  ...
+# Subtest: account detail includes bounded recent job history
+ok 63 - account detail includes bounded recent job history
+  ---
+  duration_ms: 0.732916
+  type: 'test'
+  ...
+# Subtest: recent financial import activity is bounded and uses not-reported metrics when counters are unavailable
+ok 64 - recent financial import activity is bounded and uses not-reported metrics when counters are unavailable
+  ---
+  duration_ms: 0.211459
+  type: 'test'
+  ...
+# Subtest: workspace scoping excludes other workspace jobs tasks ledger and filtered accounts
+ok 65 - workspace scoping excludes other workspace jobs tasks ledger and filtered accounts
+  ---
+  duration_ms: 0.104625
+  type: 'test'
+  ...
+# Subtest: one account represented by credentials jobs tasks and ledger produces one row
+ok 66 - one account represented by credentials jobs tasks and ledger produces one row
+  ---
+  duration_ms: 0.796
+  type: 'test'
+  ...
+# Subtest: two PayPal merchant accounts remain separate even when platform matches
+ok 67 - two PayPal merchant accounts remain separate even when platform matches
+  ---
+  duration_ms: 0.132875
+  type: 'test'
+  ...
+# Subtest: legacy ledger rows without processor account stay separate from saved merchant accounts
+ok 68 - legacy ledger rows without processor account stay separate from saved merchant accounts
+  ---
+  duration_ms: 0.106084
+  type: 'test'
+  ...
+# Subtest: status precedence keeps disabled and diagnostic-only states explicit
+ok 69 - status precedence keeps disabled and diagnostic-only states explicit
+  ---
+  duration_ms: 0.127916
+  type: 'test'
+  ...
+# Subtest: running task takes precedence over prior failure while retaining diagnostics
+ok 70 - running task takes precedence over prior failure while retaining diagnostics
+  ---
+  duration_ms: 0.522292
+  type: 'test'
+  ...
+# Subtest: old success and generic non-financial jobs do not remain Healthy indefinitely
+ok 71 - old success and generic non-financial jobs do not remain Healthy indefinitely
+  ---
+  duration_ms: 0.544375
+  type: 'test'
+  ...
+# Subtest: stale task detection respects heartbeat and ignores queued completed or barely active tasks
+ok 72 - stale task detection respects heartbeat and ignores queued completed or barely active tasks
+  ---
+  duration_ms: 0.2565
+  type: 'test'
+  ...
+# Subtest: unavailable metrics remain null while reported zero remains zero
+ok 73 - unavailable metrics remain null while reported zero remains zero
+  ---
+  duration_ms: 0.083875
+  type: 'test'
+  ...
+# Subtest: mixed currencies are marked instead of being labeled as USD
+ok 74 - mixed currencies are marked instead of being labeled as USD
+  ---
+  duration_ms: 0.066833
+  type: 'test'
+  ...
+# Subtest: duplicate source events are not double-counted in financial totals
+ok 75 - duplicate source events are not double-counted in financial totals
+  ---
+  duration_ms: 0.058459
+  type: 'test'
+  ...
+# Subtest: recursive response redaction removes secrets PII cards and tokenized cursors
+ok 76 - recursive response redaction removes secrets PII cards and tokenized cursors
+  ---
+  duration_ms: 0.2705
+  type: 'test'
+  ...
+# Subtest: date ranges are normalized and clamped to a bounded window
+ok 77 - date ranges are normalized and clamped to a bounded window
+  ---
+  duration_ms: 0.078167
+  type: 'test'
+  ...
+# Subtest: financial reconciliation route constants are canonical
+ok 78 - financial reconciliation route constants are canonical
+  ---
+  duration_ms: 0.602959
+  type: 'test'
+  ...
+# Subtest: deterministic matching prefers seller transaction id and never uses amount/date only
+ok 79 - deterministic matching prefers seller transaction id and never uses amount/date only
+  ---
+  duration_ms: 1.01775
+  type: 'test'
+  ...
+# Subtest: generic ledger transaction_id is not treated as buyer or seller evidence
+ok 80 - generic ledger transaction_id is not treated as buyer or seller evidence
+  ---
+  duration_ms: 0.145458
+  type: 'test'
+  ...
+# Subtest: matching priority supports parent transaction, platform order, commerce reference, and explicit custom order reference
+ok 81 - matching priority supports parent transaction, platform order, commerce reference, and explicit custom order reference
+  ---
+  duration_ms: 5.396291
+  type: 'test'
+  ...
+# Subtest: multiple same-workspace deterministic candidates produce conflict without arbitrary suggestion
+ok 82 - multiple same-workspace deterministic candidates produce conflict without arbitrary suggestion
+  ---
+  duration_ms: 0.8125
+  type: 'test'
+  ...
+# Subtest: reconciliation state precedence honors ignored, manual, removed, automatic, ambiguous, and unmatched
+ok 83 - reconciliation state precedence honors ignored, manual, removed, automatic, ambiguous, and unmatched
+  ---
+  duration_ms: 2.125625
+  type: 'test'
+  ...
+# Subtest: migration-disabled reads keep diagnostics available and disable manual controls
+ok 84 - migration-disabled reads keep diagnostics available and disable manual controls
+  ---
+  duration_ms: 0.356625
+  type: 'test'
+  ...
+# Subtest: double debit diagnostics use same deterministic order, same currency, and seven-day window
+ok 85 - double debit diagnostics use same deterministic order, same currency, and seven-day window
+  ---
+  duration_ms: 0.843209
+  type: 'test'
+  ...
+# Subtest: duplicate diagnostics distinguish stored duplicate evidence and conflicting ledger duplicates
+ok 86 - duplicate diagnostics distinguish stored duplicate evidence and conflicting ledger duplicates
+  ---
+  duration_ms: 0.756666
+  type: 'test'
+  ...
+# Subtest: broken chains detect fee, reversal, mixed currency, and unmatched refund or chargeback issues
+ok 87 - broken chains detect fee, reversal, mixed currency, and unmatched refund or chargeback issues
+  ---
+  duration_ms: 0.904208
+  type: 'test'
+  ...
+# Subtest: broken chains do not join chargebacks and fees across processor accounts
+ok 88 - broken chains do not join chargebacks and fees across processor accounts
+  ---
+  duration_ms: 0.293125
+  type: 'test'
+  ...
+# Subtest: summary marks capped result sets as partial instead of silently capping totals
+ok 89 - summary marks capped result sets as partial instead of silently capping totals
+  ---
+  duration_ms: 0.201666
+  type: 'test'
+  ...
+# Subtest: decision normalization requires safe target/reason/idempotency fields and allowlists metadata
+ok 90 - decision normalization requires safe target/reason/idempotency fields and allowlists metadata
+  ---
+  duration_ms: 0.441833
+  type: 'test'
+  ...
+# Subtest: apply decision distinguishes missing migration, missing RPC, idempotency conflict, and transient database errors
+ok 91 - apply decision distinguishes missing migration, missing RPC, idempotency conflict, and transient database errors
+  ---
+  duration_ms: 0.301708
+  type: 'test'
+  ...
+# Subtest: migration source enforces idempotency, concurrency, immutable history, and metadata safety
+ok 92 - migration source enforces idempotency, concurrency, immutable history, and metadata safety
+  ---
+  duration_ms: 0.421833
+  type: 'test'
+  ...
+# Subtest: route error redaction suppresses credentials and PII
+ok 93 - route error redaction suppresses credentials and PII
+  ---
+  duration_ms: 0.069583
+  type: 'test'
+  ...
+# Subtest: financial health derivation handles healthy, no-events, review, critical, and partial states
+ok 94 - financial health derivation handles healthy, no-events, review, critical, and partial states
+  ---
+  duration_ms: 19.594834
+  type: 'test'
+  ...
+# Subtest: financial issue cards and work queue expose narrative review counts and priority
+ok 95 - financial issue cards and work queue expose narrative review counts and priority
+  ---
+  duration_ms: 1.080875
+  type: 'test'
+  ...
+# Subtest: financial work queue omits operator-resolved items and merges multiple diagnostics per event
+ok 96 - financial work queue omits operator-resolved items and merges multiple diagnostics per event
+  ---
+  duration_ms: 0.13525
+  type: 'test'
+  ...
+# Subtest: financial event display labels distinguish orders, references, and repeated-looking ledger rows
+ok 97 - financial event display labels distinguish orders, references, and repeated-looking ledger rows
+  ---
+  duration_ms: 0.277
+  type: 'test'
+  ...
+# Subtest: financial impact keeps ledger types separate and calculates signed net totals
+not ok 98 - financial impact keeps ledger types separate and calculates signed net totals
+  ---
+  duration_ms: 4.421584
+  type: 'test'
+  location: '/private/tmp/tracekit-nmi-merchant-key-20261222/api/src/financial-reconciliation.test.ts:2:28255'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== -10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: -10
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/tracekit-nmi-merchant-key-20261222/api/src/financial-reconciliation.test.ts:603:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: recent financial activity uses honest lifecycle labels without inventing state
+ok 99 - recent financial activity uses honest lifecycle labels without inventing state
+  ---
+  duration_ms: 0.442625
+  type: 'test'
+  ...
+# Subtest: admin authentication behavior rejects missing/invalid credentials and accepts existing header forms
+ok 100 - admin authentication behavior rejects missing/invalid credentials and accepts existing header forms
+  ---
+  duration_ms: 19.157334
+  type: 'test'
+  ...
+# Subtest: Gateway Classic list, status, and import independently authenticate before handler work
+ok 101 - Gateway Classic list, status, and import independently authenticate before handler work
+  ---
+  duration_ms: 0.52775
+  type: 'test'
+  ...
+# Subtest: Gateway Classic authorization is independent of the maintenance gate
+ok 102 - Gateway Classic authorization is independent of the maintenance gate
+  ---
+  duration_ms: 0.864291
+  type: 'test'
+  ...
+# Subtest: NMI credential, Classic Query, normalization, identity, and scheduler behavior are unchanged
+ok 103 - NMI credential, Classic Query, normalization, identity, and scheduler behavior are unchanged
+  ---
+  duration_ms: 0.346459
+  type: 'test'
+  ...
+# Subtest: negative settle-only children remain unknown candidates with complete safe evidence
+ok 104 - negative settle-only children remain unknown candidates with complete safe evidence
+  ---
+  duration_ms: 11.357708
+  type: 'test'
+  ...
+# Subtest: normal settlement and CLOSE batch evidence do not imply disputes
+ok 105 - normal settlement and CLOSE batch evidence do not imply disputes
+  ---
+  duration_ms: 2.689708
+  type: 'test'
+  ...
+# Subtest: RETURN refund and SUSPECTED FRAUD decline preserve their non-dispute meanings
+ok 106 - RETURN refund and SUSPECTED FRAUD decline preserve their non-dispute meanings
+  ---
+  duration_ms: 1.938708
+  type: 'test'
+  ...
+# Subtest: synthetic lifecycle shapes exercise mechanics without certifying provider semantics
+ok 107 - synthetic lifecycle shapes exercise mechanics without certifying provider semantics
+  ---
+  duration_ms: 2.805542
+  type: 'test'
+  ...
+# Subtest: exact same-account parent evidence is safe and optional
+ok 108 - exact same-account parent evidence is safe and optional
+  ---
+  duration_ms: 1.754875
+  type: 'test'
+  ...
+# Subtest: bounded summary retains every candidate and explicitly truncates ordinary evidence
+ok 109 - bounded summary retains every candidate and explicitly truncates ordinary evidence
+  ---
+  duration_ms: 10.310625
+  type: 'test'
+  ...
+# Subtest: diagnostic evidence contains no unrestricted XML or common customer/card fields
+ok 110 - diagnostic evidence contains no unrestricted XML or common customer/card fields
+  ---
+  duration_ms: 1.22475
+  type: 'test'
+  ...
+# Subtest: normal merchant key authenticates Query access without asserting the claimed Gateway ID
+ok 111 - normal merchant key authenticates Query access without asserting the claimed Gateway ID
+  ---
+  duration_ms: 20.930583
+  type: 'test'
+  ...
+# Subtest: identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+ok 112 - identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+  ---
+  duration_ms: 3.705
+  type: 'test'
+  ...
+# Subtest: a provider-returned merchant mismatch never falls back to credential scope
+ok 113 - a provider-returned merchant mismatch never falls back to credential scope
+  ---
+  duration_ms: 4.012958
+  type: 'test'
+  ...
+# Subtest: profile, transaction permissions, wrong key binding and malformed key fail closed
+ok 114 - profile, transaction permissions, wrong key binding and malformed key fail closed
+  ---
+  duration_ms: 2.052916
+  type: 'test'
+  ...
+# Subtest: scope audit requires a consistent exact four-dimension join
+ok 115 - scope audit requires a consistent exact four-dimension join
+  ---
+  duration_ms: 1.695708
+  type: 'test'
+  ...
+# Subtest: dry-run is deterministic, read-only, parent-aware, and scope-gated
+ok 116 - dry-run is deterministic, read-only, parent-aware, and scope-gated
+  ---
+  duration_ms: 30.204541
+  type: 'test'
+  ...
+# Subtest: missing scope blocks otherwise valid future actions without creating writes
+ok 117 - missing scope blocks otherwise valid future actions without creating writes
+  ---
+  duration_ms: 0.89675
+  type: 'test'
+  ...
+# Subtest: approved client ownership remains blocked until its tenant is onboarded
+ok 118 - approved client ownership remains blocked until its tenant is onboarded
+  ---
+  duration_ms: 2.783
+  type: 'test'
+  ...
+# Subtest: 1. successful full refund is an eligible negative economic event
+ok 119 - 1. successful full refund is an eligible negative economic event
+  ---
+  duration_ms: 8.8025
+  type: 'test'
+  ...
+# Subtest: 2. successful partial refund preserves its independent amount and parent
+ok 120 - 2. successful partial refund preserves its independent amount and parent
+  ---
+  duration_ms: 1.041875
+  type: 'test'
+  ...
+# Subtest: 3. failed refund records attempted amount but no economic effect
+ok 121 - 3. failed refund records attempted amount but no economic effect
+  ---
+  duration_ms: 1.191917
+  type: 'test'
+  ...
+# Subtest: 4. two successful refund children remain independent and cumulative
+ok 122 - 4. two successful refund children remain independent and cumulative
+  ---
+  duration_ms: 0.861916
+  type: 'test'
+  ...
+# Subtest: 5. failed then successful attempts count only the successful child
+ok 123 - 5. failed then successful attempts count only the successful child
+  ---
+  duration_ms: 0.750334
+  type: 'test'
+  ...
+# Subtest: 6. unresolved parent does not invalidate source evidence
+ok 124 - 6. unresolved parent does not invalidate source evidence
+  ---
+  duration_ms: 0.995459
+  type: 'test'
+  ...
+# Subtest: 7. missing attribution is absent from financial evidence and does not block classification
+ok 125 - 7. missing attribution is absent from financial evidence and does not block classification
+  ---
+  duration_ms: 0.5015
+  type: 'test'
+  ...
+# Subtest: 8. identical replay and normalized raw formatting retain identity and financial fingerprint
+ok 126 - 8. identical replay and normalized raw formatting retain identity and financial fingerprint
+  ---
+  duration_ms: 1.358042
+  type: 'test'
+  ...
+# Subtest: 9. conflicting replay changes the material financial fingerprint
+ok 127 - 9. conflicting replay changes the material financial fingerprint
+  ---
+  duration_ms: 1.0745
+  type: 'test'
+  ...
+# Subtest: 10. unknown response code is ambiguous
+ok 128 - 10. unknown response code is ambiguous
+  ---
+  duration_ms: 0.644958
+  type: 'test'
+  ...
+# Subtest: 11. prospective pending refund has zero economic effect
+ok 129 - 11. prospective pending refund has zero economic effect
+  ---
+  duration_ms: 0.323667
+  type: 'test'
+  ...
+# Subtest: 12. multiple refund actions in one transaction are quarantined as ambiguous
+ok 130 - 12. multiple refund actions in one transaction are quarantined as ambiguous
+  ---
+  duration_ms: 1.165583
+  type: 'test'
+  ...
+# Subtest: 13. cumulative refund above sale is preserved and flagged for review
+ok 131 - 13. cumulative refund above sale is preserved and flagged for review
+  ---
+  duration_ms: 0.718042
+  type: 'test'
+  ...
+# Subtest: 14. later parent arrival advances reconciliation without changing refund identity
+ok 132 - 14. later parent arrival advances reconciliation without changing refund identity
+  ---
+  duration_ms: 0.478042
+  type: 'test'
+  ...
+# Subtest: invalid amount, currency, and timestamp remain ambiguous diagnostics
+ok 133 - invalid amount, currency, and timestamp remain ambiguous diagnostics
+  ---
+  duration_ms: 1.023417
+  type: 'test'
+  ...
+# Subtest: alternate certified failure response remains a zero-effect attempt
+ok 134 - alternate certified failure response remains a zero-effect attempt
+  ---
+  duration_ms: 0.640083
+  type: 'test'
+  ...
+# Subtest: success-shaped action without processor response evidence remains ambiguous
+ok 135 - success-shaped action without processor response evidence remains ambiguous
+  ---
+  duration_ms: 1.067333
+  type: 'test'
+  ...
+# Subtest: certifies only the retained RETURN reference family with exact settlement corroboration
+ok 136 - certifies only the retained RETURN reference family with exact settlement corroboration
+  ---
+  duration_ms: 2.20575
+  type: 'test'
+  ...
+# Subtest: nearby or insufficiently corroborated RETURN evidence remains ambiguous
+ok 137 - nearby or insufficiently corroborated RETURN evidence remains ambiguous
+  ---
+  duration_ms: 1.3125
+  type: 'test'
+  ...
+# Subtest: RETURN reference replay fingerprint is stable and settlement changes are material
+ok 138 - RETURN reference replay fingerprint is stable and settlement changes are material
+  ---
+  duration_ms: 0.993125
+  type: 'test'
+  ...
+# Subtest: legacy payment controls require server admin credentials without changing authorized legacy behavior
+ok 139 - legacy payment controls require server admin credentials without changing authorized legacy behavior
+  ---
+  duration_ms: 19.696709
+  type: 'test'
+  ...
+# Subtest: selects PayPal base URLs by environment
+ok 140 - selects PayPal base URLs by environment
+  ---
+  duration_ms: 0.723834
+  type: 'test'
+  ...
+# Subtest: classifies OAuth and permission errors
+ok 141 - classifies OAuth and permission errors
+  ---
+  duration_ms: 0.380042
+  type: 'test'
+  ...
+# Subtest: splits transaction-search imports into PayPal-compliant windows
+ok 142 - splits transaction-search imports into PayPal-compliant windows
+  ---
+  duration_ms: 1.39975
+  type: 'test'
+  ...
+# Subtest: parses transaction pagination deterministically
+ok 143 - parses transaction pagination deterministically
+  ---
+  duration_ms: 14.372167
+  type: 'test'
+  ...
+# Subtest: builds stable connector IDs without exposing raw client IDs
+ok 144 - builds stable connector IDs without exposing raw client IDs
+  ---
+  duration_ms: 0.221084
+  type: 'test'
+  ...
+# Subtest: classifies sales, refunds, explicit processor fees, chargebacks, and reversals
+ok 145 - classifies sales, refunds, explicit processor fees, chargebacks, and reversals
+  ---
+  duration_ms: 0.482708
+  type: 'test'
+  ...
+# Subtest: uses stable dedupe IDs when PayPal transaction IDs repeat
+ok 146 - uses stable dedupe IDs when PayPal transaction IDs repeat
+  ---
+  duration_ms: 5.6855
+  type: 'test'
+  ...
+# Subtest: retains unmatched financial transactions without manufacturing orders
+ok 147 - retains unmatched financial transactions without manufacturing orders
+  ---
+  duration_ms: 3.912167
+  type: 'test'
+  ...
+# Subtest: normalizes matched records into platform_orders shape
+ok 148 - normalizes matched records into platform_orders shape
+  ---
+  duration_ms: 1.332041
+  type: 'test'
+  ...
+# Subtest: deduplicates PayPal capture and fee records sharing one invoice into one platform order
+ok 149 - deduplicates PayPal capture and fee records sharing one invoice into one platform order
+  ---
+  duration_ms: 0.871166
+  type: 'test'
+  ...
+# Subtest: deduplicates PayPal capture and refund sharing one invoice without overwriting sale gross
+ok 150 - deduplicates PayPal capture and refund sharing one invoice without overwriting sale gross
+  ---
+  duration_ms: 0.569375
+  type: 'test'
+  ...
+# Subtest: duplicate PayPal batch rows produce one canonical platform order key
+ok 151 - duplicate PayPal batch rows produce one canonical platform order key
+  ---
+  duration_ms: 0.535333
+  type: 'test'
+  ...
+# Subtest: PayPal records without reliable references skip platform_orders but keep payment and ledger rows
+ok 152 - PayPal records without reliable references skip platform_orders but keep payment and ledger rows
+  ---
+  duration_ms: 0.938708
+  type: 'test'
+  ...
+# Subtest: maps PayPal custom_field to canonical commerce_reference
+ok 153 - maps PayPal custom_field to canonical commerce_reference
+  ---
+  duration_ms: 1.189709
+  type: 'test'
+  ...
+# Subtest: separate PayPal merchant invoices remain separate platform orders
+ok 154 - separate PayPal merchant invoices remain separate platform orders
+  ---
+  duration_ms: 0.518375
+  type: 'test'
+  ...
+# Subtest: normalizes explicit dispute fixtures into ledger events
+ok 155 - normalizes explicit dispute fixtures into ledger events
+  ---
+  duration_ms: 0.242042
+  type: 'test'
+  ...
+# Subtest: normalizes PayPal seller-favorable dispute updates as chargeback-specific reversals
+ok 156 - normalizes PayPal seller-favorable dispute updates as chargeback-specific reversals
+  ---
+  duration_ms: 0.166667
+  type: 'test'
+  ...
+# Subtest: does not infer PayPal dispute recovery from seller-favorable status alone
+ok 157 - does not infer PayPal dispute recovery from seller-favorable status alone
+  ---
+  duration_ms: 0.0485
+  type: 'test'
+  ...
+# Subtest: reconciles exact invoice/order references
+ok 158 - reconciles exact invoice/order references
+  ---
+  duration_ms: 0.380167
+  type: 'test'
+  ...
+# Subtest: reconciles exact commerce references before merchant references
+ok 159 - reconciles exact commerce references before merchant references
+  ---
+  duration_ms: 0.077375
+  type: 'test'
+  ...
+# Subtest: keeps ambiguous commerce reference matches unmatched
+ok 160 - keeps ambiguous commerce reference matches unmatched
+  ---
+  duration_ms: 0.128459
+  type: 'test'
+  ...
+# Subtest: reconciles unmatched PayPal payment transaction by exact commerce_reference
+ok 161 - reconciles unmatched PayPal payment transaction by exact commerce_reference
+  ---
+  duration_ms: 0.073458
+  type: 'test'
+  ...
+# Subtest: keeps duplicate WowBoost commerce-reference candidates ambiguous
+ok 162 - keeps duplicate WowBoost commerce-reference candidates ambiguous
+  ---
+  duration_ms: 0.040958
+  type: 'test'
+  ...
+# Subtest: reconciles exact PayPal transaction IDs already stored on commerce orders
+ok 163 - reconciles exact PayPal transaction IDs already stored on commerce orders
+  ---
+  duration_ms: 0.059875
+  type: 'test'
+  ...
+# Subtest: reconciles normalized email, amount, currency, and time within two hours
+ok 164 - reconciles normalized email, amount, currency, and time within two hours
+  ---
+  duration_ms: 0.057
+  type: 'test'
+  ...
+# Subtest: does not reconcile email and amount outside twenty four hours
+ok 165 - does not reconcile email and amount outside twenty four hours
+  ---
+  duration_ms: 0.048833
+  type: 'test'
+  ...
+# Subtest: keeps repeat-customer candidate matches ambiguous
+ok 166 - keeps repeat-customer candidate matches ambiguous
+  ---
+  duration_ms: 0.099959
+  type: 'test'
+  ...
+# Subtest: leaves ambiguous exact matches unmatched
+ok 167 - leaves ambiguous exact matches unmatched
+  ---
+  duration_ms: 0.062708
+  type: 'test'
+  ...
+# Subtest: rejects email-only matches
+ok 168 - rejects email-only matches
+  ---
+  duration_ms: 0.126917
+  type: 'test'
+  ...
+# Subtest: filters PayPal captures that would duplicate an existing commerce sale
+ok 169 - filters PayPal captures that would duplicate an existing commerce sale
+  ---
+  duration_ms: 0.086667
+  type: 'test'
+  ...
+# Subtest: commerce-reference reconciliation does not create duplicate commerce sales
+ok 170 - commerce-reference reconciliation does not create duplicate commerce sales
+  ---
+  duration_ms: 0.127792
+  type: 'test'
+  ...
+# Subtest: attaches refunds through a parent PayPal transaction
+ok 171 - attaches refunds through a parent PayPal transaction
+  ---
+  duration_ms: 0.112792
+  type: 'test'
+  ...
+# Subtest: attaches processor fees to the matched commerce order
+ok 172 - attaches processor fees to the matched commerce order
+  ---
+  duration_ms: 0.063667
+  type: 'test'
+  ...
+# Subtest: preserves PayPal initiation/update timestamps and official event code
+ok 173 - preserves PayPal initiation/update timestamps and official event code
+  ---
+  duration_ms: 10.004833
+  type: 'test'
+  ...
+# Subtest: uses update timestamp for refund lifecycle ledger chronology
+ok 174 - uses update timestamp for refund lifecycle ledger chronology
+  ---
+  duration_ms: 0.131417
+  type: 'test'
+  ...
+# Subtest: plans bulk lookups for 50 PayPal transactions without per-record query growth
+ok 175 - plans bulk lookups for 50 PayPal transactions without per-record query growth
+  ---
+  duration_ms: 0.783208
+  type: 'test'
+  ...
+# Subtest: phone lookup timeout cannot fail import because phone lookup is not planned
+ok 176 - phone lookup timeout cannot fail import because phone lookup is not planned
+  ---
+  duration_ms: 0.423791
+  type: 'test'
+  ...
+# Subtest: order reference lookup timeout does not fail ingestion primitives
+ok 177 - order reference lookup timeout does not fail ingestion primitives
+  ---
+  duration_ms: 2.489083
+  type: 'test'
+  ...
+# Subtest: transaction lookup timeout does not fail ingestion primitives
+ok 178 - transaction lookup timeout does not fail ingestion primitives
+  ---
+  duration_ms: 0.526875
+  type: 'test'
+  ...
+# Subtest: phone-only records remain unmatched and return deferred warning
+ok 179 - phone-only records remain unmatched and return deferred warning
+  ---
+  duration_ms: 0.262792
+  type: 'test'
+  ...
+# Subtest: plans parent PayPal transaction matching as one bulk lookup
+ok 180 - plans parent PayPal transaction matching as one bulk lookup
+  ---
+  duration_ms: 0.263834
+  type: 'test'
+  ...
+# Subtest: chunk boundaries preserve parent refund reconciliation
+ok 181 - chunk boundaries preserve parent refund reconciliation
+  ---
+  duration_ms: 0.11175
+  type: 'test'
+  ...
+# Subtest: two organizations x two accounts: overlapping IDs, historical import, replay and incremental catch-up
+ok 182 - two organizations x two accounts: overlapping IDs, historical import, replay and incremental catch-up
+  ---
+  duration_ms: 23.988375
+  type: 'test'
+  ...
+# Subtest: failed commit leaves checkpoint unchanged and retry converges
+ok 183 - failed commit leaves checkpoint unchanged and retry converges
+  ---
+  duration_ms: 1.144417
+  type: 'test'
+  ...
+# Subtest: foreign binding denied before provider or evidence access; wrong verified account denied
+ok 184 - foreign binding denied before provider or evidence access; wrong verified account denied
+  ---
+  duration_ms: 2.47025
+  type: 'test'
+  ...
+# Subtest: partial refund, chargeback and reversal use balance evidence without assumed fees
+ok 185 - partial refund, chargeback and reversal use balance evidence without assumed fees
+  ---
+  duration_ms: 0.149334
+  type: 'test'
+  ...
+# Subtest: currency stays in integer minor units; unsupported or missing evidence stays review required
+ok 186 - currency stays in integer minor units; unsupported or missing evidence stays review required
+  ---
+  duration_ms: 0.234041
+  type: 'test'
+  ...
+# Subtest: 29Next exact reference reconciliation preserves commerce sales authority and denies foreign matches
+ok 187 - 29Next exact reference reconciliation preserves commerce sales authority and denies foreign matches
+  ---
+  duration_ms: 0.389334
+  type: 'test'
+  ...
+# Subtest: restricted key prefix is required but does not claim permission introspection
+ok 188 - restricted key prefix is required but does not claim permission introspection
+  ---
+  duration_ms: 0.481083
+  type: 'test'
+  ...
+# Subtest: pagination pins a finite window and advances only after evidence and commit
+ok 189 - pagination pins a finite window and advances only after evidence and commit
+  ---
+  duration_ms: 0.506583
+  type: 'test'
+  ...
+# Subtest: evidence failure blocks commit; paused or unbound host denies all ingestion
+ok 190 - evidence failure blocks commit; paused or unbound host denies all ingestion
+  ---
+  duration_ms: 0.406167
+  type: 'test'
+  ...
+# Subtest: malformed pages and repeated cursor fail closed
+ok 191 - malformed pages and repeated cursor fail closed
+  ---
+  duration_ms: 0.514
+  type: 'test'
+  ...
+# Subtest: representative synthetic workload: 4 isolated bindings, 1000 records each, bounded pages
+ok 192 - representative synthetic workload: 4 isolated bindings, 1000 records each, bounded pages
+  ---
+  duration_ms: 17.606584
+  type: 'test'
+  ...
+# Subtest: Stripe dispute source retrieval accepts dp and du identities; never guesses unknown sources
+ok 193 - Stripe dispute source retrieval accepts dp and du identities; never guesses unknown sources
+  ---
+  duration_ms: 0.244875
+  type: 'test'
+  ...
+# Subtest: invalid associated references fail closed before financial qualification
+ok 194 - invalid associated references fail closed before financial qualification
+  ---
+  duration_ms: 0.089208
+  type: 'test'
+  ...
+# Subtest: shared adapter verifies identity and actual read permissions for empty eligible accounts
+ok 195 - shared adapter verifies identity and actual read permissions for empty eligible accounts
+  ---
+  duration_ms: 11.580709
+  type: 'test'
+  ...
+# Subtest: two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+ok 196 - two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+  ---
+  duration_ms: 3.465542
+  type: 'test'
+  ...
+# Subtest: partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+ok 197 - partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+  ---
+  duration_ms: 1.875917
+  type: 'test'
+  ...
+# Subtest: currency decimal formatting is exact; unknown denominations never become assumed monetary values
+ok 198 - currency decimal formatting is exact; unknown denominations never become assumed monetary values
+  ---
+  duration_ms: 0.42975
+  type: 'test'
+  ...
+# Subtest: missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+ok 199 - missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+  ---
+  duration_ms: 0.453458
+  type: 'test'
+  ...
+# Subtest: permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+ok 200 - permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+  ---
+  duration_ms: 0.386
+  type: 'test'
+  ...
+# Subtest: foreign identity, wrong provider, missing scope and environment mismatch deny reads
+ok 201 - foreign identity, wrong provider, missing scope and environment mismatch deny reads
+  ---
+  duration_ms: 0.21325
+  type: 'test'
+  ...
+# Subtest: shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+ok 202 - shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+  ---
+  duration_ms: 0.31975
+  type: 'test'
+  ...
+# Subtest: shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+ok 203 - shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+  ---
+  duration_ms: 0.468625
+  type: 'test'
+  ...
+# Subtest: failed shared evidence retention prevents source enrichment and checkpoint result
+ok 204 - failed shared evidence retention prevents source enrichment and checkpoint result
+  ---
+  duration_ms: 0.394292
+  type: 'test'
+  ...
+# Subtest: malformed financial page is retained by the shared host before rejection
+ok 205 - malformed financial page is retained by the shared host before rejection
+  ---
+  duration_ms: 0.174917
+  type: 'test'
+  ...
+# Subtest: fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+ok 206 - fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+  ---
+  duration_ms: 0.191833
+  type: 'test'
+  ...
+# Subtest: a valid fractional window with no integer second completes without a fabricated provider page
+ok 207 - a valid fractional window with no integer second completes without a fabricated provider page
+  ---
+  duration_ms: 0.104167
+  type: 'test'
+  ...
+# Subtest: actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+ok 208 - actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+  ---
+  duration_ms: 17.5175
+  type: 'test'
+  ...
+# Subtest: shared runtime leaves failed page uncommitted and recovers with identical financial identities
+ok 209 - shared runtime leaves failed page uncommitted and recovers with identical financial identities
+  ---
+  duration_ms: 0.860208
+  type: 'test'
+  ...
+# Subtest: shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+ok 210 - shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+  ---
+  duration_ms: 0.71875
+  type: 'test'
+  ...
+# Subtest: unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+ok 211 - unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+  ---
+  duration_ms: 0.071125
+  type: 'test'
+  ...
+1..211
+# tests 211
+# suites 0
+# pass 210
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 388.451208
