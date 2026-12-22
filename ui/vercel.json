@@ -25,5 +25,10 @@
       "path": "/api/cron/payment-providers",
       "schedule": "*/5 * * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/shared-payment-providers": false
+    }
+  }
 }

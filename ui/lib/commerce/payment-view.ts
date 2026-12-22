@@ -28,10 +28,18 @@ export async function paymentConnectionView(session: TraceKitSessionContext, con
     watermark: s.successful_through_at ? String(s.successful_through_at) : null, initialTarget: s.payment_initial_through ? String(s.payment_initial_through) : null, lastSuccessAt: s.last_completed_at ? String(s.last_completed_at) : null,
     errorCode: s.last_error_code ? String(s.last_error_code) : null, unavailable: capabilities.unavailable || [] });
   let observations: Record<string, unknown>[] = [];
+  let canonicalFinancialEvents: Record<string, unknown>[] = [];
+  let canonicalReportingStatus = "permission_required";
   if (session.effectivePermissions.includes("financials.view")) {
     requirePermission(session, "financials.view");
-    observations = await request(`payment_transactions?organization_id=eq.${org}&connection_id=eq.${id}&provider_account_id=eq.${encodeURIComponent(String(a.id))}&business_context_id=eq.${encodeURIComponent(String(metadata.payment_context_id))}&select=source_event_id,event_type,amount::text,currency,transaction_ts,qualification,match_status&order=created_at.desc&limit=100`);
+    observations = await request(`payment_transactions?organization_id=eq.${org}&connection_id=eq.${id}&provider_account_id=eq.${encodeURIComponent(String(a.id))}&business_context_id=eq.${encodeURIComponent(String(metadata.payment_context_id))}&select=id,source_event_id,event_type,amount::text,currency,transaction_ts,qualification,match_status&order=created_at.desc&limit=100`);
+    try {
+      const linked = await request("rpc/payment_canonical_events", { method: "POST", body: JSON.stringify({ p_actor: session.user.id, p_identity: session.externalWorkosUserId,
+      p_membership: session.membership.id, p_org: scope.organizationId, p_context: String(metadata.payment_context_id), p_connection: connectionId }) });
+      canonicalFinancialEvents = (Array.isArray(linked[0]) ? linked[0] : linked) as Record<string, unknown>[];
+      canonicalReportingStatus = "available";
+    } catch { canonicalReportingStatus = "unavailable"; }
   }
-  return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations,
+  return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations, canonicalFinancialEvents, canonicalReportingStatus,
     financialAuthority: "reconciliation_only", salesRevenue: false, economicProjection: "unavailable", attempts: Number(s.payment_attempts || 0) };
 }

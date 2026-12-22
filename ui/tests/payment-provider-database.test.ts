@@ -56,6 +56,12 @@ async function database() {
   // Real compatibility column from 014: new writes must never fall back to default.
   await db.exec("ALTER TABLE payment_transactions ADD workspace_id text NOT NULL DEFAULT 'default';");
   await db.exec(file("20261222122632_shared_payment_provider_readiness.sql"));
+  await db.exec(table(file("000_tracekit_legacy_baseline.sql"), "conversions"));
+  await db.exec(`ALTER TABLE conversions ADD account_id uuid,ADD organization_id uuid,ADD connection_id uuid,ADD provider_account_id uuid,
+    ADD canonical_order_id uuid,ADD evidence_id uuid,ADD reconciliation_state text DEFAULT 'unreconciled',ADD data_quality_state text DEFAULT 'legacy_unverified',ADD processor_account_id text,ADD source_event_id text;
+    CREATE TABLE platform_orders(canonical_order_id uuid PRIMARY KEY,account_id uuid,organization_id uuid,business_context_id text);`);
+  await db.exec(table(commerce, "commerce_source_mappings"));
+  await db.exec(file("20261222144054_payment_canonical_evidence_links.sql"));
   return db;
 }
 async function tenant(db: Awaited<ReturnType<typeof database>>) {
@@ -63,7 +69,7 @@ async function tenant(db: Awaited<ReturnType<typeof database>>) {
   await db.query("INSERT INTO tracekit_accounts VALUES($1,'active')", [ids.account]);
   await db.query("INSERT INTO tracekit_organizations VALUES($1,$2,'active')", [ids.organization, ids.account]);
   await db.query("INSERT INTO tracekit_users VALUES($1,$2,'active')", [ids.actor, ids.identity]);
-  await db.query("INSERT INTO tracekit_roles VALUES($1,'organization-admin',ARRAY['connectors.manage','imports.manage','financials.reconcile'])", [ids.role]);
+  await db.query("INSERT INTO tracekit_roles VALUES($1,'organization-admin',ARRAY['connectors.manage','imports.manage','financials.reconcile','financials.view'])", [ids.role]);
   await db.query("INSERT INTO tracekit_memberships VALUES($1,$2,$3,$4,NULL,'active',now()-interval '1 day',NULL)", [ids.membership, ids.actor, ids.role, ids.organization]);
   await db.query("INSERT INTO tracekit_business_contexts VALUES($1,$2,$3,'active')", [ids.context, ids.organization, ids.account]);
   await db.query("INSERT INTO tracekit_business_context_access VALUES($1,$2,$3,'active')", [ids.membership, ids.organization, ids.context]);
@@ -291,5 +297,69 @@ test("parallel tenants commit overlapping IDs independently and review evidence 
     await assert.rejects(commit(db, bad, [row("new-event"), { ...row("invalid-event"), amount: "not-money" }]), /payment_observation_invalid/);
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 2);
     assert.equal((await db.query<{ state: string }>("SELECT resume_cursor::jsonb->>'page' AS state FROM commerce_sync_schedules WHERE id=$1", [ids[0]])).rows[0].state, "1");
+  } finally { await db.close(); }
+});
+
+test("canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay", async () => {
+  const db = await database();
+  try {
+    const a = await tenant(db), b = await tenant(db);
+    async function event(t: Tenant, provider: string, external: string, source: string, kind: string, amount: string) {
+      const order = randomUUID(), id = randomUUID();
+      await db.query("INSERT INTO platform_orders VALUES($1,$2,$3,$4)", [order,t.account,t.organization,t.context]);
+      await db.query("INSERT INTO conversions(id,account_id,organization_id,workspace_id,canonical_order_id,ledger_type,amount,currency,platform,processor_account_id,source_event_id,transaction_id,reconciliation_state,data_quality_state) VALUES($1,$2,$3,$4,$5,$6,$7,'USD',$8,$9,$10,'provider-overlap','observed','verified')", [id,t.account,t.organization,t.organization,order,kind,amount,provider,external,source]);
+      return id;
+    }
+    const link = (t: Tenant, c: string, observation: string, canonical: string) => db.query<{value: any}>("SELECT payment_link_canonical_event($1,$2,$3,$4,$5,$6,$7,$8,'Exact processor evidence reviewed') AS value", [t.actor,t.identity,t.membership,t.organization,t.context,c,observation,canonical]);
+    const view = (t: Tenant,c: string) => db.query<{value:any}>("SELECT payment_canonical_events($1,$2,$3,$4,$5,$6) AS value", [t.actor,t.identity,t.membership,t.organization,t.context,c]);
+    const canonicalIds: string[] = [];
+    for (const provider of ['paypal','nmi','stripe']) {
+      for (const t of [a,b]) {
+        for (const suffix of ['one','two']) {
+          const external = `${provider}-${t.organization}-${suffix}`, c = await onboard(db,t,provider,external);
+          const lease = await claim(db,await schedule(db,c.connectionId));
+          await commit(db,lease,[{...row('immutable-refund','-7.25'),kind:'refund'}]);
+          const observation = (await db.query<{id:string}>("SELECT id FROM payment_transactions WHERE connection_id=$1",[c.connectionId])).rows[0].id;
+          const canonical = await event(t,provider,external,'immutable-refund','refund','-7.25'); canonicalIds.push(canonical);
+          const attempts = await Promise.all([link(t,c.connectionId,observation,canonical),link(t,c.connectionId,observation,canonical)]);
+          assert.equal(attempts.filter(value => value.rows[0].value.reused).length,1);
+          assert.equal(attempts[0].rows[0].value.economicWrites,0);
+          const linked = await view(t,c.connectionId); assert.equal(linked.rows[0].value.length,1); assert.equal(linked.rows[0].value[0].amount,'-7.25');
+          await assert.rejects(link(t===a?b:a,c.connectionId,observation,canonical),/payment_reconciliation_scope_denied/);
+          assert.deepEqual((await view(t===a?b:a,c.connectionId)).rows[0].value,[]);
+          const wrong = await event(t,provider,'different-account','immutable-refund','refund','-7.25');
+          await assert.rejects(link(t,c.connectionId,observation,wrong),/payment_canonical_fact_conflict/);
+          const alternate = await event(t,provider,external,'immutable-refund','refund','-7.25');
+          await assert.rejects(link(t,c.connectionId,observation,alternate),/payment_canonical_mapping_conflict/);
+          const changed = await event(t,provider,external,'immutable-refund','refund','-8.00');
+          await assert.rejects(link(t,c.connectionId,observation,changed),/payment_canonical_fact_conflict/);
+          const mirror = await event(t,provider==='paypal'?'stripe':'paypal',external,'immutable-refund','refund','-7.25');
+          await assert.rejects(link(t,c.connectionId,observation,mirror),/payment_canonical_fact_conflict/);
+        }
+      }
+    }
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM conversions")).rows[0].n,60);
+    // Fee lineage requires immutable fee event ID, never the parent charge alone.
+    const feeConnection = await onboard(db,a,'stripe','fee-merchant');
+    const feeLease = await claim(db,await schedule(db,feeConnection.connectionId));
+    await commit(db,feeLease,[{...row('fee-fact','-0.30'),kind:'processor_fee'}]);
+    const feeObservation = (await db.query<{id:string}>("SELECT id FROM payment_transactions WHERE connection_id=$1",[feeConnection.connectionId])).rows[0].id;
+    const feeEvent = await event(a,'stripe','fee-merchant','other-fee','processor_fee','-0.30');
+    await db.query("UPDATE conversions SET source_event_id=NULL WHERE id=$1",[feeEvent]);
+    await assert.rejects(link(a,feeConnection.connectionId,feeObservation,feeEvent),/payment_canonical_fact_conflict/);
+    await db.query("UPDATE conversions SET source_event_id='fee-fact' WHERE id=$1",[feeEvent]);
+    await link(a,feeConnection.connectionId,feeObservation,feeEvent);
+    await db.query("UPDATE platform_orders SET business_context_id=$2 WHERE canonical_order_id=(SELECT canonical_order_id FROM conversions WHERE id=$1)",[feeEvent,b.context]);
+    assert.deepEqual((await view(a,feeConnection.connectionId)).rows[0].value,[]);
+    const before = JSON.stringify((await db.query("SELECT * FROM conversions ORDER BY id")).rows);
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_source_mappings WHERE mapping_version='payment-canonical-v1'")).rows[0].n,13);
+    const c = await onboard(db,a,'stripe','held-merchant'), lease = await claim(db,await schedule(db,c.connectionId));
+    await commit(db,lease,[{...row('held'),kind:'unavailable',qualification:'review_required'}]);
+    const held = (await db.query<{id:string}>("SELECT id FROM payment_transactions WHERE connection_id=$1",[c.connectionId])).rows[0].id;
+    await assert.rejects(link(a,c.connectionId,held,canonicalIds[0]),/payment_reconciliation_scope_denied/);
+    await db.query("INSERT INTO tracekit_permission_overrides VALUES($1,$2,'financials.reconcile','deny')",[a.membership,a.organization]);
+    await assert.rejects(link(a,c.connectionId,held,canonicalIds[0]),/payment_permission_denied/);
+    assert.equal(JSON.stringify((await db.query("SELECT * FROM conversions ORDER BY id")).rows),before);
+    assert.equal((await db.query<{allowed:boolean}>("SELECT has_function_privilege('authenticated','payment_link_canonical_event(uuid,text,uuid,uuid,text,uuid,uuid,uuid,text)','EXECUTE') allowed")).rows[0].allowed,false);
   } finally { await db.close(); }
 });

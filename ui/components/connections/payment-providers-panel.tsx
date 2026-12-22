@@ -34,6 +34,16 @@ export function PaymentProvidersPanel() {
       await inspect(id); router.refresh();
     } catch { setMessage("The connection service could not be reached."); }
   }
+  async function linkCanonical(event: React.FormEvent<HTMLFormElement>, connectionId: string, contextId: string) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    try {
+      const response = await fetch(`/api/commerce/payment-providers/${encodeURIComponent(connectionId)}`, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "link_canonical_event", businessContextId: contextId, observationId: form.get("observationId"), canonicalEventId: form.get("canonicalEventId"), reason: form.get("reason") }) });
+      if (!response.ok) { setMessage("Reconciliation held: the canonical event must match the verified processor account, immutable transaction reference, amount, currency and workspace."); return; }
+      setMessage("Evidence linked to the existing financial event. No additional revenue or expense was booked."); await inspect(connectionId);
+    } catch { setMessage("The reconciliation service could not be reached."); }
+  }
   async function connect(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!provider) return;
     setBusy(true); setMessage("");
@@ -78,7 +88,14 @@ export function PaymentProvidersPanel() {
         <p className="mt-1 text-xs">Unavailable: {health.unavailable.join(", ") || "Economic dashboard projection"}. {health.errorCode ? `Sync needs attention: ${health.errorCode}` : ""}</p>
         <p className="mt-1 text-xs text-slate-400">Reconciliation evidence only; no sales revenue is recognized here.</p>
         {canManage ? <div className="mt-2 flex gap-3 text-xs">{["pause", "resume", "retry", "disconnect"].map(action => <button type="button" key={action} className="underline" onClick={() => manage(connection.id, detail.businessContextId, action)}>{action}</button>)}</div> : null}
-        {detail.observations.length ? <table className="mt-3 w-full text-left text-xs"><thead><tr><th>Event</th><th>Amount</th><th>Qualification</th></tr></thead><tbody>{detail.observations.map((row: Record<string, any>) => <tr key={row.source_event_id}><td>{row.event_type}</td><td>{row.amount ?? "Unknown"} {row.currency}</td><td>{row.qualification}</td></tr>)}</tbody></table> : null}</> : null}
+        {detail.observations.length ? <table className="mt-3 w-full text-left text-xs"><thead><tr><th>Observation ID / event</th><th>Amount</th><th>Qualification</th></tr></thead><tbody>{detail.observations.map((row: Record<string, any>) => <tr key={row.source_event_id}><td>{row.id}<br />{row.event_type}</td><td>{row.amount ?? "Unknown"} {row.currency}</td><td>{row.qualification}</td></tr>)}</tbody></table> : null}
+        {session.identity && hasPermission(session.identity, "financials.reconcile") ? <form className="mt-3 grid gap-2 text-xs" onSubmit={event => linkCanonical(event, connection.id, detail.businessContextId)}>
+          <p>Link corroborating evidence to an existing canonical financial event. Exact processor account and immutable event lineage are required; amount or date alone cannot establish a match.</p>
+          <label>Observation ID<input name="observationId" required className="input" /></label><label>Existing canonical financial event ID<input name="canonicalEventId" required className="input" /></label>
+          <label>Reconciliation reason<input name="reason" required maxLength={1000} className="input" /></label><button className="underline">Confirm canonical event link</button>
+        </form> : null}
+        {detail.canonicalReportingStatus === "unavailable" ? <p className="mt-2 text-xs">Canonical reconciliation links are unavailable. Connection and ingestion status remain independent.</p> : null}
+        {detail.canonicalFinancialEvents?.length ? <div className="mt-3 text-xs"><p>Linked canonical financial events (already counted by existing financial reports):</p>{detail.canonicalFinancialEvents.map((row: Record<string, any>) => <p key={row.observation_id}>{row.canonical_event_id} · {row.ledger_type} · {row.amount} {row.currency}</p>)}</div> : null}</> : null}
     </article>; })}</div>
   </section>;
 }
