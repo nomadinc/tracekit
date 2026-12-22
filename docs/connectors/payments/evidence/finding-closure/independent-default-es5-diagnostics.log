@@ -1,0 +1,7 @@
+lib/mission-control/financial-series.ts(120,33): error TS2802: Type 'Set<string>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+lib/mission-control/financial-series.ts(231,26): error TS2802: Type 'Set<any>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+lib/mission-control/financial-series.ts(240,34): error TS2802: Type 'Set<any>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+lib/mission-control/financial-series.ts(328,22): error TS2802: Type 'Set<any>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+lib/mission-control/financial-series.ts(365,26): error TS2802: Type 'Set<"refund_amount" | "chargeback_amount">' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+lib/mission-control/retained-financial-reconciliation.ts(241,24): error TS2802: Type 'MapIterator<PrincipalRow[]>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+lib/mission-control/retained-financial-reconciliation.ts(241,61): error TS7006: Parameter 'row' implicitly has an 'any' type.

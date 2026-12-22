@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: keyed duplicate guard normalizes only supported aliases and separates keys/environments/server keys
+ok 1 - keyed duplicate guard normalizes only supported aliases and separates keys/environments/server keys
+  ---
+  duration_ms: 3.592042
+  type: 'test'
+  ...
+# Subtest: failed connectivity never reaches setup persistence
+ok 2 - failed connectivity never reaches setup persistence
+  ---
+  duration_ms: 24.143833
+  type: 'test'
+  ...
+# Subtest: P-A01: actual payment GET excludes same-organization inaccessible contexts for all providers
+ok 3 - P-A01: actual payment GET excludes same-organization inaccessible contexts for all providers
+  ---
+  duration_ms: 68.317
+  type: 'test'
+  ...
+# Subtest: P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata
+ok 4 - P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata
+  ---
+  duration_ms: 22.078625
+  type: 'test'
+  ...
+# Subtest: atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+ok 5 - atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+  ---
+  duration_ms: 3480.445333
+  type: 'test'
+  ...
+# Subtest: all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+ok 6 - all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+  ---
+  duration_ms: 5414.944625
+  type: 'test'
+  ...
+# Subtest: twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+ok 7 - twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+  ---
+  duration_ms: 1930.163292
+  type: 'test'
+  ...
+# Subtest: parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+ok 8 - parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+  ---
+  duration_ms: 926.057334
+  type: 'test'
+  ...
+# Subtest: canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay
+ok 9 - canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay
+  ---
+  duration_ms: 5682.722875
+  type: 'test'
+  ...
+# Subtest: provider visibility delay is covered by replay without changing Stripe or NMI windows
+ok 10 - provider visibility delay is covered by replay without changing Stripe or NMI windows
+  ---
+  duration_ms: 783.826541
+  type: 'test'
+  ...
+# Subtest: standard NMI private keys use isolated access bindings, automatic reads and strict financial holds
+ok 11 - standard NMI private keys use isolated access bindings, automatic reads and strict financial holds
+  ---
+  duration_ms: 2098.432708
+  type: 'test'
+  ...
+# Subtest: NMI-K01: sequential and concurrent cross-assurance setup cannot bypass a keyed binding
+ok 12 - NMI-K01: sequential and concurrent cross-assurance setup cannot bypass a keyed binding
+  ---
+  duration_ms: 925.510333
+  type: 'test'
+  ...
+# Subtest: P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence
+ok 13 - P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence
+  ---
+  duration_ms: 979.795125
+  type: 'test'
+  ...
+# Subtest: P-A01 native persisted same-tenant contexts are filtered before summary disclosure
+ok 14 - P-A01 native persisted same-tenant contexts are filtered before summary disclosure
+  ---
+  duration_ms: 970.237666
+  type: 'test'
+  ...
+# Subtest: unsupported fees and chargebacks do not block connected and automatic-ingestion states
+ok 15 - unsupported fees and chargebacks do not block connected and automatic-ingestion states
+  ---
+  duration_ms: 5.87325
+  type: 'test'
+  ...
+# Subtest: a credential and a completed page do not imply initial import or automatic sync
+ok 16 - a credential and a completed page do not imply initial import or automatic sync
+  ---
+  duration_ms: 0.189708
+  type: 'test'
+  ...
+# Subtest: server context authority rejects a foreign tenant, impersonation and missing permission
+ok 17 - server context authority rejects a foreign tenant, impersonation and missing permission
+  ---
+  duration_ms: 0.378792
+  type: 'test'
+  ...
+# Subtest: PayPal and Stripe connection status survives unavailable canonical reporting and absent NMI
+ok 18 - PayPal and Stripe connection status survives unavailable canonical reporting and absent NMI
+  ---
+  duration_ms: 7.91875
+  type: 'test'
+  ...
+# Subtest: PayPal initial completion waits for a successful sweep after reporting delay
+ok 19 - PayPal initial completion waits for a successful sweep after reporting delay
+  ---
+  duration_ms: 0.333833
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23491.608625

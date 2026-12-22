@@ -1,0 +1,146 @@
+{
+  "predecessor": "1b258df1f3eafbd2d8cde7ddb2448098a90cd8b6",
+  "combined_code": "acc104004bd42d4c9b16e7b65797a0109d0943fb",
+  "shared_authorization_convergence": "45b1a7abe",
+  "reused_paypal_stripe_corrections": "a8fef17102050080c58ed7236b31222e04ec4bca",
+  "independent_paypal_stripe_code": "62204bbe7",
+  "customers_orders_required": "7d8b1391bf928df07b802e547632343f9f1ab906",
+  "original_intake": "2026-12-22T12:13:47.936000+00:00",
+  "captured_at": "2026-12-22T17:17:36.324159+00:00",
+  "elapsed_seconds": 18228,
+  "checks": {
+    "combined_native": {
+      "pass": 19,
+      "fail": 0,
+      "native_database_groups": 10
+    },
+    "combined_api": {
+      "pass": 51,
+      "fail": 0
+    },
+    "independent_native": {
+      "pass": 8,
+      "fail": 0
+    },
+    "independent_api": {
+      "pass": 22,
+      "fail": 0
+    },
+    "independent_context": {
+      "pass": 5,
+      "fail": 0
+    },
+    "full_schema": {
+      "migrations": 234,
+      "application_tables": 189,
+      "public_functions": 207,
+      "status": "PASS",
+      "host_services": "inert Storage/cron fixtures; no hosted-service proof"
+    },
+    "combined_application_types": "PASS default ES5 config",
+    "adapter_types": "PASS ES5",
+    "independent_application_types": "PASS --target es2017; default ES5 config has inherited financial-series/retained-reconciliation diagnostics",
+    "node24_build": "PASS",
+    "worker_dry_run": "PASS; no upload",
+    "focused_lint": "PASS"
+  },
+  "predecessor_observations": {
+    "xml": "three malformed document classes accepted; original truncated case remains rejected",
+    "context": "actual GET/overview/detail disclosed hidden-context connections",
+    "key": "sequential both directions and concurrent cross-assurance setup allowed the same protected key twice",
+    "paypal": "4/5 correct-behavior assertions failed on exact predecessor",
+    "stripe": "source permission recovery failed through actual encrypted host/native persistence"
+  },
+  "new_sql": [
+    "20261222170849_nmi_cross_assurance_key_guard.sql"
+  ],
+  "accepted_prior_sql": "unchanged",
+  "production_changes": false,
+  "live_imports_or_credentials": false,
+  "deployments_or_merges_or_stop_changes": false,
+  "legacy_preservation": "eleven NMI and one PayPal synthetic preimages unchanged; no production writes",
+  "artifacts": {
+    "adapter-es5-types.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "application-types.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "corrected-api.tap": {
+      "sha256": "38db2f0c23ffc2e4d69c61f10035e3aa9bcc07e6a53ef1f271365cbf2d93f651",
+      "bytes": 12008
+    },
+    "corrected-native.tap": {
+      "sha256": "4d7603e0f51f3e659085d4da672c5f0bbc3cc4815dc0dc3c6594702ce00ec7fb",
+      "bytes": 4982
+    },
+    "focused-lint.log": {
+      "sha256": "126461655dea274e8fd1cbc5d718d82dc6d4bec6d9cc7a0696270bf8b8130728",
+      "bytes": 267
+    },
+    "full-schema-replay.json": {
+      "sha256": "c64f71a4a868a3e3e25e3b1682fba47b8d056006616310d1c7ecc1c1a730a33f",
+      "bytes": 49431
+    },
+    "independent-api.tap": {
+      "sha256": "84c3922a14cfd27b104f79171f0c5bbb647262f3d6c4f340cabca326a51f6f99",
+      "bytes": 5531
+    },
+    "independent-context.tap": {
+      "sha256": "54154f0fa4e0ca6a89c22a38d5601c9d3d900c5020e64165cea8555a59d7cd5d",
+      "bytes": 1415
+    },
+    "independent-default-es5-diagnostics.log": {
+      "sha256": "f7bd861ade0c6771bf38bee0216cff043ee5e5b5fe6a53508ce2ae201976cada",
+      "bytes": 1369
+    },
+    "independent-es2017-types.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "independent-native.tap": {
+      "sha256": "67e01b2be9e083f92ef7224bd22476041bcdf354cdd92bf4633d4e506789e1e6",
+      "bytes": 2291
+    },
+    "nmi-full-schema-proof.json": {
+      "sha256": "0448cf1c914ac2d5b85afcc41eef473a9e6b4c3e3cb3420e296f0610edbe4438",
+      "bytes": 444
+    },
+    "node24-build.log": {
+      "sha256": "dad012731141c6c1c304be054605ffb4e6eeb5714ec12bd3d724633521a81151",
+      "bytes": 24357
+    },
+    "paypal-stripe-full-schema-proof.json": {
+      "sha256": "c713103987f18bb423cc5c0eaeaf8de7dee05790152ce53eed24acbb18948ca8",
+      "bytes": 382
+    },
+    "predecessor-context.tap": {
+      "sha256": "0110ecd7b62368745a3a20185c102966442574c0a65276c4ec839bdab7eca4ff",
+      "bytes": 648
+    },
+    "predecessor-cross-assurance.tap": {
+      "sha256": "3b336bb9fe9e4c0637a3d9d5c046ac7385f9a3403733b5658140efdfe266bc1c",
+      "bytes": 362
+    },
+    "predecessor-paypal.tap": {
+      "sha256": "ba02b70237f5c62fbff1f7891ca287ec35bcd869f53adb608d16bbd5b3e70f64",
+      "bytes": 3687
+    },
+    "predecessor-stripe-native.tap": {
+      "sha256": "aa89bf61c5072afd70dc54a9c8781f55f9d78d1cf5d41b1685b22de1d1b1e2d4",
+      "bytes": 1211
+    },
+    "predecessor-xml.tap": {
+      "sha256": "e43b9923022b7a4678f2b6da5e704ee98016f7b1f0b475ec20f3bd7346f16ae3",
+      "bytes": 1823
+    },
+    "worker-dry-run.log": {
+      "sha256": "1a4d478b985bef2e50ddc45fa65d7bef226aa5db3db4e663b9f629a28a3e4c6b",
+      "bytes": 2005
+    }
+  },
+  "shared_helper_sha256": "ab1a5956517e5956c7c1a63de93a5866f7427ea5b8d0d14048f7e76d594e7274",
+  "new_migration_sha256": "0253116d80ed19f7b362619c94231603fc2c6d79e0b671b2de08e5a92e40bc15"
+}

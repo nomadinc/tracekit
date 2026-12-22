@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: P-A01 actual connection list excludes same-organization inaccessible Business Context
+ok 1 - P-A01 actual connection list excludes same-organization inaccessible Business Context
+  ---
+  duration_ms: 56.047625
+  type: 'test'
+  ...
+# Subtest: P-A01 actual connection summaries never load hidden-context credentials or health
+ok 2 - P-A01 actual connection summaries never load hidden-context credentials or health
+  ---
+  duration_ms: 42.186416
+  type: 'test'
+  ...
+# Subtest: P-A01 shared scope filter rejects revoked context, impersonation and wrong account; legacy rows remain intact
+ok 3 - P-A01 shared scope filter rejects revoked context, impersonation and wrong account; legacy rows remain intact
+  ---
+  duration_ms: 0.793375
+  type: 'test'
+  ...
+# Subtest: P-A01: actual payment GET excludes same-organization inaccessible contexts for all providers
+ok 4 - P-A01: actual payment GET excludes same-organization inaccessible contexts for all providers
+  ---
+  duration_ms: 307.745416
+  type: 'test'
+  ...
+# Subtest: P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata
+ok 5 - P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata
+  ---
+  duration_ms: 14.252583
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 668.343333

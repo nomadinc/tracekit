@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "tenants": 2,
+  "merchant_accounts_per_tenant_per_provider": 2,
+  "providers": [
+    "paypal",
+    "stripe"
+  ],
+  "scoped_observations": 8,
+  "replay_denials": 8,
+  "legacy_connections_preserved": 12,
+  "canonical_fixture_events": 8,
+  "canonical_corroborations": 8,
+  "next29_unpublished_denials": 8,
+  "new_monetary_events_by_payment_import_or_link": 0
+}

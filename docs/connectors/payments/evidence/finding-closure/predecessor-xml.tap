@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: normal merchant key authenticates Query access without asserting the claimed Gateway ID
+ok 1 - normal merchant key authenticates Query access without asserting the claimed Gateway ID
+  ---
+  duration_ms: 15.370291
+  type: 'test'
+  ...
+# Subtest: identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+ok 2 - identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+  ---
+  duration_ms: 2.030833
+  type: 'test'
+  ...
+# Subtest: a provider-returned merchant mismatch never falls back to credential scope
+ok 3 - a provider-returned merchant mismatch never falls back to credential scope
+  ---
+  duration_ms: 1.186917
+  type: 'test'
+  ...
+# Subtest: profile, transaction permissions, wrong key binding and malformed key fail closed
+ok 4 - profile, transaction permissions, wrong key binding and malformed key fail closed
+  ---
+  duration_ms: 0.25925
+  type: 'test'
+  ...
+# Subtest: invalid XML, denied keys, redirects and off-host responses cannot prove access
+ok 5 - invalid XML, denied keys, redirects and off-host responses cannot prove access
+  ---
+  duration_ms: 0.5155
+  type: 'test'
+  ...
+# Subtest: Classic refund observations retain exact negative amounts, parents, event IDs and evidence
+ok 6 - Classic refund observations retain exact negative amounts, parents, event IDs and evidence
+  ---
+  duration_ms: 6.412292
+  type: 'test'
+  ...
+# Subtest: NMI-Q01: complete XML document rejects multiple roots, invalid end tags and undefined entities
+ok 7 - NMI-Q01: complete XML document rejects multiple roots, invalid end tags and undefined entities
+  ---
+  duration_ms: 0.471
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 209.967042
