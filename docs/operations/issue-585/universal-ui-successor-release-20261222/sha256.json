@@ -1,0 +1,10 @@
+{
+  "candidate": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "production_mutations": 0,
+  "files": {
+    "docs/operations/issue-585/universal-ui-successor-release-20261222/README.md": "68dd9375496c590f5e7004eba91d5bacafc84a202e8e80909504b7e282dd3769",
+    "docs/operations/issue-585/universal-ui-successor-release-20261222/owner-request.json": "ebf82a5740e188e4c2fa86ba172f417762e3bcd6efe19fe53b94859050aacfe0",
+    "docs/operations/issue-585/universal-ui-successor-release-20261222/source-receipt.json": "3e7b77e2b76744bb0802d000c4374d2784cd55ab006f48efc8d883058f616a0d",
+    "docs/operations/issue-585/universal-ui-successor-release-20261222/vercel-command.json": "22927f2b9a6bd1f50e787f86bc13dfcfe1c207303fa36d112bcf675baa43dcd8"
+  }
+}

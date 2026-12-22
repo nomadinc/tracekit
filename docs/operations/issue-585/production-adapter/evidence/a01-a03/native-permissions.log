@@ -1,0 +1,9 @@
+test_complete_candidate_lock_with_column_updates_and_table_maintain (__main__.Findings) ... ok
+test_inherited_predefined_roles_rejected (__main__.Findings) ... ok
+test_missing_row_column_permission_rejected (__main__.Findings) ... ok
+test_missing_table_lock_permission_rejected (__main__.Findings) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.678s
+
+OK

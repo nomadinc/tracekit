@@ -1,0 +1,9 @@
+test_native_changed_function_identity_rejected_before_acl_change (__main__.ACLTests) ... ok
+test_native_default_overlay_normalized_without_source_or_default_change (__main__.ACLTests) ... ok
+test_native_inherited_broad_authority_rolls_back_correction (__main__.ACLTests) ... ok
+test_native_runtime_caller_denied_without_acl_mutation (__main__.ACLTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.846s
+
+OK

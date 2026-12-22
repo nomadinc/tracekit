@@ -1,0 +1,39 @@
+{
+  "custom_domains_unchanged": true,
+  "observed_at": "2026-12-21T20:33:10.646455+00:00",
+  "production_mutations_other_than_authorized_inactive_uploads": 0,
+  "queue_settings_unchanged": true,
+  "read_only": true,
+  "worker_subdomain": {
+    "enabled": false,
+    "previews_enabled": false
+  },
+  "workers": [
+    {
+      "name": "tracekit-api",
+      "schedules_unchanged": true,
+      "serving_configuration_metadata_sha256": "20690e638cf931fed585640d284d6e0b11845366b749763c92ce3e449bf9c4e2",
+      "serving_configuration_unchanged": true,
+      "serving_deployment": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+      "serving_versions": [
+        {
+          "percentage": 100,
+          "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+        }
+      ]
+    },
+    {
+      "name": "tracekit-continuous-runtime",
+      "schedules_unchanged": true,
+      "serving_configuration_metadata_sha256": "af696dcbb172a033ae9ff7806a8bff7ad13f2593bd584fb77ab91db87f45dcc7",
+      "serving_configuration_unchanged": true,
+      "serving_deployment": "263ec9e9-b1f6-40ae-8d3b-2ad4e59c26b9",
+      "serving_versions": [
+        {
+          "percentage": 100,
+          "version_id": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f"
+        }
+      ]
+    }
+  ]
+}

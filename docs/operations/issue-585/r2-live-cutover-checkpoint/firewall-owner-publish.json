@@ -1,0 +1,10 @@
+{
+  "active_version": 3,
+  "attempts": 1,
+  "exit_code": 0,
+  "retry": false,
+  "root_sql_executed": false,
+  "rule_id": "rule_issue585_fixed_release_next29_webhook_hold_YfvArB",
+  "status": "R2_ROOT_SEALED_AND_EXACT_FIREWALL_ACTIVE_VERIFIED",
+  "utc": "2026-12-22T01:19:20.950326+00:00"
+}

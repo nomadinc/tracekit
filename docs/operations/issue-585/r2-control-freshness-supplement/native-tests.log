@@ -1,0 +1,19 @@
+PASS 1: ordinary-role exact3 full pre/postimages, managedversion4->5; source fields unchanged
+PASS 2: exact postimage CAS restores original captured state and preserves retry timestamps/cursor/watermark
+PASS 3: only four legitimate failed-run retry timestamps may advance; captures actual full row
+PASS 4: reject account_id drift; actual database poststate unchanged
+PASS 5: reject organization_id drift; actual database poststate unchanged
+PASS 6: reject resume_cursor drift; actual database poststate unchanged
+PASS 7: reject successful_through_at drift; actual database poststate unchanged
+PASS 8: reject sync_frequency drift; actual database poststate unchanged
+PASS 9: reject activation_state drift; actual database poststate unchanged
+PASS 10: reject lease_owner drift; actual database poststate unchanged
+PASS 11: reject future retry; no committed hold
+PASS 12: reject backward retry; no committed hold
+PASS 13: reject forged retry interval; no committed hold
+PASS 14: reject inconsistent failed clock; no committed hold
+PASS 15: other two schedules retain complete exact preimage guards
+PASS 16: rollback remains FULL postimage CAS, even for allowed acquisition timestamp fields
+PASS 17: direct managedversion mutation still forbidden
+PASS 18: unexpected trigger rejected before hold; no source/business writes
+{"passed": 18, "native_pg17": true, "ordinary_role": true, "listen_addresses": "", "synthetic_only": true, "production_connections": 0, "production_mutations": 0}

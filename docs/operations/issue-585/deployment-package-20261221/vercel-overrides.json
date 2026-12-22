@@ -1,0 +1,10 @@
+{
+  "effective_onboarding": "disabled until separately authorized database readiness",
+  "global_environment_edits_authorized": false,
+  "scope": "per-deployment build and runtime only",
+  "values": {
+    "COMMERCE_PUBLICATION_ONBOARDING_ENABLED": "true",
+    "COMMERCE_PUBLICATION_RUNTIME_REVISION": "ee97c6671d81413626fa38d1e22a539326d0f916",
+    "TRACEKIT_NEXT29_WEBHOOK_RUNTIME_ENV": "disabled"
+  }
+}

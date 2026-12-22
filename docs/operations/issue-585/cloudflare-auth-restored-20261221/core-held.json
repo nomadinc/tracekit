@@ -1,0 +1,87 @@
+{
+  "account_id": "d1517c73e346286969b2ca57d7af7abf",
+  "compatibility_date": "2024-06-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "keep_vars": true,
+  "logpush": false,
+  "main": "../../../../api/src/index.ts",
+  "name": "tracekit-api",
+  "preview_urls": false,
+  "queues": {
+    "consumers": [
+      {
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_retries": 10,
+        "queue": "continuous-commerce"
+      },
+      {
+        "dead_letter_queue": "tracekit-everflow-firehose-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 2,
+        "max_retries": 10,
+        "queue": "tracekit-everflow-firehose"
+      },
+      {
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_retries": 10,
+        "queue": "wowboost-imports"
+      }
+    ],
+    "producers": [
+      {
+        "binding": "continuous_commerce",
+        "queue": "continuous-commerce"
+      },
+      {
+        "binding": "everflow_firehose",
+        "queue": "tracekit-everflow-firehose"
+      },
+      {
+        "binding": "wowboost_imports",
+        "queue": "wowboost-imports"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "custom_domain": true,
+      "pattern": "journey.trace-kit.io"
+    },
+    {
+      "custom_domain": true,
+      "pattern": "api.trace-kit.io"
+    },
+    {
+      "custom_domain": true,
+      "pattern": "webhooks.trace-kit.io"
+    }
+  ],
+  "services": [
+    {
+      "binding": "CONTINUOUS_COMMERCE_RUNTIME",
+      "environment": "production",
+      "service": "tracekit-continuous-runtime"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "vars": {
+    "SUPABASE_URL": "https://uoeosoiegatlqtzemsfv.supabase.co",
+    "TRACEKIT_AUTO_LINK_OUTBOUND": "true",
+    "TRACEKIT_COMMERCE_KILL_SWITCH": "enabled",
+    "TRACEKIT_COMMERCE_SCHEDULER_ENABLED": "true",
+    "TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED": "true",
+    "TRACEKIT_ROOT_DOMAIN": "buyecowatt.com",
+    "TRACEKIT_TKID_ERASURE_EXECUTOR_ENABLED": "false",
+    "TRACEKIT_TKID_RELAY_ENABLED": "false",
+    "TRACEKIT_TKID_RELAY_ORIGIN": "https://journey.trace-kit.io"
+  },
+  "workers_dev": false
+}

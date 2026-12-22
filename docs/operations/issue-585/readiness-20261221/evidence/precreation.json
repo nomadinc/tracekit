@@ -1,0 +1,32 @@
+{
+  "admin_incoming_edges": [
+    {
+      "admin": false,
+      "grantor": "supabase_admin",
+      "grantor_oid": "10",
+      "inherit": false,
+      "member": "cli_login_postgres",
+      "role": "postgres",
+      "set": true
+    }
+  ],
+  "cli_delegate": {
+    "bypassrls": false,
+    "can_inherit_postgres": false,
+    "can_set_postgres": true,
+    "createrole": false,
+    "login": true,
+    "name": "cli_login_postgres",
+    "oid": "196434",
+    "super": false,
+    "valid_until": "2026-10-08T04:09:21.978848+00:00"
+  },
+  "observed_at": "2026-12-21T13:08:54.927933+00:00",
+  "publication_objects": null,
+  "required_scope_exists": true,
+  "roles_absent": true,
+  "visible_backend_metadata": {
+    "client_backends": 13,
+    "with_visible_start": 13
+  }
+}

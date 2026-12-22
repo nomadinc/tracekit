@@ -1,0 +1,10 @@
+{
+  "diagnosis": "DATABASE_PASSWORD_AUTHENTICATION_REJECTED",
+  "exit_code": 2,
+  "password_printed": false,
+  "publication": false,
+  "read_only": true,
+  "stderr_bytes": 227,
+  "stderr_sha256": "2c3f78bcb42fa3d0d61f2ea75cd723326097c88efe3f6aaac5d081da95c610f6",
+  "utc": "2026-12-21T21:06:23.010970+00:00"
+}

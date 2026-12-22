@@ -1,0 +1,9 @@
+# Bounded correction to three-schedule hold/resume only
+
+No schedule hold committed. Original exactfullhashCAS caught Orders schedule background changes(last_enqueued_at,last_failed_at,next_overlap_at,updated_at); other2unchanged. Existing native BEFOREUPDATE trigger guard_commerce_sync_schedule_version_v1() increments managedschedule_version wheneverenabled/config changes. Original preparedpostimagecheckallowed onlyenabled and would correctlyabortonthatknowntrigger too. No blindretry/rebase performed; originalGrantPpackage/authority/publicationSQL unchanged.
+
+Amendment keeps exact3IDs/fullpreimageCAS, rowlocks, leases/cursors/activationpreservation, private3recordcapture/fsync/checksum/readback beforeoneCOMMIT. Bind freshpreimages immediatelybeforeownerapproval. Holdexpectedpost is preciselyenabled:false plusmanagedversion+1 ifpreviouslyenabled. Everyotherfieldmustmatch. Exactexistingtriggerdefinition/functionbody pinned; neverdisable/replaceit orUPDATEschedule_versiondirectly. No othernonsystemtriggerallowed.
+
+Normalresumeafteracceptance must fullpostimageCAS the sealed3heldrecords, restorecaptured enabledbools only, and require postimage precisely restored enabledbool plusoneadditionaltrigger-managedversionincrement. Config/cursors/activationpreserved. Original managedversion is not decremented; doingsois rejectedbytheexistingtrigger. Capture exact3resumereturnedimages privately too. This is legitimate monotonic schedulercontrol, not a change to475recordhistoricalCASrollback. If anyrun/cursor/lease/rowdriftswhileheld, abortresume; no genericenabled=trueupdate. Failure/UNKNOWNstillrequires exactreceipt/reconciliation andseparatelysignedrollbackauthority.
+
+The acceptedmigration/application/controller/issuer/OP01/OP02/158ordercohort/475privatecapture/kernelarenotmodified. Onlynewoperationalhold/resumeproposal changes. Tests useisolatedPG17syntheticordinarytableowner and theACTUALexistingtriggerbody. No acceptedhistoricaltestsrepeated.

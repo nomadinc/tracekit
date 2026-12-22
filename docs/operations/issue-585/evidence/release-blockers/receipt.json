@@ -1,0 +1,23 @@
+{
+  "operational_source_commit": "89f5425d081cb60f76d6ee81a997884ae738f843",
+  "unchanged_application_commit": "bde346478a1cfd5233e3f54973273b15698752ca",
+  "application_suite_previous_pass": 326,
+  "application_suite_rerun": false,
+  "batch_tests_executed": 14,
+  "batch_tests_passed": 14,
+  "script_sha256": {
+    "scripts/lib/stem-historical-batch.mts": "b42a556915649e30d24b120d1c5b7b2dba7a9045822b615b31dbf560105ddc53",
+    "scripts/verify-stem-historical-batch.mts": "8c353d6410c5b3afcb0f44e6e5d2d4b55df1d2a808177c85e626b740ea12ea57",
+    "scripts/stem-historical-batch.test.mts": "9aed59dfa9faf6052e361ea6c33a6d2ed6bcc76ab9ca819eac33ade13ad7b925"
+  },
+  "metadata_query_sha256": "2b1d4fe06a3c810d636b028ad75e0c1745d62b56fb81f0111b0cf3480a88958a",
+  "metadata_file_sha256": "22bb6a6417d64b044c6ab8cab75e1116ad183c51e7c7fd39ffe1d9f34e00f045",
+  "private_gets_executed": 0,
+  "additional_verified_orders": 0,
+  "additional_verified_people": 0,
+  "reviewer_native_executions": 0,
+  "reviewer_receipt_sha256": null,
+  "production_mutations": 0,
+  "emergency_stop": true,
+  "release_authorized": false
+}

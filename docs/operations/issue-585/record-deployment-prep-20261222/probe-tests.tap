@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: read-only client probe binds scoped positive controls without claiming full acceptance
+ok 1 - read-only client probe binds scoped positive controls without claiming full acceptance
+  ---
+  duration_ms: 55.79
+  type: 'test'
+  ...
+# Subtest: rejects outage
+ok 2 - rejects outage
+  ---
+  duration_ms: 0.298959
+  type: 'test'
+  ...
+# Subtest: rejects denial
+ok 3 - rejects denial
+  ---
+  duration_ms: 1.8465
+  type: 'test'
+  ...
+# Subtest: rejects cursor
+ok 4 - rejects cursor
+  ---
+  duration_ms: 0.214208
+  type: 'test'
+  ...
+# Subtest: rejects tenant
+ok 5 - rejects tenant
+  ---
+  duration_ms: 0.257542
+  type: 'test'
+  ...
+# Subtest: rejects empty
+ok 6 - rejects empty
+  ---
+  duration_ms: 0.447459
+  type: 'test'
+  ...
+# Subtest: rejects report
+ok 7 - rejects report
+  ---
+  duration_ms: 0.336708
+  type: 'test'
+  ...
+# Subtest: rejects zero
+ok 8 - rejects zero
+  ---
+  duration_ms: 0.500834
+  type: 'test'
+  ...
+# Subtest: rejects different UI origin before fetching
+ok 9 - rejects different UI origin before fetching
+  ---
+  duration_ms: 0.304917
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 214.841666

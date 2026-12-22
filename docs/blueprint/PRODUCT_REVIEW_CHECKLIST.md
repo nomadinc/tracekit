@@ -191,3 +191,7 @@ Reviewers should evaluate the experience against approved product intent, the [O
   - [ ] Approved with Revisions
   - [ ] Return to Storyboard
   - [ ] Reject Concept
+
+## Mandatory client reporting release acceptance — 2026-12-22
+
+Every production-affecting release must satisfy [Mission Control acceptance before and after promotion](../operations/MANDATORY_RELEASE_ACCEPTANCE.md), under the [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md). This includes UI, Core, database, auth, permissions, connectors, ingestion and reporting. Applicable Customers/Orders changes require browser usability, details/navigation and scoped inventory regression evidence. Use two actual authorized client organizations with qualified reporting data and identical reporting selections, exact candidate/live identities and normal-ingestion evidence. Admin support, login, HTTP200 or page shells are insufficient. External outages are BLOCKED. Do not claim release completion or active technical enforcement without verified evidence. Preserve the Five-Day Connector Standard and explicit production authority/STOP controls.

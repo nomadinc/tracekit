@@ -1,0 +1,13 @@
+{
+  "compatibility": "BLOCKED_UNTIL_ACCEPTED_STAGED_RUNTIME_ACTIVATION",
+  "correct_destination_unsigned_probe": {
+    "code": "signature_missing",
+    "status": 400
+  },
+  "current_deployment": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+  "observed_at": "2026-12-22T00:52:55.655015+00:00",
+  "registration_mutations": 0,
+  "signed_event_sent": false,
+  "source_commit": null,
+  "staged_deployment": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L"
+}

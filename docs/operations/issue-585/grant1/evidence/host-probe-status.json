@@ -1,0 +1,12 @@
+{
+  "address": "5.222.38.151",
+  "alternate_accounts_keys_ports_tried": 0,
+  "attempt": "one existing-account strict-host-key batch SSH read-only probe",
+  "host": "nomad-agent-01",
+  "minimum_action": "Run the exact checked-in read-only host_probe.py in the existing authenticated operator session; no new key/account/permissions.",
+  "operator": "nomadadmin",
+  "probe_source_sha256": "2f14c22ee61e015384bfd189ffb0b1b0da14fcdf5b0b9ac30364f66223d8ff28",
+  "profile_verified": false,
+  "remote_commands_executed": 0,
+  "result": "TCP22 timeout before authentication"
+}

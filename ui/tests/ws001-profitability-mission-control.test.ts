@@ -1,0 +1,13 @@
+import React from 'react';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ProfitabilityEvidence } from '../components/mission-control/profitability-evidence';
+import { shouldBlockLegacyRealDataProxy } from '../lib/identity/route-security';
+import type { ProfitabilityRead } from '../lib/product-costs/order-profitability';
+const money=(amount:string|null)=>({amount,state:amount===null?'unavailable' as const:'available' as const,reasons:[]});
+const result:ProfitabilityRead={status:'available',orders:[{} as any],coverage:'observed_records_only',currencies:[{currency:'GBP',observedOrders:1,cogs:money('0'),shipping:money('0'),grossContribution:money('23.000000000000000001'),netProfit:money(null)},{currency:'EUR',observedOrders:1,cogs:money(null),shipping:money(null),grossContribution:money(null),netProfit:money(null)}]};
+test('Executive view shows selected zero, preserves exact decimals and offers separate currencies',()=>{const html=renderToStaticMarkup(React.createElement(ProfitabilityEvidence,{result}));assert.match(html,/GBP 0/);assert.match(html,/GBP 23.000000000000000001/);assert.match(html,/EUR/);assert.doesNotMatch(html,/USD|\$/);assert.match(html,/Cost summary currency/);assert.match(html,/Configured COGS/);assert.match(html,/Net profit remains unavailable/);});
+test('Restricted or unavailable data produces no cost values',()=>{const html=renderToStaticMarkup(React.createElement(ProfitabilityEvidence,{result:null}));assert.match(html,/Unavailable/);assert.doesNotMatch(html,/23\.000000/);});
+test('No orders is not certified zero profit',()=>{const html=renderToStaticMarkup(React.createElement(ProfitabilityEvidence,{result:{...result,currencies:[]}}));assert.match(html,/does not certify zero/);});
+test('Only exact canonical profitability handler is exempted; bare provider IDs stay blocked',()=>{assert.equal(shouldBlockLegacyRealDataProxy('/api/orders/15f0b290-aaad-4962-b1d6-42f69db3966c/profitability',true),false);for(const p of ['/api/orders/103104/profitability','/api/orders/profitability','/api/orders/15f0b290-aaad-4962-b1d6-42f69db3966c/profitability/unsafe','/api/product-costs/apply'])assert.equal(shouldBlockLegacyRealDataProxy(p,true),true);});

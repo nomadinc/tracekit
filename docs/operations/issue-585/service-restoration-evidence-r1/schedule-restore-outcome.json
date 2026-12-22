@@ -1,0 +1,11 @@
+{
+  "attempts": 1,
+  "business_rows_changed": 0,
+  "enabled": true,
+  "native_versions": 4,
+  "private_capture_sha256": "6be44f5745e5ccc04dc3e4f23713979518af77282e4c63369dcac9f098e1e75a",
+  "retry": false,
+  "rows": 3,
+  "status": "THREE_SCHEDULES_RESTORED",
+  "utc": "2026-12-21T22:19:40.135184+00:00"
+}

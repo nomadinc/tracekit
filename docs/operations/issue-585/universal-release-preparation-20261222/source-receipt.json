@@ -1,0 +1,14 @@
+{
+  "candidate": "a6256977f4ecf039bea1e12d5961e3158e419457",
+  "commit_utc": "2026-12-22T07:15:17-05:00",
+  "tree": "7e4a461185b1622d57c61a060603bfb06ba0f7c2",
+  "ui_delta_from_serving": {
+    "ui/app/api/commerce/connections/[connectionId]/publication/route.ts": "d9c38e964a051d5bfa4f64333063cc6d0c52aecaa28b3f384d337e293a07108e",
+    "ui/app/api/next29/connect/route.ts": "c6b224c08669f5e93ab274517ae7df8d34099951f6630d3ce9d6e989ddb779d4",
+    "ui/lib/commerce/next29-financial-persistence.ts": "35af3075f96f514d55dc385c8f29bde1720c1c2ae5a9f31b235f480f08d93219",
+    "ui/lib/commerce/next29-onboarding-webhook-check.ts": "99b6c7082e79c918cb93eb708d1cdae6210e8e639bb47a9f48f75225485a6541",
+    "ui/lib/commerce/next29-webhook-ownership.ts": "aa632f612d162d478903c92b94615420cc8fb0b09d6a1836c8e26b2ec0344233"
+  },
+  "prior_source_evidence_manifest_sha256": "0809889e77877113dacf84b98e2ccf0202189c655fc86cb292433663e4e791dd",
+  "production_mutations": 0
+}

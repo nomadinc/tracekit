@@ -1,0 +1,83 @@
+{
+  "account": "d1517c73e346286969b2ca57d7af7abf",
+  "api_bindings": 21,
+  "configuration_observation": {
+    "action": "Preserve current configuration. Do not assert generic Core credential-writing compatibility or activate/change key versions under Grant D. Obtain explicit operational disposition before a broader live Core credential-write release; no source/credential fix performed.",
+    "observed_existing_binding_facts": {
+      "explicit_write_version_present": false,
+      "version1_key_names_present": false,
+      "version2_key_name_present": true
+    },
+    "production_values_changed": false,
+    "scope": "Existing generic Core integration credential-write configuration; not a new A-S01/U-C01/U-C02 finding or a failed Mitch read test",
+    "synthetic_source_probe": {
+      "effective_unconfigured_write_version": 1,
+      "production_access": false,
+      "result_with_version2_binding_name_only": "integration_encryption_key_missing",
+      "source": "api/src/integration-credential-crypto.ts at9631c339e",
+      "synthetic_only": true
+    }
+  },
+  "core_configuration_sha256": "be9a537f942c6b5e27030e6141238eef23ece85e9f867507db9870c48072b298",
+  "core_cron": "*/5 * * * *",
+  "core_serving_deployment": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+  "core_serving_rollback_version": "9d782887-c00a-4799-a772-b5f3ead0518f",
+  "core_traffic_percentage": 100,
+  "custom_domains": [
+    "journey.trace-kit.io",
+    "api.trace-kit.io",
+    "webhooks.trace-kit.io"
+  ],
+  "grant_d": {
+    "authorization": false,
+    "cloudflare_authenticated_read_prerequisite": "PASS now; recheck before execution",
+    "no_live_core_compatibility_claim": true,
+    "package_sha256": "f20c926109e3138e2e1d6ab08a98d030ad4164946198448c05a585c02342a864",
+    "remaining_gates": [
+      "WS-022 three-finding acceptance",
+      "explicit owner authorization",
+      "fresh no-drift prechecks"
+    ],
+    "request": "issue585-compatible-candidates-20261221-r1",
+    "request_sha256": "998e28307d1c8046478a2064703ed38c71f8c10af496f57f41bbefed5fe18685",
+    "unchanged": true
+  },
+  "held_config_sha256": "7e755a51cffb2349e2221d2ba711b0b01b70fd5c253de41221e1b2d79a280053",
+  "mutating_cloudflare_requests": 0,
+  "normal_config_sha256": "0794bbf92c697c4f59c9c73d2ff614ad92eb5c6f0c4f9e37dfc8611e8d8ce1bb",
+  "oauth_restoration": "existing Wrangler OAuth refresh via whoami, no interactive login/new grant/key",
+  "observed_at": "2026-12-21T20:00:54.356439+00:00",
+  "only_normal_held_difference": "TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED=false/true",
+  "operator": {
+    "existing_owner_email_matches": true,
+    "id": "05e462a110a96618baa70595fcc96562",
+    "suspended": false
+  },
+  "private_primary_receipt_sha256": "4bc0f1bf1c810ee2eecbb5726f8f23eee55bebf83e764367bcfb6f710e9ace83",
+  "private_secondary_receipt_sha256": "19fef0b404cca260f595e51af328f5d870b86fe3bee0a2959298b9a3ecd4ac15",
+  "queue_consumers": 3,
+  "queue_inventory": 4,
+  "read_only": true,
+  "rollback_retained_after_two_uploads": true,
+  "runtime_configuration_sha256": "fdf1724619dbe4b8335c07a3d1dce9be9142cfb49a85b381daeafb42f9e5e2e5",
+  "runtime_cron_count": 0,
+  "runtime_serving_deployment": "263ec9e9-b1f6-40ae-8d3b-2ad4e59c26b9",
+  "runtime_serving_version": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f",
+  "secret_binding_names_retained": [
+    "COMMAS_WEBHOOK_SECRET",
+    "CONTINUOUS_RUNTIME_SHARED_SECRET",
+    "EVERFLOW_FIREHOSE_SECRET",
+    "https://uoeosoiegatlqtzemsfv.supabase.co",
+    "INTEGRATIONS_ENC_KEY_V2",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "TK_SECRET_KEY",
+    "TK_SECRET_KEY_STAGING"
+  ],
+  "secret_values_downloaded": false,
+  "source_candidate": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "token_expiration": "2026-12-21T21:00:12.790Z",
+  "worker_subdomain_unchanged": {
+    "enabled": false,
+    "previews_enabled": false
+  }
+}

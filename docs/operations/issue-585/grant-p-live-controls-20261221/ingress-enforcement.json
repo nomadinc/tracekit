@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "body_sha256": "d7ee1f5718731b3de7b42342e78b2df78768db9a59bd095272f1d65d621a6363",
+      "code": null,
+      "existing_automation_access": true,
+      "method": "POST",
+      "origin": "https://tracekit-nva51nuhh-tracekit.vercel.app",
+      "path": "/api/next29/webhook/4e644c93-7839-4a82-8470-1c6f25825f26",
+      "status": 403
+    },
+    {
+      "body_sha256": "c56507297f6feca19921b661d66b7d92e869156265c38e42ac0e4b675727b48d",
+      "code": null,
+      "existing_automation_access": true,
+      "method": "POST",
+      "origin": "https://tracekit-nva51nuhh-tracekit.vercel.app",
+      "path": "/api/next29/webhook/4E644C93-7839-4A82-8470-1C6F25825F26",
+      "status": 403
+    },
+    {
+      "body_sha256": "fd3331626fef69a35ae5d905c6b4f3409decc335691dd97d212a3c72c43a5537",
+      "code": null,
+      "existing_automation_access": true,
+      "method": "POST",
+      "origin": "https://tracekit-nva51nuhh-tracekit.vercel.app",
+      "path": "/api/next29/webhook/%34e644c93-7839-4a82-8470-1c6f25825f26",
+      "status": 403
+    },
+    {
+      "body_sha256": "f909af919a9db058cb20018a62934a51e9b4decb5342c379487c0156b35eaf20",
+      "code": null,
+      "existing_automation_access": false,
+      "method": "POST",
+      "origin": "https://tracekit-nva51nuhh-tracekit.vercel.app",
+      "path": "/api/next29/webhook/4e644c93-7839-4a82-8470-1c6f25825f26",
+      "status": 401
+    },
+    {
+      "body_sha256": "6505f4860b09399c7dfbe7a008086d35973a555e50181f6be6d51937eac0bf7e",
+      "code": "webhook_runtime_unavailable",
+      "existing_automation_access": true,
+      "method": "POST",
+      "origin": "https://tracekit-1u9l3bjn6-tracekit.vercel.app",
+      "path": "/api/next29/webhook/4e644c93-7839-4a82-8470-1c6f25825f26",
+      "status": 404
+    },
+    {
+      "body_sha256": "bd355cda7b15d1c35b0cdfe0dd6c769a6ca59bae776d96753feb75a3034b390a",
+      "code": null,
+      "existing_automation_access": true,
+      "method": "GET",
+      "origin": "https://tracekit-nva51nuhh-tracekit.vercel.app",
+      "path": "/auth/signed-out",
+      "status": 200
+    },
+    {
+      "body_sha256": "93a022e473be2b5d5537f43cf4275f2cd4979be3dd15a22b76e7806b468480a7",
+      "code": null,
+      "existing_automation_access": true,
+      "method": "GET",
+      "origin": "https://tracekit-1u9l3bjn6-tracekit.vercel.app",
+      "path": "/auth/signed-out",
+      "status": 200
+    }
+  ],
+  "customer_payloads_sent": false,
+  "new_credential_created": false,
+  "owner_publish_receipt_sha256": "d4e2fa745325442bf2e4e5feef3d680b16fe07b437623350bf90817d28c4b3fe",
+  "production_data_writes": 0,
+  "rule_id": "rule_issue585_fixed_release_next29_webhook_hold_vFumYC",
+  "status": "LEGACY_HOLD_AND_CANDIDATE_RUNTIME_PASS",
+  "utc": "2026-12-21T21:41:33.039036+00:00"
+}

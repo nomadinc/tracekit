@@ -1,0 +1,55 @@
+{
+  "admin_template_manifest_sha256": "a6f1b4b7667aa1fc185bc78a5ca07b50e029aacc5f47228471ab27535384beea",
+  "browser_protected_client_acceptance": "NOT_EXECUTED",
+  "core_bundle_sha256": "a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83",
+  "core_dry_run": "PASS_NO_UPLOAD",
+  "findings": [
+    "A-S01",
+    "U-C01",
+    "U-C02"
+  ],
+  "historical_cohort_unchanged": {
+    "excluded": 87,
+    "orders": 158,
+    "people": 155
+  },
+  "integrated": {
+    "failed": 0,
+    "passed": 79
+  },
+  "known_exception": {
+    "accepted_implementation_maximum": 1000,
+    "actual_fail": 1,
+    "actual_pass": 128,
+    "controlling_review": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7924081635",
+    "files_unchanged_from": "4ec28eb26e86f4d8c2f72887f7ed0afea02addc1",
+    "finding": "Unchanged Commas queue-test discrepancy",
+    "runtime_behavior_modified": false,
+    "test_expected_rejection": 801,
+    "ws022_disposition": "nonblocking for A-S01/U-C01/U-C02; separate broader Core release disposition"
+  },
+  "native_admin": {
+    "failed": 0,
+    "passed": 10,
+    "synthetic_pg17": true
+  },
+  "native_onboarding": {
+    "failed": 0,
+    "negative_sqlstates": [
+      "42501",
+      "0A000"
+    ],
+    "ordinary_postgres_installation": true,
+    "passed": 3,
+    "service_role_calls": true
+  },
+  "onboarding_migration_sha256": "8a4a7bea3e09e601b3f2a2ab58d288097b04fafae1f7b8a5decb5bcfda05fcc7",
+  "predecessor": "4ec28eb26e86f4d8c2f72887f7ed0afea02addc1",
+  "production_mutations": 0,
+  "production_types": "PASS",
+  "ready_execution_artifact": "not generated without fresh approved cutoff; template disabled",
+  "runtime_revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+  "source_manifest_sha256": "ee97c6671d81413626fa38d1e22a539326d0f916aed840cd96796bbfcf1504be",
+  "ui_build": "PASS",
+  "ui_build_id": "8Y_NoDcZbkzkDB5PCidmR"
+}

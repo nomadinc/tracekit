@@ -1,0 +1,7 @@
+# Correct unpublished hold rule — no accepted application change
+
+The r1rulewas staged once but NOTpublished. I made that proposal too broad: it would intercept the newproductionhostname too, preventing the accepted engine's literalproduction_webhook_status404check. The oldlocalpublishhelper was retired before anypublishreceipt/intent appeared. No livefirewall/traffic/data/STOPchange.
+
+R2updates only theexisting rule's conditions: add host NOTIN app.trace-kit.io,tracekit-eta.vercel.app,tracekit-1u9l3bjn6-tracekit.vercel.app to BOTH ORgroups. Exactmethod/route/prefix/name/action/active/id unchanged. No wildcardhostexception. Newcandidate404was independentlyreobserved21:31:04Z, emptyunsignedrequest with existingautomationaccess. Newprod domains MUST be bound toexactnewcandidate and404verifiedafterhostfirstpromotionbeforepublication. Legacydeployment URLs/aliases stay403evenwithautomationaccess. An oldapp400beforepromotion is not a passedstage; publicationwaitsforallholds/drain/source/hostproof.
+
+Oneadditional bounded authorization amends unpublished draft only; no newsourcebuild/controller/SQLmigration orvalidationrelaxation. Existingdraftversion1,activeconfiguredfalse. Newdraftwillhave2historyentries(insert/update) but1finalcustomrule. Stoponunrelatedeffects. Ownerpublishes exactreviewedeffectsdigest under the already selected directmaintenancedeny purpose. No agentpublish. No repeatedarchitecture/securityreview.

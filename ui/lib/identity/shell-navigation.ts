@@ -24,6 +24,7 @@ const NAVIGATION_ICONS: Record<string, LucideIcon> = {
   Operations: ClipboardList,
   Notifications: Bell,
   Settings,
+  "Product Costs": Settings,
   Connections: Plug,
   Activity: FileClock,
   Clients: Building2,

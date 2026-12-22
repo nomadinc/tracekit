@@ -1,0 +1,9 @@
+{
+  "definition": "CREATE INDEX person_source_identities_person_id_idx ON public.person_source_identities USING btree (person_id)",
+  "no_expression": true,
+  "no_predicate": true,
+  "oid": "58216337",
+  "ready": true,
+  "unique": false,
+  "valid": true
+}

@@ -1,0 +1,70 @@
+Separate supplemental production evidence package — NOT EXECUTION AUTHORIZATION
+
+Closed production provisioning remains unchanged. Never rerun its installer,
+uploader, QA access SQL, revoke SQL or attempt orchestration from this package.
+Run UUID remains 7723eef7-2d79-45fc-9fa6-0fbae45c7b45.
+Exact production project: uoeosoiegatlqtzemsfv.
+
+Prerequisites for a future production operation:
+1. Separately authorize the integrated application rollout and this supplemental
+   evidence operation. No rollout or production write is authorized by Prompt391.
+2. Obtain supported Mac execution-context approval BEFORE creating fresh receipts.
+   Reuse existing server credentials in process memory; never publish or print them.
+3. The read-only preparer validates the exact HTTPS project, private bucket,
+   original sandbox scopes, disabled/revoked connections, disabled accounts,
+   absence of previous supplements, and exact validated synthetic source design.
+   It accepts only generated physical Order IDs and equivalent typed decimal/time
+   formatting as differences. No financial identity or amount is inferred from
+   the oracle. It regenerates target-specific reconciliation inventory hashes and
+   current authorship metadata; original fixture amounts/dates/identities remain.
+4. Review the resulting three objects, three rows, source manifest and exact SQL
+   hashes. Local snapshot hashes must NOT be installed directly into production:
+   physical database identities can differ. The preparation tool has GET-only
+   transport and performs zero production mutations.
+5. WS-024 independently verifies fresh committed source state (544/7451), source
+   ownership, private bucket, all three new paths absent, credential/provider-work
+   isolation, unchanged QA/deny preimages and all executable commitments. Its
+   production receipt must be nonsimulated and bound to the exact new manifest.
+6. The owner separately authorizes the exact new Storage manifest, uploader hash
+   and WS-024 receipt hash. The authorization template defaults to false. The
+   uploader preserves the 15-minute authorization/preflight interval, project and
+   tenant guards, immutable no-overwrite uploads, byte readback, exclusive intent
+   and stop/reconciliation markers. No automatic retry or cleanup is supported.
+7. WS-024 independently reads all three actual retained production objects and
+   records their object IDs, versions, paths, bytes and digests. Only then refresh
+   the SQL-phase guards and authorize the exact generated supplemental SQL using
+   the existing approved production SQL transport, explicitly bound to this
+   project and the new phase. The SQL adds three evidence metadata rows atomically
+   with SERIALIZABLE isolation, advisory transaction lock, 60-second statement
+   and two-second lock limits. It changes no existing rows or permissions.
+   The Storage-only tool deliberately does not execute database SQL.
+8. Require COMMIT receipt, independent metadata/byte/source readback and all six
+   authenticated comparisons on the approved application. Preserve original
+   journals, fixture rows, 108 objects, permissions and provider isolation.
+
+Read-only materialization command (future approved Mac context, existing env):
+First change directory to <verified isolated candidate>/ui.
+node --import tsx scripts/ws391-prepare-production-supplement.ts --prepare-read-only \
+  <validated-local-supplement-directory> \
+  <VALIDATED-SYNTHETIC-SOURCE-BASELINE.json> <fresh-production-output-directory>
+
+Future separately authorized Storage-only command:
+node --import tsx scripts/ws391-upload-production-supplement.ts \
+  --execute-separately-authorized-storage-only <prepared-production-directory> \
+  <exact-owner-authorization.json> <owner-authorization-SHA256> \
+  <exact-WS024-preflight.json> <new-preserved-phase-custody-directory>
+
+Both commands require the existing server-side NEXT_PUBLIC_SUPABASE_URL and
+SUPABASE_SERVICE_ROLE_KEY from approved Mac custody; never pass secrets as
+command-line arguments. No new key, infrastructure, policy or TLS change.
+
+Reconciliation evidence has an explicit freshUntil bound. A source/configuration
+change, late event, superseding evidence, expired window or wrong scope must
+withhold profit. Refresh production preparation immediately before any future
+execution; do not extend, backdate or bypass receipt freshness. Future long-term
+qualification maintenance requires an explicit evidence supersession operation,
+not overwriting immutable objects or deleting journal history.
+
+Current disposition: PREPARED TOOLS ONLY / PRODUCTION EXECUTION HOLD.
+The local implementation and acceptance package is separate from production
+authorization and from the subsequent mandatory MCP integration gate.

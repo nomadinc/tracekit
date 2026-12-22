@@ -1,0 +1,46 @@
+name: Actual client release acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Actual release phase
+        type: choice
+        options: [pre, post]
+        required: true
+      source:
+        description: Exact accepted source commit
+        type: string
+        required: true
+      receipt:
+        description: Sanitized checksum-bound actual-client receipt JSON
+        type: string
+        required: true
+      pre_receipt:
+        description: Matching pre receipt JSON, required for post
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    name: client-acceptance-${{ inputs.phase }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate actual-client release evidence
+        env:
+          PHASE: ${{ inputs.phase }}
+          SOURCE: ${{ inputs.source }}
+          RECEIPT: ${{ inputs.receipt }}
+          PRE_RECEIPT: ${{ inputs.pre_receipt }}
+        run: |
+          node --input-type=module <<'JS'
+          import { validateAcceptance } from './scripts/release/validate-acceptance.mjs';
+          import { execFileSync } from 'node:child_process';
+          const {PHASE:phase,SOURCE:source,RECEIPT,PRE_RECEIPT}=process.env;
+          if(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()!==source) throw Error('Workflow source drift');
+          console.log(JSON.stringify(validateAcceptance(JSON.parse(RECEIPT),{phase,source,pre:PRE_RECEIPT?JSON.parse(PRE_RECEIPT):undefined})));
+          JS

@@ -1,5 +1,5 @@
 import "server-only";
-import type { Activation, CommerceConnection, CommerceControlRepository, CredentialVersion, ProviderAccount, SourceMapping, SyncCheckpoint, SyncRun } from "./control-plane";
+import type { Activation, CommerceConnection, CommerceConnectionPatch, CommerceControlRepository, CredentialVersion, ProviderAccount, SourceMapping, SyncCheckpoint, SyncRun } from "./control-plane";
 
 type Row = Record<string, unknown>;
 
@@ -38,20 +38,18 @@ export async function commercePersistenceRequest(path: string, init: RequestInit
 /** Read an exact tenant-scoped count without materializing the matching rows. */
 export async function commercePersistenceCount(path: string) {
   const { url, key } = configuration();
+  const headers: Record<string, string> = { apikey: key, Accept: "application/json", Prefer: "count=exact" };
+  // Match the accepted request transport: a modern Secret Key is not a JWT.
+  if (!key.startsWith("sb_secret_")) headers.Authorization = `Bearer ${key}`;
   const response = await fetch(`${url}/rest/v1/${path}`, {
-    method: "GET",
-    cache: "no-store",
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      Accept: "application/json",
-      Prefer: "count=exact",
-    },
+    method: "GET", cache: "no-store", headers,
   });
   if (!response.ok) throw new Error(`Commerce persistence count failed (${response.status}).`);
   const range = response.headers.get("content-range") || "";
+  // Missing/estimated/wildcard totals are not an acknowledged exact zero.
+  if (!/^(?:[0-9]+-[0-9]+|\*)\/[0-9]+$/.test(range)) throw new Error("Commerce persistence count unavailable.");
   const total = Number(range.slice(range.lastIndexOf("/") + 1));
-  if (!Number.isFinite(total)) throw new Error("Commerce persistence count unavailable.");
+  if (!Number.isSafeInteger(total) || total < 0) throw new Error("Commerce persistence count unavailable.");
   return total;
 }
 
@@ -71,7 +69,30 @@ export class SupabaseCommerceControlRepository implements CommerceControlReposit
   async connectionById(id: string) { const rows = await request(`commerce_provider_connections?id=eq.${encodeURIComponent(id)}&limit=1`); return rows[0] ? connection(rows[0]) : null; }
   async connectionBySetupRequest(organizationId: string, setupRequestId: string) { const rows = await request(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organizationId)}&setup_request_id=eq.${encodeURIComponent(setupRequestId)}&limit=1`); return rows[0] ? connection(rows[0]) : null; }
   async listConnections(organizationId: string) { return (await request(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.asc`)).map(connection); }
-  async updateConnection(id: string, organizationId: string, patch: Partial<Pick<CommerceConnection, "displayName" | "status" | "lastSuccessAt" | "lastErrorAt" | "lastErrorCode" | "capabilities">>) { const body: Row = { updated_at: new Date().toISOString() }; if (patch.displayName !== undefined) body.display_name = patch.displayName; if (patch.status !== undefined) body.status = patch.status; if (patch.lastSuccessAt !== undefined) body.last_success_at = patch.lastSuccessAt; if (patch.lastErrorAt !== undefined) body.last_error_at = patch.lastErrorAt; if (patch.lastErrorCode !== undefined) body.last_error_code = patch.lastErrorCode; if (patch.capabilities !== undefined) body.capabilities = patch.capabilities; const rows = await request(`commerce_provider_connections?id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}`, { method: "PATCH", body: JSON.stringify(body) }); if (!rows[0]) throw new Error("Commerce resource unavailable."); return connection(rows[0]); }
+  async updateConnection(id: string, organizationId: string, patch: CommerceConnectionPatch) {
+    const result = await this.patchConnection(id, organizationId, patch, "");
+    if (!result) throw new Error("Commerce resource unavailable.");
+    return result;
+  }
+
+  async updateExecutionEnabledConnection(id: string, organizationId: string, patch: CommerceConnectionPatch) {
+    return this.patchConnection(id, organizationId, patch, "&status=in.(draft,connected,degraded)");
+  }
+
+  private async patchConnection(id: string, organizationId: string, patch: CommerceConnectionPatch, statusFilter: string) {
+    const body: Row = { updated_at: new Date().toISOString() };
+    if (patch.displayName !== undefined) body.display_name = patch.displayName;
+    if (patch.status !== undefined) body.status = patch.status;
+    if (patch.lastSuccessAt !== undefined) body.last_success_at = patch.lastSuccessAt;
+    if (patch.lastErrorAt !== undefined) body.last_error_at = patch.lastErrorAt;
+    if (patch.lastErrorCode !== undefined) body.last_error_code = patch.lastErrorCode;
+    if (patch.capabilities !== undefined) body.capabilities = patch.capabilities;
+    const rows = await request(`commerce_provider_connections?id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}${statusFilter}`, {
+      method: "PATCH", body: JSON.stringify(body),
+    });
+    return rows[0] ? connection(rows[0]) : null;
+  }
+
   async upsertProviderAccount(input: Omit<ProviderAccount, "id">) { const rows = await request("commerce_provider_accounts?on_conflict=connection_id,provider_account_external_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify({ organization_id: input.organizationId, connection_id: input.connectionId, provider_account_external_id: input.externalId, status: input.status, metadata: { provisional: input.provisional } }) }); return providerAccount(rows[0]); }
   async listProviderAccounts(connectionId: string, organizationId: string) { return (await request(`commerce_provider_accounts?connection_id=eq.${encodeURIComponent(connectionId)}&organization_id=eq.${encodeURIComponent(organizationId)}`)).map(providerAccount); }
   async disableProviderAccount(id: string, connectionId: string, organizationId: string) { const rows = await request(`commerce_provider_accounts?id=eq.${encodeURIComponent(id)}&connection_id=eq.${encodeURIComponent(connectionId)}&organization_id=eq.${encodeURIComponent(organizationId)}`, { method: "PATCH", body: JSON.stringify({ status: "disabled", updated_at: new Date().toISOString() }) }); if (!rows[0]) throw new Error("Commerce resource unavailable."); return providerAccount(rows[0]); }

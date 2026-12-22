@@ -1,0 +1,20 @@
+[
+  {
+    "case": "fp02",
+    "baseline_exit": 1,
+    "expected": "negative regression fails against predecessor",
+    "log_sha256": "10bdabb73170d7b2edbc5aa4bba058ee54166276ec2a5a5a3310c086b3484ddd"
+  },
+  {
+    "case": "fp01-native",
+    "baseline_exit": 1,
+    "expected": "negative regression fails against predecessor",
+    "log_sha256": "e0f21f93387c9f79f9721506ef59a0e917884e69f1b1e2f33473e2e4a079ee57"
+  },
+  {
+    "case": "rp01",
+    "baseline_exit": 1,
+    "expected": "negative regression fails against predecessor",
+    "log_sha256": "b723dc2dc1bf92892f75c0a0065dee5155e8e35f9f0b18568b28e10c0934a9df"
+  }
+]

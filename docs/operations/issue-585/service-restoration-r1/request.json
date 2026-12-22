@@ -1,0 +1,68 @@
+{
+  "authorized": false,
+  "core": {
+    "body": {
+      "strategy": "percentage",
+      "versions": [
+        {
+          "percentage": 100,
+          "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+        }
+      ]
+    },
+    "expected_current": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+    "preserve_continuous_runtime": true,
+    "restore": "9d782887-c00a-4799-a772-b5f3ead0518f",
+    "worker": "tracekit-api"
+  },
+  "firewall": {
+    "expected_active_version": 1,
+    "no_other_draft_changes": true,
+    "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "publish": "Owner executes reviewed exact removal effects digest; no other firewall settings change",
+    "remove_only": "rule_issue585_fixed_release_next29_webhook_hold_vFumYC"
+  },
+  "historical_poststate_required": {
+    "approvals": 0,
+    "exact_failed_backend_absent": true,
+    "published_orders": 0,
+    "routes": 0
+  },
+  "operator": "Anthony / existing postgres OID16384, Cloudflare account d1517c73e346286969b2ca57d7af7abf, Vercel tracekit team_QFcd7GbqA7MfBH9bPM0kAqG9",
+  "order": [
+    "Read-only preflight, exact private capture signature, immutable target/config verification",
+    "Restore previous UI Current, two production aliases and cron target; verify preview preserved",
+    "Restore previous normal Core 100%; verify bindings/config and continuous runtime unchanged",
+    "Stage removal of exact release-specific firewall rule; owner inspects and publishes exact removal; readback",
+    "Restore three schedules via exact full-row CAS and native version increment; capture privately before single COMMIT",
+    "Read-only verify all-account existing ingestion, schedule states, webhook response restoration, Core traffic and cron targets; no synthetic business records"
+  ],
+  "private_schedule_capture_sha256": "06576b572ae415fd2de1228085cb8105174043b212dae51131281109b8cb0cf2",
+  "project": "uoeosoiegatlqtzemsfv",
+  "purpose": "Restore pre-release service; historical publication is not included",
+  "request_id": "issue585-service-restoration-r1",
+  "safety": [
+    "No automatic retry, redirect or fallback mutation",
+    "Abort on drift or uncertain outcome; preserve private receipts",
+    "No schema removal, business-row deletion/update, publication, readiness activation, credentials or STOP changes",
+    "The failed publication nonce remains terminal and never reused",
+    "Normal service restoration explicitly supersedes the earlier requirement to wait for Mitch historical-data acceptance; beta acceptance remains incomplete"
+  ],
+  "schedule_change": "Exact full held-postimage CAS; restore captured pre.enabled only, native trigger schedule_version 3 to 4; private exact 3-row capture before single COMMIT",
+  "schedule_ids": [
+    "25690c9f-e251-4716-b75f-3b8f789a7a48",
+    "5cd312a5-8905-4fbc-a748-b79030a21e58",
+    "e03a8074-049b-4cda-9388-c8b670d47bff"
+  ],
+  "ui": {
+    "crons": "Restore previous deployment project cron target and original five paths/cadences/enabled state, compare sealed provider-preimages.private.json; no new deployment",
+    "domains": [
+      "app.trace-kit.io",
+      "tracekit-eta.vercel.app"
+    ],
+    "expected_current": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "preserve_preview": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "restore": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+  },
+  "window": "Immediately upon recorded owner authorization, for 2 hours"
+}

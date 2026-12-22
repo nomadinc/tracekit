@@ -1,0 +1,26 @@
+{
+  "accepted_commit": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "first_recorded_processing_utc": "2026-12-21T20:05:08Z",
+  "independent_acceptance": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7924835840",
+  "owner_authorization": "Explicit owner chat approval followed by Grant D is approved. Execute now.",
+  "package_sha256": "f20c926109e3138e2e1d6ab08a98d030ad4164946198448c05a585c02342a864",
+  "permitted": [
+    "exact inactive onboarding migration once",
+    "one protected Vercel production-target staged deployment without domain assignment",
+    "at most two inactive Core versions after passing read-only prechecks"
+  ],
+  "prohibited": [
+    "traffic or hostname changes",
+    "historical publication",
+    "runtime readiness activation",
+    "credential activation",
+    "permission changes",
+    "writer holds",
+    "STOP change",
+    "merge"
+  ],
+  "request_id": "issue585-compatible-candidates-20261221-r1",
+  "request_sha256": "998e28307d1c8046478a2064703ed38c71f8c10af496f57f41bbefed5fe18685",
+  "uncertainty": "Stop affected operation without retry or fallback mutation",
+  "window_end_utc": "2026-12-21T22:05:08Z"
+}

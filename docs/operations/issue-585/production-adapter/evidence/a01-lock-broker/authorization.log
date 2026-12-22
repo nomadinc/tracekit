@@ -1,0 +1,17 @@
+test_catalog_rejects_bypass_missing_privilege_and_changed_fingerprint (__main__.AuthorizationTests) ... ok
+test_checksum_mismatch_rejected (__main__.AuthorizationTests) ... ok
+test_disabled_before_file_read_or_network (__main__.AuthorizationTests) ... ok
+test_required_release_gates (__main__.AuthorizationTests) ... ok
+test_signed_exact_grant_is_verified_offline (__main__.AuthorizationTests) ... ok
+test_stale_or_wrong_host_first_evidence_rejected (__main__.AuthorizationTests) ... ok
+test_supervisor_independent_wall_clock_deadline (__main__.AuthorizationTests) ... ok
+test_supervisor_stop_gate_kills_worker (__main__.AuthorizationTests) ... ok
+test_transport_rejects_ssl_downgrade_before_popen (__main__.AuthorizationTests) ... ok
+test_unsigned_artifact_edit_rejected (__main__.AuthorizationTests) ... ok
+test_untrusted_file_custody_rejected (__main__.AuthorizationTests) ... ok
+test_wrong_signature_rejected (__main__.AuthorizationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.288s
+
+OK

@@ -1,0 +1,179 @@
+{
+  "request_id": "issue585-publication-acl-correction-20261221",
+  "authorized": false,
+  "prepared_utc": "2026-12-21T17:35:26Z",
+  "expires_utc": "2026-12-21T19:35:26Z",
+  "project": "uoeosoiegatlqtzemsfv",
+  "operator": "Anthony / Mac Codex via existing authorized postgres migration channel",
+  "operation": {
+    "tool": "supabase.apply_migration",
+    "name": "publication_service_acl_boundary",
+    "source": "supabase/migrations/20261221170900_publication_service_acl_boundary.sql",
+    "sql_sha256": "e5a54f7e4330e37ec66fffc6970dace123aecf12e3ca627f659c00ef3a5b6556",
+    "maximum_attempts": 1,
+    "automatic_retry": false,
+    "one_provider_migration_history_row_allowed": true
+  },
+  "targets": [
+    {
+      "oid": "58206762",
+      "name": "tracekit_active_publication_routes",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206739",
+      "name": "tracekit_context_publication_routes",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206811",
+      "name": "tracekit_current_published_orders",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206862",
+      "name": "tracekit_explorer_published_journey_events",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206857",
+      "name": "tracekit_explorer_published_journeys",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206852",
+      "name": "tracekit_explorer_published_orders",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206847",
+      "name": "tracekit_explorer_published_people",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206872",
+      "name": "tracekit_financial_publication_gaps",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206867",
+      "name": "tracekit_financial_published_orders",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206767",
+      "name": "tracekit_historical_publication_approvals",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206818",
+      "name": "tracekit_publication_people",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206823",
+      "name": "tracekit_published_journey_records",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "oid": "58206786",
+      "name": "tracekit_published_orders",
+      "owner": "postgres",
+      "expected_before_acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "name": "tracekit_latch_publication_route",
+      "body_sha256": "d930de3ca83848c9dbd85ab0e30365ba64152a0537e3112f77136de39ca69d8a"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "name": "tracekit_publish_commerce_order",
+      "body_sha256": "a3e00da13d5b58ededea326aebe9aa7ccc9eb5c4dee052ecf35023395ef6c43a"
+    }
+  ],
+  "preconditions": [
+    "Fresh exact 13 OIDs and ACL preimages, postgres operator, four empty publication tables",
+    "Frozen function bodies and exact inactive Grant1A graph/OIDs preserved",
+    "No concurrent administrator DDL or route/publication changes"
+  ],
+  "scope": "Normalize only service_role privileges on 13 new publication relations and two functions to the exact intended accepted migration grants. No global defaults, source ACLs, function bodies, role memberships or customer rows.",
+  "expected_after": {
+    "relations": "SELECT only; published_orders additionally INSERT,UPDATE",
+    "publisher_rpc": "service_role EXECUTE retained",
+    "latch_function": "service_role EXECUTE removed",
+    "anonymous_or_authenticated_privileges": 0,
+    "all_four_publication_tables_empty": true,
+    "global_defaults_unchanged": true,
+    "source_acl_unchanged": true
+  },
+  "failure_policy": "STOP on drift, denial or UNKNOWN; read-only reconciliation only, no retry or fallback.",
+  "excluded": [
+    "Global ALTER DEFAULT PRIVILEGES",
+    "Source table grants",
+    "Function body changes",
+    "Onboarding migration or runtime policy",
+    "Credentials/login activation",
+    "Private controller installer",
+    "Deployment/publication/writer holds/STOP"
+  ]
+}

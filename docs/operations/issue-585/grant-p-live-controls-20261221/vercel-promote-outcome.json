@@ -1,0 +1,47 @@
+{
+  "aliases": {
+    "app.trace-kit.io": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "preview.trace-kit.io": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "tracekit-eta.vercel.app": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V"
+  },
+  "attempts": 1,
+  "cron": {
+    "definitions": [
+      {
+        "host": "tracekit-1u9l3bjn6-tracekit.vercel.app",
+        "path": "/api/cron/commas-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-1u9l3bjn6-tracekit.vercel.app",
+        "path": "/api/cron/everflow-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-1u9l3bjn6-tracekit.vercel.app",
+        "path": "/api/cron/google-ads-scheduler",
+        "schedule": "17 8 * * *"
+      },
+      {
+        "host": "tracekit-1u9l3bjn6-tracekit.vercel.app",
+        "path": "/api/cron/next29-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-1u9l3bjn6-tracekit.vercel.app",
+        "path": "/api/cron/shopify-scheduler",
+        "schedule": "*/5 * * * *"
+      }
+    ],
+    "deploymentId": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "disabledAt": null,
+    "enabledAt": 1785132913838,
+    "updatedAt": 1797889516411
+  },
+  "current": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+  "global_ignore_unchanged": true,
+  "project_protection_unchanged": true,
+  "retry": false,
+  "status": "VERCEL_CURRENT_ALIASES_CRON_VERIFIED",
+  "utc": "2026-12-21T21:45:20.600425+00:00"
+}

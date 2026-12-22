@@ -1,0 +1,23 @@
+{
+  "predecessor": "0b3d6e0faba8db398e043e31e1f5d0d59d34691d",
+  "production_mutations": 0,
+  "files": {
+    "ui/lib/commerce/next29-financial-persistence.ts": "35af3075f96f514d55dc385c8f29bde1720c1c2ae5a9f31b235f480f08d93219",
+    "ui/tests/next29-financial-persistence.test.ts": "d514c6799f585ac3b24c916848b81d110e80b31a245a4ee62b210c96307192ca",
+    "ui/tests/publication-onboarding.test.ts": "9d4b9a8750b72af1356c04d70684bce257e3cae1c277b9a26241ac4565c1d4eb",
+    "ui/tests/ws021-client-onboarding.test.ts": "7ad90ffc215f2e70a6ff744c6f1fc6f4f6bf177b15aee13fa9b2fb8e699c1c52",
+    "ui/tests/account-readiness.test.ts": "b3ff562174083d01f663cd65b4ba1a3b20fedeb582a4eec20ff0256618300f02",
+    "scripts/audit-account-readiness.mts": "448ae0ef928a036688c3587944432ae35829e40da512da2d32a481645911c687",
+    "scripts/lib/account-readiness.mts": "2757bb71d3ff09a36af2e274568a47b22911cc61059a0e54367a54a6a9a3c92a",
+    "scripts/sql/account-readiness.sql": "de2473cd856610462259eb98a40d0fa28211860ee21b4798c3f93b9bec42900d",
+    "scripts/sql/publication-coverage-health.sql": "514f2a0956848d1d444b5deecf1b5e2387b1c81f2a9daf39e28153f053c0fc69",
+    "docs/operations/issue-585/universal-readiness-20261222/MITCH-ACCEPTANCE.md": "5df189d78b7e35dde3780bcac09eac1c9cd1551a28cbf961ec24aecf224de7af",
+    "docs/operations/issue-585/universal-readiness-20261222/README.md": "1ac760df267fbff08220d5352857113bfc98779adbe3b147c5607f23798a75d7",
+    "docs/operations/issue-585/universal-readiness-20261222/automatic-forward-proof.json": "d540c3b3739ef99f3087efb927e4d8a86e2e4d650f66ae9b6d08cfaab9ba66d5",
+    "docs/operations/issue-585/universal-readiness-20261222/focused-tests.tap": "4e9672e8623f0cfe0a44cc7cd549ebc18f92f50621d3f54553d1e3492e85544e",
+    "docs/operations/issue-585/universal-readiness-20261222/health.json": "d849fe8501108c056885543ae923ff1ff52fa02a219f54f3508ef7bbf2569779",
+    "docs/operations/issue-585/universal-readiness-20261222/private-evidence-checksums.json": "b416d52c2c49553ae1e07ead4506797b50529d2fcc68687513a02a59daa0c02e",
+    "docs/operations/issue-585/universal-readiness-20261222/report-reconciliation.json": "b33045385484492167e2713ad6c73173f0dc36e297e0607dfd1594ace31af85f",
+    "docs/operations/issue-585/universal-readiness-20261222/ui-production-build.log": "4f009888e80278bcb701d2bc530454812ebb3351f52ef82d26dc6178dd3f79da"
+  }
+}

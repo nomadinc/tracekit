@@ -1,0 +1,9 @@
+# Actual local setup execution
+
+Root installation completed by the existing owner Terminal sudo session. Independent readback of accepted manifest/all23source files/executables/allowed-signers/review receipt and unchanged custody functions PASS. Bootstrap disabled. No source, provider, STOP, traffic or business-row changes.
+
+Verified TLS handshake alone does not prove password authentication. Owner's initial local entry failed. Explicitly authorized one read-only diagnostic confirmed DATABASE_PASSWORD_AUTHENTICATION_REJECTED (psql exit2); raw stderr227bytes remains mode0600 in /private/tmp/tk585/diagnostic-1.private-stderr, SHA2562c3f78bcb42fa3d0d61f2ea75cd723326097c88efe3f6aaac5d081da95c610f6. No secret output. No other automatic connection retry performed. Corrected existing-password entry is a private owner action; no password reset or API-key substitution authorized.
+
+Existing connected read-only catalog is recorded separately: correctpostgres/OID16384/SSL/PG170006, source ownership, publication RLS, inactive roles/exact graph, unsafe-guard absence and service ACL PASS. Writer_hold=false is expected and blocks publication until separately authorized; this is not a successful private-login or publication preflight. Fresh catalog fingerprint89f49e2711e6c85537128ea928a8340f3c21c48145c4b0bdb771129a6cd78412.
+
+Owner now explicitly confirmed: Its documented scope permits this separately authorized manual Mac recovery; Anthony accepts the handoff while the existing STOP remains set. Proposed exact root handoff/disabled config in ../local-setup-finalization-20261221/. Its installation and corrected private authentication must be verified from actual receipts before a final Grant P is presented. Remote STOP location remains /etc/nomad-control/STOP on nomad-agent-01, custodianAnthony throughnomadadmin; no claim of fresh SSH file inspection. Existing deployments/158orders155people/87exclusions and rollback unchanged.

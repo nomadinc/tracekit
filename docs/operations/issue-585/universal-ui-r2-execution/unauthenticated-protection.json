@@ -1,0 +1,9 @@
+{
+  "initial_get_assertion": "Initial check expected only401/403; HEAD reconciliation proves the302 is Vercel SSO, not public access. No protection change.",
+  "method": "HEAD",
+  "protected": true,
+  "redirect_origin": "https://vercel.com",
+  "redirect_path": "/sso-api",
+  "status": 302,
+  "utc": "2026-12-22T14:32:03.746148+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "ui_candidate": "a6256977f4ecf039bea1e12d5961e3158e419457",
+  "authority": "PREPARATION_ONLY",
+  "files": {
+    "docs/operations/issue-585/universal-release-preparation-20261222/HEALTH-MONITORING.md": "6ea0f435247abf6c8bce6fd19410acd16b64435bc55f10fc15708cfbd2b8364d",
+    "docs/operations/issue-585/universal-release-preparation-20261222/MITCH-ACCEPTANCE.md": "606c98fe90891ab8083980909827abeab10b7a6f693888827b910c0fbb213f73",
+    "docs/operations/issue-585/universal-release-preparation-20261222/ONBOARDING.md": "389e77ac856b5ac8ec9103a0e7bfeba667426597c2de52a7b20f36201b1ffe8a",
+    "docs/operations/issue-585/universal-release-preparation-20261222/README.md": "7dd8d052cda4cc0402fd3f1c432d38e04358ea127448c7244c308fe2bbf63310",
+    "docs/operations/issue-585/universal-release-preparation-20261222/STANDARDS.md": "c123e1e8dd419b282925fa7ef8b8c71761f515488ddf034811e80e23a8dfcd77",
+    "docs/operations/issue-585/universal-release-preparation-20261222/health-tests.tap": "fe3057203b4d2f3f7c859555781a2c644897c1924e9d5502098eb909af22e588",
+    "docs/operations/issue-585/universal-release-preparation-20261222/overdue-diagnosis.json": "f2e69744c4b607ddc5ca007378d1cdf8788cce3199a16e6818d2ebebedd23686",
+    "docs/operations/issue-585/universal-release-preparation-20261222/owner-request.json": "e0f55c8aa390c67e0f8474cb0555f4d275eaaae0e34f898c30fd943508ced739",
+    "docs/operations/issue-585/universal-release-preparation-20261222/pause-aware-health.json": "4ddb6d71f9e65e00a3fc4923abb521f904ce8b8e415a3d6d4714c1679737045b",
+    "docs/operations/issue-585/universal-release-preparation-20261222/private-plan-receipt.json": "d50c97637c93124a5c127cb3949d7c98084738af84e0f41e1ca58479aec70b9d",
+    "docs/operations/issue-585/universal-release-preparation-20261222/source-receipt.json": "9091b0ef27124921cabc40fd281c837d18efddfd20d251610ca9f70dccbdd241",
+    "docs/operations/issue-585/universal-release-preparation-20261222/vercel-command.json": "10095c679333d8dae02d31ad590d64116111750613f85b06e6bc117f51c82336",
+    "scripts/sql/account-readiness.sql": "c8580b2901768400cabcd4e67f9debb367c16dfa7c4706e5b6e47d9055d67a3a",
+    "scripts/lib/account-readiness.mts": "24545c00b7f75cb177fed98bf3597a5d3664e03019e462292d53ff5556137727",
+    "ui/tests/account-readiness.test.ts": "61743fe0e5b6b56deb3bb152f33805c2a2223c30a7db5c5fb6bede6d87d6107a"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "node": "v24.24.0",
+  "pglite": "0.3.14",
+  "tsx": "4.23.1",
+  "commit": "bde346478a1cfd5233e3f54973273b15698752ca",
+  "source_sha256": "04381d7f0f9c45a80a94d700ba88e07e35ed2836e62757ad77a542c04ae69efd",
+  "lock_sha256": "d7e7e52e92c6a1fdb1c68e26257acc349e876cdcab90746f1478cc2b770f48da",
+  "migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+  "custody": "developer; independent reviewer replay still required",
+  "database": "serial synthetic PGlite; no hosted PostgREST/concurrent PostgreSQL",
+  "started_at": "2026-12-17T05:21:13.710Z",
+  "results": [
+    {
+      "name": "native",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "4705cd7717aea4001b2852fa265632d1156ac1476823377aaab80c2bb9f5d0ae"
+    },
+    {
+      "name": "forward",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "af84e9f6b8533ab4d0c2bbcd1a1451acde01dc3bac161c2b43a9785264aca77e"
+    },
+    {
+      "name": "application",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "c7a4ce97ca4323ae252e46308b95ccf9a7180584651c0cc3fd3f0748d33a06fd"
+    },
+    {
+      "name": "historical-proof",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "6875e3b6014924d71e6ee2502f079cab41936ee1bcc59613cb5e123d79b60221"
+    },
+    {
+      "name": "writers",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "e36d23d21c9847d6df0056d1831a61fabbeee952ee7fd5c713bd7b3cd159303f"
+    },
+    {
+      "name": "readers",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "c969b6a2b8e5522e0d4557e92d26626a59b84db60ecaa094376dc8315c47f1ed"
+    },
+    {
+      "name": "core",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "2c5e3003d1d348a056d356ad66eb4a7ebb29a7e98d9c07b9483a483f4df4517e"
+    },
+    {
+      "name": "mounted",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "60bbf3140d80c07e71e2bad337da891b6d6977cb1a4b4c71fe11869f21672519"
+    },
+    {
+      "name": "canonical",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "60f14838d19ddf0f7efbd98f912627794c75c1d0f5d95b8ec2a59d265647f03b"
+    },
+    {
+      "name": "build",
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "40e547c9057cf93bb8035ec3c7a79107682d2f0a83ec66d1d85a4da9efd356d6"
+    }
+  ],
+  "release_ready": false,
+  "finished_at": "2026-12-17T05:23:25.978Z",
+  "engineering_checks_pass": true
+}

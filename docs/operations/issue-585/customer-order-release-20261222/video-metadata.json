@@ -1,0 +1,22 @@
+[
+  {
+    "filename": "MOV_7956.mov",
+    "sha256": "97187bff1256de7408d29c1788980462ecdf9cd20762f0278bdc482ec2cc8f42",
+    "duration_seconds": 7.1333,
+    "dimensions": [
+      2854,
+      1384
+    ],
+    "evidence": "Privately inspected beginning and end frames; no audio analysis, payload or frame publication."
+  },
+  {
+    "filename": "MOV_6389.mov",
+    "sha256": "d7bb2e03a191050b8efd729466f5f2283b5573dee865fe589c3290030136e767",
+    "duration_seconds": 10.85,
+    "dimensions": [
+      2854,
+      1384
+    ],
+    "evidence": "Privately inspected beginning and end frames; no audio analysis, payload or frame publication."
+  }
+]

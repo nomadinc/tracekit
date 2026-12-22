@@ -1,0 +1,8 @@
+/private/tmp/tracekit-585/implementation/scripts/verify-stem-historical-batch.mts:22
+if(!offline&&(!bearer||!key))throw Error('Existing authorized Storage bearer and API key required in operator environment; no credential lookup or creation attempted.');
+                                   ^
+
+Error: Existing authorized Storage bearer and API key required in operator environment; no credential lookup or creation attempted.
+    at <anonymous> (/private/tmp/tracekit-585/implementation/scripts/verify-stem-historical-batch.mts:22:36)
+
+Node.js v24.24.0

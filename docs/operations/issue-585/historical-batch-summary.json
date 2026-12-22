@@ -1,0 +1,19 @@
+{
+  "read_at": "2026-12-17T05:33:15.966293+00:00",
+  "candidates": 245,
+  "metadata_prequalified_orders": 159,
+  "metadata_prequalified_people": 156,
+  "private_object_paths": 308,
+  "exclusions": {
+    "test": 47,
+    "prior_pilot_closed_do_not_retrieve": 1,
+    "identity_evidence_unqualified": 13,
+    "order_run_not_completed": 24,
+    "ineligible_status": 1
+  },
+  "metadata_sha256": "8428f862f98e2d2148ac3cd4239050302acbc7827df251e3cc64a1a7b9eca5e0",
+  "source_byte_verified_orders": 0,
+  "source_byte_verified_people": 0,
+  "approved_rows": 0,
+  "activation_ready": false
+}

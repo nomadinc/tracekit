@@ -1,0 +1,99 @@
+[
+  {
+    "exact_schema_postcheck": {
+      "memberships": [
+        {
+          "admin": true,
+          "grantor": "10",
+          "inherit": false,
+          "member": "16384",
+          "roleid": "58205502",
+          "set": false
+        },
+        {
+          "admin": true,
+          "grantor": "10",
+          "inherit": false,
+          "member": "16384",
+          "roleid": "58205504",
+          "set": false
+        },
+        {
+          "admin": true,
+          "grantor": "10",
+          "inherit": false,
+          "member": "16384",
+          "roleid": "58205506",
+          "set": false
+        },
+        {
+          "admin": false,
+          "grantor": "16384",
+          "inherit": false,
+          "member": "58205508",
+          "roleid": "58205506",
+          "set": true
+        },
+        {
+          "admin": true,
+          "grantor": "10",
+          "inherit": false,
+          "member": "16384",
+          "roleid": "58205508",
+          "set": false
+        }
+      ],
+      "observed_at": "2026-12-21T20:08:18.585298+00:00",
+      "restricted_acl_entries": 0,
+      "restricted_function_acl_entries": 0,
+      "roles": [
+        {
+          "bypassrls": false,
+          "createrole": false,
+          "inherit": false,
+          "login": false,
+          "name": "tracekit_issue585_lock_owner",
+          "oid": "58205504",
+          "replication": false,
+          "super": false
+        },
+        {
+          "bypassrls": false,
+          "createrole": false,
+          "inherit": false,
+          "login": false,
+          "name": "tracekit_issue585_permit_writer",
+          "oid": "58205506",
+          "replication": false,
+          "super": false
+        },
+        {
+          "bypassrls": false,
+          "createrole": false,
+          "inherit": false,
+          "login": false,
+          "name": "tracekit_issue585_release",
+          "oid": "58205502",
+          "replication": false,
+          "super": false
+        },
+        {
+          "bypassrls": false,
+          "createrole": false,
+          "inherit": false,
+          "login": false,
+          "name": "tracekit_issue585_permit_operator",
+          "oid": "58205508",
+          "replication": false,
+          "super": false
+        }
+      ],
+      "unique_index": {
+        "definition": "CREATE UNIQUE INDEX tracekit_publication_single_financial_origin ON public.tracekit_publication_financial_sources USING btree (organization_id, business_context_id) WHERE (purpose = 'sales'::text)",
+        "ready": true,
+        "unique": true,
+        "valid": true
+      }
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "agent_provider_mutations": 0,
+  "authenticated_tenant_positive": false,
+  "body_sha256": "64842ef4d6a2958528c624e3e02ed75092eb5596b13ecbb939cdabd85baac6af",
+  "browser_readback": "Matching application; redirect count grew from66to67. Native focus changed during read-only editor attempt; no agent save/callback write.",
+  "callback": "https://tracekit-fhx9yke3d-tracekit.vercel.app/auth/callback",
+  "client": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+  "owner_reported_addition": true,
+  "provider_authorization_status": 302,
+  "redirect_origin": "https://venerable-dome-10-staging.authkit.app",
+  "redirect_path": "/bootstrap",
+  "status": "EXACT_CALLBACK_ACCEPTED_BY_WORKOS",
+  "utc": "2026-12-22T14:43:35.462195+00:00"
+}

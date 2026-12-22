@@ -1,0 +1,77 @@
+{
+  "application_source": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "authority_digest": "NOT_MINTED; must bind final accepted Mac source, signed host/STOP custody, SQL, immutable targets, nonce and window",
+  "authorized": false,
+  "automatic_retry": false,
+  "cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+  "database_operator": "existing postgres OID16384",
+  "excluded": 87,
+  "execution_cutoff": "NOT_MINTED; fresh UTC within300s before immediate final owner window",
+  "execution_sql_sha256": "NOT_MINTED; deterministic single-literal specialization of accepted predecessor only",
+  "immutable_targets": {
+    "branch_alias_preserved": {
+      "deployment": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+      "hostname": "preview.trace-kit.io"
+    },
+    "core_held": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+    "core_normal": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+    "core_rollback": "9d782887-c00a-4799-a772-b5f3ead0518f",
+    "hostname": "app.trace-kit.io",
+    "production_domains": [
+      "app.trace-kit.io",
+      "tracekit-eta.vercel.app"
+    ],
+    "vercel": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "vercel_current_and_cron_target": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "vercel_rollback": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+  },
+  "journey_publication": "deferred",
+  "lock_mode": "candidate-row",
+  "manual_adapter_template_sha256": "e877847e043717f5af85ca59bd2de1cd519af7f570637a1af552af3e09c2d82b",
+  "orders": 158,
+  "people": 155,
+  "private_capture_and_exact_rollback_records": 475,
+  "project": "uoeosoiegatlqtzemsfv",
+  "proposed_existing_owner_signer_fingerprint": "SHA256:pNNg7Fu65Uw4i4r1zRWUJ9x4yoCbXUd7NZwz+1BmuIA",
+  "proposed_manual_operator": {
+    "host": "Mac",
+    "human": "Anthony McCabe",
+    "independent_issuer_claim": false,
+    "os_user": "nomadm",
+    "uid": 501
+  },
+  "publication_transitions": 476,
+  "readiness_revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+  "readiness_rows_proposed_after_acceptance": 1,
+  "reason": "remaining private custody/STOP/WorkOS and bounded Mac path acceptance must precede fresh time-bound artifact",
+  "required_sequence": [
+    "resolve exact callback and manual custody/STOP prerequisites",
+    "mint and sign fresh artifact/authority without stale cutoff",
+    "capture/enforce three schedules plus old/new webhook/manual holds and drain",
+    "promote the exact staged production deployment to Current and move only app.trace-kit.io / tracekit-eta.vercel.app plus project cron target; preserve branch preview alias; then bind fresh host-first stage evidence",
+    "guard158,execute476,capture475,durable decision,COMMIT once",
+    "actual protected/Mitch list/detail/qualified metric/isolation acceptance",
+    "separately authorized exact resume/readiness and naturally arriving eligible new order proof"
+  ],
+  "rollback": "exact475postimageCAS, then restore old FULL Core and old Vercel Current/cron target plus both named production domains, preserving preview.trace-kit.io; no retry",
+  "shopify_originating_sales": "unsupported, explicit reject",
+  "signable": false,
+  "signing_anchor_authorized": false,
+  "source_scope": {
+    "account_id": "4dcad1a0-48af-4c5c-8b32-15c1c89ccd1d",
+    "business_context_id": "stem-labs-8f6bb14b",
+    "connection_id": "4e644c93-7839-4a82-8470-1c6f25825f26",
+    "organization_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+    "provider": "next29",
+    "provider_account_id": "e7c2b1e5-8465-4341-8f8c-89bc05cca367",
+    "purpose": "sales"
+  },
+  "window": "immediate recorded final owner authorization; at most1hour; DB deadline at most90seconds",
+  "workos_exact_addition": {
+    "authorized": false,
+    "client_id": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+    "preserve_existing_callbacks": true,
+    "redirect_uri": "https://tracekit-1u9l3bjn6-tracekit.vercel.app/auth/callback",
+    "wildcards": false
+  }
+}

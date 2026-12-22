@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "bundle_sha256": "a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83",
+  "command": [
+    "/Users/nomadm/.npm/_npx/fc23813621ce8aaa/node_modules/node/bin/node",
+    "/Users/nomadm/Projects/tracekit-main/.issue585-release/api/node_modules/wrangler/bin/wrangler.js",
+    "versions",
+    "upload",
+    "--config",
+    "/private/tmp/issue585-grantd-execution-20261221-200508/core-held-config.json",
+    "--no-bundle",
+    "--tag",
+    "585-9631-held",
+    "--message",
+    "issue585-compatible-candidates-20261221-r1 source=9631c339e40e82d3b54a58e9b5ee7c683aa3bc40 bundle=a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83 variant=held"
+  ],
+  "config_sha256": "02cea6148de2e49376fce60656009933a05d32a9e9bd8d3b708a95677c8cc386",
+  "normal_reconciliation_required_and_verified": true,
+  "request": "issue585-compatible-candidates-20261221-r1",
+  "source": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "total_core_attempt_number": 2,
+  "utc": "2026-12-21T20:17:04.887143+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "enabled": false,
+  "production_authorization": false,
+  "native_postgres17": {
+    "passed": 9,
+    "failed": 0,
+    "synthetic": true
+  },
+  "integrated_ui": {
+    "passed": 74,
+    "failed": 0
+  },
+  "production_types": "PASS",
+  "ui_production_build": "PASS",
+  "core_dry_run": "PASS_NO_UPLOAD",
+  "core_broader_tests": {
+    "passed": 128,
+    "failed": 1,
+    "failure": "scheduled deep queue bounds are trusted and separate from operator bounds",
+    "source_unchanged_from": "6bfa1e3cc6fe8e530817d5ad3ff2090bfeabc62c"
+  },
+  "browser": "BLOCKED_BROWSER_ACCESS_HOST_UNAVAILABLE",
+  "local_http": "BLOCKED_MISSING_WORKOS_COOKIE_PASSWORD_NO_CREDENTIALS_LOADED",
+  "historical_cohort": {
+    "orders": 158,
+    "people": 155,
+    "excluded": 87,
+    "unchanged": true
+  },
+  "admin_candidate_manifest_sha256": "65e82a95e74b3f119479dd94bb6de2ab7c7dc94561125e5defd81451c3d80245",
+  "core_bundle_sha256": "a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83",
+  "ui_build_id": "gT0ibvoKfbhGbxvlxuWX6"
+}

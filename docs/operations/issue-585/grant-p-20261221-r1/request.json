@@ -1,0 +1,116 @@
+{
+  "administrator_commit_authorized": true,
+  "authority_sha256": "56a6938aea56485f9befd366f6ba5701d159700adb7621fe2e0d3fd0f7e91121",
+  "authorized": false,
+  "binding_after_approval_sha256": "ccf0f2c2d341551b37ea655d433922a09e0e45683c25b74224034e7a572ae88b",
+  "catalog_fingerprint": "89f49e2711e6c85537128ea928a8340f3c21c48145c4b0bdb771129a6cd78412",
+  "cloudflare_held_body": {
+    "strategy": "percentage",
+    "versions": [
+      {
+        "percentage": 100,
+        "version_id": "f583da46-f31b-4099-b7ec-2cf180775b3b"
+      }
+    ]
+  },
+  "cloudflare_normal_body": {
+    "strategy": "percentage",
+    "versions": [
+      {
+        "percentage": 100,
+        "version_id": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+      }
+    ]
+  },
+  "cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+  "contract": "issue585-administrator-supervised-v1",
+  "cutover_domains": [
+    "app.trace-kit.io",
+    "tracekit-eta.vercel.app"
+  ],
+  "database_deadline_seconds": 90,
+  "deployments": {
+    "core_normal": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+    "core_rollback": "9d782887-c00a-4799-a772-b5f3ead0518f",
+    "core_version": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+    "hostname": "app.trace-kit.io",
+    "mitch_user_id": "2fe5079b-4fc0-47af-bb51-380b08e7ed42",
+    "vercel_deployment": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "vercel_rollback": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+  },
+  "essential_checkpoints": [
+    "Capture/CAS exactly3schedules and hold all old/new webhook/manual/live-validation writers. Drain without clearing leases;2zero-inflight observations separated by cron/lease boundary.",
+    "Select held Core; promote exact staged UI to Current, only2production aliases plus project cron target, preserving preview and all5cron cadences. Temporary empty-state explicitly accepted.",
+    "Seal real stage receipt <=120seconds old; bind its exact hash into private execution grant. Owner locally signs that exact grant before SQL.",
+    "Install exact24-file root bundle/final binding for this grant; accepted23files unchanged. Execute fixed kernel once under10candidate locks; revalidate158fullguards;475privatecapture/fsync/checksum/readback;durable decision;90sdeadline.",
+    "Perform actual Mitch WorkOS session/read-only lists/details/Home/MissionControl/qualified finance/tenant denials acceptance.",
+    "After acceptance, fixed1row readiness; select normalCore; restore exact3schedule states using captured postimage CAS; verify natural eligible new-order publication and normalUIonboarding."
+  ],
+  "exclusions": 87,
+  "execution_sql_sha256": "831b2c887a2779b4826dfabb231bd5c467205a2759186a4fa817a8a3ff4b706d",
+  "focused_control_sql_tests": "5/5 native PostgreSQL17 PASS; success,preimage rejection,trigger side effect rejection,exact CAS restore/drift rejection,readiness duplicate rejection",
+  "forbidden": [
+    "No STOP changes",
+    "No password/provider permission changes",
+    "No new build/upload",
+    "No merge",
+    "No global-lock fallback",
+    "No journey publication",
+    "No unqualified CommerceProfit/COGS",
+    "No Shopify-originating sales publication",
+    "No retries/fallback mutations"
+  ],
+  "forward_cutoff": "2026-12-21T21:12:27Z",
+  "known_exceptions_requiring_owner_disposition": [
+    "Accept existing Commas128/129 discrepancy for these exact Core activation targets; do not claim allCoretestsPASS.",
+    "GenericCorecredential-write key mode remains unchanged/unqualified; no authorization to change keys/mode; acceptedNext29UItypedcredential path only."
+  ],
+  "manifest_sha256": "6ac1da378f3754031a846f4a1709ac811eca106d88f4c9cb94148b5e5a468939",
+  "nonce": "91c2fcc81f240970abb4ee67d41741b6d7ad84b73a01a29b4c7d98709915a2d4",
+  "onboarding_readiness_rows": 1,
+  "onboarding_revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+  "operator_assignments": {
+    "cloudflare": "Anthony McCabe / existing OAuth / d1517c73e346286969b2ca57d7af7abf",
+    "database": "Anthony McCabe / postgres OID16384 / Mac nomadm UID501",
+    "stop_custodian": "Anthony McCabe / confirmed manual Mac handoff; nomadadmin on nomad-agent-01 STOP unchanged",
+    "vercel": "Anthony McCabe / anthony-6363 / team_QFcd7GbqA7MfBH9bPM0kAqG9"
+  },
+  "orders": 158,
+  "people": 155,
+  "plan_sha256": "43b2a0839f9027ceca4f55ecbec9f0f01e079d93567274b98e89aa254a947a00",
+  "postdecision_risk_accepted": true,
+  "preserve_cron_definitions_and_cadences": 5,
+  "preserve_preview": {
+    "deployment": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "domain": "preview.trace-kit.io"
+  },
+  "private_control_preimages_sha256": "34055de9d45c8e53df57b85f717ba98b62e5ac5326afb7fb576b6871e2406d66",
+  "private_publication_capture_records": 475,
+  "provider_endpoints": {
+    "cloudflare": "POST /client/v4/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-api/deployments",
+    "vercel": "Pinned Vercel69.6.1 promote exact staged deployment; precheck exactly2production domains and preserve branch preview"
+  },
+  "publication_transitions": 476,
+  "readiness_scheduler_controls": true,
+  "request_id": "issue585-final-publication-cutover-20261221-r1",
+  "rollback": "No automatic destructive rollback. UNKNOWN=>stop and zero-DML exact reconciliation. Separately signed rollback must CAS475exactcapturedpostimages, restore158sourceorders,delete158approvals/158publications,disable route; then restore oldFULLCore+oldVercelCurrent/cron/2domains,preview unchanged. Restore controls only exactcapturedpostimageCAS. No schema drop.",
+  "schedule_guards": {
+    "25690c9f-e251-4716-b75f-3b8f789a7a48": "ad21916f9f6f2d5b80c637b017178574de58d2cba2a9f9f01ab0c70f93b2272e",
+    "5cd312a5-8905-4fbc-a748-b79030a21e58": "a5ad09faa75e251e4088f205e015dc379f7b1b001198995bdbd058a066423218",
+    "e03a8074-049b-4cda-9388-c8b670d47bff": "e5380f3539a423aff7ef623c792ae6c34019efcae694b733ba210791363c5460"
+  },
+  "schedule_hold_rows": 3,
+  "scope": {
+    "account_id": "4dcad1a0-48af-4c5c-8b32-15c1c89ccd1d",
+    "business_context_id": "stem-labs-8f6bb14b",
+    "connection_id": "4e644c93-7839-4a82-8470-1c6f25825f26",
+    "organization_id": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+    "provider": "next29",
+    "provider_account_id": "e7c2b1e5-8465-4341-8f8c-89bc05cca367",
+    "purpose": "sales"
+  },
+  "signature_checkpoint": "One consolidated owner operation approval; mandatory LOCAL DATABASE SIGNATURE occurs after actual host-first/writer-hold evidence exists. No invented future stage hash; no SQL before signature. This does not change accepted adapter or require another general review.",
+  "stop_contract_sha256": "4f489d03d34c85ddec3966edd6530d2966e325c26d834dd82bd0ce50af6c4b21",
+  "window_end": "2026-12-21T22:12:27Z",
+  "window_start": "2026-12-21T21:12:27Z"
+}

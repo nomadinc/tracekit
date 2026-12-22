@@ -1,0 +1,29 @@
+{
+  "authenticated_mitch_acceptance": false,
+  "ingestion_invocations": 0,
+  "results": [
+    {
+      "body_sha256": "56e2c4cb842ce85e04eba29495443480915022f6b8a43bd768e7f2e7f0394e8a",
+      "location_origin": null,
+      "method": "GET",
+      "path": "/auth/signed-out",
+      "status": 200
+    },
+    {
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "location_origin": "https://api.workos.com",
+      "method": "GET",
+      "path": "/",
+      "status": 307
+    },
+    {
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "location_origin": "https://api.workos.com",
+      "method": "GET",
+      "path": "/api/customer-orders",
+      "status": 307
+    }
+  ],
+  "status": "PASS",
+  "utc": "2026-12-22T14:48:33.956604+00:00"
+}

@@ -1,0 +1,142 @@
+{
+  "observed_until_utc": "2026-12-22T15:20:27Z",
+  "serving_deployment": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "serving_source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "diagnosis": "Cross-cutting transient Supabase Data API/origin availability failure; underlying provider infrastructure cause not established. No demonstrated Mission Control application regression.",
+  "outage": {
+    "data_api_window_utc": "2026-12-22T14:58:00Z/2026-12-22T15:01:00Z",
+    "observed_http_statuses": [
+      520,
+      521,
+      522,
+      525
+    ],
+    "http_521_requests_during_1500_minute": 45,
+    "affected_paths": [
+      "identity synchronization",
+      "Everflow scheduler",
+      "Shopify scheduler",
+      "Commas scheduler"
+    ],
+    "later_failure": {
+      "utc": "2026-12-22T15:14:30.739Z",
+      "path": "/auth/sign-out",
+      "identity_storage_status": 503
+    },
+    "stable_recovery_claimed": false
+  },
+  "recovery": {
+    "data_api_gets_1510_to_1518": {
+      "tracekit_business_contexts": {
+        "status": 200,
+        "requests": 41
+      },
+      "tracekit_memberships": {
+        "status": 200,
+        "requests": 41
+      }
+    },
+    "authorized_browser_reports": {
+      "stem_labs": {
+        "financial_values_rendered": true,
+        "customer_and_order_activity_rendered": true,
+        "admin_support_banner_present": false,
+        "filters": {
+          "days": 30,
+          "currency": "USD",
+          "platform": "next29",
+          "mode": "authorized_organization_portfolio"
+        },
+        "unqualified_profit_and_fees_remain_unavailable": true
+      },
+      "nh_discounts": {
+        "financial_values_rendered": true,
+        "session_kind": "existing owner-authorized admin support session",
+        "filters": {
+          "days": 30,
+          "currency": "USD",
+          "platform": "next29",
+          "mode": "authorized_organization_portfolio"
+        }
+      }
+    },
+    "natural_stem_orders_runs": [
+      {
+        "started_at": "2026-12-22T15:05:47.87Z",
+        "completed_at": "2026-12-22T15:06:53.893Z",
+        "records_seen": 50,
+        "records_failed": 0
+      },
+      {
+        "started_at": "2026-12-22T15:10:47.785Z",
+        "completed_at": "2026-12-22T15:11:50.108Z",
+        "records_seen": 50,
+        "records_failed": 0
+      },
+      {
+        "started_at": "2026-12-22T15:15:47.873Z",
+        "completed_at": "2026-12-22T15:17:43.71Z",
+        "records_seen": 50,
+        "records_failed": 0
+      }
+    ]
+  },
+  "inventory": {
+    "observed_at": "2026-12-22T15:19:43.038054Z",
+    "retained_publication_rows": 159,
+    "historical_approvals": 158,
+    "current_visible_orders": 158,
+    "current_visible_people": 156,
+    "historical_current_evidence_exceptions": 1,
+    "exception_reason": "Current source mapping payload hash and order evidence reference changed; retained publication and original evidence remain intact. Exact current-view guards exclude this record. No republication authorized or performed."
+  },
+  "baseline": {
+    "compared_ui_source": "c9b4af1381dfe743f506e16d0e2f52485040d29d",
+    "mission_control_and_identity_source_delta": false,
+    "mitch_membership": "active client-read-only",
+    "explicit_allow": "orders.view_financials",
+    "financial_denial_observed": false,
+    "exact_previous_report_period_totals_recomparison": "NOT_VERIFIED; expanded read-only Management API query timed out. Browser positive recovery is independently observed."
+  },
+  "tests": {
+    "command": "cd ui && npm run test:mission-control",
+    "domain": {
+      "passed": 20,
+      "failed": 0
+    },
+    "mounted": {
+      "passed": 30,
+      "failed": 0
+    },
+    "new_outage_cases": 3,
+    "tested_account_fixtures": [
+      "existing-stem",
+      "existing-other",
+      "new-organization"
+    ],
+    "production_code_changed": false
+  },
+  "workos_owner_authorized_addition": {
+    "client": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+    "exact_signout_uri": "https://tracekit-fhx9yke3d-tracekit.vercel.app/",
+    "previous_count": 21,
+    "saved_count": 22,
+    "saved_exact_match_readback": true,
+    "existing_default_preserved": true,
+    "callback_changes": false
+  },
+  "production_changes": {
+    "deployment": false,
+    "database_mutation": false,
+    "permissions": false,
+    "historical_publication": false,
+    "writer_holds": false,
+    "stop_changed": false
+  },
+  "limitations": [
+    "Provider status alone is not availability evidence.",
+    "Successful browser checks do not establish uninterrupted availability or actual Mitch usability acceptance.",
+    "GitHub CI check is proposed in this commit; no branch-protection settings changed.",
+    "No credential-based Mac API probe completed: automatic approval review rejected production service-role retrieval; used provider logs and authorized browser instead."
+  ]
+}

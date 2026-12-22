@@ -1,0 +1,24 @@
+{
+  "accepted_head": "4c281321da95d0509266a67b1c8926db498c3614",
+  "runtime_manifest_sha256": "15b2583f69049fa18061d7dac59949a69eb2e879dbca3a539979fe30d9e8f882",
+  "source_files": {
+    "scripts/issue585/production/writer-holds-review.sql": "c78aaee9987e21c66bbb95ffd489c9ba2bf6a54b0a05c5b005674a9285e79c06",
+    "scripts/issue585/production/transport.py": "1f891eb5d22d9f71bcac50a900ddd76f4cf12d5cf37c0909897b10f28b826440",
+    "scripts/issue585/production/supervisor.py": "269246a01c54a255fe7423ce1400040f05aa59ea2b633ae9bfa006ea672a4507",
+    "scripts/issue585/production/build_package.py": "4a2cb839c626ac64e318de869310cb55ae265e07fc10fcf0e3cc8a84322ee996",
+    "scripts/issue585/production/test_adapter.py": "13e7532c48b7b74428d94e9482122c33762e51d2768faca14005fb0d9188c09b",
+    "scripts/issue585/production/authorization.py": "54f38eb044e51aa97d1db2247e3e416dad91c0737269a0879d1d04ba3e47bc64",
+    "scripts/issue585/production/catalog.sql": "2964c23fdc469d1a0136f83a7a3710b45fa52ef44d134f9b9b3368e2188a07e0",
+    "scripts/issue585/production/engine.py": "5ad8550111c73dcb195d6d28edf5e88de5b0c31fe1dfe3aa362df1fd5e8f2c39",
+    "scripts/issue585/production/cli.py": "200ad0254b4282d72ef6bfe8ee8bb23fed63b02b085d7b259ec9dde6141bdc42",
+    "scripts/issue585/production/native_deadline_worker.py": "0c9b2e311adcaf022ae4f3990210b36e1b91bbc9df9f94b4572490fc9d36213a",
+    "scripts/issue585/production/test_native_adapter.py": "34832acc652a49671f238c6949adfa94ab06ed4860c70502d0c99985ccb24eb8"
+  },
+  "tests": {
+    "offline": 12,
+    "adapter_native": 8,
+    "production_connections": 0
+  },
+  "native_limitations": "TLS service and future scoped login/RLS are not provisioned or live-tested. Native engine uses explicit synthetic fixture context; production authorization refuses that synthetic cohort hash.",
+  "workspace_recovery": "Missing tracked temp files restored from accepted HEAD; adapter preserved; final adapter-only run performed in persistent workspace."
+}

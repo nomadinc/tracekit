@@ -1,0 +1,185 @@
+{
+  "checked": 158,
+  "eligible_people": 114,
+  "exceptions": [
+    {
+      "order_id": 1349165,
+      "reason": "Order guard changed: 1349165"
+    },
+    {
+      "order_id": 1414800,
+      "reason": "Order guard changed: 1414800"
+    },
+    {
+      "order_id": 1416305,
+      "reason": "Order guard changed: 1416305"
+    },
+    {
+      "order_id": 1420066,
+      "reason": "Order guard changed: 1420066"
+    },
+    {
+      "order_id": 1420900,
+      "reason": "Order guard changed: 1420900"
+    },
+    {
+      "order_id": 1423932,
+      "reason": "Order guard changed: 1423932"
+    },
+    {
+      "order_id": 1424193,
+      "reason": "Order guard changed: 1424193"
+    },
+    {
+      "order_id": 1424290,
+      "reason": "Order guard changed: 1424290"
+    },
+    {
+      "order_id": 1424550,
+      "reason": "Order guard changed: 1424550"
+    },
+    {
+      "order_id": 1425422,
+      "reason": "Order guard changed: 1425422"
+    },
+    {
+      "order_id": 1426846,
+      "reason": "Order guard changed: 1426846"
+    },
+    {
+      "order_id": 1426909,
+      "reason": "Order guard changed: 1426909"
+    },
+    {
+      "order_id": 1428099,
+      "reason": "Order guard changed: 1428099"
+    },
+    {
+      "order_id": 1428404,
+      "reason": "Order guard changed: 1428404"
+    },
+    {
+      "order_id": 1428740,
+      "reason": "Order guard changed: 1428740"
+    },
+    {
+      "order_id": 1428933,
+      "reason": "Order guard changed: 1428933"
+    },
+    {
+      "order_id": 1429883,
+      "reason": "Order guard changed: 1429883"
+    },
+    {
+      "order_id": 1429948,
+      "reason": "Order guard changed: 1429948"
+    },
+    {
+      "order_id": 1430950,
+      "reason": "Order guard changed: 1430950"
+    },
+    {
+      "order_id": 1432381,
+      "reason": "Order guard changed: 1432381"
+    },
+    {
+      "order_id": 1432560,
+      "reason": "Order guard changed: 1432560"
+    },
+    {
+      "order_id": 1432829,
+      "reason": "Order guard changed: 1432829"
+    },
+    {
+      "order_id": 1432990,
+      "reason": "Order guard changed: 1432990"
+    },
+    {
+      "order_id": 1434595,
+      "reason": "Order guard changed: 1434595"
+    },
+    {
+      "order_id": 1435935,
+      "reason": "Order guard changed: 1435935"
+    },
+    {
+      "order_id": 1437081,
+      "reason": "Order guard changed: 1437081"
+    },
+    {
+      "order_id": 1438481,
+      "reason": "Order guard changed: 1438481"
+    },
+    {
+      "order_id": 1438564,
+      "reason": "Order guard changed: 1438564"
+    },
+    {
+      "order_id": 1442614,
+      "reason": "Order guard changed: 1442614"
+    },
+    {
+      "order_id": 1455483,
+      "reason": "Order guard changed: 1455483"
+    },
+    {
+      "order_id": 1465960,
+      "reason": "Order guard changed: 1465960"
+    },
+    {
+      "order_id": 1466386,
+      "reason": "Order guard changed: 1466386"
+    },
+    {
+      "order_id": 1468269,
+      "reason": "Order guard changed: 1468269"
+    },
+    {
+      "order_id": 1468307,
+      "reason": "Order guard changed: 1468307"
+    },
+    {
+      "order_id": 1468308,
+      "reason": "Order guard changed: 1468308"
+    },
+    {
+      "order_id": 1469386,
+      "reason": "Order guard changed: 1469386"
+    },
+    {
+      "order_id": 1469387,
+      "reason": "Order guard changed: 1469387"
+    },
+    {
+      "order_id": 1470451,
+      "reason": "Order guard changed: 1470451"
+    },
+    {
+      "order_id": 1472528,
+      "reason": "Order guard changed: 1472528"
+    },
+    {
+      "order_id": 1474354,
+      "reason": "Order guard changed: 1474354"
+    },
+    {
+      "order_id": 1474919,
+      "reason": "Order guard changed: 1474919"
+    },
+    {
+      "order_id": 1474976,
+      "reason": "Order guard changed: 1474976"
+    },
+    {
+      "order_id": 1519264,
+      "reason": "Person changed"
+    }
+  ],
+  "observed_at": "2026-12-22T02:07:07.550901+00:00",
+  "original_cohort_preserved": true,
+  "production_mutations": 0,
+  "publication_authorized": false,
+  "storage_gets": 0,
+  "total_exclusions": 130,
+  "unchanged": 115
+}

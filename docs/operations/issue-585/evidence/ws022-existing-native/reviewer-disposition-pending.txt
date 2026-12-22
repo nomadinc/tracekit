@@ -1,0 +1,1 @@
+NATIVE_EXIT_ZERO. Independently inspect exact method results and roles/RLS/rollback evidence in logs before ACCEPT.

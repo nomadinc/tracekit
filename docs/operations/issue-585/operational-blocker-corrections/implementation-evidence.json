@@ -1,0 +1,38 @@
+{
+  "build": "production PASS; existing lint/browser-data warnings unchanged",
+  "build_id": "lXcxZG4EDzTYgH2eAzZF4",
+  "build_log_sha256": "860f9e8f155ccd53724244e6cae37e53a3e1eb875e1f7215efb5d4cd3743f397",
+  "captured_orders": 245,
+  "captured_payments": 303,
+  "exact_failed_order": 1474975,
+  "focused_tests_pass": 100,
+  "legacy_payment_rows_in_private_capture": 74,
+  "limits": "Synthetic signed dispatch and lease isolation are not production-host or actual customer acceptance. Corrected production ingestion remains pending explicit installation/deployment authorization.",
+  "native_postgresql17_checks_pass": 9,
+  "orders_reproducing_same_missing_provenance_guard": 62,
+  "preserved_checksums": {
+    "docs/operations/issue-585/evidence/historical-current/current-cohort.json": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+    "scripts/issue585/guarded-apply.sql": "d343ddda95c18acf3f80a125fe5c738da252cd040b3f3421033ab29cf7d008c0",
+    "scripts/issue585/private_operation.py": "20de3480099d8cf1d70e3e8ad9484d511659e839c8650cb0670ef83fd3864b88",
+    "scripts/issue585/rollback.sql": "6db4efae61257e4b87d2dc31cad5b8e6820d06c70ddc5abf8caad4f1b8d46e1b",
+    "supabase/migrations/20261211200000_business_context_publication.sql": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd"
+  },
+  "preserved_cohort": {
+    "exceptions": 0,
+    "excluded": 87,
+    "metadata_recheck": "2026-12-22T00:12:55.295868Z",
+    "orders": 158,
+    "people": 155
+  },
+  "production_changes_this_correction_cycle": 0,
+  "scope": "Shared financial legacy reconciliation and production webhook/scheduler compatibility only",
+  "source_byte_retrievals": 0,
+  "source_checksums": {
+    "supabase/migrations/20261222001334_next29_webhook_order_schedule_lease.sql": "98125dc20adfee852296dc9e78055cf2b0a201adc3b3d92f594c84d9cb60e9e0",
+    "ui/app/api/next29/webhook/[connectionId]/route.ts": "be649ef06af8d8510d273a100ec547aee9ba27874c4ddcb4f86723ecdbdb7066",
+    "ui/lib/commerce/next29-financial-persistence.ts": "871864dc86676690182a4b8f5e0ef77651ba772b29d59c6f2aff62c8b127b127",
+    "ui/lib/commerce/next29-webhook-canary.ts": "0c637db33bd967df88b3020f99f1bdeff68259d86b25635017c80c3a3bd86a69",
+    "ui/lib/commerce/next29-webhook-readiness.ts": "7a72fd06c9ad7230dccb5cd41d398c9006c2b6e9e7c2c810475b451afa4e5be6",
+    "ui/lib/commerce/next29-webhook-schedule-lease.ts": "3c01545f38693c43d6bb159ccdbb3ac45148156880a852daf7027418740fa777"
+  }
+}

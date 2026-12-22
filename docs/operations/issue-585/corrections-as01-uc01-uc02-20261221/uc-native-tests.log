@@ -1,0 +1,8 @@
+test_existing_route_missing_binding_preserves_route_and_paused_state (__main__.OnboardingNativeTests) ... ok
+test_missing_classification_rejected_and_raw_service_configuration_write_denied (__main__.OnboardingNativeTests) ... ok
+test_shopify_originating_sales_explicitly_rejected_with_zero_poststate (__main__.OnboardingNativeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.795s
+
+OK

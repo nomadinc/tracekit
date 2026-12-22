@@ -1,0 +1,10 @@
+test_credential_helper_is_disabled_before_prompt_or_write (__main__.OfflineTests) ... ok
+test_mutation_plan_compiler_rejects_bad_action_counts_context_and_digest (__main__.OfflineTests) ... ok
+test_permission_artifacts_reproduce_accepted_cohort (__main__.OfflineTests) ... ok
+test_review_bundle_is_disabled_private_exact_and_fenced (__main__.OfflineTests) ... ok
+test_revocation_exact_predicate_and_foreign_role_rejected (__main__.OfflineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.082s
+
+OK

@@ -1,0 +1,30 @@
+{
+  "publication_authorized": false,
+  "source_cohort": "../evidence/historical-current/current-cohort.json",
+  "required_private_capture": {
+    "order_pre_and_postimages": 158,
+    "approval_postimages": 158,
+    "publication_postimages": 158,
+    "activated_route_postimage": 1,
+    "receipt_record_count": 475
+  },
+  "scope": "exact 158 order_ids from operations.json; one new route; original pilot excluded",
+  "cas": "Require every current row to equal its transaction-returned postimage and all expected counts; lock same tables and advisory scope; abort entire rollback on any divergence",
+  "mutations": {
+    "route_disable_updates": 1,
+    "publication_deletes": 158,
+    "approval_deletes": 158,
+    "platform_order_context_restores_to_null": 158,
+    "people_mapping_evidence_run_journey_event_finance_writes": 0
+  },
+  "order_restore": "Require that publication altered ONLY business_context_id; restore NULL, then require full to_jsonb order hash equal original guard. Publication review already aborts on unexpected trigger side effects. No arbitrary full-row overwrite or trigger bypass.",
+  "route_restore": "Retain disabled activated route and sticky activated_at; do not delete it or reset latch. Full native fallback requires separately validated immutable Core/UI rollback.",
+  "commit": "No executable rollback commit artifact may be issued until actual private postimages exist; proposed SQL currently ends ROLLBACK.",
+  "writer_resume": "Separate owner-authorized release only after database/native consistency and application QA",
+  "immutable_targets": {
+    "core": "9d782887-c00a-4799-a772-b5f3ead0518f",
+    "companion_unchanged": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f",
+    "app": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+  },
+  "additive_schema": "retain; no DROP or trigger/ACL/role changes"
+}

@@ -1,0 +1,3 @@
+# Freshness-only control rebind after background retry tick
+
+Same3knownIDs and testedR2trigger-aware hold/resume logic, fullhashCAS, allstate/lease/role/STOP/sourcecontrols unchanged. R2attempt abortedbeforeCOMMIT; no schedulewrites committed. One normalOrdersretrytick changed operationaltimestamps after21:40:27snapshot. Newread-only capture is afterlatesttick; no active runs/leases, allenabledtrue,version2. No automatic mutationretry or silentrebase. Owner must authorize this exactfresh request; execute immediately if allguards stillmatch. No freshnative/source review required: SQL differs only by freshhashliteral. R2native6/6PASS stillapplies; no trigger/source/kernel/475recordpublicationchange.

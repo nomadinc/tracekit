@@ -1,0 +1,5 @@
+{
+  "correct_alias_matches": true,
+  "flawed_guard_rejects": true,
+  "unqualified_r_type": "jsonb"
+}

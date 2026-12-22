@@ -1,0 +1,23 @@
+{
+  "accepted_source_files": 23,
+  "authenticated_private_tls": "PASS",
+  "authenticated_receipt_sha256": "7beb457344ecbb85a7a1c2a37efe13f166c564fdcd54430792c0befe16e0ec2f",
+  "bootstrap_enabled": false,
+  "fresh_guard_comparison": {
+    "exceptions": 0,
+    "orders": 158,
+    "people": 155,
+    "storage_downloads": 0
+  },
+  "installed_bootstrap_sha256": "5ffda29c47964828c095a6080802cd1de4e0771273afe3401e556fa155819674",
+  "installed_stop_contract_sha256": "4f489d03d34c85ddec3966edd6530d2966e325c26d834dd82bd0ce50af6c4b21",
+  "native_control_sql_tests": "5/5 PASS; synthetic fixtures; not a rerun of accepted475-record publication tests",
+  "production_records_published": 0,
+  "remote_stop_unchanged": true,
+  "root_bundle_installed": true,
+  "root_source_hash_custody_verification": "PASS",
+  "signing_checkpoint": "After approved outer host-first/hold operations; exact actual <=120s stage receipt must be included in owner-signed database grant. No signature or SQL now.",
+  "signing_fingerprint_verified": "SHA256:pNNg7Fu65Uw4i4r1zRWUJ9x4yoCbXUd7NZwz+1BmuIA",
+  "traffic_changed": false,
+  "writer_holds_applied": false
+}

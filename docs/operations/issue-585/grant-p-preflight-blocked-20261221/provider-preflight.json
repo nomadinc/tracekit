@@ -1,0 +1,44 @@
+{
+  "aliases": [
+    {
+      "deployment": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+      "domain": "app.trace-kit.io"
+    },
+    {
+      "deployment": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+      "domain": "tracekit-eta.vercel.app"
+    },
+    {
+      "deployment": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+      "domain": "preview.trace-kit.io"
+    }
+  ],
+  "candidate_bindings_runtime_compatible": true,
+  "configuration_preserved": true,
+  "core_serving": {
+    "annotations": {
+      "workers/message": "",
+      "workers/triggered_by": "deployment"
+    },
+    "author_email": "anthony@nomadinc.net",
+    "created_on": "2026-11-30T05:32:53.551982Z",
+    "id": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "versions": [
+      {
+        "percentage": 100,
+        "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+      }
+    ]
+  },
+  "cron_unchanged": true,
+  "mutations": 0,
+  "package_sha256": "a6f1d1b90d4749550c515e3ff4e42d3b8e78d6fd28158177c83c46a0ab585bef",
+  "preimage_receipt_sha256": "5097066380d9e92eaa1910c77db7309d5bb76979f1d6780c6c4989c9aeafd79f",
+  "request_sha256": "3f6df4dac97e32d71391cf7cfabc89bf7c565863564835792f4e6ee854b738df",
+  "staged_deployment": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+  "status": "PROVIDER_PREFLIGHT_PASS",
+  "utc": "2026-12-21T21:19:58.150222+00:00",
+  "vercel_current": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "final_grantd_database": {
+      "admin_access": true,
+      "observed_at": "2026-12-21T20:20:24.870143+00:00",
+      "onboarding_inactive": true,
+      "private_guard_absent": true,
+      "publication_empty": true,
+      "stem_schedules": [
+        {
+          "activation_state": "enabled",
+          "enabled": true,
+          "frequency": "hourly",
+          "id": "25690c9f-e251-4716-b75f-3b8f789a7a48",
+          "leased": false,
+          "resource": "next29_subscriptions"
+        },
+        {
+          "activation_state": "enabled",
+          "enabled": true,
+          "frequency": "hourly",
+          "id": "5cd312a5-8905-4fbc-a748-b79030a21e58",
+          "leased": false,
+          "resource": "next29_orders"
+        },
+        {
+          "activation_state": "enabled",
+          "enabled": true,
+          "frequency": "hourly",
+          "id": "e03a8074-049b-4cda-9388-c8b670d47bff",
+          "leased": false,
+          "resource": "next29_disputes"
+        }
+      ]
+    }
+  }
+]

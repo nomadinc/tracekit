@@ -1,0 +1,7 @@
+# Development Master coordination requirements
+
+Use the [shared handoff template](WORKSTREAM_TEMPLATE.md), [UAAS](UNIVERSAL_ACCOUNT_ACCEPTANCE.md), unchanged [Five-Day Standard](../connectors/FIVE_DAY_CONNECTOR_STANDARD.md) and [mandatory release gates](../operations/MANDATORY_RELEASE_ACCEPTANCE.md) for every relevant current/future workstream.
+
+Mission Control actual-client acceptance is mandatory before and after every production-affecting release, including Core, schema, auth, permissions and connectors. Applicable client releases also require Customers/Orders regression and actual list/detail/navigation acceptance. Do not accept a build/login/shell in place of qualified reports. Require exact candidate/live targets and two actual client controls with identical reporting selections; use Stem Labs and NH Discounts currently without introducing tenant-specific product branches. Outages are BLOCKED. Release completion and subsequent operations remain held until post acceptance passes.
+
+Coordinate payment infrastructure changes through its existing workstream and exact shared source; do not create a competing importer or overwrite concurrent work. Carry the gates into existing and future assignments at their next handoff without reopening valid unchanged evidence. No production-connected merge, provider setting, deployment or STOP modification is authorized by these instructions.

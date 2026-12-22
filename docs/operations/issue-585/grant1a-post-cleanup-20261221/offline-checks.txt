@@ -1,0 +1,5 @@
+PASS: existing test_review_bundle_is_disabled_private_exact_and_fenced; 1 test, 0.002s.
+PASS: generated SQL byte-equals accepted template after only expiry and owner-request SHA substitution.
+PASS: exactly four NOLOGIN PASSWORD NULL CREATE ROLE statements; authorized=false.
+PASS: no business DML, CREATE FUNCTION or CREATE TABLE.
+No native mutation suite rerun and no production mutation executed.

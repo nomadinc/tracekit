@@ -1,0 +1,871 @@
+{
+  "account_id": "d1517c73e346286969b2ca57d7af7abf",
+  "account_verified": true,
+  "credential_values_retained": false,
+  "custom_domains": [
+    {
+      "cert_id": "981f5969-be9a-4f9f-ba8f-e78db718aa63",
+      "enabled": true,
+      "environment": "production",
+      "hostname": "journey.trace-kit.io",
+      "id": "72c23cbcf3e93bd721761d90472e8561ab37f7ca",
+      "previews_enabled": false,
+      "service": "tracekit-api",
+      "zone_id": "aa3932346f700687caccd0dc5f6d5d7b",
+      "zone_name": "trace-kit.io"
+    },
+    {
+      "cert_id": "9573b3eb-b502-412a-a882-722b90391cd9",
+      "enabled": true,
+      "environment": "production",
+      "hostname": "api.trace-kit.io",
+      "id": "cd2b79f4d656ad8b7ef6bbfc48fe1e5bb8f885c4",
+      "previews_enabled": false,
+      "service": "tracekit-api",
+      "zone_id": "aa3932346f700687caccd0dc5f6d5d7b",
+      "zone_name": "trace-kit.io"
+    },
+    {
+      "cert_id": "ba0f3c55-905f-4c42-be40-83c5be27b797",
+      "enabled": true,
+      "environment": "production",
+      "hostname": "webhooks.trace-kit.io",
+      "id": "7a6a67cf553bb9c6259cd4f39edd60dd786a8f31",
+      "previews_enabled": false,
+      "service": "tracekit-api",
+      "zone_id": "aa3932346f700687caccd0dc5f6d5d7b",
+      "zone_name": "trace-kit.io"
+    }
+  ],
+  "disposition": "READ_ONLY_VERIFICATION_COMPLETE",
+  "mutation_requests": 0,
+  "observed_at": "2026-12-21T20:00:54.356439+00:00",
+  "operator": {
+    "existing_owner_email_matches": true,
+    "id": "05e462a110a96618baa70595fcc96562",
+    "suspended": false
+  },
+  "read_only": true,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/user",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-api/deployments",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-api/versions/9d782887-c00a-4799-a772-b5f3ead0518f",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-api/settings",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-api/schedules",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-continuous-runtime/deployments",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-continuous-runtime/versions/a26c12df-0922-4da6-baac-1ea1d3dd2f9f",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-continuous-runtime/settings",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-continuous-runtime/schedules",
+      "status": 200,
+      "success": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/domains",
+      "status": 200,
+      "success": true
+    }
+  ],
+  "token_expiration": "2026-12-21T21:00:12.790Z",
+  "workers": [
+    {
+      "deployments": [
+        {
+          "annotations": {
+            "workers/message": "",
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-11-30T05:32:53.551982Z",
+          "id": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T18:50:28.242689Z",
+          "id": "3e64804e-c234-44c1-bd9c-bd6e2762819e",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "e2996eaa-badf-4584-991d-3e6560feece0"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T18:02:58.732065Z",
+          "id": "b6a4ed75-2f69-45b7-a522-87f6ea8154f6",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "18a10c8f-0bd5-445d-82f3-e981aedd7914"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T17:18:29.268142Z",
+          "id": "d855a25f-24a1-49c5-8821-213a6a77f3cb",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "6940d389-c74f-4c8a-8b2b-e8a7be186a89"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T15:37:52.810279Z",
+          "id": "a1a56f1b-44e4-4add-a20b-7b920a8c3b25",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "0ee03db2-80c6-4ffa-b5af-f2ba1338b4b3"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T00:18:36.203948Z",
+          "id": "1c4f33b5-c263-4f8e-9251-66ccf66b538d",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "e710bc55-f52e-4264-a11c-1502c5f3d10a"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T23:57:54.699927Z",
+          "id": "fe2e7ff1-5443-4c85-a016-12c3b2c89c46",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "69e85676-ab93-4291-9487-00f774271ecc"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T23:36:55.662696Z",
+          "id": "e26f13f9-8e17-4c49-8e73-ffc65ed83c7c",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "3eca3386-7fe5-4f2c-9060-73ca279f642f"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T00:41:51.306852Z",
+          "id": "f9440e2a-4dbc-46d4-add8-3b447b657f1e",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "7aba011a-cd1f-4374-8ba8-c2a222d46e06"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T00:33:03.119654Z",
+          "id": "c6bb3c2f-07d0-4b44-9a80-c36560e71fe0",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "c315bc75-66d2-4284-b0a4-375847a11db4"
+            }
+          ]
+        }
+      ],
+      "name": "tracekit-api",
+      "schedules": {
+        "schedules": [
+          {
+            "created_on": "2026-08-22T17:14:46.830367Z",
+            "cron": "*/5 * * * *",
+            "modified_on": "2026-10-13T18:50:31.512642Z"
+          }
+        ]
+      },
+      "serving_versions": [
+        {
+          "annotations": {
+            "workers/message": "WS019 commit=dfbaa38a7614e587ee748334f6934288e8593adb tree=ece5de60c15bb1b1e268b73fac1bd798c08324c7 bundle_sha256=55b1454d9b0ba3fd7006bb6dd35b5575d8c7b5cae35d4f3650a0379cbe1bf6a4",
+            "workers/tag": "ws019-dfbaa38a7614",
+            "workers/triggered_by": "version_upload"
+          },
+          "bindings": [
+            {
+              "name": "COMMAS_WEBHOOK_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "continuous_commerce",
+              "queue_name": "continuous-commerce",
+              "type": "queue"
+            },
+            {
+              "environment": "production",
+              "name": "CONTINUOUS_COMMERCE_RUNTIME",
+              "service": "tracekit-continuous-runtime",
+              "type": "service"
+            },
+            {
+              "name": "CONTINUOUS_RUNTIME_SHARED_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "everflow_firehose",
+              "queue_name": "tracekit-everflow-firehose",
+              "type": "queue"
+            },
+            {
+              "name": "EVERFLOW_FIREHOSE_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "https://uoeosoiegatlqtzemsfv.supabase.co",
+              "type": "secret_text"
+            },
+            {
+              "name": "INTEGRATIONS_ENC_KEY_V2",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_SERVICE_ROLE_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_URL",
+              "type": "plain_text",
+              "value": "https://uoeosoiegatlqtzemsfv.supabase.co",
+              "value_sha256": "d5bddd12cfb1e49bf6401451f925f5e5d89630be0709a433720b8365db9b1934"
+            },
+            {
+              "name": "TK_SECRET_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "TK_SECRET_KEY_STAGING",
+              "type": "secret_text"
+            },
+            {
+              "name": "TRACEKIT_AUTO_LINK_OUTBOUND",
+              "type": "plain_text",
+              "value": "true",
+              "value_sha256": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_KILL_SWITCH",
+              "type": "plain_text",
+              "value": "enabled",
+              "value_sha256": "6e30bc5c1535567991cb179e5c19469e0c91016ca7e917f8afe2161acd506591"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+              "type": "plain_text",
+              "value": "true",
+              "value_sha256": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee"
+            },
+            {
+              "name": "TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED",
+              "type": "plain_text",
+              "value": "false",
+              "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869"
+            },
+            {
+              "name": "TRACEKIT_ROOT_DOMAIN",
+              "type": "plain_text",
+              "value": "buyecowatt.com",
+              "value_sha256": "9ab24e6e293a2a174156987995da8c3a89b83bc7e05104177c7d4db2a0bd98a5"
+            },
+            {
+              "name": "TRACEKIT_TKID_ERASURE_EXECUTOR_ENABLED",
+              "type": "plain_text",
+              "value": "false",
+              "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869"
+            },
+            {
+              "name": "TRACEKIT_TKID_RELAY_ENABLED",
+              "type": "plain_text",
+              "value": "false",
+              "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869"
+            },
+            {
+              "name": "TRACEKIT_TKID_RELAY_ORIGIN",
+              "type": "plain_text",
+              "value": "https://journey.trace-kit.io",
+              "value_sha256": "132b4f15503ce5f0c41336aa28962fa46a352de454270126f553eed5d70639e2"
+            },
+            {
+              "name": "wowboost_imports",
+              "queue_name": "wowboost-imports",
+              "type": "queue"
+            }
+          ],
+          "configuration_metadata_sha256": "20690e638cf931fed585640d284d6e0b11845366b749763c92ce3e449bf9c4e2",
+          "id": "9d782887-c00a-4799-a772-b5f3ead0518f",
+          "metadata": {
+            "author_id": "05e462a110a96618baa70595fcc96562",
+            "created_on": "2026-11-30T05:05:36.00138Z",
+            "has_preview": true,
+            "source": "wrangler"
+          },
+          "number": 453,
+          "resource_keys": [
+            "bindings",
+            "script",
+            "script_runtime"
+          ],
+          "script": {
+            "etag": "1d972d578de04c00a914178d36687cb1a0494b56ec585846a96aa74b8de90684",
+            "handlers": [
+              "fetch",
+              "queue",
+              "scheduled"
+            ],
+            "last_deployed_from": "wrangler"
+          },
+          "script_runtime": {
+            "compatibility_date": "2024-06-20",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "usage_model": "standard"
+          }
+        }
+      ],
+      "settings": {
+        "annotations": {
+          "workers/message": "WS019 commit=dfbaa38a7614e587ee748334f6934288e8593adb tree=ece5de60c15bb1b1e268b73fac1bd798c08324c7 bundle_sha256=55b1454d9b0ba3fd7006bb6dd35b5575d8c7b5cae35d4f3650a0379cbe1bf6a4",
+          "workers/tag": "ws019-dfbaa38a7614",
+          "workers/triggered_by": "version_upload"
+        },
+        "bindings": [
+          {
+            "name": "COMMAS_WEBHOOK_SECRET",
+            "type": "secret_text"
+          },
+          {
+            "name": "continuous_commerce",
+            "queue_name": "continuous-commerce",
+            "type": "queue"
+          },
+          {
+            "environment": "production",
+            "name": "CONTINUOUS_COMMERCE_RUNTIME",
+            "service": "tracekit-continuous-runtime",
+            "type": "service"
+          },
+          {
+            "name": "CONTINUOUS_RUNTIME_SHARED_SECRET",
+            "type": "secret_text"
+          },
+          {
+            "name": "everflow_firehose",
+            "queue_name": "tracekit-everflow-firehose",
+            "type": "queue"
+          },
+          {
+            "name": "EVERFLOW_FIREHOSE_SECRET",
+            "type": "secret_text"
+          },
+          {
+            "name": "https://uoeosoiegatlqtzemsfv.supabase.co",
+            "type": "secret_text"
+          },
+          {
+            "name": "INTEGRATIONS_ENC_KEY_V2",
+            "type": "secret_text"
+          },
+          {
+            "name": "SUPABASE_SERVICE_ROLE_KEY",
+            "type": "secret_text"
+          },
+          {
+            "name": "SUPABASE_URL",
+            "type": "plain_text",
+            "value": "https://uoeosoiegatlqtzemsfv.supabase.co",
+            "value_sha256": "d5bddd12cfb1e49bf6401451f925f5e5d89630be0709a433720b8365db9b1934"
+          },
+          {
+            "name": "TK_SECRET_KEY",
+            "type": "secret_text"
+          },
+          {
+            "name": "TK_SECRET_KEY_STAGING",
+            "type": "secret_text"
+          },
+          {
+            "name": "TRACEKIT_AUTO_LINK_OUTBOUND",
+            "type": "plain_text",
+            "value": "true",
+            "value_sha256": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee"
+          },
+          {
+            "name": "TRACEKIT_COMMERCE_KILL_SWITCH",
+            "type": "plain_text",
+            "value": "enabled",
+            "value_sha256": "6e30bc5c1535567991cb179e5c19469e0c91016ca7e917f8afe2161acd506591"
+          },
+          {
+            "name": "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+            "type": "plain_text",
+            "value": "true",
+            "value_sha256": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee"
+          },
+          {
+            "name": "TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED",
+            "type": "plain_text",
+            "value": "false",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869"
+          },
+          {
+            "name": "TRACEKIT_ROOT_DOMAIN",
+            "type": "plain_text",
+            "value": "buyecowatt.com",
+            "value_sha256": "9ab24e6e293a2a174156987995da8c3a89b83bc7e05104177c7d4db2a0bd98a5"
+          },
+          {
+            "name": "TRACEKIT_TKID_ERASURE_EXECUTOR_ENABLED",
+            "type": "plain_text",
+            "value": "false",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869"
+          },
+          {
+            "name": "TRACEKIT_TKID_RELAY_ENABLED",
+            "type": "plain_text",
+            "value": "false",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869"
+          },
+          {
+            "name": "TRACEKIT_TKID_RELAY_ORIGIN",
+            "type": "plain_text",
+            "value": "https://journey.trace-kit.io",
+            "value_sha256": "132b4f15503ce5f0c41336aa28962fa46a352de454270126f553eed5d70639e2"
+          },
+          {
+            "name": "wowboost_imports",
+            "queue_name": "wowboost-imports",
+            "type": "queue"
+          }
+        ],
+        "compatibility_date": "2024-06-20",
+        "compatibility_flags": [
+          "nodejs_compat"
+        ],
+        "logpush": false,
+        "placement": {},
+        "tags": [],
+        "tail_consumers": [],
+        "usage_model": "standard"
+      },
+      "settings_sha256": "be9a537f942c6b5e27030e6141238eef23ece85e9f867507db9870c48072b298"
+    },
+    {
+      "deployments": [
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T18:50:21.523686Z",
+          "id": "263ec9e9-b1f6-40ae-8d3b-2ad4e59c26b9",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T18:02:53.977502Z",
+          "id": "2f0722d6-7c09-49fb-bcf6-6d100e96141d",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "b2a7514c-d433-45b0-b45d-ccdc89490a23"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T17:18:22.993644Z",
+          "id": "97ecf779-d075-4f80-90f4-b801459b84d1",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "e2808139-bc91-4fc7-b100-ebaa83483d5b"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T15:37:48.312997Z",
+          "id": "25349556-9e54-486e-b01a-7ed63997af94",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "f4d0288f-18a9-4206-90e8-c5d1e87e337c"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T00:18:31.552118Z",
+          "id": "884cbbad-2f8e-4817-b7ca-cd488f43f006",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "e70f9ab4-eb86-4c28-a048-f1e70ae2c47d"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T23:57:50.733925Z",
+          "id": "3994bd13-33f3-4242-8619-f0462004f058",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "1e5d7d7a-88ab-4567-8cb9-d7a6e6f5cf9c"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T23:36:51.227657Z",
+          "id": "6859b1d6-c2d1-49da-ae61-d0ba4e5a1731",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "bf13f4c5-e43a-4db6-862d-abecdf45184d"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T00:41:46.360035Z",
+          "id": "7f07f3fb-c275-47b6-8d27-2cfc5dee18f5",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "be4e8719-a6af-43cc-a6f7-297a1697d0aa"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-12T00:32:57.61182Z",
+          "id": "2084c48b-e582-46a1-a201-c59601c4780e",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "fad4b5a4-4956-4deb-84f2-4ec2dddba200"
+            }
+          ]
+        },
+        {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-11T21:50:37.295043Z",
+          "id": "d8f92706-aea8-4547-92ca-880f21f1a8b1",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "4c5a6a05-68e6-41cc-b135-90cbcba1f577"
+            }
+          ]
+        }
+      ],
+      "name": "tracekit-continuous-runtime",
+      "schedules": {
+        "schedules": []
+      },
+      "serving_versions": [
+        {
+          "annotations": {
+            "workers/triggered_by": "version_upload"
+          },
+          "bindings": [
+            {
+              "name": "COMMERCE_CREDENTIALS_ENC_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "COMMERCE_CREDENTIALS_ENCRYPTION_VERSION",
+              "type": "plain_text",
+              "value": "1",
+              "value_sha256": "391552c099c101b131feaf24c5795a6a15bc8ec82015424e0d2b4274a369a0bf"
+            },
+            {
+              "name": "COMMERCE_CREDENTIALS_KEY_ID",
+              "type": "secret_text"
+            },
+            {
+              "name": "CONTINUOUS_RUNTIME_SHARED_SECRET",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_SERVICE_ROLE_KEY",
+              "type": "secret_text"
+            },
+            {
+              "name": "SUPABASE_URL",
+              "type": "plain_text",
+              "value": "https://uoeosoiegatlqtzemsfv.supabase.co",
+              "value_sha256": "d5bddd12cfb1e49bf6401451f925f5e5d89630be0709a433720b8365db9b1934"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_KILL_SWITCH",
+              "type": "plain_text",
+              "value": "enabled",
+              "value_sha256": "6e30bc5c1535567991cb179e5c19469e0c91016ca7e917f8afe2161acd506591"
+            },
+            {
+              "name": "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+              "type": "plain_text",
+              "value": "true",
+              "value_sha256": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee"
+            }
+          ],
+          "configuration_metadata_sha256": "af696dcbb172a033ae9ff7806a8bff7ad13f2593bd584fb77ab91db87f45dcc7",
+          "id": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f",
+          "metadata": {
+            "author_id": "7c5d13f57129568a1b8626bee9d5217a",
+            "created_on": "2026-10-13T18:50:21.032869Z",
+            "has_preview": true,
+            "source": "wrangler"
+          },
+          "number": 98,
+          "resource_keys": [
+            "bindings",
+            "script",
+            "script_runtime"
+          ],
+          "script": {
+            "etag": "e8e98eb5aa1597ed4e9386d3d4f42f59ec351e3ab3e7c2d540b12d9343d72a5c",
+            "handlers": [
+              "fetch"
+            ],
+            "last_deployed_from": "wrangler",
+            "named_handlers": [
+              {
+                "handlers": [
+                  "class"
+                ],
+                "name": "validateRuntimeMessage"
+              },
+              {
+                "handlers": [
+                  "class"
+                ],
+                "name": "validateRuntimeScope"
+              },
+              {
+                "handlers": [
+                  "class"
+                ],
+                "name": "validateScheduledQuotaBootstrap"
+              }
+            ]
+          },
+          "script_runtime": {
+            "compatibility_date": "2024-06-20",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "usage_model": "standard"
+          }
+        }
+      ],
+      "settings": {
+        "annotations": {
+          "workers/triggered_by": "version_upload"
+        },
+        "bindings": [
+          {
+            "name": "COMMERCE_CREDENTIALS_ENC_KEY",
+            "type": "secret_text"
+          },
+          {
+            "name": "COMMERCE_CREDENTIALS_ENCRYPTION_VERSION",
+            "type": "plain_text",
+            "value": "1",
+            "value_sha256": "391552c099c101b131feaf24c5795a6a15bc8ec82015424e0d2b4274a369a0bf"
+          },
+          {
+            "name": "COMMERCE_CREDENTIALS_KEY_ID",
+            "type": "secret_text"
+          },
+          {
+            "name": "CONTINUOUS_RUNTIME_SHARED_SECRET",
+            "type": "secret_text"
+          },
+          {
+            "name": "SUPABASE_SERVICE_ROLE_KEY",
+            "type": "secret_text"
+          },
+          {
+            "name": "SUPABASE_URL",
+            "type": "plain_text",
+            "value": "https://uoeosoiegatlqtzemsfv.supabase.co",
+            "value_sha256": "d5bddd12cfb1e49bf6401451f925f5e5d89630be0709a433720b8365db9b1934"
+          },
+          {
+            "name": "TRACEKIT_COMMERCE_KILL_SWITCH",
+            "type": "plain_text",
+            "value": "enabled",
+            "value_sha256": "6e30bc5c1535567991cb179e5c19469e0c91016ca7e917f8afe2161acd506591"
+          },
+          {
+            "name": "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+            "type": "plain_text",
+            "value": "true",
+            "value_sha256": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee"
+          }
+        ],
+        "compatibility_date": "2024-06-20",
+        "compatibility_flags": [
+          "nodejs_compat"
+        ],
+        "logpush": false,
+        "placement": {},
+        "tags": [],
+        "tail_consumers": [],
+        "usage_model": "standard"
+      },
+      "settings_sha256": "fdf1724619dbe4b8335c07a3d1dce9be9142cfb49a85b381daeafb42f9e5e2e5"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "url": "https://tracekit-1u9l3bjn6-tracekit.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/tracekit/tracekit/GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "buildMachine": {
+      "cores": 4,
+      "memory": 8192,
+      "machine": "standard",
+      "selectionType": "elastic",
+      "selectionSource": "elastic-algorithm"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "stages": [
+    {
+      "name": "uploading",
+      "durationMs": 7565
+    }
+  ],
+  "message": "Deployment tracekit-1u9l3bjn6-tracekit.vercel.app accepted. It is not ready yet.",
+  "next": [
+    {
+      "command": "vercel deploy wait dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V --scope tracekit",
+      "when": "Wait for the deployment to be ready"
+    },
+    {
+      "command": "vercel curl https://tracekit-1u9l3bjn6-tracekit.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect tracekit-1u9l3bjn6-tracekit.vercel.app --scope tracekit",
+      "when": "Inspect deployment"
+    }
+  ]
+}

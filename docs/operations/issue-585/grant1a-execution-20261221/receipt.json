@@ -1,0 +1,247 @@
+{
+  "grant": "1A INACTIVE IDENTITIES ONLY",
+  "disposition": "EXECUTED_COMMITTED_POSTSTATE_VERIFIED",
+  "owner_authorization": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7919696626",
+  "project": "uoeosoiegatlqtzemsfv",
+  "database": "postgres",
+  "operator": "Anthony / Mac Codex through existing authorized postgres SQL channel",
+  "operator_oid": 16384,
+  "sql_sha256": "6bf16a4fe6763100fbc381c2bc98209f8ce6928beb2a0e96e195c8a09dd1d647",
+  "package_sha256": "475ff88559b0099ae7404178d94568190a5f74b1d8e8c7b7f523b5525206f9d3",
+  "owner_request_sha256": "86550ff9d5d23fadf00a8044f8b5236a6ccbe644808fc1199b7eb67d16054d8b",
+  "window": [
+    "2026-12-21T16:43:44.911592Z",
+    "2026-12-21T18:43:44.911592Z"
+  ],
+  "intent_sealed_utc": "2026-12-21T16:52:17.994546Z",
+  "precheck_utc": "2026-12-21T16:52:01.474117Z",
+  "committed_poststate_observed_utc": "2026-12-21T16:52:24.465722+00:00",
+  "physical_commit_timestamp": "Not independently timestamped; committed state verified by subsequent read-only query",
+  "transaction_attempts": 1,
+  "retries": 0,
+  "postchecks": {
+    "roles4": true,
+    "all_inactive": true,
+    "exact_expiry": true,
+    "dedicated_sessions": 0,
+    "provider_admin_edges": true,
+    "full_installation_boundary": true
+  },
+  "exact_created_identity_evidence": {
+    "edges": [
+      {
+        "set": false,
+        "role": "tracekit_issue585_release",
+        "admin": true,
+        "member": "postgres",
+        "grantor": "supabase_admin",
+        "inherit": false,
+        "role_oid": "58205502",
+        "member_oid": "16384",
+        "grantor_oid": "10"
+      },
+      {
+        "set": false,
+        "role": "tracekit_issue585_lock_owner",
+        "admin": true,
+        "member": "postgres",
+        "grantor": "supabase_admin",
+        "inherit": false,
+        "role_oid": "58205504",
+        "member_oid": "16384",
+        "grantor_oid": "10"
+      },
+      {
+        "set": false,
+        "role": "tracekit_issue585_permit_writer",
+        "admin": true,
+        "member": "postgres",
+        "grantor": "supabase_admin",
+        "inherit": false,
+        "role_oid": "58205506",
+        "member_oid": "16384",
+        "grantor_oid": "10"
+      },
+      {
+        "set": true,
+        "role": "tracekit_issue585_permit_writer",
+        "admin": false,
+        "member": "tracekit_issue585_permit_operator",
+        "grantor": "postgres",
+        "inherit": false,
+        "role_oid": "58205506",
+        "member_oid": "58205508",
+        "grantor_oid": "16384"
+      },
+      {
+        "set": false,
+        "role": "tracekit_issue585_permit_operator",
+        "admin": true,
+        "member": "postgres",
+        "grantor": "supabase_admin",
+        "inherit": false,
+        "role_oid": "58205508",
+        "member_oid": "16384",
+        "grantor_oid": "10"
+      }
+    ],
+    "roles": [
+      {
+        "oid": "58205504",
+        "name": "tracekit_issue585_lock_owner",
+        "login": false,
+        "super": false,
+        "inherit": false,
+        "createdb": false,
+        "settings": null,
+        "bypassrls": false,
+        "connlimit": -1,
+        "createrole": false,
+        "replication": false,
+        "valid_until": null
+      },
+      {
+        "oid": "58205508",
+        "name": "tracekit_issue585_permit_operator",
+        "login": false,
+        "super": false,
+        "inherit": false,
+        "createdb": false,
+        "settings": [
+          "search_path=pg_catalog",
+          "row_security=on",
+          "statement_timeout=5s",
+          "lock_timeout=2s"
+        ],
+        "bypassrls": false,
+        "connlimit": 2,
+        "createrole": false,
+        "replication": false,
+        "valid_until": "2026-12-21T18:43:44.911592+00:00"
+      },
+      {
+        "oid": "58205506",
+        "name": "tracekit_issue585_permit_writer",
+        "login": false,
+        "super": false,
+        "inherit": false,
+        "createdb": false,
+        "settings": null,
+        "bypassrls": false,
+        "connlimit": -1,
+        "createrole": false,
+        "replication": false,
+        "valid_until": null
+      },
+      {
+        "oid": "58205502",
+        "name": "tracekit_issue585_release",
+        "login": false,
+        "super": false,
+        "inherit": false,
+        "createdb": false,
+        "settings": [
+          "search_path=pg_catalog, public",
+          "row_security=on",
+          "statement_timeout=10s",
+          "lock_timeout=2s",
+          "idle_in_transaction_session_timeout=15s"
+        ],
+        "bypassrls": false,
+        "connlimit": 3,
+        "createrole": false,
+        "replication": false,
+        "valid_until": "2026-12-21T18:43:44.911592+00:00"
+      }
+    ],
+    "cli_roles": 0,
+    "observed_at": "2026-12-21T16:52:24.465722+00:00",
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "incoming_postgres_memberships": 0
+  },
+  "password_null_verification": [
+    {
+      "observed_at": "2026-12-21 16:52:57.394342+00",
+      "rolname": "tracekit_issue585_lock_owner",
+      "password_is_null": true
+    },
+    {
+      "observed_at": "2026-12-21 16:52:57.394348+00",
+      "rolname": "tracekit_issue585_permit_operator",
+      "password_is_null": true
+    },
+    {
+      "observed_at": "2026-12-21 16:52:57.394349+00",
+      "rolname": "tracekit_issue585_permit_writer",
+      "password_is_null": true
+    },
+    {
+      "observed_at": "2026-12-21 16:52:57.39435+00",
+      "rolname": "tracekit_issue585_release",
+      "password_is_null": true
+    }
+  ],
+  "inactive_scope_verification": {
+    "observed_at": "2026-12-21T16:52:47.310102+00:00",
+    "database_acl": [
+      {
+        "role": "tracekit_issue585_permit_operator",
+        "grantor": "postgres",
+        "database": "postgres",
+        "grantable": false,
+        "privilege": "CONNECT"
+      },
+      {
+        "role": "tracekit_issue585_release",
+        "grantor": "postgres",
+        "database": "postgres",
+        "grantable": false,
+        "privilege": "CONNECT"
+      },
+      {
+        "role": "tracekit_issue585_release",
+        "grantor": "postgres",
+        "database": "postgres",
+        "grantable": false,
+        "privilege": "TEMPORARY"
+      }
+    ],
+    "owned_schemas": 0,
+    "owned_functions": 0,
+    "owned_relations": 0,
+    "explicit_schema_acl": 0,
+    "explicit_function_acl": 0,
+    "explicit_relation_acl": 0,
+    "role_password_null_check_available": true
+  },
+  "collateral": {
+    "other_roles_unchanged": true,
+    "other_memberships_unchanged": true,
+    "object_security_metadata_unchanged": true,
+    "new_role_count": 4,
+    "new_memberships": 5,
+    "security_fingerprint": "d0f80048a51994c8f68ec172f421dd99"
+  },
+  "private_evidence": {
+    "directory": "/private/tmp/issue585-grant1a-execution-20261221",
+    "preflight_sha256": "357f55b038fbaa9ed3f120e4da2a0320563023f2880308f036e95254ea5971c6",
+    "intent_sha256": "2010e484e07ae20563730989632333ae265f9d9471498082eab1d2c7ca91ad32",
+    "response_sha256": "b2a63b292cd309e6bd013bdd87cd657f0044f5e6244fc9961682e8e12c6231b5",
+    "poststate_sha256": "edba9a5aaca16b34a16227b96e34d553affce076c2dc8ece67d7e78b107cea23",
+    "password_null_check_sha256": "ea611ce810f358447849f8b4bb5818e23d746fb2abd2ada51febbda467161b0a",
+    "manifest_sha256": "28b8b3bce73360ed488f11851ddbd2cdd88e7ba1bf51643dbd64eb8fe1b321ed"
+  },
+  "limits": "Catalog/security comparison; no full business-row contents comparison. No business DML issued. PASSWORD NULL verified using boolean nullness only; no password/verifier values returned.",
+  "not_performed": [
+    "Grant1B",
+    "credentials/login activation",
+    "revocation",
+    "installation",
+    "deployment",
+    "historical publication",
+    "writer hold",
+    "hostname switch",
+    "STOP modification"
+  ]
+}

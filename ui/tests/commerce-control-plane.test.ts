@@ -41,6 +41,12 @@ class MemoryRepository implements CommerceControlRepository {
   async connectionBySetupRequest(organizationId: string, setupRequestId: string) { return this.connections.find((row) => row.organizationId === organizationId && row.setupRequestId === setupRequestId) || null; }
   async listConnections(organizationId: string) { return this.connections.filter((row) => row.organizationId === organizationId); }
   async updateConnection(id: string, organizationId: string, patch: Partial<CommerceConnection>) { const row = this.connections.find((item) => item.id === id && item.organizationId === organizationId); if (!row) throw new Error("Unavailable"); Object.assign(row, patch); return row; }
+  async updateExecutionEnabledConnection(id: string, organizationId: string, patch: Parameters<MemoryRepository["updateConnection"]>[2]) {
+    const row = this.connections.find(item => item.id === id && item.organizationId === organizationId);
+    if (!row || row.status === "disabled" || row.status === "revoked") return null;
+    Object.assign(row, patch);
+    return row;
+  }
   async upsertProviderAccount(input: Omit<ProviderAccount, "id">) { const found = this.accounts.find((row) => row.connectionId === input.connectionId && row.externalId === input.externalId); if (found) return found; const row = { ...input, id: `account-${this.next++}` }; this.accounts.push(row); return row; }
   async listProviderAccounts(connectionId: string, organizationId: string) { return this.accounts.filter((row) => row.connectionId === connectionId && row.organizationId === organizationId); }
   async disableProviderAccount(id: string, connectionId: string, organizationId: string) { const row = this.accounts.find((item) => item.id === id && item.connectionId === connectionId && item.organizationId === organizationId); if (!row) throw new Error("Commerce resource unavailable."); row.status = "disabled"; return row; }
@@ -286,3 +292,46 @@ test("normal imports preserve an explicit product mapping and historical order i
   assert.match(ingestion, /provider_product_id uuid references public\.commerce_provider_products/);
   assert.match(ingestion, /unique \(connection_id, provider_account_id, canonical_order_id, source_line_key\)/);
 });
+
+test("disabled connections remain readable and reject execution before credential or run access", async () => {
+  const { repository, control } = setup();
+  const actor = session();
+  const connection = await control.createConnection(actor, ORG_A, { provider: "everflow", displayName: "Disabled", environment: "production" });
+  await repository.updateConnection(connection.id, ORG_A, { status: "disabled" });
+  repository.activeCredential = async () => assert.fail("credential lookup");
+  repository.createSyncRun = async () => assert.fail("run insert");
+  repository.claimSyncRun = async () => assert.fail("run claim");
+  assert.equal((await control.getConnection(actor, connection.id)).status, "disabled");
+  await assert.rejects(control.resolveCredentialForExecution(actor, connection.id), /execution is disabled/);
+  await assert.rejects(control.verifyConnection(actor, connection.id), /execution is disabled/);
+  await assert.rejects(control.createSyncRun(actor, connection.id, "provider", "shadow", "transactions"), /execution is disabled/);
+  await assert.rejects(control.claimSyncRun(actor, connection.id, "run", "worker"), /execution is disabled/);
+  assert.equal((await control.getConnection(actor, connection.id)).status, "disabled");
+});
+
+for (const status of ["disabled", "revoked"] as const) {
+  for (const succeeds of [true, false]) {
+    test(`late ${succeeds ? "successful" : "failed"} verification preserves ${status} status`, async () => {
+      const repository = new MemoryRepository();
+      const started = Promise.withResolvers<void>();
+      const response = Promise.withResolvers<{capabilities: string[]}>();
+      const control = new CommerceControlPlane(repository, {bytes:key,id:"test-key",version:1}, new MemoryCommerceEvidenceStore(), {
+        verify: () => { started.resolve(); return response.promise; },
+      });
+      const actor = session();
+      const connection = await control.createConnection(actor, ORG_A, {provider:"shopify",displayName:"Fixture",environment:"production"});
+      await control.createCredential(actor, connection.id, "synthetic");
+      const verifying = control.verifyConnection(actor, connection.id);
+      await started.promise;
+      await repository.updateConnection(connection.id, ORG_A, {status});
+      const expected = structuredClone(await control.getConnection(actor, connection.id));
+      const auditCount = repository.audits.length;
+      const rejected = assert.rejects(verifying, {code:"connection_verification_superseded"});
+      if (succeeds) response.resolve({capabilities:["orders.read"]});
+      else response.reject(new CommerceVerificationError("provider_verification_failed", 502, true));
+      await rejected;
+      assert.deepEqual(await control.getConnection(actor, connection.id), expected);
+      assert.equal(repository.audits.length, auditCount);
+    });
+  }
+}

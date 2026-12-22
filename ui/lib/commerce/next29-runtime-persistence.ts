@@ -1,11 +1,14 @@
 import "server-only";
 
+import { publishCompletedNext29Order } from "./next29-order-publication";
 import { randomUUID } from "node:crypto";
+import { persistNext29CustomerIdentity } from "./next29-customer-identity";
 import type { Next29Client } from "../../../api/src/connectors/next29/client.ts";
 import { createNext29HistoricalPersistence } from "../../../api/src/connectors/next29/repository.ts";
 import { createNext29SubscriptionPersistence, next29SubscriptionLineRows, next29SubscriptionOrderLinkRow, next29SubscriptionRow } from "../../../api/src/connectors/next29/subscription-repository.ts";
 import { createNext29DisputePersistence } from "../../../api/src/connectors/next29/dispute-repository.ts";
 import type { Next29CanonicalExpansion } from "../../../api/src/connectors/next29/expansion.ts";
+import { persistNext29Order, persistNext29Payments, persistNext29Refunds } from "./next29-financial-persistence";
 import { CommercePersistenceError, commercePersistenceRequest as rawCommercePersistenceRequest } from "./supabase-control-repository";
 
 const MAX_RECORDS = 50;
@@ -37,7 +40,7 @@ export function createNext29RuntimePersistence(context: Next29RuntimeContext) {
     ...mappings.orders,
     async upsertPlatformOrder(input) {
       const row = input.normalized;
-      await upsert("platform_orders", "platform_order_id", {
+      await persistNext29Order(rawCommercePersistenceRequest, {
         platform: "next29",
         platform_order_id: row.platformOrderId,
         provider_order_id: row.sourceObjectId,
@@ -67,12 +70,12 @@ export function createNext29RuntimePersistence(context: Next29RuntimeContext) {
         sub3: text(row.attribution.subaffiliate3),
         sub4: text(row.attribution.subaffiliate4),
         sub5: text(row.attribution.subaffiliate5),
-      });
+      }, true);
     },
     async upsertProducts(input) { await upsertProducts(context, input.evidenceId, input.expansion); },
     async upsertOrderLines(input) { await upsertOrderLines(context, input.canonicalOrderId, input.evidenceId, input.expansion); },
     async upsertCustomerIdentity(input) { await upsertCustomer(context, input.evidenceId, input.expansion); },
-    async upsertTransactions(input) { await upsertTransactions(context, input.canonicalOrderId, input.expansion); },
+    async upsertTransactions(input) { await persistNext29Payments(rawCommercePersistenceRequest, context.accountId, input); },
     async upsertTransactionRelationships(input) {
       for (const relationship of input.relationships) {
         await upsertComposite("commerce_transaction_relationship_evidence", "connection_id,provider_account_id,provider_transaction_id", {
@@ -91,7 +94,10 @@ export function createNext29RuntimePersistence(context: Next29RuntimeContext) {
         });
       }
     },
-    async upsertRefunds(input) { await upsertRefunds(context, input.canonicalOrderId, input.evidenceId, input.expansion); },
+    async upsertRefunds(input) { await persistNext29Refunds(rawCommercePersistenceRequest, context.accountId, input); },
+    async publishOrder(input) {
+      await publishCompletedNext29Order(commercePersistenceRequest, input);
+    },
   });
 
   const subscriptions = createNext29SubscriptionPersistence({
@@ -310,53 +316,13 @@ async function upsertOrderLines(context: Next29RuntimeContext, canonicalOrderId:
       account_id: context.accountId, organization_id: context.organizationId, connection_id: context.connectionId, provider_account_id: context.providerAccountId,
       canonical_order_id: canonicalOrderId, provider_product_id: providerProductUuid, evidence_id: evidenceId, source_line_key: line.sourceLineKey,
       quantity: line.quantity, unit_amount: line.unitAmount, gross_amount: line.grossAmount, currency: line.currency,
-      metadata: { provider: "next29", provider_product_id: line.providerProductId, provider_variant_id: line.providerVariantId, sku: line.sku, title: line.title, is_upsell: line.isUpsell, unit_cost: line.unitCost },
+      metadata: { provider: "next29", provider_product_id: line.providerProductId, provider_variant_id: line.providerVariantId, sku: line.sku, title: line.title, is_upsell: line.isUpsell, relationship_state: line.isUpsell ? "unresolved" : "not_applicable", unit_cost: line.unitCost },
     });
   }
 }
 
 async function upsertCustomer(context: Next29RuntimeContext, evidenceId: string, expansion: Next29CanonicalExpansion) {
-  const customer = expansion.customer;
-  if (!customer) return;
-  const existing = await commercePersistenceRequest(`person_source_identities?organization_id=eq.${encodeURIComponent(context.organizationId)}&connection_id=eq.${encodeURIComponent(context.connectionId)}&provider_account_id=eq.${encodeURIComponent(context.providerAccountId)}&source_type=eq.provider_customer_id&source_id=eq.${encodeURIComponent(customer.providerCustomerId)}&select=person_id&limit=1`);
-  let personId = existing[0]?.person_id ? String(existing[0].person_id) : null;
-  const now = new Date().toISOString();
-  if (!personId) {
-    personId = randomUUID();
-    await commercePersistenceRequest("people", { method: "POST", body: JSON.stringify({ id: personId, workspace_id: context.organizationId, organization_id: context.organizationId, status: "active", display_name: customer.displayName, primary_email: customer.email, primary_phone: customer.phone, first_seen_at: now, last_seen_at: now, metadata: { provider: "next29" } }) });
-    await commercePersistenceRequest("person_source_identities", { method: "POST", body: JSON.stringify({ organization_id: context.organizationId, person_id: personId, connection_id: context.connectionId, provider_account_id: context.providerAccountId, source_type: "provider_customer_id", source_id: customer.providerCustomerId, confidence: 1, status: "observed", first_seen_at: now, last_seen_at: now, evidence_id: evidenceId, metadata: { provider: "next29" } }) });
-  } else {
-    await commercePersistenceRequest(`people?id=eq.${encodeURIComponent(personId)}&organization_id=eq.${encodeURIComponent(context.organizationId)}`, { method: "PATCH", body: JSON.stringify({ display_name: customer.displayName, primary_email: customer.email, primary_phone: customer.phone, last_seen_at: now, updated_at: now }) });
-  }
-}
-
-async function upsertTransactions(context: Next29RuntimeContext, canonicalOrderId: string, expansion: Next29CanonicalExpansion) {
-  const orderRows = await commercePersistenceRequest(`platform_orders?organization_id=eq.${encodeURIComponent(context.organizationId)}&canonical_order_id=eq.${encodeURIComponent(canonicalOrderId)}&select=order_id,platform_order_id&limit=1`);
-  const providerOrderId = orderRows[0]?.order_id ? String(orderRows[0].order_id) : null;
-  for (const tx of expansion.transactions) {
-    const body = {
-      platform: "next29", transaction_id: tx.providerTransactionId, event_type: tx.type || "transaction", account_id: context.accountId,
-      parent_transaction_id: tx.parentTransactionId, order_id: providerOrderId, status: tx.status, amount: tx.amount, currency: tx.currency,
-      payment_method: tx.paymentMethod, processor: tx.gatewayName, transaction_ts: tx.occurredAt,
-      external_record_id: tx.externalId, transaction_event_code: tx.type, transaction_updated_at: tx.occurredAt,
-      workspace_id: context.organizationId, matched_platform_order_id: orderRows[0]?.platform_order_id || null,
-      raw_json: { provider: "next29", network_transaction_id: tx.networkTransactionId, auth_code_present: Boolean(tx.authCode), is_disputed: tx.isDisputed, is_external: tx.isExternal, is_test: tx.isTest },
-    };
-    const existing = await commercePersistenceRequest(`payment_transactions?platform=eq.next29&transaction_id=eq.${encodeURIComponent(tx.providerTransactionId)}&select=id&limit=1`);
-    if (existing[0]?.id) await commercePersistenceRequest(`payment_transactions?id=eq.${encodeURIComponent(String(existing[0].id))}`, { method: "PATCH", body: JSON.stringify(body) });
-    else await commercePersistenceRequest("payment_transactions", { method: "POST", body: JSON.stringify(body) });
-  }
-}
-
-async function upsertRefunds(context: Next29RuntimeContext, canonicalOrderId: string, evidenceId: string, expansion: Next29CanonicalExpansion) {
-  for (const refund of expansion.refunds) {
-    await upsertComposite("commerce_refund_events", "connection_id,provider_account_id,provider_refund_id", {
-      account_id: context.accountId, organization_id: context.organizationId, connection_id: context.connectionId, provider_account_id: context.providerAccountId,
-      canonical_order_id: canonicalOrderId, evidence_id: evidenceId, source_mapping_id: null, provider_refund_id: refund.providerRefundId,
-      provider_payment_id: refund.transactionIds[0] || null, amount: refund.amount, amount_gross: refund.amount, occurred_at: refund.occurredAt,
-      currency: refund.currency,
-    });
-  }
+  await persistNext29CustomerIdentity(commercePersistenceRequest, context, evidenceId, expansion);
 }
 
 async function canonicalOrderByProviderId(context: Next29RuntimeContext, providerOrderId: string) {

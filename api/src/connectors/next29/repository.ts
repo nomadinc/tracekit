@@ -10,7 +10,9 @@ export type Next29CommerceSourceMapping = {
 type ExpansionWriteInput = Next29HistoricalScope & {
   canonicalOrderId: string;
   evidenceId: string;
+  sourceMappingId: string;
   expansion: Next29CanonicalExpansion;
+  publicationEligible: boolean;
 };
 
 export type Next29CommerceRepositoryClient = {
@@ -45,6 +47,7 @@ export type Next29CommerceRepositoryClient = {
   upsertCustomerIdentity(input: ExpansionWriteInput): Promise<void>;
   upsertTransactions(input: ExpansionWriteInput): Promise<void>;
   upsertRefunds(input: ExpansionWriteInput): Promise<void>;
+  publishOrder?(input: ExpansionWriteInput): Promise<void>;
   upsertTransactionRelationships(input: Next29HistoricalScope & { canonicalOrderId: string; providerOrderId: string; evidenceId: string; relationships: NormalizedNext29Order["transactionRelationships"] }): Promise<void>;
 };
 
@@ -95,7 +98,12 @@ export function createNext29HistoricalPersistence(client: Next29CommerceReposito
         providerAccountId: input.providerAccountId,
         canonicalOrderId: mapping.canonicalObjectId,
         evidenceId: evidence.evidenceId,
+        sourceMappingId: mapping.id,
         expansion,
+        publicationEligible: input.normalized.statusNorm === "completed" && !input.normalized.isTest &&
+          ![input.rawOrder && typeof input.rawOrder === "object" ? (input.rawOrder as any).is_test : undefined,
+            input.rawOrder && typeof input.rawOrder === "object" ? (input.rawOrder as any).test : undefined]
+            .some(flag => flag === true || flag === "true"),
       };
       if (client.upsertProducts) await client.upsertProducts(expansionInput);
       await client.upsertOrderLines(expansionInput);
@@ -111,6 +119,7 @@ export function createNext29HistoricalPersistence(client: Next29CommerceReposito
         relationships: input.normalized.transactionRelationships,
       });
       await client.upsertRefunds(expansionInput);
+      await client.publishOrder?.(expansionInput);
     },
 
     async appendCheckpoint(input) {

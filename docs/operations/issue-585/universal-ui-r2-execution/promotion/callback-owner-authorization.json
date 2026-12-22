@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "callback": "https://tracekit-fhx9yke3d-tracekit.vercel.app/auth/callback",
+  "client": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+  "expires": "2026-12-22T16:25:11+00:00",
+  "max_mutations": 1,
+  "request_sha256": "1dc11eedad32194c45174e2c38e9913ec11ef5f7d24383ff9fa3eec820f0be3d",
+  "utc": "2026-12-22T14:42:05.047187+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "OFFLINE_TESTED_BOUNDED_REVIEW_PENDING",
+  "targeted_tests": {
+    "tests": 62,
+    "pass": 62,
+    "fail": 0,
+    "core_client_and_protocol_cases": 16,
+    "release_gate_cases": 26,
+    "other_relevant_cases": 20
+  },
+  "core_summary_tests": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "unchanged_core_evidence": "21/21 prior evidence reused for unaffected paths;3 summary cases refreshed",
+  "ui_production_typecheck": "PASS",
+  "ui_production_build": "PASS",
+  "core_dry_run_compile": "PASS",
+  "core_build_log_sha256": "6acaecbcca202ca7a94a146571214ed20ff360dec77c19ba899be949e586267a",
+  "core_bundle_sha256": "3066b5788523cfe6827d3fc06c33d86a5aef452ecfadf3a3d8f47c4fe9ded238",
+  "unchanged_evidence_reused": [
+    "Mission Control50",
+    "independent-scroll/responsive browser evidence"
+  ],
+  "compatibility": {
+    "old_ui_new_core": "SAFE_SUMMARY; forged browser hints do not opt in",
+    "new_ui_old_core": "SAFE_FALLBACK",
+    "new_ui_new_core": "ENRICHED_AND_PERMISSION_PROJECTED"
+  },
+  "preferred_activation": "CORE_THEN_UI_NO_HOLD",
+  "production_mutations": 0,
+  "schema_changes": 0,
+  "payment_source_changes": 0
+}

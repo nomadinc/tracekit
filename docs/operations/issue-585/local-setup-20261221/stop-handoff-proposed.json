@@ -1,0 +1,15 @@
+{
+  "authoritative_host": "nomad-agent-01",
+  "authoritative_path": "/etc/nomad-control/STOP",
+  "custodian": "Anthony McCabe through existing nomadadmin/controller authority",
+  "custodian_evidence": "docs/operations/issue-585/grant1/OWNER-GRANT1.md:23",
+  "decision_semantics": "Before durable decision: abort; after durable decision: TOO_LATE_OR_UNKNOWN; exact reconciliation; no automatic retry.",
+  "existing_mac_file_absence_is_not_authorization": true,
+  "live_controller_emergency_stop": true,
+  "manual_mac_handoff_confirmed": false,
+  "remote_file_stat_fresh": false,
+  "required_confirmation": "Whether existing active STOP blocks the manual Mac operation, or documented scope allows a separately confirmed manual-operation handoff while STOP remains set. No implicit exemption.",
+  "status": "AWAITING_OWNER_CONFIRMATION",
+  "stop_clear_authorized": false,
+  "stop_replacement_authorized": false
+}

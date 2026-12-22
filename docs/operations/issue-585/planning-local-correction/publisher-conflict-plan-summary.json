@@ -1,0 +1,9 @@
+{
+  "business_mutations": 0,
+  "caveat": "Empty post-abort view; not equivalent to partially populated transaction, cannot alone establish cumulative root cause.",
+  "execution_ms": 1.791,
+  "planning_ms": 2057.17,
+  "read_only": true,
+  "snapshot_published_rows": 0,
+  "statement_timeout_seconds": 10
+}

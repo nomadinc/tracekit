@@ -173,7 +173,9 @@ export async function resolveApplicationSession(): Promise<ApplicationSessionRes
     permissionOverrides: activeOverrides,
     accessibleBusinessContexts: businessContexts,
     activeBusinessContextId,
-    assurance: { authenticationMethod: null, impersonated: Boolean(auth.impersonator) || Boolean(adminViewOrganization) },
+    assurance: { authenticationMethod: null, impersonated: Boolean(auth.impersonator) || Boolean(adminViewOrganization),
+      verifiedAdminViewOrganizationId: auth.impersonator ? undefined : adminViewOrganization?.id,
+    },
     correlationId,
   };
   const legacySession: IdentitySession = {
@@ -210,7 +212,11 @@ export async function resolveApplicationSession(): Promise<ApplicationSessionRes
     targetId: activeOrganizationMembership.id,
     result: "success",
     correlationId,
-    metadata: { role: activeOrganizationMembership.role, accountType: account.accountType },
+    metadata: { role: activeOrganizationMembership.role, accountType: account.accountType,
+      ...(session.assurance.verifiedAdminViewOrganizationId
+        ? { adminSupportView: true, businessContextId: activeBusinessContextId }
+        : {}),
+    },
   });
   return { kind: "authenticated", session, clientSession: serializeSessionForClient(session), legacySession };
 }

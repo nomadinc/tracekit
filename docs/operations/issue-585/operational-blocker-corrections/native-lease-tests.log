@@ -1,0 +1,10 @@
+PASS1 ordinary-role concurrent webhook/cron claims: exactly one winner
+PASS2 watermark, cursor and managed version unchanged
+PASS3 stale release cannot clear replacement writer
+PASS4 scheduler due-time and disabled/manual controls preserved
+PASS5 webhook acquires lease between cron due times without advancing next due/cursor
+PASS6 existing permission gate rejects both claims with no active lease
+PASS7 foreign tenant and unauthorized caller rejected
+PASS8 invoker/search_path preserved; installation changes zero rows and grants no table privilege
+PASS9 unexpected default grantee aborts complete installation atomically
+{"native_pg17": true, "production_mutations": 0, "claim_function_sha256": "f2073886510f49468f2201bcfdd16fedf708ca2ce6d412917303f9de42b5748f", "passed": 9, "production_host_isolation_claimed": false}

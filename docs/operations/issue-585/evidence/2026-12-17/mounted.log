@@ -1,0 +1,13 @@
+▶ explorer navigation shares the authorized dashboard scope
+  ✔ ordinary client (32.312292ms)
+  ✔ administrator View as Client (9.769417ms)
+✔ explorer navigation shares the authorized dashboard scope (152.108042ms)
+✔ populated customer/order application renders native published records and exact details (37604.775ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37706.26325

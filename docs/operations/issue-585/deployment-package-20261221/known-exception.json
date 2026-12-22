@@ -1,0 +1,11 @@
+{
+  "accepted_implementation_maximum": 1000,
+  "actual_fail": 1,
+  "actual_pass": 128,
+  "controlling_review": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7924081635",
+  "files_unchanged_from": "4ec28eb26e86f4d8c2f72887f7ed0afea02addc1",
+  "finding": "Unchanged Commas queue-test discrepancy",
+  "runtime_behavior_modified": false,
+  "test_expected_rejection": 801,
+  "ws022_disposition": "nonblocking for A-S01/U-C01/U-C02; separate broader Core release disposition"
+}

@@ -1,0 +1,32 @@
+{
+  "actual_mitch_acceptance": false,
+  "canonical_orders": 249,
+  "core": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+  "core_deployment": "71386d78-3e6a-4005-af09-48f5259b910c",
+  "current_visible_orders": 158,
+  "duplicate_financial_events": 0,
+  "duplicate_provider_orders": 0,
+  "enabled_schedules": 3,
+  "financial_missing_lineage": 16,
+  "financial_rows": 310,
+  "firewall_release_rule_absent": true,
+  "firewall_version": 6,
+  "five_crons_preserved": true,
+  "historical_retry": false,
+  "people": 155,
+  "published": 158,
+  "readiness": [
+    {
+      "allow_scheduler_controls": true,
+      "enabled": true,
+      "revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+      "singleton": true
+    }
+  ],
+  "routes": 1,
+  "status": "HISTORICAL_PUBLICATION_COMMITTED_NORMAL_INGESTION_RESTORED_CLIENT_ACCEPTANCE_PENDING",
+  "stop_changed": false,
+  "ui": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "utc": "2026-12-22T02:36:18.363001+00:00",
+  "webhook_completed": 1
+}

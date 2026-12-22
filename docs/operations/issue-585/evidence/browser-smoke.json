@@ -1,0 +1,16 @@
+{
+  "candidate_commit": "319d9a4a5e3af69a9a84c00f1fc1178000c8b037",
+  "browser": "Native Google Chrome via cua_repl",
+  "url": "http://127.0.0.1:3585/auth/signed-out",
+  "result": "PASS",
+  "observed": [
+    "TraceKit",
+    "You are signed out",
+    "Your TraceKit session has ended.",
+    "Sign in"
+  ],
+  "configuration": "synthetic local-only WorkOS values; loopback only; no real session",
+  "initial_without_configuration": "500: WORKOS_COOKIE_PASSWORD missing",
+  "real_customer_browser_acceptance": "NOT EXECUTED",
+  "mitch_ready": false
+}

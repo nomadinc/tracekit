@@ -1,5 +1,9 @@
 "use client";
+import { CommerceEvidence } from "@/components/records/commerce-evidence";
+import { withExplorerReadMode } from "@/lib/identity/explorer-read-scope";
 import * as React from "react";
+import { useRecordListDialog, scheduleVisibleRecordRefresh, RecordWorkspace, RecordListBody, RecordDetails, useRecordNavigation, type RecordNavigation } from "@/components/records/record-workspace";
+import { formatObservedMoney } from "@/lib/reporting/observed-money";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
@@ -34,57 +38,80 @@ import type {
 import { OrderDrawerContent } from "./order-drawer-content";
 const cash = (v: number) => `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(2)}`;
 export function OrderWorkspace() {
+  const { session } = useIdentity();
+  const params = useSearchParams();
+  const navigation = useRecordNavigation(JSON.stringify([session.authenticated, session.identity, session.activeOrganizationId, session.activeBusinessContextId, params.get("scope_mode")]));
+  const owner = JSON.stringify([session.authenticated, session.identity.id,
+    session.activeOrganizationId, session.activeBusinessContextId,
+    params.get("order_id"), params.get("scope_mode")]);
   return (
     <AccessBoundary permission="orders.view" variants={["client", "agency"]}>
-      <OrderWorkspaceContent />
+      <OrderWorkspaceContent key={owner} navigation={navigation} />
     </AccessBoundary>
   );
 }
-function OrderWorkspaceContent() {
+function OrderWorkspaceContent({ navigation }: { navigation: RecordNavigation }) {
   const router = useRouter(),
     params = useSearchParams(),
     drawer = useShellDrawer();
   const { session, organizations, setActiveOrganization, setActiveBusinessContext } =
     useIdentity();
   const activeOrganization = organizations.find((organization) => organization.id === session.activeOrganizationId) || organizations[0] || null;
-  const scope = React.useMemo(() => ({ authenticated: session.authenticated, workspaceId: session.activeOrganizationId || "", organizationId: session.activeOrganizationId, businessContextId: session.activeBusinessContextId, session }), [session]);
+  const { authenticated, activeOrganizationId, activeBusinessContextId } = session;
+  const readMode = params.get("scope_mode") === "legacy_organization" ? "legacy_organization" as const : "business_context" as const;
+  const scope = React.useMemo(() => ({
+    authenticated, readMode, workspaceId: readMode === "legacy_organization" ? activeOrganizationId || "" : activeBusinessContextId || "",
+    organizationId: activeOrganizationId, businessContextId: readMode === "legacy_organization" ? null : activeBusinessContextId, session,
+  }), [session, authenticated, activeOrganizationId, activeBusinessContextId, readMode]);
+  const lastDetailRequest = React.useRef<{ scope: typeof scope; id: string } | null>(null);
+  const mounted = React.useRef(true);
+  const inspectionRequest = React.useRef(0);
+  React.useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const requested = React.useMemo(() => parseOrderDeepLink(params), [params]);
+  const [listRevision, setListRevision] = React.useState(0);
+  const [loadFailed, setLoadFailed] = React.useState(false);
+  const [detailFailed, setDetailFailed] = React.useState(false);
+  const [detailLoading, setDetailLoading] = React.useState(false);
   const [orders, setOrders] = React.useState<OrderSummary[]>([]),
     [snap, setSnap] = React.useState<OrderWorkspaceSnapshot | null>(null),
-    [filter, setFilter] = React.useState<OrderListFilter>({ state: "all" }),
+    [filter, setFilter] = React.useState<OrderListFilter>(navigation.filter),
     [loading, setLoading] = React.useState(true),
     [listOpen, setListOpen] = React.useState(false),
     [replaying, setReplaying] = React.useState(false),
     [replayIndex, setReplayIndex] = React.useState(0);
+  const invalidRequestedId = params.has("order_id") && !requested.orderId;
   const normalized = React.useMemo(
-    () => normalizeOrderDeepLink(requested, orders, snap),
-    [requested, orders, snap],
+    () => invalidRequestedId
+      ? { ...normalizeOrderDeepLink(requested, orders, snap), orderId: null }
+      : normalizeOrderDeepLink(requested, orders, snap),
+    [requested, orders, snap, invalidRequestedId],
   );
   const go = React.useCallback(
     (next: Partial<OrderDeepLinkState>) =>
       router.push(
-        withDevelopmentIdentity(orderDeepLinkHref({ ...normalized, ...next }), session.identity.id),
+        withDevelopmentIdentity(withExplorerReadMode(orderDeepLinkHref({ ...normalized, ...next }), readMode), session.identity.id),
         { scroll: false },
       ),
-    [normalized, router, session.identity.id],
+    [normalized, router, session.identity.id, readMode],
   );
   React.useEffect(() => {
     let on = true;
-    setLoading(true);
-    orderRepository
-      .listOrders(scope, {
-        ...filter,
-        offerId: requested.offerId,
-        customerId: requested.customerId,
-      })
-      .then((v) => on && setOrders(v))
-      .catch(() => on && setOrders([]))
+    setLoading(true); setLoadFailed(false);
+    const load = (refresh = false) => orderRepository.listOrders(scope, {
+      ...filter, offerId: requested.offerId, customerId: requested.customerId,
+    }).then(v => { if (on) { setOrders(v); setLoadFailed(false); if (refresh) setListRevision(n=>n+1); } })
+      .catch(() => { if (on) { setOrders([]); setSnap(null); setLoadFailed(true); } })
       .finally(() => on && setLoading(false));
-    return () => {
-      on = false;
-    };
+    void load();
+    const stop = scheduleVisibleRecordRefresh(() => load(true));
+    return () => { on = false; stop(); };
   }, [filter, requested.customerId, requested.offerId, scope]);
   React.useEffect(() => {
+    // R1: persistent customer links are selectors, never scope authority.
+    if (!session.developmentOnly) return;
     if (!requested.orderId || orders.some((o) => o.id === requested.orderId))
       return;
     let on = true;
@@ -94,7 +121,7 @@ function OrderWorkspaceContent() {
         if (!on || !r) return;
         if (session.developmentOnly && r.organizationId && r.organizationId !== scope.organizationId)
           setActiveOrganization(r.organizationId);
-        if (r.businessContextId) setActiveBusinessContext(r.businessContextId);
+        if (r.businessContextId && r.businessContextId !== scope.businessContextId) setActiveBusinessContext(r.businessContextId);
       });
     return () => {
       on = false;
@@ -110,17 +137,25 @@ function OrderWorkspaceContent() {
   ]);
   React.useEffect(() => {
     if (!normalized.orderId) {
+      setDetailLoading(false);
+      setDetailFailed(false);
       setSnap(null);
       return;
     }
     let on = true;
+    setDetailFailed(false);
+    setDetailLoading(true);
+    if (lastDetailRequest.current?.scope !== scope || lastDetailRequest.current.id !== normalized.orderId) setSnap(null);
+    lastDetailRequest.current = { scope, id: normalized.orderId };
     orderRepository
       .loadWorkspace(scope, normalized.orderId)
-      .then((v) => on && setSnap(v));
+      .then((v) => { if (on) setSnap(v?.order.organizationId === scope.organizationId && v.order.id === normalized.orderId ? v : null); })
+      .catch(() => { if (on) { setSnap(null); setDetailFailed(true); } })
+      .finally(() => { if (on) setDetailLoading(false); });
     return () => {
       on = false;
     };
-  }, [normalized.orderId, scope]);
+  }, [normalized.orderId, scope, listRevision]);
   React.useEffect(() => {
     setReplaying(false);
     setReplayIndex(0);
@@ -134,12 +169,13 @@ function OrderWorkspaceContent() {
         : normalized.eventId
           ? `event:${normalized.eventId}`
           : null);
+    const request = ++inspectionRequest.current;
     if (!id || !snap) return;
     let on = true;
     orderRepository.loadDrawer(scope, snap.order.id, id).then((r) => {
-      if (on && r)
+      if (on && mounted.current && request === inspectionRequest.current && r)
         drawer.openDrawer(<OrderDrawerContent record={r} />, r.title, { onDismiss: () => router.push(withDevelopmentIdentity(orderDeepLinkHref({ ...normalized, drawer: null, drawerId: null, lineId: null, eventId: null, identifierRef: null }), session.identity.id), { scroll: false }) });
-    });
+    }).catch(() => { /* A failed inspector must not open stale or fabricated content. */ });
     return () => {
       on = false;
     };
@@ -167,24 +203,34 @@ function OrderWorkspaceContent() {
   }, [replaying, snap]);
   const inspect = async (id: string) => {
     if (!snap) return;
-    const r = await orderRepository.loadDrawer(scope, snap.order.id, id);
-    if (r) drawer.openDrawer(<OrderDrawerContent record={r} />, r.title);
+    const request = ++inspectionRequest.current;
+    drawer.closeDrawer();
+    try {
+      const r = await orderRepository.loadDrawer(scope, snap.order.id, id);
+      if (mounted.current && request === inspectionRequest.current && r)
+        drawer.openDrawer(<OrderDrawerContent record={r} />, r.title);
+    } catch {
+      // A failed inspector cannot revive earlier evidence.
+    }
   };
-  if (loading && !snap) return <State text="Loading Order Workspace…" />;
-  if (!orders.length && requested.orderId) {
+  if (invalidRequestedId) return <State text="Order unavailable in the active workspace" />;
+  if ((loading || detailLoading) && !snap) return <State text="Loading Order Workspace…" />;
+  if (loadFailed || detailFailed) return <State text="Orders are unavailable. Refresh to try again." />;
+  if (!snap && requested.orderId) {
     return <State text={`Order ${requested.orderId} could not be loaded from the production Order read path`} />;
   }
-  if (!orders.length) return <State text="No accessible Orders" />;
+  if (!orders.length && !snap) return <State text="No accessible Orders" />;
   if (!snap) return <State text="Order not found" />;
   const active = snap.timeline[replayIndex];
   return (
-    <div className="flex min-h-[calc(100dvh-8rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e14] text-slate-100">
+    <RecordWorkspace label="Orders workspace">
       <OrderList
         orders={orders}
         selected={snap.order.id}
         selectedOrder={snap.order}
         filter={filter}
-        setFilter={setFilter}
+        setFilter={(value) => { navigation.filter = value; navigation.scrollTop = 0; setFilter(value); }}
+        navigation={navigation}
         select={(id) => {
           go({
             orderId: id,
@@ -199,13 +245,15 @@ function OrderWorkspaceContent() {
         mobile={listOpen}
         close={() => setListOpen(false)}
       />
-      <main className="min-w-0 flex-1 overflow-y-auto">
+      <RecordDetails label="Selected order details" busy={detailLoading}>
+        {readMode === "legacy_organization" && <p role="status" className="border-b p-3 text-sm">Legacy organization records · Business Context unassigned</p>}
         <header className="border-b p-5 dark:border-white/10">
           <div className="flex justify-between gap-4">
-            <div className="flex gap-3">
+            <div className="flex min-w-0 gap-3">
               <button
+                aria-label="Browse orders"
                 onClick={() => setListOpen(true)}
-                className="rounded-lg border p-2 lg:hidden"
+                className="flex h-9 w-9 shrink-0 items-center justify-center self-start rounded-lg border lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -213,7 +261,7 @@ function OrderWorkspaceContent() {
                 <p className="text-[9px] uppercase tracking-[.14em] text-slate-400">
                   Order · {activeOrganization?.name || "Active Client"}
                 </p>
-                <h1 className="text-2xl font-semibold">
+                <h1 className="break-words text-2xl font-semibold [overflow-wrap:anywhere]">
                   Order {snap.order.number}
                 </h1>
                 <p className="text-xs text-slate-500">
@@ -232,11 +280,11 @@ function OrderWorkspaceContent() {
           </div>
           <div className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-3 lg:grid-cols-6">
             {[
-              ["Revenue", snap.order.revenueAvailable === false ? "Unavailable" : `$${snap.order.revenue.toFixed(2)}`],
+              ["Revenue", snap.order.revenueAvailable === false ? "Unavailable" : formatObservedMoney(snap.order.revenue, snap.order.currency)],
               [
                 "Customer",
                 snap.order.sensitiveMasked
-                  ? `${snap.order.customerName} · masked`
+                  ? snap.order.customerName
                   : snap.order.customerEmail,
               ],
               ["Evidence coverage", snap.order.trackingHealth],
@@ -246,11 +294,12 @@ function OrderWorkspaceContent() {
             ].map(([l, v]) => (
               <div key={l}>
                 <p className="text-[9px] uppercase text-slate-400">{l}</p>
-                <strong className="break-all text-xs">{v}</strong>
+                <strong className="break-words text-xs [overflow-wrap:anywhere]">{v}</strong>
               </div>
             ))}
           </div>
         </header>
+        <CommerceEvidence records={snap.commerceRecords || []} />
         {!snap.ledger.length ? (
           <section className="m-5 rounded-xl border p-6">
             <h2 className="font-semibold">Profit details not available</h2>
@@ -358,13 +407,14 @@ function OrderWorkspaceContent() {
             {Object.entries(snap.attribution).map(([k, v]) => (
               <button
                 key={k}
-                onClick={() => inspect(`event:${snap.timeline[0].id}`)}
+                disabled={!snap.timeline.length}
+                onClick={() => { if (snap.timeline[0]) void inspect(`event:${snap.timeline[0].id}`); }}
                 className="rounded-lg border p-3 text-left"
               >
                 <span className="block text-[9px] uppercase text-slate-400">
                   {k === "offerUrl" ? "Attributed Offer" : k === "clickPurchaseDelta" ? "Click → Purchase" : k.replace(/([A-Z])/g, " $1")}
                 </span>
-                <strong className="break-all text-xs">{v}</strong>
+                <strong className="break-words text-xs [overflow-wrap:anywhere]">{v}</strong>
               </button>
             ))}
           </div>
@@ -372,7 +422,7 @@ function OrderWorkspaceContent() {
             <button
               onClick={() =>
                 router.push(
-                  withDevelopmentIdentity(PRODUCTION_ROUTES.customers({ customerId: snap.relatedCustomer.id, offerId: snap.relatedOffer.id, focus: "journey" }), session.identity.id),
+                  withDevelopmentIdentity(withExplorerReadMode(PRODUCTION_ROUTES.customers({ customerId: snap.relatedCustomer.id, offerId: snap.relatedOffer.id, focus: "journey" }), readMode), session.identity.id),
                 )
               }
               className="rounded-lg border px-3 py-2 text-xs font-semibold"
@@ -394,13 +444,14 @@ function OrderWorkspaceContent() {
         <section className="m-5 rounded-xl border">
           <div className="flex justify-between border-b p-5">
             <div>
-              <h2 className="font-semibold">Order Timeline</h2>
+              <h2 className="font-semibold">Acquisition Journey evidence</h2>
               <p className="text-xs text-slate-500">
-                Retained attribution, commerce, payment, and financial evidence in observed order.
+                Acquisition events are separate from the commerce and payment observations above.
               </p>
             </div>
             <div className="flex gap-2">
               <button
+                disabled={!snap.timeline.length}
                 onClick={() => setReplaying((v) => !v)}
                 className="rounded-lg border p-2"
               >
@@ -430,7 +481,8 @@ function OrderWorkspaceContent() {
                 <SkipForward className="h-4 w-4" />
               </button>
               <button
-                onClick={() => inspect(`event:${active.id}`)}
+                disabled={!active}
+                onClick={() => { if (active) void inspect(`event:${active.id}`); }}
                 className="rounded-lg border px-3 text-xs"
               >
                 Inspect active
@@ -488,8 +540,8 @@ function OrderWorkspaceContent() {
             Estimated · Waiting on {snap.waitingOn.join(", ")}
           </p>
         ) : null}
-      </main>
-    </div>
+      </RecordDetails>
+    </RecordWorkspace>
   );
 }
 function OrderList({
@@ -501,6 +553,7 @@ function OrderList({
   select,
   mobile,
   close,
+  navigation,
 }: {
   orders: OrderSummary[];
   selected: string;
@@ -510,12 +563,14 @@ function OrderList({
   select: (id: string) => void;
   mobile: boolean;
   close: () => void;
+  navigation: RecordNavigation;
 }) {
+  const dialog = useRecordListDialog(mobile, close);
   return (
-    <aside
-      className={`${mobile ? "fixed inset-0 z-40 flex w-full" : "hidden w-[280px] lg:flex"} shrink-0 flex-col border-r border-white/10 bg-[#0b0e14] text-slate-100`}
+    <aside ref={dialog} aria-label="Order navigation" role={mobile ? "dialog" : undefined} aria-modal={mobile || undefined} onKeyDown={(event) => { if (event.key === "Escape" && mobile) close(); }}
+      className={`${mobile ? "fixed inset-0 z-40 flex w-full" : "hidden w-[280px] lg:flex"} min-h-0 shrink-0 flex-col border-r border-white/10 bg-[#0b0e14] text-slate-100`}
     >
-      <div className="flex justify-between border-b p-4">
+      <div className="flex shrink-0 justify-between border-b p-4">
         <div>
           <h2 className="font-semibold">Orders</h2>
           <p className="text-[10px] text-slate-500">
@@ -523,23 +578,24 @@ function OrderList({
           </p>
         </div>
         {mobile ? (
-          <button onClick={close}>
+          <button aria-label="Close order list" onClick={close}>
             <X className="h-4 w-4" />
           </button>
         ) : null}
       </div>
-      <div className="border-b p-3">
+      <div className="shrink-0 border-b p-3">
         <label className="flex gap-2 rounded-lg border px-3 py-2">
           <Search className="h-3.5 w-3.5" />
           <input
             value={filter.query || ""}
             onChange={(e) => setFilter({ ...filter, query: e.target.value })}
+            aria-label="Search Orders"
             placeholder="Search Orders"
             className="min-w-0 flex-1 bg-transparent text-xs outline-none"
           />
         </label>
       </div>
-      <div className="overflow-y-auto">
+      <RecordListBody navigation={navigation} label="Orders list">
         {orders.map((o) => {
           const displayed = o.id === selected && selectedOrder ? selectedOrder : o;
           return (
@@ -556,7 +612,7 @@ function OrderList({
               </strong>
             </span>
             <p className="mt-1 text-[10px] text-slate-500">
-              {o.customerName} · {o.date}
+              {displayed.customerName}<br />Order placed · {o.date}
             </p>
             <p className="mt-1 text-[10px]">
               {displayed.profit === null ? "Profit not available" : `${displayed.scenario} · ${displayed.profitStatus}`}
@@ -568,7 +624,7 @@ function OrderList({
           </button>
           );
         })}
-      </div>
+      </RecordListBody>
     </aside>
   );
 }

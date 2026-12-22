@@ -1,0 +1,12 @@
+test_full_publication_capture_reconcile_and_exact_rollback (__main__.PlanningTests) ... MEASUREMENT full158/capture475/reconcile0DML/rollback475 seconds=0.893
+ok
+test_changed_tenant_guard_aborts_without_publication (__main__.PlanningTests) ... ok
+test_capture_failure_aborts_without_publication (__main__.PlanningTests) ... ok
+test_postimage_change_blocks_exact_rollback (__main__.PlanningTests) ... ok
+test_stop_before_decision_aborts (__main__.PlanningTests) ... ok
+test_lost_commit_ack_is_unknown_and_not_retried (__main__.PlanningTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.479s
+
+OK

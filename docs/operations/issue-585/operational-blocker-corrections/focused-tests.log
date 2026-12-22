@@ -1,0 +1,610 @@
+TAP version 13
+# Subtest: before: retained numeric refund normalizes but old insert violates required ID/mapping
+ok 1 - before: retained numeric refund normalizes but old insert violates required ID/mapping
+  ---
+  duration_ms: 516.9615
+  type: 'test'
+  ...
+# Subtest: after: refund insert and concurrent replay produce one deterministic scoped row
+ok 2 - after: refund insert and concurrent replay produce one deterministic scoped row
+  ---
+  duration_ms: 17.514417
+  type: 'test'
+  ...
+# Subtest: refund replay preserves an existing scoped ID and all multiple source references
+ok 3 - refund replay preserves an existing scoped ID and all multiple source references
+  ---
+  duration_ms: 14.166709
+  type: 'test'
+  ...
+# Subtest: foreign/missing organizationId denies refund and payment writes
+ok 4 - foreign/missing organizationId denies refund and payment writes
+  ---
+  duration_ms: 8.904958
+  type: 'test'
+  ...
+# Subtest: foreign/missing connectionId denies refund and payment writes
+ok 5 - foreign/missing connectionId denies refund and payment writes
+  ---
+  duration_ms: 8.574792
+  type: 'test'
+  ...
+# Subtest: foreign/missing providerAccountId denies refund and payment writes
+ok 6 - foreign/missing providerAccountId denies refund and payment writes
+  ---
+  duration_ms: 8.822458
+  type: 'test'
+  ...
+# Subtest: foreign/missing canonicalOrderId denies refund and payment writes
+ok 7 - foreign/missing canonicalOrderId denies refund and payment writes
+  ---
+  duration_ms: 9.597083
+  type: 'test'
+  ...
+# Subtest: foreign/missing evidenceId denies refund and payment writes
+ok 8 - foreign/missing evidenceId denies refund and payment writes
+  ---
+  duration_ms: 8.850333
+  type: 'test'
+  ...
+# Subtest: foreign/missing sourceMappingId denies refund and payment writes
+ok 9 - foreign/missing sourceMappingId denies refund and payment writes
+  ---
+  duration_ms: 8.061667
+  type: 'test'
+  ...
+# Subtest: missing evidence, changed evidence hash and invalid refund money/timestamp fail closed
+ok 10 - missing evidence, changed evidence hash and invalid refund money/timestamp fail closed
+  ---
+  duration_ms: 10.961791
+  type: 'test'
+  ...
+# Subtest: payment concurrent replay acknowledges one row, qualified null fees/net and complete scope
+ok 11 - payment concurrent replay acknowledges one row, qualified null fees/net and complete scope
+  ---
+  duration_ms: 15.323708
+  type: 'test'
+  ...
+# Subtest: same transaction ID with different event types remains separate
+ok 12 - same transaction ID with different event types remains separate
+  ---
+  duration_ms: 11.359375
+  type: 'test'
+  ...
+# Subtest: event identity unique index rejects foreign-workspace and legacy provenance adoption
+ok 13 - event identity unique index rejects foreign-workspace and legacy provenance adoption
+  ---
+  duration_ms: 11.004458
+  type: 'test'
+  ...
+# Subtest: same reference with different event/transaction identity hits external-record unique index and stops
+ok 14 - same reference with different event/transaction identity hits external-record unique index and stops
+  ---
+  duration_ms: 12.54825
+  type: 'test'
+  ...
+# Subtest: same provider transaction in separate account remains distinct
+ok 15 - same provider transaction in separate account remains distinct
+  ---
+  duration_ms: 11.513917
+  type: 'test'
+  ...
+# Subtest: scoped PATCH requires exactly one acknowledged row
+ok 16 - scoped PATCH requires exactly one acknowledged row
+  ---
+  duration_ms: 9.863416
+  type: 'test'
+  ...
+# Subtest: global platform-order collision cannot reassign another tenant's order
+ok 17 - global platform-order collision cannot reassign another tenant's order
+  ---
+  duration_ms: 7.91575
+  type: 'test'
+  ...
+# Subtest: the legacy key collides across authorized stores, but scoped order insertion and replay succeed
+ok 18 - the legacy key collides across authorized stores, but scoped order insertion and replay succeed
+  ---
+  duration_ms: 12.33425
+  type: 'test'
+  ...
+# Subtest: an occupied payment event key fails closed before insert when provenance contradicts
+ok 19 - an occupied payment event key fails closed before insert when provenance contradicts
+  ---
+  duration_ms: 10.551833
+  type: 'test'
+  ...
+# Subtest: legitimate order replay preserves the existing legacy bigint primary key
+ok 20 - legitimate order replay preserves the existing legacy bigint primary key
+  ---
+  duration_ms: 9.468542
+  type: 'test'
+  ...
+# Subtest: upsell marker retains its line without fabricating payment parent IDs
+ok 21 - upsell marker retains its line without fabricating payment parent IDs
+  ---
+  duration_ms: 0.148458
+  type: 'test'
+  ...
+# Subtest: actual next29-runtime-persistence adapter delegates payments/refunds with authoritative mapping and lineage
+ok 22 - actual next29-runtime-persistence adapter delegates payments/refunds with authoritative mapping and lineage
+  ---
+  duration_ms: 64.643709
+  type: 'test'
+  ...
+# Subtest: actual next29-live-validation adapter delegates payments/refunds with authoritative mapping and lineage
+ok 23 - actual next29-live-validation adapter delegates payments/refunds with authoritative mapping and lineage
+  ---
+  duration_ms: 34.535583
+  type: 'test'
+  ...
+# Subtest: actual next29-webhook-canary adapter delegates payments/refunds with authoritative mapping and lineage
+ok 24 - actual next29-webhook-canary adapter delegates payments/refunds with authoritative mapping and lineage
+  ---
+  duration_ms: 26.098875
+  type: 'test'
+  ...
+# Subtest: actual repository propagates authoritative mapping to every financial expansion write
+ok 25 - actual repository propagates authoritative mapping to every financial expansion write
+  ---
+  duration_ms: 0.581083
+  type: 'test'
+  ...
+# Subtest: before: platform/transaction-only lookup can select a foreign account; corrected path cannot
+ok 26 - before: platform/transaction-only lookup can select a foreign account; corrected path cannot
+  ---
+  duration_ms: 12.617792
+  type: 'test'
+  ...
+# Subtest: concurrent external-reference collisions accept one identity and never overwrite it
+ok 27 - concurrent external-reference collisions accept one identity and never overwrite it
+  ---
+  duration_ms: 10.838375
+  type: 'test'
+  ...
+# Subtest: foreign provider provenance in an existing same-account payment fails closed
+ok 28 - foreign provider provenance in an existing same-account payment fails closed
+  ---
+  duration_ms: 10.006458
+  type: 'test'
+  ...
+# Subtest: deleted or foreign evidence and foreign source mapping cannot be used
+ok 29 - deleted or foreign evidence and foreign source mapping cannot be used
+  ---
+  duration_ms: 11.381583
+  type: 'test'
+  ...
+# Subtest: ambiguous order lookup and multiple affected rows are rejected
+ok 30 - ambiguous order lookup and multiple affected rows are rejected
+  ---
+  duration_ms: 11.1785
+  type: 'test'
+  ...
+# Subtest: explicit observed gross zero is retained while unobserved fee/net remain null
+ok 31 - explicit observed gross zero is retained while unobserved fee/net remain null
+  ---
+  duration_ms: 8.276292
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 missing fee/net replay preserves observed 2/8 and full provenance
+ok 32 - SL-FIN-01 missing fee/net replay preserves observed 2/8 and full provenance
+  ---
+  duration_ms: 11.880084
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 missing fee/net replay preserves observed 0/0 and full provenance
+ok 33 - SL-FIN-01 missing fee/net replay preserves observed 0/0 and full provenance
+  ---
+  duration_ms: 10.795375
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 insert defaults remain unavailable; replay does not promote historical defaults
+ok 34 - SL-FIN-01 insert defaults remain unavailable; replay does not promote historical defaults
+  ---
+  duration_ms: 10.604375
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 concurrent enrichment blocks stale replay (amounts and metadata)
+ok 35 - SL-FIN-01 concurrent enrichment blocks stale replay (amounts and metadata)
+  ---
+  duration_ms: 10.732542
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 concurrent enrichment blocks stale replay (metadata)
+ok 36 - SL-FIN-01 concurrent enrichment blocks stale replay (metadata)
+  ---
+  duration_ms: 10.600333
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 simultaneous stable replays preserve enriched financial evidence
+ok 37 - SL-FIN-01 simultaneous stable replays preserve enriched financial evidence
+  ---
+  duration_ms: 12.84525
+  type: 'test'
+  ...
+# Subtest: SL-FIN-01 contradictory financial observations and gross changes require independent ordering authority
+ok 38 - SL-FIN-01 contradictory financial observations and gross changes require independent ordering authority
+  ---
+  duration_ms: 14.4905
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 identical evidence rejects contradictory refund amount before mutation
+ok 39 - SL-FIN-02 identical evidence rejects contradictory refund amount before mutation
+  ---
+  duration_ms: 9.160334
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 identical evidence rejects contradictory refund currency before mutation
+ok 40 - SL-FIN-02 identical evidence rejects contradictory refund currency before mutation
+  ---
+  duration_ms: 10.005416
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 identical evidence rejects contradictory refund occurredAt before mutation
+ok 41 - SL-FIN-02 identical evidence rejects contradictory refund occurredAt before mutation
+  ---
+  duration_ms: 10.4265
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 identical evidence rejects contradictory refund transactionIds before mutation
+ok 42 - SL-FIN-02 identical evidence rejects contradictory refund transactionIds before mutation
+  ---
+  duration_ms: 9.704292
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 multiple reference sets cannot silently change while singular projection is null
+ok 43 - SL-FIN-02 multiple reference sets cannot silently change while singular projection is null
+  ---
+  duration_ms: 9.1565
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 first projection cannot contradict verified retained amount
+ok 44 - SL-FIN-02 first projection cannot contradict verified retained amount
+  ---
+  duration_ms: 8.773625
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 byte-hash mismatch, missing blob and out-of-scope storage reference fail closed
+ok 45 - SL-FIN-02 byte-hash mismatch, missing blob and out-of-scope storage reference fail closed
+  ---
+  duration_ms: 10.551
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 concurrent contradictory same-evidence replay cannot overwrite the accepted projection
+ok 46 - SL-FIN-02 concurrent contradictory same-evidence replay cannot overwrite the accepted projection
+  ---
+  duration_ms: 10.133541
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 distinct valid evidence cannot authorize a 1 to 99 financial change without ordering
+ok 47 - SL-FIN-02 distinct valid evidence cannot authorize a 1 to 99 financial change without ordering
+  ---
+  duration_ms: 10.074875
+  type: 'test'
+  ...
+# Subtest: SL-FIN-02 database NUMERIC contradictions are not rounded away or silently repaired
+ok 48 - SL-FIN-02 database NUMERIC contradictions are not rounded away or silently repaired
+  ---
+  duration_ms: 12.393375
+  type: 'test'
+  ...
+# Subtest: exact financial read contract rejects decoded JSON numbers instead of trusting their rounded value
+ok 49 - exact financial read contract rejects decoded JSON numbers instead of trusting their rounded value
+  ---
+  duration_ms: 9.462667
+  type: 'test'
+  ...
+# Subtest: exact financial read rejects unsupported NUMERIC text "NaN"
+ok 50 - exact financial read rejects unsupported NUMERIC text "NaN"
+  ---
+  duration_ms: 9.714541
+  type: 'test'
+  ...
+# Subtest: exact financial read rejects unsupported NUMERIC text "Infinity"
+ok 51 - exact financial read rejects unsupported NUMERIC text "Infinity"
+  ---
+  duration_ms: 10.863125
+  type: 'test'
+  ...
+# Subtest: exact financial read rejects unsupported NUMERIC text ""
+ok 52 - exact financial read rejects unsupported NUMERIC text ""
+  ---
+  duration_ms: 9.911125
+  type: 'test'
+  ...
+# Subtest: exact financial read rejects unsupported NUMERIC text " 0"
+ok 53 - exact financial read rejects unsupported NUMERIC text " 0"
+  ---
+  duration_ms: 9.1855
+  type: 'test'
+  ...
+# Subtest: exact financial read rejects unsupported NUMERIC text "0x10"
+ok 54 - exact financial read rejects unsupported NUMERIC text "0x10"
+  ---
+  duration_ms: 11.215459
+  type: 'test'
+  ...
+# Subtest: exact financial read rejects unsupported NUMERIC text "1e2000"
+ok 55 - exact financial read rejects unsupported NUMERIC text "1e2000"
+  ---
+  duration_ms: 8.920584
+  type: 'test'
+  ...
+# Subtest: retained decimal strings that the existing normalizer would round are rejected before first projection
+ok 56 - retained decimal strings that the existing normalizer would round are rejected before first projection
+  ---
+  duration_ms: 7.610958
+  type: 'test'
+  ...
+# Subtest: explicit decimal-string refund zero remains observed zero
+ok 57 - explicit decimal-string refund zero remains observed zero
+  ---
+  duration_ms: 9.812958
+  type: 'test'
+  ...
+# Subtest: native-shaped high-precision fee/net snapshots replay exactly without overwriting observed evidence
+ok 58 - native-shaped high-precision fee/net snapshots replay exactly without overwriting observed evidence
+  ---
+  duration_ms: 12.361834
+  type: 'test'
+  ...
+# Subtest: ambiguous numeric JSON refund source tokens are rejected rather than rounded
+ok 59 - ambiguous numeric JSON refund source tokens are rejected rather than rounded
+  ---
+  duration_ms: 8.124
+  type: 'test'
+  ...
+# Subtest: mutation acknowledgments with unsupported numeric representations are not accepted or automatically retried
+ok 60 - mutation acknowledgments with unsupported numeric representations are not accepted or automatically retried
+  ---
+  duration_ms: 8.426667
+  type: 'test'
+  ...
+# Subtest: legacy replay verifies retained source and adds lineage in place without duplicate revenue
+ok 61 - legacy replay verifies retained source and adds lineage in place without duplicate revenue
+  ---
+  duration_ms: 12.818292
+  type: 'test'
+  ...
+# Subtest: legacy replay rejects foreign-lineage without mutation
+ok 62 - legacy replay rejects foreign-lineage without mutation
+  ---
+  duration_ms: 10.361042
+  type: 'test'
+  ...
+# Subtest: legacy replay rejects partial-lineage without mutation
+ok 63 - legacy replay rejects partial-lineage without mutation
+  ---
+  duration_ms: 10.239458
+  type: 'test'
+  ...
+# Subtest: legacy replay rejects foreign-workspace without mutation
+ok 64 - legacy replay rejects foreign-workspace without mutation
+  ---
+  duration_ms: 10.79525
+  type: 'test'
+  ...
+# Subtest: legacy replay rejects wrong-order without mutation
+ok 65 - legacy replay rejects wrong-order without mutation
+  ---
+  duration_ms: 9.818916
+  type: 'test'
+  ...
+# Subtest: legacy replay rejects unknown-metadata without mutation
+ok 66 - legacy replay rejects unknown-metadata without mutation
+  ---
+  duration_ms: 10.252916
+  type: 'test'
+  ...
+# Subtest: legacy replay rejects invalid-flags without mutation
+ok 67 - legacy replay rejects invalid-flags without mutation
+  ---
+  duration_ms: 11.053417
+  type: 'test'
+  ...
+# Subtest: legacy replay requires exact retained bytes and rejects forged normalized amount
+ok 68 - legacy replay requires exact retained bytes and rejects forged normalized amount
+  ---
+  duration_ms: 10.930542
+  type: 'test'
+  ...
+# Subtest: legacy replay full-image CAS rejects concurrent provenance change
+ok 69 - legacy replay full-image CAS rejects concurrent provenance change
+  ---
+  duration_ms: 10.71925
+  type: 'test'
+  ...
+# Subtest: legacy reconciliation handles independent accounts with identical provider event IDs without cross-tenant adoption
+ok 70 - legacy reconciliation handles independent accounts with identical provider event IDs without cross-tenant adoption
+  ---
+  duration_ms: 16.853667
+  type: 'test'
+  ...
+# Subtest: 29Next M13 webhook canary is raw-byte signed and non-production gated
+ok 71 - 29Next M13 webhook canary is raw-byte signed and non-production gated
+  ---
+  duration_ms: 0.393541
+  type: 'test'
+  ...
+# Subtest: 29Next M13 webhook canary accepts only order.created and refreshes current order
+ok 72 - 29Next M13 webhook canary accepts only order.created and refreshes current order
+  ---
+  duration_ms: 0.096125
+  type: 'test'
+  ...
+# Subtest: 29Next M13 webhook canary persists idempotent receipt and keeps schedules disabled
+ok 73 - 29Next M13 webhook canary persists idempotent receipt and keeps schedules disabled
+  ---
+  duration_ms: 0.129625
+  type: 'test'
+  ...
+# Subtest: M13 diagnostic webhook paths remain behind WorkOS and secrets are not returned
+ok 74 - M13 diagnostic webhook paths remain behind WorkOS and secrets are not returned
+  ---
+  duration_ms: 0.075792
+  type: 'test'
+  ...
+# Subtest: 29Next M14 permanent webhook route is inert, raw-byte signed, and bounded
+ok 75 - 29Next M14 permanent webhook route is inert, raw-byte signed, and bounded
+  ---
+  duration_ms: 0.463458
+  type: 'test'
+  ...
+# Subtest: 29Next M14 signing secret is behind a server-only connection-scoped resolver
+ok 76 - 29Next M14 signing secret is behind a server-only connection-scoped resolver
+  ---
+  duration_ms: 0.073875
+  type: 'test'
+  ...
+# Subtest: 29Next M14 route reuses proven order.created processing without broadening event coverage
+ok 77 - 29Next M14 route reuses proven order.created processing without broadening event coverage
+  ---
+  duration_ms: 0.115458
+  type: 'test'
+  ...
+# Subtest: M14 shared order.created processor is extracted from the M13 environment gate
+ok 78 - M14 shared order.created processor is extracted from the M13 environment gate
+  ---
+  duration_ms: 0.2985
+  type: 'test'
+  ...
+# Subtest: only the exact permanent 29Next webhook path is added to WorkOS bypass
+ok 79 - only the exact permanent 29Next webhook path is added to WorkOS bypass
+  ---
+  duration_ms: 0.112917
+  type: 'test'
+  ...
+# Subtest: 29Next M14 runtime logging is bounded and response does not expose secret material
+ok 80 - 29Next M14 runtime logging is bounded and response does not expose secret material
+  ---
+  duration_ms: 0.103959
+  type: 'test'
+  ...
+# Subtest: signed production dispatch works with enabled schedule and duplicate avoids source writes
+ok 81 - signed production dispatch works with enabled schedule and duplicate avoids source writes
+  ---
+  duration_ms: 78.846959
+  type: 'test'
+  ...
+# Subtest: invalid signature cannot claim a lease or reserve a receipt
+ok 82 - invalid signature cannot claim a lease or reserve a receipt
+  ---
+  duration_ms: 23.17375
+  type: 'test'
+  ...
+# Subtest: scheduler-owned lease rejects webhook without canonical write
+ok 83 - scheduler-owned lease rejects webhook without canonical write
+  ---
+  duration_ms: 18.172208
+  type: 'test'
+  ...
+# Subtest: failed ingestion records failure and releases its own lease
+ok 84 - failed ingestion records failure and releases its own lease
+  ---
+  duration_ms: 12.349417
+  type: 'test'
+  ...
+# Subtest: production webhook activates only with the exact existing approved runtime latch
+ok 85 - production webhook activates only with the exact existing approved runtime latch
+  ---
+  duration_ms: 0.474125
+  type: 'test'
+  ...
+# Subtest: production webhook stays inert for empty
+ok 86 - production webhook stays inert for empty
+  ---
+  duration_ms: 0.079875
+  type: 'test'
+  ...
+# Subtest: production webhook stays inert for ambiguous
+ok 87 - production webhook stays inert for ambiguous
+  ---
+  duration_ms: 0.036166
+  type: 'test'
+  ...
+# Subtest: production webhook stays inert for disabled
+ok 88 - production webhook stays inert for disabled
+  ---
+  duration_ms: 0.032791
+  type: 'test'
+  ...
+# Subtest: production webhook stays inert for wrong revision
+ok 89 - production webhook stays inert for wrong revision
+  ---
+  duration_ms: 0.081083
+  type: 'test'
+  ...
+# Subtest: production webhook stays inert for scheduler hold
+ok 90 - production webhook stays inert for scheduler hold
+  ---
+  duration_ms: 0.028375
+  type: 'test'
+  ...
+# Subtest: missing config performs no query; unavailable storage fails closed
+ok 91 - missing config performs no query; unavailable storage fails closed
+  ---
+  duration_ms: 0.128375
+  type: 'test'
+  ...
+# Subtest: production webhook shares Orders lease and leaves cursor, watermarks, activation and version intact
+ok 92 - production webhook shares Orders lease and leaves cursor, watermarks, activation and version intact
+  ---
+  duration_ms: 1.351
+  type: 'test'
+  ...
+# Subtest: two competing writers receive exactly one claim; loser performs no ingestion
+ok 93 - two competing writers receive exactly one claim; loser performs no ingestion
+  ---
+  duration_ms: 0.27575
+  type: 'test'
+  ...
+# Subtest: webhook honors disabled/manual control enabled
+ok 94 - webhook honors disabled/manual control enabled
+  ---
+  duration_ms: 0.22925
+  type: 'test'
+  ...
+# Subtest: webhook honors disabled/manual control activation_state
+ok 95 - webhook honors disabled/manual control activation_state
+  ---
+  duration_ms: 0.141166
+  type: 'test'
+  ...
+# Subtest: webhook honors disabled/manual control sync_frequency
+ok 96 - webhook honors disabled/manual control sync_frequency
+  ---
+  duration_ms: 0.079166
+  type: 'test'
+  ...
+# Subtest: claim denial returns backpressure rather than moving its cursor
+ok 97 - claim denial returns backpressure rather than moving its cursor
+  ---
+  duration_ms: 0.232375
+  type: 'test'
+  ...
+# Subtest: expired/replaced lease cannot clear another writer
+ok 98 - expired/replaced lease cannot clear another writer
+  ---
+  duration_ms: 0.128125
+  type: 'test'
+  ...
+# Subtest: foreign claim response fails closed
+ok 99 - foreign claim response fails closed
+  ---
+  duration_ms: 0.184958
+  type: 'test'
+  ...
+# Subtest: missing or ambiguous schedule is not provisioned or enabled by webhook
+ok 100 - missing or ambiguous schedule is not provisioned or enabled by webhook
+  ---
+  duration_ms: 0.228334
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1921.735291

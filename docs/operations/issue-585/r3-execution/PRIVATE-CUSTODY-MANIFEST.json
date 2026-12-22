@@ -1,0 +1,13 @@
+{
+  "publication_capture_records": 475,
+  "publication_capture_sha256": "5d77b9d8f5bdd7d1c4e684eaf79221cf15ab2be5017de67ffb21f64395443045",
+  "private_capture_location": "/private/tmp/tk585/65323ece918211f53cf4b02743b42f1a72e9fb2fc94ab50eab9a0df50afc45f8/receipt/private-records.json",
+  "publication_grant_sha256": "ad01e3de52ba4b087a0e15c1205b29ee18d8e8560ea49cf649fa4009d3018e1a",
+  "original_control_request_sha256": "1348488e58c46bc0f04e64e85f2fdbe743983698b719df84b4851cefa653b624",
+  "alias_correction_signed_request_sha256": "9a662a124036e6d2d4424e323ae87a6dced197869b8dcf38ee7dddea0b9be337",
+  "control_hold_capture_sha256": "28f9fa486b1fe0e96e5e5791e355caed2c9b65537232004fccf9e4078c27580e",
+  "control_restoration_capture_sha256": "59d46bb241a063f4d8dbb501955af967d9942e62eccbfbd9bf98d47413c65d97",
+  "raw_customer_records_committed_to_git": false,
+  "original_unknown_and_abort_evidence_preserved": true,
+  "private_signatures_and_logs_preserved": true
+}

@@ -9,6 +9,7 @@ export type Next29ScheduleRow = {
   active_window_start_at: string | null;
   active_window_end_at: string | null;
   resume_cursor: string | null;
+  import_from?: string | null;
 };
 
 export type Next29ScheduleRepositoryClient = {
@@ -33,6 +34,7 @@ export function createNext29IncrementalControl(client: Next29ScheduleRepositoryC
         activeWindowStart: nullable(row.active_window_start_at),
         activeWindowEnd: nullable(row.active_window_end_at),
         resumeCursor: nullable(row.resume_cursor),
+        importFrom: nullable(row.import_from),
       };
     },
     async heartbeat(input) {

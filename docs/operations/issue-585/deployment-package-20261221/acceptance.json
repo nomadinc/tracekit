@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "id": "protected_config",
+      "phase": "Grant D",
+      "required": "Exact source, existing secrets/protection, runtime off, unique deployment ID, old aliases/cron targets unchanged; webhook404; no mutation",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "mitch_auth",
+      "phase": "Grant P after host-first/publication",
+      "required": "Actual WorkOS-backed Mitch session, exact user/membership and Stem context; owner View as Client supplemental only",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "customers",
+      "phase": "Grant P",
+      "required": "Actual eligible cohort people visible with working list pagination and details; do not require physical workspace reassignment",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "orders",
+      "phase": "Grant P",
+      "required": "158 selected records if all execution guards pass, correct list/detail ownership and linked source evidence; no pilot-only completion",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "reporting",
+      "phase": "Grant P",
+      "required": "Home and Mission Control use the same context/currency/UTC date range and agree with eligible orders",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "financials",
+      "phase": "Grant P",
+      "required": "Respect existing orders.view_financials and restricted/full financial modes; qualified Next29 source, no missing-value-to-zero certification, no unqualified Profit/COGS",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "forward",
+      "phase": "Grant P after explicit scheduler resume",
+      "required": "Naturally arriving eligible real order/customer appears automatically through existing scheduler, retained proof and completed run; replay does not duplicate; no dummy purchase",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "legacy_onboarding",
+      "phase": "Protected or approved client setup",
+      "required": "Normal UI adopts missing binding/import/audit/scheduling; preserves route authority/cutoff/paused state; retained unleased checkpoint and true bounded catchup; no implicit historical approval",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "new_onboarding",
+      "phase": "Protected or approved client setup",
+      "required": "Same verified session-scoped flow across two tenants without manual reconciliation, explicit financial role and import date; production creation only with separate authorization",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "provider_authority",
+      "phase": "Protected or approved client setup",
+      "required": "Verified29Nextorigin sales and Shopifyfulfillment mirror do not double revenue. Shopify-originating sales returns explicit unsupported status; no operational sales claim",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "isolation",
+      "phase": "Protected and Grant P",
+      "required": "Foreign org/context/person/store substitution denied; OrdersOnly/sensitive/financial denials preserved; browser A-to-B-to-A stale responses rejected",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    },
+    {
+      "id": "rollback_unknown",
+      "phase": "Offline proof plus Grant P contingency",
+      "required": "475 exact private pre/post images, postimageCAS, source restored, sticky route disabled; UNKNOWN reconciled without blind retry",
+      "status": "NOT_EXECUTED_IN_PRODUCTION"
+    }
+  ],
+  "journey_publication": "deferred",
+  "production_acceptance_completed": false
+}

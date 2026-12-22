@@ -1,0 +1,12 @@
+test_r01_early_validation_then_expiry_commits_defect (__main__.CompletionTests) ... ok
+test_r01_early_validation_then_revocation_commits_defect (__main__.CompletionTests) ... ok
+test_r01_full_plan_normal_expiry_rejected (__main__.CompletionTests) ... ok
+test_r01_full_plan_normal_revocation_rejected (__main__.CompletionTests) ... ok
+test_r01_full_plan_successful_commit (__main__.CompletionTests) ... ok
+test_r01_publication_rollback_replay_reconcile_preserved (__main__.CompletionTests) ... ok
+test_r01_unauthorized_trigger_disable_and_replication_bypass (__main__.CompletionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 31.232s
+
+OK

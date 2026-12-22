@@ -1,0 +1,25 @@
+{
+  "predecessor": "577877a1c35c608e745ffef1267f17d13b06c214",
+  "findings": [
+    "F-P01",
+    "F-P02",
+    "R-P01"
+  ],
+  "production_mutations": 0,
+  "files": {
+    "ui/lib/commerce/next29-financial-persistence.ts": "730ccedf4b1165694d99b0e8a23ccf483609012475ffc4b23a39bdff84a4754f",
+    "scripts/lib/account-readiness.mts": "cfc6012d028d56e6ef45a9577d4353f006ceea738d9d202502d99b45013f4729",
+    "ui/tests/account-readiness.test.ts": "d055ea4933c9d8e13dbc66a575ca7d07d848fb35332901165c389c80100cf357",
+    "ui/tests/next29-financial-persistence.test.ts": "d3dad47f3d103cc3482c9a07482efa42650487d6f1746bc3e418064f79ea5f1b",
+    "ui/tests/next29-shared-reference-native.test.ts": "41267a897448a94f1124ca01145a7cdf177f6786706a7ac26475d8c87f5308d9",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/README.md": "c7e7af6f924b3e60db7ecd6444f8530f220ccc8acb5347c591bb616832add1a6",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/before-fp01-native.log": "e0f21f93387c9f79f9721506ef59a0e917884e69f1b1e2f33473e2e4a079ee57",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/before-fp02.log": "10bdabb73170d7b2edbc5aa4bba058ee54166276ec2a5a5a3310c086b3484ddd",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/before-receipt.json": "37d4c11c930ec84b071fa5515f92917267c69475f73b4f83774f1a6a5c2dd238",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/before-rp01.log": "b723dc2dc1bf92892f75c0a0065dee5155e8e35f9f0b18568b28e10c0934a9df",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/focused-tests.tap": "da51c7e6d3058d2c89eddc266f20dbb34ca268806a88605f0b21af12e3a7e078",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/native-tests.tap": "7ed7e29d6d062bc566ad4143e80a1fd3fe9958dbbdebe54214b9dbe8e23d4191",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/operator-session.json": "2d91cc1dea23abd87aafba0597819a112d10ae06a9aa84664aca0894419b63c6",
+    "docs/operations/issue-585/ws022-bounded-successor-20261222/ui-production-build.log": "7b36edcb2c8e7f7562f1f887137f1a2c03a87d6ea82e416304a93785c28c68d6"
+  }
+}

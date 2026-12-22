@@ -1,0 +1,16 @@
+{
+  "missing_financial_lineage": 16,
+  "receipts": [
+    {
+      "api_version": "2024-04-01",
+      "completed_at": "2026-12-22T02:09:13.817+00:00",
+      "delivery_count": 1,
+      "event_type": "order.created",
+      "first_received_at": "2026-12-22T02:09:11.01384+00:00",
+      "last_error_present": false,
+      "retained_evidence": false,
+      "status": "completed"
+    }
+  ],
+  "utc": "2026-12-22T02:16:20.385664+00:00"
+}

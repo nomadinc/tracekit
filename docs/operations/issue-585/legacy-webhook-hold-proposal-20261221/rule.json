@@ -1,0 +1,39 @@
+{
+  "action": {
+    "mitigate": {
+      "action": "deny"
+    }
+  },
+  "active": true,
+  "conditionGroup": [
+    {
+      "conditions": [
+        {
+          "op": "eq",
+          "type": "method",
+          "value": "POST"
+        },
+        {
+          "op": "eq",
+          "type": "route",
+          "value": "/api/next29/webhook/[connectionId]"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "op": "eq",
+          "type": "method",
+          "value": "POST"
+        },
+        {
+          "op": "pre",
+          "type": "path",
+          "value": "/api/next29/webhook/"
+        }
+      ]
+    }
+  ],
+  "name": "Issue585 fixed release Next29 webhook hold"
+}

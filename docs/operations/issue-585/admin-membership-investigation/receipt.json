@@ -1,0 +1,283 @@
+[
+  {
+    "investigation": {
+      "edges": [
+        {
+          "set": true,
+          "role": "postgres",
+          "admin": false,
+          "member": "cli_login_postgres",
+          "grantor": "supabase_admin",
+          "inherit": false,
+          "role_oid": "16384",
+          "member_oid": "196434",
+          "grantor_oid": "10"
+        }
+      ],
+      "paths": [
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "postgres",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "tracekit_migration_auditor"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "tracekit_migration_auditor",
+          "all_set": false,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "supabase_privileged_role"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "supabase_privileged_role",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_create_subscription"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_create_subscription",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_signal_backend"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_signal_backend",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_read_all_data"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_read_all_data",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_monitor"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_monitor",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "authenticator"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "authenticator",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "service_role"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "service_role",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "authenticated"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "authenticated",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "anon"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "anon",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_monitor",
+            "pg_stat_scan_tables"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_stat_scan_tables",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_monitor",
+            "pg_read_all_stats"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_read_all_stats",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "pg_monitor",
+            "pg_read_all_settings"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "pg_read_all_settings",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "authenticator",
+            "service_role"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "service_role",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "authenticator",
+            "authenticated"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "authenticated",
+          "all_set": true,
+          "all_inherit": false
+        },
+        {
+          "path": [
+            "cli_login_postgres",
+            "postgres",
+            "authenticator",
+            "anon"
+          ],
+          "origin": "cli_login_postgres",
+          "target": "anon",
+          "all_set": true,
+          "all_inherit": false
+        }
+      ],
+      "roles": [
+        {
+          "oid": "10",
+          "name": "supabase_admin",
+          "login": true,
+          "super": true,
+          "createdb": true,
+          "bypassrls": true,
+          "createrole": true,
+          "replication": true,
+          "valid_until": null,
+          "connection_limit": -1,
+          "inherit_attribute": true,
+          "operator_admin_on_role": false
+        },
+        {
+          "oid": "16384",
+          "name": "postgres",
+          "login": true,
+          "super": false,
+          "createdb": true,
+          "bypassrls": true,
+          "createrole": true,
+          "replication": true,
+          "valid_until": null,
+          "connection_limit": -1,
+          "inherit_attribute": true,
+          "operator_admin_on_role": false
+        },
+        {
+          "oid": "196434",
+          "name": "cli_login_postgres",
+          "login": true,
+          "super": false,
+          "createdb": false,
+          "bypassrls": false,
+          "createrole": false,
+          "replication": false,
+          "valid_until": "2026-10-08T04:09:21.978848+00:00",
+          "connection_limit": -1,
+          "inherit_attribute": false,
+          "operator_admin_on_role": false
+        }
+      ],
+      "version": "170006",
+      "sessions": [
+        {
+          "role": "cli_login_postgres",
+          "active": 0,
+          "sessions": 0,
+          "oldest_backend_start": null
+        }
+      ],
+      "effective": {
+        "connect": true,
+        "can_set_postgres": true,
+        "inherits_postgres": false,
+        "direct_order_select": false,
+        "public_schema_create": false,
+        "create_database_objects": false
+      },
+      "observed_at": "2026-12-21T13:51:22.321927+00:00",
+      "current_user": "postgres",
+      "dependencies": null,
+      "grant1_roles": 0,
+      "session_user": "postgres",
+      "owned_schemas_current_db": 0,
+      "owned_functions_current_db": 0,
+      "owned_relations_current_db": 0
+    }
+  }
+]
+

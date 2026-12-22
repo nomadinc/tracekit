@@ -1,0 +1,29 @@
+{
+  "all_158_source_preimages_unchanged_after_resume": true,
+  "approvals": 0,
+  "audit_chain_verified_read_only": true,
+  "audit_tail_sha256": "ab0bbff03b9371339db27c93ca1ccd6b27d87640f68c6e999b0808bd9b479437",
+  "backend_absent": true,
+  "commit_decision": null,
+  "events": [
+    [
+      "AUTHORIZED",
+      "17022650abe41bb437e2fee1e0dbbe4b06d89fb0f932d60e2dab3b6bbd03dd2b"
+    ],
+    [
+      "ABORTED",
+      "ab0bbff03b9371339db27c93ca1ccd6b27d87640f68c6e999b0808bd9b479437"
+    ]
+  ],
+  "ledger_state": "ABORTED",
+  "nonce": "91c2fcc81f240970abb4ee67d41741b6d7ad84b73a01a29b4c7d98709915a2d4",
+  "nonce_reuse_forbidden": true,
+  "original_preserved": true,
+  "original_supervisor_status": "WORKER_FAILED_COMMIT_UNKNOWN_NO_RETRY",
+  "post_resume_receipt_sha256": "fb2c0090e596df197db5ff396a8a62a24d6b10ba31decbce2f9f56c26e47a0ad",
+  "poststate_receipt_sha256": "7b6cef3ec4efea836aa64cac590f78d2f864ef668eb61d83b14a6927625c8773",
+  "private_receipts_overwritten": false,
+  "published_orders": 0,
+  "routes": 0,
+  "separate_reconciled_disposition": "NOT_COMMITTED_ABORTED"
+}

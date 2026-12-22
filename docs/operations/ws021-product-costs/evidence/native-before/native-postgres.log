@@ -1,0 +1,156 @@
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /workspace/scratch/8fcad6ecceba/pc-baseline-run/pc-native-data-final ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... America/Los_Angeles
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /workspace/scratch/8fcad6ecceba/pc-baseline-run/pc-python/pgserver/pginstall/bin/pg_ctl -D /workspace/scratch/8fcad6ecceba/pc-baseline-run/pc-native-data-final -l logfile start
+
+2026-11-22 20:33:22.140 PST [19] LOG:  starting PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+2026-11-22 20:33:22.140 PST [19] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-11-22 20:33:22.144 PST [22] LOG:  database system was shut down at 2026-11-22 20:33:21 PST
+2026-11-22 20:33:22.147 PST [19] LOG:  database system is ready to accept connections
+2026-11-22 20:33:22.313 PST [28] ERROR:  column reference "capability" is ambiguous at character 472
+2026-11-22 20:33:22.313 PST [28] DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+2026-11-22 20:33:22.313 PST [28] QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+	 or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+	 or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+	 or not (
+	  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+	  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+	 )
+2026-11-22 20:33:22.313 PST [28] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+2026-11-22 20:33:22.313 PST [28] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.317 PST [29] ERROR:  Unavailable
+2026-11-22 20:33:22.317 PST [29] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 14 at RAISE
+2026-11-22 20:33:22.317 PST [29] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.321 PST [30] ERROR:  Unavailable
+2026-11-22 20:33:22.321 PST [30] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 9 at RAISE
+2026-11-22 20:33:22.321 PST [30] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.326 PST [31] ERROR:  column reference "capability" is ambiguous at character 472
+2026-11-22 20:33:22.326 PST [31] DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+2026-11-22 20:33:22.326 PST [31] QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+	 or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+	 or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+	 or not (
+	  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+	  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+	 )
+2026-11-22 20:33:22.326 PST [31] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+2026-11-22 20:33:22.326 PST [31] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.330 PST [32] ERROR:  column reference "capability" is ambiguous at character 472
+2026-11-22 20:33:22.330 PST [32] DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+2026-11-22 20:33:22.330 PST [32] QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+	 or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+	 or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+	 or not (
+	  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+	  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+	 )
+2026-11-22 20:33:22.330 PST [32] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+2026-11-22 20:33:22.330 PST [32] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.335 PST [33] ERROR:  null value in column "reason" of relation "tracekit_permission_overrides" violates not-null constraint
+2026-11-22 20:33:22.335 PST [33] DETAIL:  Failing row contains (d78df6d3-5738-4fca-b271-209a6fb0320c, 00000000-0000-0000-0000-000000000031, product_costs.manage, allow, 00000000-0000-0000-0000-000000000011, null, null, 00000000-0000-0000-0000-000000000023, null, 2026-11-22 20:33:22.332396-08, 2026-11-22 20:33:22.332396-08).
+2026-11-22 20:33:22.335 PST [33] CONTEXT:  SQL statement "insert into public.tracekit_permission_overrides(membership_id,organization_id,capability,effect,created_by_user_id) values(m.id,p_org,'product_costs.manage','allow',p_actor)"
+	PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 13 at SQL statement
+2026-11-22 20:33:22.335 PST [33] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.340 PST [34] ERROR:  Resource unavailable
+2026-11-22 20:33:22.340 PST [34] CONTEXT:  PL/pgSQL function public.ws021_assert_admin(uuid,text,text) line 16 at RAISE
+	SQL statement "SELECT public.ws021_assert_admin(p_actor,p_identity,'users.manage_permissions')"
+	PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 4 at PERFORM
+2026-11-22 20:33:22.340 PST [34] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.345 PST [35] ERROR:  Unavailable
+2026-11-22 20:33:22.345 PST [35] CONTEXT:  PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 5 at RAISE
+2026-11-22 20:33:22.345 PST [35] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.363 PST [37] ERROR:  Existing denial requires separate reconciliation
+2026-11-22 20:33:22.363 PST [37] CONTEXT:  PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 10 at RAISE
+2026-11-22 20:33:22.363 PST [37] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.375 PST [39] ERROR:  synthetic audit unavailable
+2026-11-22 20:33:22.375 PST [39] CONTEXT:  PL/pgSQL function public.review_deny_audit() line 1 at RAISE
+	SQL statement "insert into public.tracekit_audit_events(actor_user_id,authenticated_identity_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
+	 values(p_actor,p_identity,p_account,p_org,'product_costs.manager.changed','membership',m.id::text,'success','users.manage_permissions',p_correlation,jsonb_build_object('enabled',p_enabled))"
+	PL/pgSQL function public.ws021_set_product_cost_manager(uuid,text,text,uuid,uuid,uuid,boolean) line 18 at SQL statement
+2026-11-22 20:33:22.375 PST [39] STATEMENT:  select ws021_set_product_cost_manager($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.380 PST [40] ERROR:  column reference "capability" is ambiguous at character 472
+2026-11-22 20:33:22.380 PST [40] DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+2026-11-22 20:33:22.380 PST [40] QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+	 or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+	 or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+	 or not (
+	  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+	  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+	 )
+2026-11-22 20:33:22.380 PST [40] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+2026-11-22 20:33:22.380 PST [40] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.384 PST [41] ERROR:  column reference "capability" is ambiguous at character 472
+2026-11-22 20:33:22.384 PST [41] DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+2026-11-22 20:33:22.384 PST [41] QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+	 or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+	 or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+	 or not (
+	  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+	  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+	 )
+2026-11-22 20:33:22.384 PST [41] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+2026-11-22 20:33:22.384 PST [41] STATEMENT:  select tracekit_product_costs_v1($1,$2,$3,$4,$5,$6,$7)
+2026-11-22 20:33:22.390 PST [43] ERROR:  column reference "capability" is ambiguous at character 472
+2026-11-22 20:33:22.390 PST [43] DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+2026-11-22 20:33:22.390 PST [43] QUERY:  not exists(select 1 from public.tracekit_users u where u.id=p_actor and u.workos_user_id=p_identity and u.status='active')
+	 or not exists(select 1 from public.tracekit_organizations o join public.tracekit_accounts a on a.id=o.owning_account_id where o.id=p_organization and o.status='active' and a.status='active' and (m.account_id is null or m.account_id=a.id))
+	 or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='deny' and (o.organization_id is null or o.organization_id=p_organization))
+	 or not (
+	  (p_operation='read' and role_key in ('organization-owner','organization-admin','client-read-only'))
+	  or exists(select 1 from public.tracekit_permission_overrides o where o.membership_id=m.id and o.capability=capability and o.effect='allow' and o.organization_id=p_organization and o.resource_type is null and o.resource_id is null)
+	 )
+2026-11-22 20:33:22.390 PST [43] CONTEXT:  PL/pgSQL function public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text) line 16 at IF
+	PL/pgSQL function inline_code_block line 9 at assignment
+2026-11-22 20:33:22.390 PST [43] STATEMENT:  do $$
+	declare
+	 a uuid:=current_setting('ws021.actor_a')::uuid; ai text:=current_setting('ws021.identity_a'); am uuid:=current_setting('ws021.membership_a')::uuid; ao uuid:=current_setting('ws021.organization_a')::uuid;
+	 b uuid:=current_setting('ws021.actor_b')::uuid; bi text:=current_setting('ws021.identity_b'); bm uuid:=current_setting('ws021.membership_b')::uuid; bo uuid:=current_setting('ws021.organization_b')::uuid;
+	 r jsonb; count_before bigint; audit_before bigint;
+	begin
+	 if ao=bo or a=b then raise exception 'Fixtures must be distinct'; end if;
+	 if has_function_privilege('anon','public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text)','EXECUTE') or has_function_privilege('authenticated','public.tracekit_product_costs_v1(text,uuid,text,uuid,uuid,jsonb,text)','EXECUTE') then raise exception 'Public RPC authority'; end if;
+	 r:=public.tracekit_product_costs_v1('read',a,ai,am,ao,'[]','synthetic-read');
+	 if r->>'organizationId'<>ao::text or r->>'ok'<>'true' then raise exception 'Read failed'; end if;
+	 begin
+	  perform public.tracekit_product_costs_v1('read',a,ai,am,bo,'[]','synthetic-foreign');
+	  raise exception 'Foreign tenant accepted';
+	 exception when insufficient_privilege then null; end;
+	 begin
+	  perform public.tracekit_product_costs_v1('save',a,ai,am,ao,'[{}]','synthetic-unauthorized');
+	  raise exception 'Readonly write accepted';
+	 exception when insufficient_privilege then null; end;
+	 begin
+	  perform public.tracekit_product_costs_v1('read',a,'wrong-subject',am,ao,'[]','synthetic-identity');
+	  raise exception 'Wrong identity accepted';
+	 exception when insufficient_privilege then null; end;
+	 begin
+	  perform public.tracekit_product_costs_v1('other',a,ai,am,ao,'[]','synthetic-operation');
+	  raise exception 'Unknown operation accepted';
+	 exception when insufficient_privilege then null; end;
+	end $$;
+2026-11-22 20:33:22.392 PST [19] LOG:  received fast shutdown request
+2026-11-22 20:33:22.392 PST [19] LOG:  aborting any active transactions
+2026-11-22 20:33:22.392 PST [27] FATAL:  terminating connection due to administrator command
+2026-11-22 20:33:22.393 PST [19] LOG:  background worker "logical replication launcher" (PID 25) exited with exit code 1
+2026-11-22 20:33:22.393 PST [20] LOG:  shutting down
+2026-11-22 20:33:22.394 PST [20] LOG:  checkpoint starting: shutdown immediate
+2026-11-22 20:33:22.535 PST [20] LOG:  checkpoint complete: wrote 1005 buffers (6.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.020 s, sync=0.119 s, total=0.142 s; sync files=386, longest=0.002 s, average=0.001 s; distance=4648 kB, estimate=4648 kB; lsn=0/1920E98, redo lsn=0/1920E98
+2026-11-22 20:33:22.537 PST [19] LOG:  database system is shut down

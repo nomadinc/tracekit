@@ -1,0 +1,10 @@
+{
+  "actual_mitch_session": "PENDING_OWNER_COORDINATED_CONFIRMATION",
+  "customers_list_and_details": "PENDING",
+  "orders_list_and_details": "PENDING",
+  "home_mission_control_and_qualified_finance": "PENDING",
+  "new_eligible_order_visibility": "PENDING_NATURAL_POST_CUTOFF_ORDER",
+  "local_owner_browser": "Existing session redirected to WorkOS sign-in; not client acceptance",
+  "credentials_accessed": false,
+  "beta_completion_claimed": false
+}

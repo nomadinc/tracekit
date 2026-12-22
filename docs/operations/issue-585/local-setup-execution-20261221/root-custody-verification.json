@@ -1,0 +1,11 @@
+{
+  "authenticated_tls_receipt_present": false,
+  "bootstrap_sha256": "bc6b4d6df22480f110d75ac6b6a18ae1408986d30ad058dcedc7b20a61005548",
+  "enabled": false,
+  "manifest_files": 23,
+  "manifest_sha256": "e877847e043717f5af85ca59bd2de1cd519af7f570637a1af552af3e09c2d82b",
+  "root_parent_and_symlink_checks": "PASS",
+  "source_executable_anchor_review_hashes": "PASS",
+  "status": "ROOT_INSTALLATION_CUSTODY_PASS",
+  "stop_contract_installed": false
+}

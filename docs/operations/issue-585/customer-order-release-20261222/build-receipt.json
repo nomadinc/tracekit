@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "ui_production_build": true,
+  "ui_production_typecheck": true,
+  "core_compile_dry_run": true,
+  "ui_build_log_sha256": "4447674a63cece6fafbf1244d95a2deb43db47a1169bf6c1b409850741e41f39",
+  "core_build_log_sha256": "a730e4230c9e9a938acd96660376e524a604abdae2949abdf6b2eb959cfe7b01",
+  "core_build_log_retained_privately": true,
+  "tests": {
+    "core": 21,
+    "client": 115,
+    "extra_scope": 20,
+    "mission_control_subset": 50
+  },
+  "browser": "browser-receipt.json",
+  "five_cron_definitions_unchanged": true,
+  "installed_schema_changes": false,
+  "production_mutations": 0
+}

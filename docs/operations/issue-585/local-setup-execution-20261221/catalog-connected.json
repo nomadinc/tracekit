@@ -1,0 +1,22 @@
+{
+  "ssl": true,
+  "origin": true,
+  "version": 170006,
+  "database": "postgres",
+  "fingerprint": "89f49e2711e6c85537128ea928a8340f3c21c48145c4b0bdb771129a6cd78412",
+  "observed_at": "2026-12-21T21:03:11.270515+00:00",
+  "writer_hold": false,
+  "current_user": "postgres",
+  "operator_oid": "16384",
+  "row_security": true,
+  "session_user": "postgres",
+  "role_boundary": true,
+  "inactive_roles": true,
+  "publisher_body": true,
+  "owner_relations": true,
+  "publication_rls": true,
+  "obsolete_cli_absent": true,
+  "private_guard_absent": true,
+  "ordinary_trusted_admin": true,
+  "service_acl_normalized": true
+}

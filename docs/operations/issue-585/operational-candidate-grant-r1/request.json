@@ -1,0 +1,51 @@
+{
+  "api_tree_unchanged": "e44146765e4e5c98945cf7b2d3537df5e4f09099",
+  "authorized": false,
+  "database_operator": "Anthony / existing private verify-full TLS postgres OID16384 / Mac nomadm UID501",
+  "evidence": "100 focused tests,9 native PG17 checks, production UI build PASS; production fixes not yet deployed",
+  "installation_scope": {
+    "business_rows_changed": 0,
+    "existing_scheduler_function_unchanged": true,
+    "migration_ledger_rows": 1,
+    "new_function": "public.claim_next29_webhook_order_schedule(uuid,uuid,uuid,uuid,text)",
+    "new_permission": "EXECUTE on this one function to existing service_role only; no table or role membership grants",
+    "publisher_and_4_inactive_roles_unchanged": true,
+    "security": "INVOKER; pg_catalog,public search_path; existing source RLS/ACL unchanged"
+  },
+  "installation_sql_sha256": "bc2a0fee50d7f6dddbd53298d83a5f943dbfa8e4d109bbdaf972fd3feb8947c6",
+  "migration": "20261222001334_next29_webhook_order_schedule_lease.sql",
+  "migration_sha256": "98125dc20adfee852296dc9e78055cf2b0a201adc3b3d92f594c84d9cb60e9e0",
+  "not_authorized": [
+    "No production traffic/cron promotion or Core version operation",
+    "No writer hold, schedule change, firewall change or STOP change",
+    "No historical or new business-record publication or backfill",
+    "No credential creation/activation, WorkOS callback edit, provider webhook registration or role activation",
+    "No PR merge"
+  ],
+  "request_id": "issue585-operational-candidate-r1",
+  "rollback": "Leave prior UI/Core serving. No additive-schema drop. On uncertain installation inspect exact helper+ledger read-only; no retry/drop. A staged failed candidate is not promoted.",
+  "source_commit": "c9b4af1381dfe743f506e16d0e2f52485040d29d",
+  "supabase_project": "uoeosoiegatlqtzemsfv",
+  "ui_tree": "a27402acf0df0139c554fba62296851b29113357",
+  "validity": "Immediately upon recorded explicit owner approval, for two hours",
+  "vercel": {
+    "command_sha256": "fbeae038c21c754b7987e93cbed137092887b3c42c1d2455a2a88de7b7e7ade1",
+    "operations": 1,
+    "operator": "Anthony / anthony-6363 / team_QFcd7GbqA7MfBH9bPM0kAqG9",
+    "other_environment_and_protection": "Preserve all existing configuration and secrets. No new bypass/share link or provider credential.",
+    "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "runtime_and_build_overrides": {
+      "COMMERCE_PUBLICATION_ONBOARDING_ENABLED": "true",
+      "COMMERCE_PUBLICATION_RUNTIME_REVISION": "ee97c6671d81413626fa38d1e22a539326d0f916",
+      "TRACEKIT_NEXT29_WEBHOOK_RUNTIME_ENV": "production"
+    },
+    "target": "production-target protected staged deployment, --skip-domain; no promotion, domain, traffic or cron target changes"
+  },
+  "verification": [
+    "Fresh TLS identity, schema/catalog, empty runtime-readiness latch and expected absent helper/ledger; expected source function hash",
+    "Atomic exact function ACL guard and exact owner/invoker/body verification; one ledger entry; zero business-row changes",
+    "Same Current UI, two production aliases, preview and all five crons remain unchanged after staging",
+    "Candidate READY/STAGED/protected and source/environment metadata match; no live signed event, scheduled run or publication triggered against staged candidate",
+    "Stop on drift, denial, failed build or unknown outcome; no retries or fallback mutation"
+  ]
+}

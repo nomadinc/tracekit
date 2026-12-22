@@ -1,0 +1,21 @@
+{
+  "bypass_created": false,
+  "utc": "2026-12-21T20:29:59.649059+00:00",
+  "webhook_noop_probe": {
+    "body_sha256": "c7e53203eebb7127c782472163e9cd7c46561792f87eec57015fb22828c4b491",
+    "code": "webhook_runtime_unavailable",
+    "expected_no_mutation_branch": true,
+    "payload_bytes": 0,
+    "signature_supplied": false,
+    "status": 404
+  },
+  "workos_authorize_read": {
+    "body_sha256": "82b61dca4dd263a18552f882ed5af4fe1de466e7932ac2ba1848bfaae43396c4",
+    "credentials_submitted": false,
+    "login_performed": false,
+    "redirect_origin": "https://venerable-dome-10-staging.authkit.app",
+    "redirect_path": "/redirect-uri-invalid",
+    "redirect_query_or_state_retained": false,
+    "status": 302
+  }
+}

@@ -1,0 +1,12 @@
+▶ explorer navigation shares the authorized dashboard scope
+  ✔ ordinary client (31.81ms)
+  ✔ administrator View as Client (9.050167ms)
+✔ explorer navigation shares the authorized dashboard scope (128.588708ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.105083

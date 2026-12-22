@@ -1,0 +1,66 @@
+{
+  "attempt_limit_per_operation": 1,
+  "authorized": false,
+  "correction_commit": "exact commit identified alongside this request in owner authorization",
+  "expected_business_rows_changed": 0,
+  "expected_onboarding_rows": 0,
+  "on_uncertainty": "stop; read-only reconciliation; no retry or fallback mutation",
+  "onboarding_sql_sha256": "8a4a7bea3e09e601b3f2a2ab58d288097b04fafae1f7b8a5decb5bcfda05fcc7",
+  "operations": [
+    "one exact inactive onboarding migration plus provider migration-history record",
+    "one protected Vercel production-target staged build, no alias assignment",
+    "up to two inactive Core version uploads, same code, normal/held manual-gate variants only; preserve all other verified serving settings"
+  ],
+  "operators": {
+    "cloudflare": "Anthony via existing operator account after normal login restoration; current authenticated read denied401",
+    "supabase": "Anthony McCabe / nomadinc via existing ordinary postgres migration channel",
+    "vercel": "Anthony / anthony-6363 OWNER, assisted by Mac Codex"
+  },
+  "prerequisites": [
+    "WS-022 ACCEPT of the three corrections against exact source manifest",
+    "owner names exact correction commit and request/package hashes",
+    "fresh exact source/provider/schema/config guards; current Cloudflare auth and inventory required for Core steps",
+    "explicit existing Commas discrepancy acknowledgment for candidate creation only"
+  ],
+  "prohibited": [
+    "merge",
+    "production traffic or hostname assignment",
+    "historical or forward publication",
+    "onboarding database readiness activation",
+    "credential creation/activation",
+    "account permission changes",
+    "private installer or controller/issuer host activation",
+    "writer holds or schedule changes",
+    "STOP modification",
+    "global provider project config edits"
+  ],
+  "references": {
+    "acceptance_sha256": "6ecc40ba08679c0f5f43d268e2d9adc3a6d201550e71fd8935b673ce5e9e2c85",
+    "observations_sha256": "cc4c24b323ebc52e38d2fec3a5f29c48471dc123f625f4cab6d683f1348a89c2",
+    "overrides_sha256": "9b7598db0fa15152398826ad66a733a571b191880771c34aaaf9c4238f490852",
+    "publication_inputs_sha256": "a9a533d4ee17e5ed8635c5817eb38825185b2e7ff13466d1c9f85dc73d6d8318",
+    "runbook_sha256": "845caa338ed086147d67a81ceb567c990e7d9592e499fbefeddd137006c7120a",
+    "test_receipt_sha256": "3ec2bc8317b14339f459ba60635203911f0ce7dcde50c9b13c4dcfa27434a061"
+  },
+  "request_id": "issue585-compatible-candidates-20261221-r1",
+  "runtime_revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+  "scope": "Grant D inactive schema and compatible protected/zero-traffic candidates only",
+  "source_manifest_sha256": "ee97c6671d81413626fa38d1e22a539326d0f916aed840cd96796bbfcf1504be",
+  "source_predecessor": "4ec28eb26e86f4d8c2f72887f7ed0afea02addc1",
+  "targets": {
+    "cloudflare_account": "d1517c73e346286969b2ca57d7af7abf",
+    "cloudflare_current_rollback": "must be read and receipted before upload; inaccessible401 now",
+    "cloudflare_maximum_inactive_uploads": 2,
+    "cloudflare_worker": "tracekit-api",
+    "supabase": "uoeosoiegatlqtzemsfv",
+    "vercel_live_rollback": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+    "vercel_project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "vercel_target": "production STAGED, skip-domain, existing protection retained",
+    "vercel_team": "team_QFcd7GbqA7MfBH9bPM0kAqG9"
+  },
+  "window": {
+    "duration_seconds": 7200,
+    "immediately_effective": true,
+    "starts": "recorded UTC of explicit owner authorization after WS-022 acceptance"
+  }
+}

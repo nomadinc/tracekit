@@ -1,0 +1,39 @@
+name: Client reporting release regression
+
+on:
+  pull_request:
+  push:
+    branches: [main, implement/585-stem-labs-beta]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reporting:
+    name: mandatory-client-reporting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+        working-directory: ui
+      - name: Reporting, authorization, outage and recovery regressions
+        run: npm run test:release-client
+        working-directory: ui
+      - name: Install Core read regression dependencies
+        working-directory: api
+        run: npm ci
+      - name: Core scoped commerce and inventory regression
+        working-directory: api
+        run: node --import tsx --test src/customer-explorer.test.ts src/customer-inventory-pagination.test.ts src/ws020-customer-orders.test.ts src/order-commerce-projection.test.ts
+      - name: Install isolated Chromium test runtime
+        working-directory: ui
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Customers and Orders browser usability
+        working-directory: ui
+        run: node scripts/test-record-browser.mjs

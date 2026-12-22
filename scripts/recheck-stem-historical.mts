@@ -1,0 +1,16 @@
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {sha} from './lib/stem-historical-batch.mts';
+import {recheckHistoricalReceipt} from './lib/stem-historical-recheck.mts';
+const [receiptPath,originalPath,currentPath,multiplicityPath,output]=process.argv.slice(2);
+if(!output)throw Error('Usage: RECEIPT ORIGINAL_METADATA CURRENT_METADATA MULTIPLICITY NEW_OUTPUT_DIRECTORY');
+const bytes=await readFile(receiptPath),checksum=sha(bytes);
+if(checksum!=='03875711a8194372f858ec3e1750069e055c5e0f66915a129558244543455c86')throw Error('Owner receipt checksum mismatch');
+const load=async(p:string)=>JSON.parse(await readFile(p,'utf8'));
+const result={owner_receipt_sha256:checksum,...recheckHistoricalReceipt(JSON.parse(bytes.toString()),await load(originalPath),await load(currentPath),await load(multiplicityPath))};
+await mkdir(output,{mode:0o700});
+await writeFile(resolve(output,'current-cohort.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx',mode:0o600});
+await copyFile(receiptPath,resolve(output,'owner-byte-receipt.json'));
+const names=['current-cohort.json','owner-byte-receipt.json'];
+await writeFile(resolve(output,'SHA256SUMS'),(await Promise.all(names.map(async name=>sha(await readFile(resolve(output,name)))+'  '+name+'\n'))).join(''),{flag:'wx',mode:0o600});
+console.log(JSON.stringify({verified_orders:result.verified_orders,verified_people:result.verified_people,excluded:result.excluded_count,newly_excluded:result.newly_excluded_count,current_metadata_rechecked:true,storage_gets:0,publication_authorized:false}));

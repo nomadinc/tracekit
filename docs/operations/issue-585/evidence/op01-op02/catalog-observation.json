@@ -1,0 +1,54 @@
+{
+  "source": "Existing Supabase read-only pg_catalog query; no DDL/DML. Preconditions must be rechecked inside any future operation.",
+  "rows": [
+    {
+      "kind": "index",
+      "name": "platform_orders_canonical_order_id_key",
+      "definition": "CREATE UNIQUE INDEX platform_orders_canonical_order_id_key ON public.platform_orders USING btree (canonical_order_id)",
+      "valid": true,
+      "immediate": true
+    },
+    {
+      "kind": "index",
+      "name": "platform_orders_provider_source_uidx",
+      "definition": "CREATE UNIQUE INDEX platform_orders_provider_source_uidx ON public.platform_orders USING btree (connection_id, provider_account_id, provider_order_id) WHERE ((connection_id IS NOT NULL) AND (provider_account_id IS NOT NULL) AND (provider_order_id IS NOT NULL))",
+      "valid": true,
+      "immediate": true
+    },
+    {
+      "kind": "index",
+      "name": "platform_orders_organization_canonical_order_uidx",
+      "definition": "CREATE UNIQUE INDEX platform_orders_organization_canonical_order_uidx ON public.platform_orders USING btree (organization_id, canonical_order_id)",
+      "valid": true,
+      "immediate": true
+    },
+    {
+      "kind": "index",
+      "name": "platform_orders_provider_source_conflict_uidx",
+      "definition": "CREATE UNIQUE INDEX platform_orders_provider_source_conflict_uidx ON public.platform_orders USING btree (connection_id, provider_account_id, provider_order_id)",
+      "valid": true,
+      "immediate": true
+    },
+    {
+      "kind": "constraint",
+      "name": "person_source_identities_evidence_fk",
+      "definition": "FOREIGN KEY (organization_id, evidence_id) REFERENCES commerce_evidence_records(organization_id, id)",
+      "valid": true,
+      "immediate": true
+    },
+    {
+      "kind": "constraint",
+      "name": "person_source_identities_person_fk",
+      "definition": "FOREIGN KEY (organization_id, person_id) REFERENCES people(organization_id, id)",
+      "valid": true,
+      "immediate": true
+    },
+    {
+      "kind": "constraint",
+      "name": "person_source_identities_provider_account_fk",
+      "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)",
+      "valid": true,
+      "immediate": true
+    }
+  ]
+}

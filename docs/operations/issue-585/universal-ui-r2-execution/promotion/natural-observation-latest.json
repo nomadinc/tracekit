@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "completed_at": "2026-12-22T14:53:18.957+00:00",
+      "last_error_code": "next29_live_validation_failed",
+      "records_seen": 34,
+      "started_at": "2026-12-22T14:50:49.663+00:00",
+      "status": "failed"
+    },
+    {
+      "completed_at": "2026-12-22T14:47:35.163+00:00",
+      "last_error_code": "next29_live_validation_failed",
+      "records_seen": 43,
+      "started_at": "2026-12-22T14:45:48.056+00:00",
+      "status": "failed"
+    }
+  ],
+  "utc": "2026-12-22T14:56:23.396308+00:00"
+}

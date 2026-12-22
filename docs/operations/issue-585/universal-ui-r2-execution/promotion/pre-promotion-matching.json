@@ -1,0 +1,10 @@
+{
+  "actual_mitch_acceptance": false,
+  "all_bound_checks_match": true,
+  "candidate": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "cron_definitions_and_target_unchanged": true,
+  "old_serving": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "protection_and_project_environment_unchanged": true,
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "utc": "2026-12-22T14:47:47.050767+00:00"
+}

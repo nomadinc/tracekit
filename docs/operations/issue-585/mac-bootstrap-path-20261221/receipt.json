@@ -1,0 +1,15 @@
+{
+  "actual_mac_etc_symlink": true,
+  "application_core_ui_candidates_unchanged_source": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "credential_or_stop_change": false,
+  "darwin_bootstrap": "/private/etc/tracekit-owner-release/issue585-admin.json",
+  "disabled_template_manifest_sha256": "e877847e043717f5af85ca59bd2de1cd519af7f570637a1af552af3e09c2d82b",
+  "findings_scope": "fixed canonical Darwin bootstrap path only; root_file unchanged",
+  "independent_review_requested": "Mac fixed-path portability only, not A-S01/U-C01/U-C02 or closed components",
+  "linux_bootstrap_unchanged": "/etc/tracekit-owner-release/issue585-admin.json",
+  "offline_only": true,
+  "owner_authorized_preparation": true,
+  "root_installation": false,
+  "tests_failed": 0,
+  "tests_passed": 6
+}

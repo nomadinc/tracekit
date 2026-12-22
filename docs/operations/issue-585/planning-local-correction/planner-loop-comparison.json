@@ -1,0 +1,26 @@
+{
+  "caveat": "Read-only predicate isolation; full publisher transaction with this mode still requires native validation/review and new explicit owner grant.",
+  "exact_person_conflict_predicate": true,
+  "publication_not_invoked": true,
+  "published_snapshot_empty": true,
+  "results": [
+    {
+      "all158_checked": false,
+      "elapsed_seconds": 10.251,
+      "exit_code": 3,
+      "mode": "auto",
+      "persistent_writes": 0,
+      "sqlstate_57014": true,
+      "statement_timeout_seconds": 10
+    },
+    {
+      "all158_checked": false,
+      "elapsed_seconds": 2.307,
+      "exit_code": 0,
+      "mode": "force_generic_plan",
+      "persistent_writes": 0,
+      "sqlstate_57014": false,
+      "statement_timeout_seconds": 10
+    }
+  ]
+}

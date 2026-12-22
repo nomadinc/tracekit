@@ -1,0 +1,35 @@
+{
+  "active_precondition": {
+    "active": null,
+    "configured": false,
+    "system_bypass_ip_count": 0
+  },
+  "authorized": false,
+  "forbidden": [
+    "No full firewall overwrite",
+    "No existingrule/bypass/managedrule changes",
+    "No credential/permission upgrade",
+    "No paidfeatureactivation",
+    "No deployment/traffic/data/STOP changes under this supplementaryrequest alone",
+    "No unrelated application changes"
+  ],
+  "impact": "All Next29webhook-ingressPOSTs for this project are held, including othertenants; polling/scheduler paths are not matched. This is additional explicit globalwebhook-maintenance impact, not silently authorized by GrantP.",
+  "operator": "Anthony McCabe / existing Vercel owner",
+  "parent_request": "issue585-final-publication-cutover-20261221-r1",
+  "permitted_if_owner_approves": [
+    "Create exactly1draft with this rule and no otherchanges",
+    "Inspect actual rules/effects digest; any additional effect or required plan/permission upgrade =>STOP",
+    "Owner publishes only the inspected exact-effects digest; no agent publication under this proposal",
+    "Verify denial with and without existingautomationbypass plus dynamic/encodedpath variants; verify unrelatedhealth/clientreads",
+    "Resume original GrantP only after effectivehold proof, freshpreconditions and still-valid originalwindow; retain required localDBsignaturecheckpoint"
+  ],
+  "project_id": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+  "publication_checkpoint": "No Vercelpublish permission inferred now. Owner authorizes exactmaintenancepurpose, and explicitly selects direct maintenance-deny rather than abuse-rule log/preview rollout; owner publishes inspectedactualeffectsdigest locally.",
+  "request_id": "issue585-legacy-webhook-hold-20261221-r1",
+  "rollback": "No blind ruledeletion/disable or fullconfigrestore; exactcreatedruleID/configpostimage receipt required for separately authorized removal. No removal implied by windowexpiry.",
+  "rule_sha256": "b054e0bc0444bb95c6baa874ce904f4dfbc5c7a7fe547408cab0e5bb04013bca",
+  "scope": "One enabled deny rule for POST requests to the Next29mainwebhook route/prefix, across this project old/newdeploymentURLs and aliases. Otherpaths/methods/providers/clientreads unchanged. No IP/JA4/useragent/domainwildcard matching.",
+  "team_id": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+  "window_end": "2026-12-21T22:12:27Z",
+  "window_start": "2026-12-21T21:26:07Z"
+}

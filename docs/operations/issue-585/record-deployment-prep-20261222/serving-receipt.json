@@ -1,0 +1,312 @@
+{
+  "cloudflare": {
+    "mutations": 0,
+    "requests": {
+      "access_apps": {
+        "applications": [],
+        "receipt_sha256": "8b606f93ada29201b66aeab104824ecd4b8515bd4777d5595105e8ded5c6b842",
+        "status": "PASS"
+      },
+      "account_subdomain": {
+        "configuration": {
+          "subdomain": "anthony-d15"
+        },
+        "receipt_sha256": "b5242b426253bdff2d526e87ded8f982075d2f12cdbff6c094089f02219dff74",
+        "status": "PASS"
+      },
+      "continuous_runtime": {
+        "latest": {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "created_on": "2026-10-13T18:50:21.523686Z",
+          "id": "263ec9e9-b1f6-40ae-8d3b-2ad4e59c26b9",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "a26c12df-0922-4da6-baac-1ea1d3dd2f9f"
+            }
+          ]
+        },
+        "receipt_sha256": "70003bd9499567f2e7082df8bc5301ec7ce5b7c0b97f6af2c24050035c53d95f",
+        "status": "PASS"
+      },
+      "deployments": {
+        "latest": {
+          "annotations": {
+            "workers/triggered_by": "deployment"
+          },
+          "author_email": "anthony@nomadinc.net",
+          "created_on": "2026-12-22T02:31:35.579526Z",
+          "id": "71386d78-3e6a-4005-af09-48f5259b910c",
+          "source": "api",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+            }
+          ]
+        },
+        "receipt_sha256": "34d7edc48094ea073e6ac09b9ab8b579bd46640445459a5bc661f01662ec9a15",
+        "status": "PASS"
+      },
+      "operator": {
+        "operator_id": "05e462a110a96618baa70595fcc96562",
+        "receipt_sha256": "d558f8e7bb1d07e0d5071744694b539c402206e6c29eec71c687d3bfdb8cad5e",
+        "status": "PASS"
+      },
+      "schedules": {
+        "configuration": {
+          "schedules": [
+            {
+              "created_on": "2026-08-22T17:14:46.830367Z",
+              "cron": "*/5 * * * *",
+              "modified_on": "2026-10-13T18:50:31.512642Z"
+            }
+          ]
+        },
+        "receipt_sha256": "40d18f51a9cc9fc11c3e5cdbf9250e77d656f331a371ff7ab6495ec225b0d0d8",
+        "status": "PASS"
+      },
+      "script_settings": {
+        "configuration": {
+          "logpush": false,
+          "observability": null,
+          "tags": null,
+          "tail_consumers": null
+        },
+        "receipt_sha256": "033a0ee5d811531819790c6761e76a55ba465781753990b8d56fdffa10ee9163",
+        "status": "PASS"
+      },
+      "settings": {
+        "receipt_sha256": "10d00321f3da6ef512171d0f8dacf34f72745783b98dbd0ac56000efff795096",
+        "status": "PASS"
+      },
+      "subdomain": {
+        "configuration": {
+          "enabled": false,
+          "previews_enabled": false
+        },
+        "receipt_sha256": "6a14903729e308d064fd1920bdea569648189a4aa48c4f3a615078019955c793",
+        "status": "PASS"
+      },
+      "version": {
+        "metadata": {
+          "author_email": "anthony@nomadinc.net",
+          "author_id": "05e462a110a96618baa70595fcc96562",
+          "created_on": "2026-12-21T20:13:25.603879Z",
+          "has_preview": true,
+          "source": "wrangler"
+        },
+        "metadata_sha256": "1785aeae61af0e0c5e0663ce811a87f6005643e0d71e334a53fbc87b9528f5bf",
+        "receipt_sha256": "d9ef1e21aa382536f3a37697645efda3b096bb4334e16e0ace383f556cd15de9",
+        "resources_keys": [
+          "script",
+          "script_runtime",
+          "bindings"
+        ],
+        "status": "PASS",
+        "version_id": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+      }
+    },
+    "utc": "2026-12-22T16:25:35.807607+00:00"
+  },
+  "supplement": {
+    "mutations": 0,
+    "requests": {
+      "access_org": {
+        "http_status": 403,
+        "receipt_sha256": "289a92bbc1771aecaf7e82ede5b844fcd788755254b7e93b0488f35148a85842",
+        "status": "READ_DENIED"
+      },
+      "domains": {
+        "domains": [
+          {
+            "cert_id": "981f5969-be9a-4f9f-ba8f-e78db718aa63",
+            "enabled": true,
+            "environment": "production",
+            "hostname": "journey.trace-kit.io",
+            "id": "72c23cbcf3e93bd721761d90472e8561ab37f7ca",
+            "previews_enabled": false,
+            "service": "tracekit-api",
+            "zone_id": "aa3932346f700687caccd0dc5f6d5d7b",
+            "zone_name": "trace-kit.io"
+          },
+          {
+            "cert_id": "9573b3eb-b502-412a-a882-722b90391cd9",
+            "enabled": true,
+            "environment": "production",
+            "hostname": "api.trace-kit.io",
+            "id": "cd2b79f4d656ad8b7ef6bbfc48fe1e5bb8f885c4",
+            "previews_enabled": false,
+            "service": "tracekit-api",
+            "zone_id": "aa3932346f700687caccd0dc5f6d5d7b",
+            "zone_name": "trace-kit.io"
+          },
+          {
+            "cert_id": "ba0f3c55-905f-4c42-be40-83c5be27b797",
+            "enabled": true,
+            "environment": "production",
+            "hostname": "webhooks.trace-kit.io",
+            "id": "7a6a67cf553bb9c6259cd4f39edd60dd786a8f31",
+            "previews_enabled": false,
+            "service": "tracekit-api",
+            "zone_id": "aa3932346f700687caccd0dc5f6d5d7b",
+            "zone_name": "trace-kit.io"
+          }
+        ],
+        "receipt_sha256": "735da00173eca944bba18aa94984de033bdcdd59812042e71aa2813c7d2c6fb6",
+        "status": "PASS"
+      },
+      "queues": {
+        "queues": [
+          {
+            "consumers": [
+              {
+                "consumer_id": "09ed921636964db8963566ca5dc240c5",
+                "script": "tracekit-api",
+                "settings": {
+                  "batch_size": 1,
+                  "max_retries": 10,
+                  "max_wait_time_ms": 5000,
+                  "retry_delay": 0
+                },
+                "type": "worker"
+              }
+            ],
+            "producers": [
+              {
+                "script": "tracekit-api",
+                "type": "worker"
+              }
+            ],
+            "queue_id": "97c8d41fae8344a6b5461e6224d214ea",
+            "queue_name": "continuous-commerce"
+          },
+          {
+            "consumers": [
+              {
+                "consumer_id": "52f32758cf20416a85aaff4fba302026",
+                "dead_letter_queue": "tracekit-everflow-firehose-dlq",
+                "script": "tracekit-api",
+                "settings": {
+                  "batch_size": 10,
+                  "max_retries": 10,
+                  "max_wait_time_ms": 2000,
+                  "retry_delay": 0
+                },
+                "type": "worker"
+              }
+            ],
+            "producers": [
+              {
+                "script": "tracekit-api",
+                "type": "worker"
+              }
+            ],
+            "queue_id": "61da5bb7850f466bb72603f817fdfcda",
+            "queue_name": "tracekit-everflow-firehose"
+          },
+          {
+            "consumers": [
+              {
+                "consumer_id": "7dba54c9f8c944a5b8c4e8889ecd074e",
+                "script": "tracekit-api",
+                "settings": {
+                  "batch_size": 1,
+                  "max_retries": 10,
+                  "max_wait_time_ms": 5000,
+                  "retry_delay": 0
+                },
+                "type": "worker"
+              }
+            ],
+            "producers": [
+              {
+                "script": "tracekit-api",
+                "type": "worker"
+              }
+            ],
+            "queue_id": "3e67478faed4433cb74830384eca77bb",
+            "queue_name": "wowboost-imports"
+          }
+        ],
+        "receipt_sha256": "eaca9fa5117940a47d62ef6771105d6aed2d182d15b5d165146ca42ac386bb99",
+        "status": "PASS"
+      },
+      "workers": {
+        "receipt_sha256": "33abfc453ac7467de54d14a540f6d4dc8cd8b4180827199b55a5ec26b5cb5677",
+        "status": "PASS",
+        "workers": [
+          {
+            "id": "tracekit-api",
+            "tag": "31573ad90dc34277b780da162ce97a2c"
+          }
+        ]
+      }
+    },
+    "utc": "2026-12-22T16:26:30.789184+00:00"
+  },
+  "vercel": {
+    "alias": {
+      "deployment_id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+      "host": "app.trace-kit.io"
+    },
+    "crons": {
+      "definitions": [
+        {
+          "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+          "path": "/api/cron/commas-scheduler",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+          "path": "/api/cron/everflow-scheduler",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+          "path": "/api/cron/google-ads-scheduler",
+          "schedule": "17 8 * * *"
+        },
+        {
+          "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+          "path": "/api/cron/next29-scheduler",
+          "schedule": "*/5 * * * *"
+        },
+        {
+          "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+          "path": "/api/cron/shopify-scheduler",
+          "schedule": "*/5 * * * *"
+        }
+      ],
+      "deploymentId": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+      "disabledAt": null,
+      "enabledAt": 1785132913838,
+      "updatedAt": 1797950868532
+    },
+    "mutations": 0,
+    "node": "24.x",
+    "operator": "anthony-6363",
+    "operator_id": "yYkJWuzoYO445j0SJQxGpEnT",
+    "private_deployment_receipt_sha256": "cbcbb294cb668abe7f3123b412457baaabad4d94c0514188a1b81552468819fa",
+    "private_project_receipt_sha256": "524ef759b789e4aa7cafc370fd2a4f03ac5839eff13368e47ce2c2cf1e1dcfe2",
+    "production_target": {
+      "id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+      "readyState": "READY",
+      "readySubstate": "PROMOTED",
+      "url": "tracekit-fhx9yke3d-tracekit.vercel.app"
+    },
+    "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "protection": {
+      "deploymentType": "all_except_custom_domains"
+    },
+    "root": "ui",
+    "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+    "team": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+    "utc": "2026-12-22T16:27:27.415574+00:00"
+  }
+}

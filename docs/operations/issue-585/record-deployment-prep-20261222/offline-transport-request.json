@@ -1,0 +1,17 @@
+{
+  "baseline": "7d8b1391bf928df07b802e547632343f9f1ab906",
+  "delivery": "Exact transport-only successor/patch, focused tests and refreshed source binding before one UI build; no duplicate unchanged test suite.",
+  "forbidden": [
+    "Production changes",
+    "Credentials or permissions activation",
+    "Provider configuration or Access/token creation",
+    "Deployment or rebuild of unchanged candidates",
+    "Public previews or 0% active-deployment workaround",
+    "Shared payment workstream edits"
+  ],
+  "id": "issue585-core-staging-transport-offline-r2",
+  "necessity": "c9c5 scoped Core GETs do not send Cloudflare Access headers; environment-only wiring is insufficient.",
+  "scope": "Only the minimum server-side protected exact-version staging transport described in PROTECTED-CORE.md, with fail-closed tests and live-host compatibility; retain all accepted application behavior.",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "window": "Starts at recorded explicit approval UTC for two hours; no arbitrary future start."
+}

@@ -1,0 +1,19 @@
+{
+  "attempts": 1,
+  "business_dml_dispatched": 0,
+  "catalog_fingerprint": "5382156e984746c85a598cda3d5c60a4b9448ef0786cf6962e5f015c08625f02",
+  "helper_body_sha256": "c54bb378391b3beade4af9fe48c4a294c0786317090685646859f7ec9eb4dbd7",
+  "installation_sql_sha256": "bc2a0fee50d7f6dddbd53298d83a5f943dbfa8e4d109bbdaf972fd3feb8947c6",
+  "ledger_rows": 1,
+  "ledger_version": "20261222001334",
+  "publication_roles_inactive": true,
+  "request_sha256": "871d3d75031da88ecf73eddea89d155e4e1aa0ae587ebfe6dfb205ffbd2a665a",
+  "retry": false,
+  "runtime_rows": 0,
+  "schedules_enabled": 3,
+  "source_row_counts_unchanged": true,
+  "source_scheduler_function_unchanged": true,
+  "status": "UNUSED_HELPER_INSTALL_COMMITTED_VERIFIED",
+  "stop_changed": false,
+  "utc": "2026-12-22T00:31:15.614826+00:00"
+}

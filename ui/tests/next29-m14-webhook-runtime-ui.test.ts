@@ -35,7 +35,7 @@ test("29Next M14 signing secret is behind a server-only connection-scoped resolv
 });
 
 test("29Next M14 route reuses proven order.created processing without broadening event coverage", () => {
-  assert.match(route, /runNext29OrderCreatedWebhook/);
+  assert.match(route, /runNext29ScheduledOrderCreatedWebhook/);
   assert.doesNotMatch(route, /runNext29WebhookCanary/);
   assert.match(helper, /envelope\.event_type !== "order\.created"/);
   assert.match(helper, /envelope\.object !== "order"/);

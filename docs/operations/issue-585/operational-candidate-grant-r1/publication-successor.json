@@ -1,0 +1,45 @@
+{
+  "STOP": "Existing nomad-agent-01 /etc/nomad-control/STOP remains set. Anthony is custodian; exact separately signed manual Mac handoff required, no clearing/replacement/replication assumption.",
+  "actual_ui_target": "Bind returned READY/STAGED deployment_id from the separately authorized single candidate; not yet created",
+  "application_source": "c9b4af1381dfe743f506e16d0e2f52485040d29d",
+  "core": {
+    "held": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+    "normal": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+    "prior_normal_rollback": "9d782887-c00a-4799-a772-b5f3ead0518f",
+    "rebuild_or_upload": false
+  },
+  "cutoff": "Fresh UTC cutoff within five minutes before immediately effective <=1h owner window; specialize only accepted cutoff literal; bind identical value in authority, manifest, SQL and plan; recheck maintenance-interval provider/canonical coverage and reject any gap requiring extra qualification",
+  "database": {
+    "accepted_migration_sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+    "approved_supporting_index_oid": 58216337,
+    "cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+    "exclusions": 87,
+    "independent_deadline_seconds": 90,
+    "lock_mode": "candidate-row",
+    "orders": 158,
+    "people": 155,
+    "post_index_catalog_fingerprint": "5382156e984746c85a598cda3d5c60a4b9448ef0786cf6962e5f015c08625f02",
+    "private_capture_and_rollback_records": 475,
+    "project": "uoeosoiegatlqtzemsfv",
+    "publication_transitions": 476,
+    "statement_timeout_seconds": 10
+  },
+  "preserve_normal_service_until_final_grant": true,
+  "remaining_prerequisites": [
+    "Explicit owner authorization of the next bounded helper/candidate request",
+    "Actual returned candidate identity, focused protected checks and exact callback if necessary",
+    "Fresh final owner release/publication grant, private signature and owner firewall publication checkpoint; actual Mitch acceptance"
+  ],
+  "rollback": "No automatic historical rollback. Preserve original UNKNOWN/ABORTED receipt. Exact 475 postimage-CAS rollback needs its separately signed actual capture. Control-only restoration binds fresh exact three-schedule custody and immutable compatible provider targets; do not unnecessarily roll back corrected UI.",
+  "sequence": [
+    "Install unused lease function and create protected candidate under the exact next request. No Current/cron/hold changes.",
+    "Verify immutable candidate, credential presence/configuration and exact callback requirement. Do not start corrected catch-up against production before historical guards are revalidated.",
+    "Prepare one final exact owner authorization containing actual deployment ID, callback URI if needed, Core versions, current full schedule preimages, scope/authority and fresh cutoff. Owner explicitly accepts existing manual STOP handoff, bounded maintenance and unchanged Core Commas exception.",
+    "Only under that final grant capture and hold the same three schedules, exact legacy webhook rule and accepted held Core; drain; promote corrected UI host-first. Verify the new ingress actually returns404 because the existing approved runtime-readiness row is still absent. This preserves the accepted supervisor stage proof; no supervisor or authority guard changes are required.",
+    "Capture actual stage and exact control-restoration receipts; owner signs fresh private publication grant and separately bound restoration custody. Execute accepted kernel once,158 guards,475 durable private capture,commit decision,90s supervisor; never reuse failed nonce or original UNKNOWN receipt.",
+    "Verify Mitch actual authenticated Customers/Orders/details and qualified reporting; then enable only the accepted onboarding/webhook readiness row (exact configured revision and scheduler-controls flag), use existing normal Core version, resume exact controls and preserve corrected UI.",
+    "Observe completed Orders catch-up from retained cursor, real eligible new order, signed webhook, duplicate event and cross-tenant denial; no synthetic production record or unsupported Shopify sales. Never mark beta complete before actual acceptance."
+  ],
+  "status": "PREPARED_NOT_EXECUTABLE_AUTHORITY",
+  "supersedes_blocked_successor": "issue585-publication-recovery-r2 (expired, never execute)"
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useIdentity } from "@/components/identity/identity-provider";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -167,7 +168,9 @@ function entityToneForCustomerStatus(status: unknown): EntityStatus["tone"] {
 export default function CustomerDetailClient({ personId }: { personId: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [workspaceId, setWorkspaceId] = React.useState(searchParams.get("workspace_id") || "default");
+  const { session } = useIdentity();
+  const legacy = searchParams.get("scope_mode") === "legacy_organization" || Boolean(session.activeOrganizationId && searchParams.get("workspace_id") === session.activeOrganizationId);
+  const workspaceId = searchParams.get("workspace_id") || (legacy ? session.activeOrganizationId : session.activeBusinessContextId) || "";
   const requestedJourneyId = searchParams.get("journey_id");
   const requestedOrderId = searchParams.get("order_id");
   const [activityFilter, setActivityFilter] = React.useState<ActivityFilter>((searchParams.get("activity") as ActivityFilter) || "all");
@@ -335,8 +338,8 @@ export default function CustomerDetailClient({ personId }: { personId: string })
           Customers
         </Link>
         <label className="flex items-center gap-2 text-sm">
-          <span className="text-slate-500">Workspace</span>
-          <input value={workspaceId} onChange={(event) => setWorkspaceId(event.target.value || "default")} className="w-40 rounded-md border bg-white px-3 py-1.5 dark:bg-transparent" />
+          <span className="text-slate-500">{legacy ? "Legacy organization scope · Business Context unassigned" : "Workspace"}</span>
+          <input value={workspaceId} readOnly className="w-40 rounded-md border bg-white px-3 py-1.5 dark:bg-transparent" />
         </label>
       </div>
 
@@ -352,7 +355,7 @@ export default function CustomerDetailClient({ personId }: { personId: string })
           secondaryStatuses={(customer360?.status?.chips || []).map((chip: string) => ({ label: chip, tone: entityToneForCustomerStatus(chip) }))}
           metadata={[
             { label: "Lifetime revenue", value: customer360?.metrics?.lifetime_revenue || "-" },
-            { label: "Orders", value: customer360?.metrics?.orders || summary.order_count || 0 },
+            { label: "Orders", value: customer360?.metrics?.orders ?? summary.total_orders ?? "Unavailable" },
             { label: "Last activity", value: customer360?.metrics?.last_seen_at || summary.last_seen_at || "-" },
             { label: "Open Work Items", value: detail.work_items?.open?.length || 0 },
           ]}
@@ -367,9 +370,10 @@ export default function CustomerDetailClient({ personId }: { personId: string })
           ]}
         />
       </section>
-      <CustomerMetricGrid metrics={customer360.metrics || {}} />
+      {detail.customer_360 ? <CustomerMetricGrid metrics={customer360.metrics || {}} /> : <p role="status">Optional journey, attribution or commission evidence is unavailable. Retained customer and order records remain accessible.</p>}
+      {!detail.customer_360 && <Section title="Orders"><ul>{detail.orders.map(order => <li key={order.platform_order_id}><Link href={`/orders?v=1&order_id=${encodeURIComponent(order.platform_order_id)}${legacy ? "&scope_mode=legacy_organization" : ""}`}>Order {order.platform_order_id}</Link> · {order.status}</li>)}</ul></Section>}
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
+      {detail.customer_360 && <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
         <div className="min-w-0 space-y-5">
           <CustomerExplainPanel explanation={detail.explanations?.customer} />
           <CommercialHistoryTable rows={customer360.commercial_summary?.orders || []} selectedOrderId={requestedOrderId} onSelectOrder={selectOrder} />
@@ -436,7 +440,7 @@ export default function CustomerDetailClient({ personId }: { personId: string })
             <CommissionExplanationCard explanations={journey?.commission_explanations || []} />
           </div>
         </aside>
-      </div>
+      </div>}
     </div>
   );
 }

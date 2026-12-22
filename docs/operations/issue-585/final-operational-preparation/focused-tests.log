@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: owned active destination verified read-only; no secret escapes
+ok 1 - owned active destination verified read-only; no secret escapes
+  ---
+  duration_ms: 10.677208
+  type: 'test'
+  ...
+# Subtest: inactive remains inactive and never enables provider
+ok 2 - inactive remains inactive and never enables provider
+  ---
+  duration_ms: 0.459
+  type: 'test'
+  ...
+# Subtest: missing registration is explicit; polling is not webhook readiness
+ok 3 - missing registration is explicit; polling is not webhook readiness
+  ---
+  duration_ms: 0.316333
+  type: 'test'
+  ...
+# Subtest: reject connection account_id
+ok 4 - reject connection account_id
+  ---
+  duration_ms: 0.440042
+  type: 'test'
+  ...
+# Subtest: reject connection organization_id
+ok 5 - reject connection organization_id
+  ---
+  duration_ms: 0.156541
+  type: 'test'
+  ...
+# Subtest: reject connection status
+ok 6 - reject connection status
+  ---
+  duration_ms: 0.060541
+  type: 'test'
+  ...
+# Subtest: reject connection provider
+ok 7 - reject connection provider
+  ---
+  duration_ms: 0.196708
+  type: 'test'
+  ...
+# Subtest: reject provider account connection_id
+ok 8 - reject provider account connection_id
+  ---
+  duration_ms: 0.167792
+  type: 'test'
+  ...
+# Subtest: reject provider account organization_id
+ok 9 - reject provider account organization_id
+  ---
+  duration_ms: 0.206084
+  type: 'test'
+  ...
+# Subtest: reject provider account status
+ok 10 - reject provider account status
+  ---
+  duration_ms: 0.282084
+  type: 'test'
+  ...
+# Subtest: reject provider account provider_account_external_id
+ok 11 - reject provider account provider_account_external_id
+  ---
+  duration_ms: 0.05625
+  type: 'test'
+  ...
+# Subtest: reject wrong destination https://app.trace-kit.io/api/next29/webhook/00000000-0000-0000-0000-000000000002
+ok 12 - reject wrong destination https://app.trace-kit.io/api/next29/webhook/00000000-0000-0000-0000-000000000002
+  ---
+  duration_ms: 0.401334
+  type: 'test'
+  ...
+# Subtest: reject wrong destination https://app.trace-kit.io/api/next29/webhook/00000000-0000-0000-0000-000000000001?override=1
+ok 13 - reject wrong destination https://app.trace-kit.io/api/next29/webhook/00000000-0000-0000-0000-000000000001?override=1
+  ---
+  duration_ms: 0.222959
+  type: 'test'
+  ...
+# Subtest: reject wrong destination http://app.trace-kit.io/api/next29/webhook/00000000-0000-0000-0000-000000000001
+ok 14 - reject wrong destination http://app.trace-kit.io/api/next29/webhook/00000000-0000-0000-0000-000000000001
+  ---
+  duration_ms: 0.186083
+  type: 'test'
+  ...
+# Subtest: reject wrong destination https://tracekit-old-tracekit.vercel.app/api/next29/webhook/00000000-0000-0000-0000-000000000001
+ok 15 - reject wrong destination https://tracekit-old-tracekit.vercel.app/api/next29/webhook/00000000-0000-0000-0000-000000000001
+  ---
+  duration_ms: 0.222583
+  type: 'test'
+  ...
+# Subtest: reject wrong destination https://evil.invalid/api/next29/webhook/00000000-0000-0000-0000-000000000001
+ok 16 - reject wrong destination https://evil.invalid/api/next29/webhook/00000000-0000-0000-0000-000000000001
+  ---
+  duration_ms: 0.235667
+  type: 'test'
+  ...
+# Subtest: same store does not permit foreign destination
+ok 17 - same store does not permit foreign destination
+  ---
+  duration_ms: 0.754208
+  type: 'test'
+  ...
+# Subtest: duplicates and unsupported event subscriptions rejected
+ok 18 - duplicates and unsupported event subscriptions rejected
+  ---
+  duration_ms: 0.462375
+  type: 'test'
+  ...
+# Subtest: unrelated vendor subscriptions preserved
+ok 19 - unrelated vendor subscriptions preserved
+  ---
+  duration_ms: 0.7895
+  type: 'test'
+  ...
+# Subtest: no pagination forwarding or loop https://evil.invalid/api/admin/webhooks/
+ok 20 - no pagination forwarding or loop https://evil.invalid/api/admin/webhooks/
+  ---
+  duration_ms: 0.194666
+  type: 'test'
+  ...
+# Subtest: no pagination forwarding or loop https://fixture.29next.store/api/admin/orders/
+ok 21 - no pagination forwarding or loop https://fixture.29next.store/api/admin/orders/
+  ---
+  duration_ms: 0.113917
+  type: 'test'
+  ...
+# Subtest: no pagination forwarding or loop https://fixture.29next.store/api/admin/webhooks/
+ok 22 - no pagination forwarding or loop https://fixture.29next.store/api/admin/webhooks/
+  ---
+  duration_ms: 0.114584
+  type: 'test'
+  ...
+# Subtest: provider scope denial fails closed without response leakage
+ok 23 - provider scope denial fails closed without response leakage
+  ---
+  duration_ms: 0.130417
+  type: 'test'
+  ...
+# Subtest: malformed registration fails closed
+ok 24 - malformed registration fails closed
+  ---
+  duration_ms: 0.119
+  type: 'test'
+  ...
+# Subtest: both onboarding handlers stop before authority/schedule binding when destination verification fails
+ok 25 - both onboarding handlers stop before authority/schedule binding when destination verification fails
+  ---
+  duration_ms: 400.622292
+  type: 'test'
+  ...
+# Subtest: two real connect handlers bind isolated tenants without preseeded routes; customer/order ingestion and reconnect are idempotent
+ok 26 - two real connect handlers bind isolated tenants without preseeded routes; customer/order ingestion and reconnect are idempotent
+  ---
+  duration_ms: 4973.15625
+  type: 'test'
+  ...
+# Subtest: SQL rejects forged identity, foreign membership, denied capability, disabled runtime and raw route writes
+ok 27 - SQL rejects forged identity, foreign membership, denied capability, disabled runtime and raw route writes
+  ---
+  duration_ms: 397.633041
+  type: 'test'
+  ...
+# Subtest: authorized initial history advances in bounded windows instead of silently clipping to the last seven days
+ok 28 - authorized initial history advances in bounded windows instead of silently clipping to the last seven days
+  ---
+  duration_ms: 0.378084
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back route, binding and scheduler creation atomically
+ok 29 - audit failure rolls back route, binding and scheduler creation atomically
+  ---
+  duration_ms: 375.344541
+  type: 'test'
+  ...
+# Subtest: explicit verified Shopify mirror references the tenant's sales origin without duplicate revenue
+ok 30 - explicit verified Shopify mirror references the tenant's sales origin without duplicate revenue
+  ---
+  duration_ms: 913.308542
+  type: 'test'
+  ...
+# Subtest: existing organization STOP/paused scheduler control is never reactivated by onboarding
+ok 31 - existing organization STOP/paused scheduler control is never reactivated by onboarding
+  ---
+  duration_ms: 359.415125
+  type: 'test'
+  ...
+# Subtest: legacy route without binding adopts authorized catch-up and audit while preserving paused state and every route field
+ok 32 - legacy route without binding adopts authorized catch-up and audit while preserving paused state and every route field
+  ---
+  duration_ms: 361.154916
+  type: 'test'
+  ...
+# Subtest: legacy route adopts missing permitted scheduler controls without route mutation; disabled route stays held
+ok 33 - legacy route adopts missing permitted scheduler controls without route mutation; disabled route stays held
+  ---
+  duration_ms: 348.620875
+  type: 'test'
+  ...
+# Subtest: Shopify originating sales and unconfigured roles reject explicitly across tenants; no silent mirror or second revenue origin
+ok 34 - Shopify originating sales and unconfigured roles reject explicitly across tenants; no silent mirror or second revenue origin
+  ---
+  duration_ms: 608.087041
+  type: 'test'
+  ...
+# Subtest: legacy adoption never resets a live import lease; audit failure restores its prior checkpoint and route
+ok 35 - legacy adoption never resets a live import lease; audit failure restores its prior checkpoint and route
+  ---
+  duration_ms: 372.995584
+  type: 'test'
+  ...
+# Subtest: new account classification requires financial authority and allows only one originating source per context
+ok 36 - new account classification requires financial authority and allows only one originating source per context
+  ---
+  duration_ms: 486.583375
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9797.366541

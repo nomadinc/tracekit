@@ -14,6 +14,18 @@ function error(id: JsonRpcId, code: number, message: string) {
   return { jsonrpc: "2.0" as const, id, error: { code, message } };
 }
 
+function unavailableResult() {
+  return { content: [{ type: "text", text: "The requested resource is unavailable." }], isError: true };
+}
+
+export function filterMcpBatchPublication<T extends {id: JsonRpcId}>(message:T, denied: ReadonlySet<object>) {
+  if (!("result" in message) || !message.result || typeof message.result !== "object" ||
+      !("structuredContent" in message.result)) return message;
+  const value = message.result.structuredContent;
+  return value && typeof value === "object" && denied.has(value)
+    ? response(message.id, unavailableResult()) : message;
+}
+
 export async function handleTraceKitMcpMessage(service: TraceKitMcpReadService, raw: unknown, actionService?: TraceKitMcpActionService) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return error(null, -32600, "Invalid Request");
   const request = raw as JsonRpcRequest;
@@ -45,7 +57,7 @@ export async function handleTraceKitMcpMessage(service: TraceKitMcpReadService, 
       if (message === "tool_not_found") return error(id, -32602, "Unknown tool");
       if (message === "invalid_arguments") return error(id, -32602, "Invalid params");
       if (message.includes("unavailable") || message.includes("access_denied")) {
-        return response(id, { content: [{ type: "text", text: "The requested resource is unavailable." }], isError: true });
+        return response(id, unavailableResult());
       }
       const diagnosticEnabled=process.env.TRACEKIT_M13_READ_DIAGNOSTIC==="bounded-v1";const code=/^(?:(?:customer_repository|mcp_customer_repository)_(?:core_http_\\d{3}|core_fetch_failed|core_dns_failed|core_tls_failed|core_timeout|core_connection_failed|scope_unavailable|core_auth_unavailable)|m15_shopify_(?:intent|recovery)_issue_failed:http_\\d{3})$/.test(message)?message:"mcp_read_failed";return response(id,{content:[{type:"text",text:"TraceKit could not complete the request."}],isError:true,...(diagnosticEnabled?{structuredContent:{diagnosticCode:code}}:{})});
     }

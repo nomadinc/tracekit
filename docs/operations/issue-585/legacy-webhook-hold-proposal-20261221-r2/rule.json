@@ -1,0 +1,57 @@
+{
+  "action": {
+    "mitigate": {
+      "action": "deny"
+    }
+  },
+  "active": true,
+  "conditionGroup": [
+    {
+      "conditions": [
+        {
+          "op": "eq",
+          "type": "method",
+          "value": "POST"
+        },
+        {
+          "op": "eq",
+          "type": "route",
+          "value": "/api/next29/webhook/[connectionId]"
+        },
+        {
+          "op": "ninc",
+          "type": "host",
+          "value": [
+            "app.trace-kit.io",
+            "tracekit-eta.vercel.app",
+            "tracekit-1u9l3bjn6-tracekit.vercel.app"
+          ]
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "op": "eq",
+          "type": "method",
+          "value": "POST"
+        },
+        {
+          "op": "pre",
+          "type": "path",
+          "value": "/api/next29/webhook/"
+        },
+        {
+          "op": "ninc",
+          "type": "host",
+          "value": [
+            "app.trace-kit.io",
+            "tracekit-eta.vercel.app",
+            "tracekit-1u9l3bjn6-tracekit.vercel.app"
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "Issue585 fixed release Next29 webhook hold"
+}

@@ -1,0 +1,94 @@
+{
+  "application_source": "9631c339e40e82d3b54a58e9b5ee7c683aa3bc40",
+  "approval_first_recorded_utc": "2026-12-21T20:05:08Z",
+  "attempts": {
+    "core_version_uploads": 2,
+    "migration": 1,
+    "mutation_retries": 0,
+    "vercel_creation": 1
+  },
+  "cloudflare": {
+    "bundle_sha256": "a03afae75114f92f8adf988ff87a3057714a38b4901c2b6d8a2cfbe9751b3d83",
+    "held_candidate": "f583da46-f31b-4099-b7ec-2cf180775b3b",
+    "held_candidate_gate": "true, inactive only",
+    "normal_candidate": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+    "normal_initial_observer_error": "latest-settings annotations changed as expected for uploaded version; read-only exact version reconciliation proved unchanged serving configuration before second separately authorized upload",
+    "serving_deployment": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+    "serving_maintenance_gate": "false",
+    "serving_rollback_version": "9d782887-c00a-4799-a772-b5f3ead0518f",
+    "serving_traffic_percentage": 100,
+    "serving_version_metadata_sha256": "20690e638cf931fed585640d284d6e0b11845366b749763c92ce3e449bf9c4e2",
+    "traffic_domains_queues_cron_serving_configuration_unchanged": true,
+    "unknown_outcome_remaining": false
+  },
+  "disposition": "AUTHORIZED_CANDIDATES_CREATED_PUBLICATION_AND_CUTOVER_HELD",
+  "historical": {
+    "cohort_sha256": "a49d9818220321278da5533b50a8b6d35a193e9746aeb6a300019074136487dc",
+    "excluded": 87,
+    "orders": 158,
+    "people": 155,
+    "published": 0,
+    "storage_downloads_repeated": 0
+  },
+  "independent_acceptance": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7924835840",
+  "mitch_functional": false,
+  "package_sha256": "f20c926109e3138e2e1d6ab08a98d030ad4164946198448c05a585c02342a864",
+  "private_receipt_manifest_sha256": "597cd0c953e0d81e296794c65c2431786d0c9e4148b805b3bb8dee3adb2349a6",
+  "prohibited_actions_performed": {
+    "credential_activation": false,
+    "historical_publication": false,
+    "merge": false,
+    "onboarding_readiness_activation": false,
+    "stop_change": false,
+    "traffic_cutover": false,
+    "writer_hold": false
+  },
+  "protected_checks": {
+    "actual_workos_or_mitch_session": "NOT_TESTED_LOGIN_BLOCKED_CALLBACK_ALLOWLIST",
+    "signed_out_status": 200,
+    "unauthenticated_api_status": 307,
+    "webhook_code": "webhook_runtime_unavailable",
+    "webhook_status": 404,
+    "workos_redirect": "/redirect-uri-invalid"
+  },
+  "remaining_prerequisites": [
+    "exact WorkOS staged callback allowlist addition (not authorized by Grant D)",
+    "owner-selected minimal Mac root-bootstrap path correction independent acceptance",
+    "owner-private direct verify-full postgres custody and signing/bootstrap setup",
+    "explicit STOP custodian applicability/handoff",
+    "fresh final cutoff/SQL/authority/nonce/stage evidence and separate publication/cutover grant"
+  ],
+  "request_id": "issue585-compatible-candidates-20261221-r1",
+  "request_sha256": "998e28307d1c8046478a2064703ed38c71f8c10af496f57f41bbefed5fe18685",
+  "schema": {
+    "business_rows_changed": 0,
+    "empty_tables": 3,
+    "four_roles_and_five_edge_graph_preserved": true,
+    "function_body_sha256": "edaa3588b1e772ce09fce80ea0ab7e88ec9e1c67320d633f8f0ad3609e1d6de4",
+    "ledger_name": "commerce_publication_onboarding",
+    "ledger_version": "20261221200721",
+    "public_anon_authenticated_acls": 0,
+    "rls_enabled": true,
+    "runtime_readiness_rows": 0,
+    "service_rpc_execute": true,
+    "service_table_writes": false,
+    "sql_sha256": "8a4a7bea3e09e601b3f2a2ab58d288097b04fafae1f7b8a5decb5bcfda05fcc7"
+  },
+  "vercel": {
+    "auto_assign_custom_domains": false,
+    "deployment_id": "dpl_GGRza8XMAPVZebFJSK5u4eXfHk4V",
+    "live_alias_cron_protection_global_ignore_unchanged": true,
+    "live_rollback": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+    "new_bypass_secret_or_share_link": false,
+    "preview_branch_target_preserved": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "production_domains_currently_on_rollback": [
+      "app.trace-kit.io",
+      "tracekit-eta.vercel.app"
+    ],
+    "ready_state": "READY",
+    "ready_substate": "STAGED",
+    "target": "production",
+    "url": "https://tracekit-1u9l3bjn6-tracekit.vercel.app"
+  },
+  "window_end_utc": "2026-12-21T22:05:08Z"
+}

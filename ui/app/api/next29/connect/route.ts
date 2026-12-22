@@ -1,3 +1,4 @@
+import { checkNext29OnboardingWebhook } from "@/lib/commerce/next29-onboarding-webhook-check";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
@@ -5,6 +6,8 @@ import { createCommerceControlPlane } from "@/lib/commerce/server-control-plane"
 import { MemoryCommerceEvidenceStore } from "@/lib/commerce/evidence-store";
 import { CommerceProviderConnectionVerifier } from "@/lib/commerce/provider-verifier";
 import { normalizeNext29Store, serializeNext29ConnectionCredential } from "@/lib/commerce/next29-verifier";
+import { publicationOnboardingScope, bindVerifiedPublication } from "@/lib/commerce/publication-onboarding";
+import { commercePersistenceRequest } from "@/lib/commerce/supabase-control-repository";
 
 const responseHeaders = (requestId: string) => ({ "x-tracekit-request-id": requestId });
 const success = (requestId: string, body: Record<string, unknown>, status = 200) => NextResponse.json({ ok: true, ...body, requestId }, { status, headers: responseHeaders(requestId) });
@@ -37,6 +40,13 @@ export async function POST(request: Request) {
 
     const store = normalizeNext29Store(body.store);
     if (!store) return failure(requestId, 400, "invalid_request", "Enter a valid 29Next store slug or store domain.");
+    const onboardingEnabled = process.env.COMMERCE_PUBLICATION_ONBOARDING_ENABLED === "true";
+    let onboarding: ReturnType<typeof publicationOnboardingScope> | null = null;
+    if (onboardingEnabled) {
+      try { onboarding = publicationOnboardingScope(resolution.session, {
+        businessContextId: body.businessContextId, importFrom: body.importFrom, requestId: setupRequestId, financialPurpose:body.financialPurpose,
+      }); } catch { return failure(requestId, 400, "invalid_publication_scope", "Select an available workspace and valid import start date."); }
+    }
 
     let credentialSecret: string;
     try {
@@ -52,7 +62,7 @@ export async function POST(request: Request) {
       environment: "production",
       setupRequestId,
     });
-    await plane.upsertProviderAccount(resolution.session, connection.id, { externalId: store });
+    const providerAccount = await plane.upsertProviderAccount(resolution.session, connection.id, { externalId: store });
     const credential = await plane.credentialStatus(resolution.session, connection.id);
     if (credential.status === "missing") {
       try {
@@ -64,21 +74,29 @@ export async function POST(request: Request) {
 
     try {
       await plane.verifyConnection(resolution.session, connection.id);
+    } catch {
+      return success(requestId, { connectionId: connection.id, verified: false, status: "degraded", provider: "next29",
+        message: "29Next credentials were saved securely, but one or more read scopes could not be verified." }, 201);
+    }
+    try {
+      let webhook = null;
+      if (onboarding) {
+        try { webhook = await checkNext29OnboardingWebhook(resolution.session, connection.id, providerAccount.id); }
+        catch { return failure(requestId, 409, "webhook_destination_unverified", "The store is verified, but its TraceKit webhook destination could not be verified. Check the connection destination and webhook read access before completing setup."); }
+      }
+      const publication = onboarding ? await bindVerifiedPublication(commercePersistenceRequest, onboarding,
+        connection.id, providerAccount.id, process.env.COMMERCE_PUBLICATION_RUNTIME_REVISION || "") : null;
       return success(requestId, {
         connectionId: connection.id,
         verified: true,
         status: "connected",
         provider: "next29",
+        publication,
+        webhook,
         message: "29Next connected and read scopes verified successfully.",
       }, 201);
     } catch {
-      return success(requestId, {
-        connectionId: connection.id,
-        verified: false,
-        status: "degraded",
-        provider: "next29",
-        message: "29Next credentials were saved securely, but one or more read scopes could not be verified.",
-      }, 201);
+      return failure(requestId, 409, "publication_onboarding_pending", "The store is verified. Workspace setup is not complete; retry this connection setup or review its publication status.");
     }
   } catch {
     return failure(requestId, 500, "internal_error", "TraceKit could not complete the 29Next connection operation.", true);

@@ -1,0 +1,70 @@
+{
+  "aliases": {
+    "app.trace-kit.io": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE",
+    "preview.trace-kit.io": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "tracekit-eta.vercel.app": "dpl_FWCkRWM6LihXNjEK2zzU1hQ8uYbE"
+  },
+  "cron_paths_and_cadences_preserved": true,
+  "database": {
+    "routes": 0,
+    "runs": [
+      {
+        "created_at": "2026-12-21T22:21:21.505617+00:00",
+        "status": "completed"
+      },
+      {
+        "created_at": "2026-12-21T22:21:21.145067+00:00",
+        "status": "completed"
+      },
+      {
+        "created_at": "2026-12-21T22:20:47.645614+00:00",
+        "status": "failed"
+      }
+    ],
+    "schedules": [
+      {
+        "enabled": true,
+        "id": "25690c9f-e251-4716-b75f-3b8f789a7a48",
+        "last_enqueued_at": "2026-12-21T22:20:47.325+00:00",
+        "last_failed_at": "2026-10-27T13:30:47.686+00:00",
+        "leased": false,
+        "next_overlap_at": "2026-12-21T23:20:47.325+00:00",
+        "version": 4
+      },
+      {
+        "enabled": true,
+        "id": "5cd312a5-8905-4fbc-a748-b79030a21e58",
+        "last_enqueued_at": "2026-12-21T22:20:47.325+00:00",
+        "last_failed_at": "2026-12-21T22:20:47.325+00:00",
+        "leased": false,
+        "next_overlap_at": "2026-12-21T22:25:47.325+00:00",
+        "version": 4
+      },
+      {
+        "enabled": true,
+        "id": "e03a8074-049b-4cda-9388-c8b670d47bff",
+        "last_enqueued_at": "2026-12-21T22:20:47.325+00:00",
+        "last_failed_at": "2026-10-27T13:30:47.686+00:00",
+        "leased": false,
+        "next_overlap_at": "2026-12-21T23:20:47.325+00:00",
+        "version": 4
+      }
+    ],
+    "utc": "2026-12-21T22:24:53.898441+00:00"
+  },
+  "no_positive_signed_webhook_or_new_order_claim": true,
+  "status": "RESTORED_CONTROLS_VERIFIED",
+  "utc": "2026-12-21T22:24:53.908925+00:00",
+  "webhook_negative_auth_probes": {
+    "app.trace-kit.io": {
+      "code": "signature_missing",
+      "ok": false,
+      "status": 400
+    },
+    "tracekit-nva51nuhh-tracekit.vercel.app": {
+      "code": "signature_missing",
+      "ok": false,
+      "status": 400
+    }
+  }
+}

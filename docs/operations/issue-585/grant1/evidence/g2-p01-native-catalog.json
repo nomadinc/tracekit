@@ -1,0 +1,97 @@
+{
+  "functions": [
+    {
+      "acl": "{nomadm=X/nomadm}",
+      "config": [
+        "search_path=pg_catalog",
+        "row_security=on"
+      ],
+      "definition_sha256": "9bfc5fb19566d8ae76cff549e3cb7bfadeee55ca1f1111dfb67a820e226aa327",
+      "name": "tracekit_issue585_lock.check_complete_mutation()",
+      "owner": "nomadm",
+      "security_definer": true
+    },
+    {
+      "acl": "{nomadm=X/nomadm}",
+      "config": [
+        "search_path=pg_catalog",
+        "row_security=on"
+      ],
+      "definition_sha256": "65a0515f8dffd9a6016e98c85c12c4c4374e178165306aaa97bf6431bf612d98",
+      "name": "tracekit_issue585_lock.effective_mutation_permit()",
+      "owner": "nomadm",
+      "security_definer": true
+    },
+    {
+      "acl": "{nomadm=X/nomadm}",
+      "config": [
+        "search_path=pg_catalog",
+        "row_security=on"
+      ],
+      "definition_sha256": "1c211afc4641751725092402428d6837913af9ad1c6929ef69908e372498126f",
+      "name": "tracekit_issue585_lock.guard_mutation()",
+      "owner": "nomadm",
+      "security_definer": true
+    }
+  ],
+  "tables": [
+    {
+      "acl": "{nomadm=arwdDxtm/nomadm,tracekit_issue585_permit_writer=ar/nomadm}",
+      "name": "mutation_plans",
+      "owner": "nomadm",
+      "release_delete": false,
+      "release_insert": false,
+      "release_update": false
+    },
+    {
+      "acl": "{nomadm=arwdDxtm/nomadm}",
+      "name": "mutation_uses",
+      "owner": "nomadm",
+      "release_delete": false,
+      "release_insert": false,
+      "release_update": false
+    }
+  ],
+  "triggers": [
+    {
+      "deferrable": false,
+      "definition": "CREATE TRIGGER issue585_mutation_guard AFTER INSERT OR DELETE OR UPDATE ON public.platform_orders FOR EACH ROW EXECUTE FUNCTION tracekit_issue585_lock.guard_mutation()",
+      "enabled": "O",
+      "initially_deferred": false,
+      "name": "issue585_mutation_guard",
+      "relation": "platform_orders"
+    },
+    {
+      "deferrable": false,
+      "definition": "CREATE TRIGGER issue585_mutation_guard AFTER INSERT OR DELETE OR UPDATE ON public.tracekit_context_publication_routes FOR EACH ROW EXECUTE FUNCTION tracekit_issue585_lock.guard_mutation()",
+      "enabled": "O",
+      "initially_deferred": false,
+      "name": "issue585_mutation_guard",
+      "relation": "tracekit_context_publication_routes"
+    },
+    {
+      "deferrable": false,
+      "definition": "CREATE TRIGGER issue585_mutation_guard AFTER INSERT OR DELETE OR UPDATE ON public.tracekit_historical_publication_approvals FOR EACH ROW EXECUTE FUNCTION tracekit_issue585_lock.guard_mutation()",
+      "enabled": "O",
+      "initially_deferred": false,
+      "name": "issue585_mutation_guard",
+      "relation": "tracekit_historical_publication_approvals"
+    },
+    {
+      "deferrable": false,
+      "definition": "CREATE TRIGGER issue585_mutation_guard AFTER INSERT OR DELETE OR UPDATE ON public.tracekit_published_orders FOR EACH ROW EXECUTE FUNCTION tracekit_issue585_lock.guard_mutation()",
+      "enabled": "O",
+      "initially_deferred": false,
+      "name": "issue585_mutation_guard",
+      "relation": "tracekit_published_orders"
+    },
+    {
+      "deferrable": true,
+      "definition": "CREATE CONSTRAINT TRIGGER issue585_mutation_complete AFTER INSERT ON tracekit_issue585_lock.mutation_uses DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION tracekit_issue585_lock.check_complete_mutation()",
+      "enabled": "O",
+      "initially_deferred": true,
+      "name": "issue585_mutation_complete",
+      "relation": "tracekit_issue585_lock.mutation_uses"
+    }
+  ]
+}

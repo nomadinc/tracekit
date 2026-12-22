@@ -1,0 +1,56 @@
+{
+  "credentials_read": false,
+  "euid": 501,
+  "hostname": "Mac",
+  "kvm_present": false,
+  "mutations": false,
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "postgres_direct": [
+    {
+      "address": "34.233.229.137",
+      "family": 2,
+      "tcp5432": "REACHABLE"
+    }
+  ],
+  "python": "3.9.6",
+  "runtime_binaries": {
+    "bwrap": {
+      "path": null
+    },
+    "docker": {
+      "mode": "0o755",
+      "path": "/usr/local/bin/docker",
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+      "uid": 501
+    },
+    "firecracker": {
+      "path": null
+    },
+    "podman": {
+      "path": null
+    },
+    "psql": {
+      "mode": "0o555",
+      "path": "/opt/homebrew/bin/psql",
+      "sha256": "489412cf78f2745d95a5cf5778b6d2731406e98529ff32964007140135011557",
+      "uid": 501
+    },
+    "python3": {
+      "mode": "0o755",
+      "path": "/usr/bin/python3",
+      "sha256": "506cb2ddd061e2992c8ee7c53853340688b53d9fcec94c3aa936524cea5b40cb",
+      "uid": 0
+    },
+    "qemu-system-x86_64": {
+      "path": null
+    },
+    "systemd-run": {
+      "path": null
+    }
+  },
+  "stop": {
+    "absence_is_not_release_authorization": true,
+    "present": false
+  },
+  "user_namespaces_setting": "UNAVAILABLE"
+}

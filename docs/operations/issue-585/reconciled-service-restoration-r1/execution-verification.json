@@ -1,0 +1,55 @@
+{
+  "actual_mitch_historical_acceptance": false,
+  "aliases": {
+    "app.trace-kit.io": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+    "preview.trace-kit.io": "dpl_8AGEeRSJpXRKfc7QFj3nK9kYbWDC",
+    "tracekit-eta.vercel.app": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L"
+  },
+  "all_five_crons_preserved": true,
+  "canonical_orders": 245,
+  "core_deployment": "e05d9e69-0140-4cd8-bbcf-96b3a01f0e4d",
+  "core_version": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+  "duplicate_financial_events": 0,
+  "duplicate_provider_orders": 0,
+  "enabled_schedules": 3,
+  "financial_missing_lineage": 45,
+  "financial_rows": 303,
+  "firewall_active_version": 4,
+  "historical_retry": false,
+  "orders_runs": [
+    {
+      "completed_at": null,
+      "last_error_code": null,
+      "records_failed": 0,
+      "records_seen": 0,
+      "started_at": "2026-12-22T02:00:47.706+00:00",
+      "status": "running"
+    },
+    {
+      "completed_at": "2026-12-22T01:57:07.759+00:00",
+      "last_error_code": null,
+      "records_failed": 0,
+      "records_seen": 50,
+      "started_at": "2026-12-22T01:55:48.121+00:00",
+      "status": "completed"
+    }
+  ],
+  "publication_routes": 0,
+  "readiness": [
+    {
+      "allow_scheduler_controls": true,
+      "enabled": true,
+      "revision": "ee97c6671d81413626fa38d1e22a539326d0f916",
+      "singleton": true
+    }
+  ],
+  "release_rule_absent": true,
+  "signed_webhook_delivery_proven": false,
+  "status": "NORMAL_SERVICE_RESTORED_VERIFIED_HISTORICAL_PUBLICATION_PENDING",
+  "stop_changed": false,
+  "ui": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "utc": "2026-12-22T02:00:48.563318+00:00",
+  "webhook_receipts": 0,
+  "webhook_unsigned_code": "signature_missing",
+  "webhook_unsigned_status": 400
+}

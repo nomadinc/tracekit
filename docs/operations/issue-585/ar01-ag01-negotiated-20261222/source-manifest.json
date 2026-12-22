@@ -1,0 +1,20 @@
+{
+  "baseline": "c9c5d9355be69c388c0121bcc66b07b8c02bc64d",
+  "supersedes_implementation": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "files": {
+    "api/src/customer-explorer.ts": "ddef706c17e78bbf6d81ea2cc5d0d6df246c70f78f2f2a908d7d62eaff6fb0d5",
+    "api/src/index.ts": "e343e89506d866f065197b55aa457216edb708a01180287bce008c277d102316",
+    "scripts/release/validate-acceptance.mjs": "8705c2e2a8c201cf9cb491e5175bf6a43e3c745bd1b5f180250ea89c2f747665",
+    "ui/app/api/customer-orders/route.ts": "02ccc62b6ee5e0a7cc8c3c61077b9a6587c8ad3badf042fbce8e64db952f29f0",
+    "ui/lib/identity/scoped-core-runtime.ts": "5fbfd7fb6d06ed90864b3a9d51c5035666151a48a5b6ae317eae4580168f02e7",
+    "ui/lib/orders/production-repository.ts": "b7f4f58c8175e0212ef13518ccd8f131dff6dd856e09d053fee3d1c44ada7131",
+    "ui/tests/exact-order-core-client.test.ts": "44c1e6c571ab2271e253360bdadfbf4de01bf8ae2489dceaeb3ce3b8178c0f7a",
+    "ui/tests/release-acceptance-gate.test.ts": "0e46dcf99e216f4e57b4992f3116c23e5d5d46d90787551e2a59581a19f5fbf6",
+    "ui/package.json": "c7c1fbc1671843df3d3aff4fb2744be2bd44f4501bd83716c91f92d7cbfa6284",
+    "docs/operations/MANDATORY_RELEASE_ACCEPTANCE.md": "070541a59e17679e253834bb722e141da635096aa9d547d42f3ce7a996f2a4f9"
+  },
+  "findings": [
+    "A-R01",
+    "A-G01"
+  ]
+}

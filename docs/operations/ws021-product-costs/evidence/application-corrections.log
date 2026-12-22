@@ -1,0 +1,61 @@
+✔ default roles resolve to typed permission collections (1.088528ms)
+✔ shell variants follow Account type rather than role labels (0.204728ms)
+✔ Agency and Client Organization access remains membership scoped (0.9902ms)
+✔ Business Contexts are restricted to the active allowed Organization (0.250967ms)
+✔ session normalization removes inaccessible Organization and Business Context state (0.335265ms)
+✔ route authorization checks permission, Organization scope, and shell variant (0.328534ms)
+✔ persistent Organization UUIDs are authorized from membership scope without consulting mock IDs (0.196676ms)
+✔ each representative identity resolves the permissions that drive its navigation (0.336777ms)
+✔ guarded manager enable dispatches exact scoped operation once (77.127104ms)
+✔ ordinary customer cannot grant management (17.79442ms)
+✔ operator without permission cannot grant management (8.801522ms)
+✔ no unrelated permission or role change may be smuggled (10.525896ms)
+✔ customer sees Product Costs without management or financial administration (1.264332ms)
+✔ read uses only authoritative actor and organization (3.208898ms)
+✔ conflicting/missing scope rejected organization_id=foreign (0.499241ms)
+✔ conflicting/missing scope rejected organization_id=8f6bb14b-2126-49b8-bfdb-c60edbc3549b&organization_id=foreign (0.390358ms)
+✔ conflicting/missing scope rejected organization_id=8f6bb14b-2126-49b8-bfdb-c60edbc3549b&workspace_id=foreign (0.298289ms)
+✔ conflicting/missing scope rejected  (0.295374ms)
+✔ readonly cannot mutate rules (0.62487ms)
+✔ readonly cannot mutate rules/update (0.456146ms)
+✔ readonly cannot mutate rules/delete (0.340122ms)
+✔ readonly cannot mutate import (0.38582ms)
+✔ readonly cannot mutate import/preview (0.53208ms)
+✔ manager dispatches one scoped save without retries (1.862442ms)
+✔ scope injection rejected before persistence (0.422155ms)
+✔ switching active organization cannot write through old page (0.267262ms)
+✔ CSV preview and import are separate single transactional dispatches (1.849833ms)
+✔ malformed CSV and actor CSV hints are rejected (0.489596ms)
+✔ transport errors do not retry or claim success (0.715166ms)
+✔ cross-origin request is denied without session or persistence (0.255304ms)
+✔ suspended customer is denied before persistence (0.234022ms)
+✔ explicit view denial is not bypassed by navigation (0.176736ms)
+✔ unexpected foreign RPC envelope is never returned to customer (0.296286ms)
+✔ real-data middleware permits only the exact scoped cost handlers (0.203736ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 768.658435
+✔ actual page loads scoped catalog and makes no direct Core requests (155.425862ms)
+✔ readonly fieldset disables writes and callback cannot save (61.107161ms)
+✔ manager creates then edits package costs through actual page handlers (62.533528ms)
+✔ blank COGS is rejected without a write; explicit zero is valid (29.87181ms)
+✔ unavailable backend is explicit, not empty or certified zero (42.063201ms)
+✔ organization switch clears old catalog before new scope loads (26.385024ms)
+✔ legacy mutation endpoint and production fallback are absent from rendered caller (0.614504ms)
+✔ pending new tenant never renders prior tenant costs (47.402354ms)
+✔ actual Settings layout keeps exact path gate /settings/product-costs (8.635131ms)
+✔ actual Settings layout keeps exact path gate /settings (4.695734ms)
+✔ actual Settings layout keeps exact path gate /settings/integrations (3.968731ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 671.688595

@@ -1,0 +1,5372 @@
+{
+  "admin_preflight": [
+    {
+      "preflight": {
+        "ssl": {
+          "ssl": true,
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "version": "TLSv1.3"
+        },
+        "tables": [
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "commerce_evidence_records",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "commerce_provider_accounts",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "commerce_provider_connections",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "commerce_source_mappings",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "commerce_sync_runs",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "commerce_sync_schedules",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "people",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "person_source_identities",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "platform_orders",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "tracekit_business_contexts",
+            "owner": "postgres",
+            "select": true,
+            "policies": 0,
+            "force_rls": false,
+            "grant_select": true,
+            "grant_update": true,
+            "grant_maintain": true
+          }
+        ],
+        "monitor": {
+          "pg_monitor_member": true,
+          "read_all_stats_usage": true
+        },
+        "database": "postgres",
+        "memberships": [
+          {
+            "set": true,
+            "role": "pg_monitor",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_monitor",
+            "admin": false,
+            "member": "supabase_etl_admin",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_monitor",
+            "admin": false,
+            "member": "supabase_read_only_user",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_read_all_settings",
+            "admin": false,
+            "member": "pg_monitor",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_read_all_stats",
+            "admin": false,
+            "member": "pg_monitor",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_stat_scan_tables",
+            "admin": false,
+            "member": "pg_monitor",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_signal_backend",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_read_all_data",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_read_all_data",
+            "admin": false,
+            "member": "supabase_etl_admin",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_read_all_data",
+            "admin": false,
+            "member": "supabase_read_only_user",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "pg_create_subscription",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "anon",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "anon",
+            "admin": false,
+            "member": "authenticator",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "authenticated",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "authenticated",
+            "admin": false,
+            "member": "authenticator",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "service_role",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "service_role",
+            "admin": false,
+            "member": "authenticator",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "authenticator",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "authenticator",
+            "admin": false,
+            "member": "supabase_storage_admin",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "supabase_privileged_role",
+            "admin": false,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "supabase_privileged_role",
+            "admin": false,
+            "member": "supabase_etl_admin",
+            "grantor": "supabase_admin",
+            "inherit": true,
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_migration_auditor",
+            "admin": false,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_release",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_lock_owner",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_permit_writer",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "tracekit_issue585_permit_writer",
+            "admin": false,
+            "member": "tracekit_issue585_permit_operator",
+            "grantor": "postgres",
+            "inherit": false,
+            "grantor_oid": "16384"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_permit_operator",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "grantor_oid": "10"
+          }
+        ],
+        "observed_at": "2026-12-21T16:55:21.15807+00:00",
+        "current_user": "postgres",
+        "row_security": "on",
+        "session_user": "postgres",
+        "database_owner": "postgres",
+        "operator_roles": [
+          {
+            "oid": "16384",
+            "name": "postgres",
+            "login": true,
+            "super": false,
+            "createdb": true,
+            "bypassrls": true,
+            "createrole": true,
+            "replication": true
+          },
+          {
+            "oid": "10",
+            "name": "supabase_admin",
+            "login": true,
+            "super": true,
+            "createdb": true,
+            "bypassrls": true,
+            "createrole": true,
+            "replication": true
+          },
+          {
+            "oid": "58205504",
+            "name": "tracekit_issue585_lock_owner",
+            "login": false,
+            "super": false,
+            "createdb": false,
+            "bypassrls": false,
+            "createrole": false,
+            "replication": false
+          },
+          {
+            "oid": "58205506",
+            "name": "tracekit_issue585_permit_writer",
+            "login": false,
+            "super": false,
+            "createdb": false,
+            "bypassrls": false,
+            "createrole": false,
+            "replication": false
+          },
+          {
+            "oid": "58205502",
+            "name": "tracekit_issue585_release",
+            "login": false,
+            "super": false,
+            "createdb": false,
+            "bypassrls": false,
+            "createrole": false,
+            "replication": false
+          },
+          {
+            "oid": "58205508",
+            "name": "tracekit_issue585_permit_operator",
+            "login": false,
+            "super": false,
+            "createdb": false,
+            "bypassrls": false,
+            "createrole": false,
+            "replication": false
+          }
+        ],
+        "private_schema": null,
+        "database_create": true,
+        "private_objects": null,
+        "server_version_num": "170006",
+        "public_schema_owner": "pg_database_owner",
+        "public_schema_create": true,
+        "createrole_self_grant": "",
+        "publication_functions": null
+      }
+    }
+  ],
+  "source_catalog": [
+    {
+      "source_catalog": {
+        "relations": [
+          {
+            "oid": "206029",
+            "kind": "r",
+            "name": "commerce_evidence_records",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "sync_run_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "source_object_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "source_object_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "payload_hash",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "storage_backend",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "storage_reference",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "content_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "byte_size",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "source_created_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "source_updated_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "observed_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "ingestion_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "normalizer_version",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "mapping_version",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "pii_classification",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "retention_policy",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "deleted_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              }
+            ],
+            "indexes": [
+              {
+                "name": "commerce_evidence_records_connection_id_provider_account_id_key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_evidence_records_connection_id_provider_account_id_key ON public.commerce_evidence_records USING btree (connection_id, provider_account_id, source_object_type, source_object_id, payload_hash)"
+              },
+              {
+                "name": "commerce_evidence_records_org_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_evidence_records_org_id_uidx ON public.commerce_evidence_records USING btree (organization_id, id)"
+              },
+              {
+                "name": "commerce_evidence_records_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_evidence_records_pkey ON public.commerce_evidence_records USING btree (id)"
+              },
+              {
+                "name": "commerce_evidence_records_storage_backend_storage_reference_key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_evidence_records_storage_backend_storage_reference_key ON public.commerce_evidence_records USING btree (storage_backend, storage_reference)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_10102857",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_10102858",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_10213090",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_10213091",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206189",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206190",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206243",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206244",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206282",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206283",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206322",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206323",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206361",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206362",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206395",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206396",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208122",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208123",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208142",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208143",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208177",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208178",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208212",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208213",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208288",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208289",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208449",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208450",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218737",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218738",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218829",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218830",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229750",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229751",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229755",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229756",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229760",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229761",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229765",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229766",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242598",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242599",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263306",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263307",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263340",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263341",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_3177220",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_3177221",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094404",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094405",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271189",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271190",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7831566",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7831567",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206052",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206053",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206057",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206058",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "commerce_evidence_immutable_guard_trigger",
+                "enabled": "O",
+                "internal": false
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "commerce_evidence_records_provider_account_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+              },
+              {
+                "name": "commerce_evidence_records_sync_run_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id, sync_run_id) REFERENCES commerce_sync_runs(organization_id, connection_id, provider_account_id, id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "205920",
+            "kind": "r",
+            "name": "commerce_provider_accounts",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_external_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_label",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              }
+            ],
+            "indexes": [
+              {
+                "name": "commerce_provider_accounts_connection_id_provider_account_e_key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_accounts_connection_id_provider_account_e_key ON public.commerce_provider_accounts USING btree (connection_id, provider_account_external_id)"
+              },
+              {
+                "name": "commerce_provider_accounts_external_active_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX commerce_provider_accounts_external_active_idx ON public.commerce_provider_accounts USING btree (provider_account_external_id, connection_id, organization_id) WHERE (status = 'active'::text)"
+              },
+              {
+                "name": "commerce_provider_accounts_org_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_accounts_org_id_uidx ON public.commerce_provider_accounts USING btree (organization_id, id)"
+              },
+              {
+                "name": "commerce_provider_accounts_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_accounts_pkey ON public.commerce_provider_accounts USING btree (id)"
+              },
+              {
+                "name": "commerce_provider_accounts_scope_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_accounts_scope_id_uidx ON public.commerce_provider_accounts USING btree (organization_id, connection_id, id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_1725281",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_1725282",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_1725310",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_1725311",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_205998",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_205999",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206050",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206051",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206082",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206083",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206184",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206185",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206238",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206239",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206267",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206268",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206307",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206308",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206351",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206352",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206385",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206386",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208107",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208108",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208127",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208128",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208167",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208168",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208202",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208203",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208278",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208279",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211578",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211579",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211607",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211608",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218732",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218733",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218839",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218840",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_22509836",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_22509837",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229629",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229630",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229654",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229655",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229679",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229680",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229691",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229692",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229729",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229730",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_241254",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_241255",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242568",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242569",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242666",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242667",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263301",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263302",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263335",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263336",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_3177215",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_3177216",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_3177239",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_3177240",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094386",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094387",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271144",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271145",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271184",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271185",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7493266",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7493267",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7831445",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7831446",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7831559",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7831560",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205939",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205940",
+                "enabled": "O",
+                "internal": true
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "commerce_provider_accounts_connection_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id) REFERENCES commerce_provider_connections(organization_id, id) ON DELETE CASCADE"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "205893",
+            "kind": "r",
+            "name": "commerce_provider_connections",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "display_name",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "environment",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "external_account_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "capabilities",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "last_success_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_error_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_error_code",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "setup_request_id",
+                "type": "uuid",
+                "notnull": false
+              }
+            ],
+            "indexes": [
+              {
+                "name": "commerce_provider_connections_external_account_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_connections_external_account_uidx ON public.commerce_provider_connections USING btree (organization_id, provider, environment, external_account_id) WHERE (external_account_id IS NOT NULL)"
+              },
+              {
+                "name": "commerce_provider_connections_org_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_connections_org_id_uidx ON public.commerce_provider_connections USING btree (organization_id, id)"
+              },
+              {
+                "name": "commerce_provider_connections_org_provider_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX commerce_provider_connections_org_provider_idx ON public.commerce_provider_connections USING btree (organization_id, provider, status)"
+              },
+              {
+                "name": "commerce_provider_connections_org_setup_request_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_connections_org_setup_request_uidx ON public.commerce_provider_connections USING btree (organization_id, setup_request_id) WHERE (setup_request_id IS NOT NULL)"
+              },
+              {
+                "name": "commerce_provider_connections_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_provider_connections_pkey ON public.commerce_provider_connections USING btree (id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_205937",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_205938",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_205959",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_205960",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206262",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206263",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206297",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206298",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206346",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206347",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206375",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206376",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206426",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206427",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208102",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208103",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208234",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208235",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208430",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208431",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208470",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208471",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208497",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208498",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208531",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208532",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_210060",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_210061",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_210085",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_210086",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211961",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211962",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_212047",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_212048",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_22509831",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_22509832",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_241249",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_241250",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205915",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205916",
+                "enabled": "O",
+                "internal": true
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "commerce_provider_connections_organization_account_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, account_id) REFERENCES tracekit_organizations(id, owning_account_id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "206062",
+            "kind": "r",
+            "name": "commerce_source_mappings",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "source_object_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "source_object_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "canonical_object_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "canonical_object_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "first_seen_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "last_seen_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "source_created_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "source_updated_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "payload_hash",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "mapping_version",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "state",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              }
+            ],
+            "indexes": [
+              {
+                "name": "commerce_source_mappings_active_order_lookup_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX commerce_source_mappings_active_order_lookup_idx ON public.commerce_source_mappings USING btree (organization_id, source_object_id) INCLUDE (canonical_object_id) WHERE ((canonical_object_type = 'order'::text) AND (state = 'active'::text))"
+              },
+              {
+                "name": "commerce_source_mappings_connection_id_provider_account_id__key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_source_mappings_connection_id_provider_account_id__key ON public.commerce_source_mappings USING btree (connection_id, provider_account_id, source_object_type, source_object_id)"
+              },
+              {
+                "name": "commerce_source_mappings_org_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_source_mappings_org_id_uidx ON public.commerce_source_mappings USING btree (organization_id, id)"
+              },
+              {
+                "name": "commerce_source_mappings_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_source_mappings_pkey ON public.commerce_source_mappings USING btree (id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_206277",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206278",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206317",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206318",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206356",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206357",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206390",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206391",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208293",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208294",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094409",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094410",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206084",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206085",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "tracekit_shopify_binding_mapping",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "tracekit_shopify_binding_mapping_truncate",
+                "enabled": "O",
+                "internal": false
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "commerce_source_mappings_provider_account_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "205967",
+            "kind": "r",
+            "name": "commerce_sync_runs",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "sync_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "mode",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "started_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "completed_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "cancelled_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "requested_by_user_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "source_total_items",
+                "type": "bigint",
+                "notnull": false
+              },
+              {
+                "name": "pages_planned",
+                "type": "integer",
+                "notnull": false
+              },
+              {
+                "name": "pages_completed",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "records_seen",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "records_created",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "records_updated",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "records_unchanged",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "records_failed",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "warnings_count",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "last_error_code",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "last_error_summary",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "lease_owner",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "lease_expires_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "heartbeat_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "attempt",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "resume_from_run_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "provider_request_count",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "evidence_writes",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "evidence_reuses",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "provider_total_start",
+                "type": "bigint",
+                "notnull": false
+              },
+              {
+                "name": "provider_total_end",
+                "type": "bigint",
+                "notnull": false
+              },
+              {
+                "name": "stopping_reason",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "overlap_pages_scanned",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "page_shift_detected",
+                "type": "boolean",
+                "notnull": true
+              },
+              {
+                "name": "deeper_reconciliation_required",
+                "type": "boolean",
+                "notnull": true
+              },
+              {
+                "name": "freshness_result",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "scheduler_idempotency_key",
+                "type": "text",
+                "notnull": false
+              }
+            ],
+            "indexes": [
+              {
+                "name": "commerce_sync_runs_connection_status_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX commerce_sync_runs_connection_status_idx ON public.commerce_sync_runs USING btree (connection_id, status, created_at DESC)"
+              },
+              {
+                "name": "commerce_sync_runs_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_sync_runs_pkey ON public.commerce_sync_runs USING btree (id)"
+              },
+              {
+                "name": "commerce_sync_runs_recoverable_lease_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX commerce_sync_runs_recoverable_lease_idx ON public.commerce_sync_runs USING btree (status, lease_expires_at) WHERE (status = 'running'::text)"
+              },
+              {
+                "name": "commerce_sync_runs_scheduler_key_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_sync_runs_scheduler_key_uidx ON public.commerce_sync_runs USING btree (organization_id, scheduler_idempotency_key) WHERE (scheduler_idempotency_key IS NOT NULL)"
+              },
+              {
+                "name": "commerce_sync_runs_scope_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_sync_runs_scope_id_uidx ON public.commerce_sync_runs USING btree (organization_id, connection_id, provider_account_id, id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_206025",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206026",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206055",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206056",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_207929",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_207930",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208172",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208173",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_219375",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_219376",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_228370",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_228371",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229696",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229697",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229734",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_229735",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_243939",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_243940",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205995",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205996",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206000",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206001",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_207931",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_207932",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "accufy_offboarding_historical_hold_v1",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "require_enabled_commerce_run_connection",
+                "enabled": "O",
+                "internal": false
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "commerce_sync_runs_provider_account_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+              },
+              {
+                "name": "commerce_sync_runs_requested_by_user_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (requested_by_user_id) REFERENCES tracekit_users(id) ON DELETE SET NULL"
+              },
+              {
+                "name": "commerce_sync_runs_resume_from_run_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (resume_from_run_id) REFERENCES commerce_sync_runs(id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "211584",
+            "kind": "r",
+            "name": "commerce_sync_schedules",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "resource",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "notnull": true
+              },
+              {
+                "name": "overlap_interval",
+                "type": "interval",
+                "notnull": true
+              },
+              {
+                "name": "deep_reconciliation_interval",
+                "type": "interval",
+                "notnull": true
+              },
+              {
+                "name": "next_overlap_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "next_deep_reconciliation_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_enqueued_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "activation_state",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "paused_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "pause_reason_code",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "quota_minimum_remaining",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "deep_request_budget",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "max_execution_seconds",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "sync_frequency",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "lease_owner",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "lease_expires_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "lease_heartbeat_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "schedule_version",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "last_deep_reconciliation_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_deep_reconciliation_run_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "successful_through_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "active_window_start_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "active_window_end_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "resume_cursor",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "last_completed_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_failed_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_error_code",
+                "type": "text",
+                "notnull": false
+              }
+            ],
+            "indexes": [
+              {
+                "name": "commerce_sync_schedules_connection_id_provider_account_id_r_key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_sync_schedules_connection_id_provider_account_id_r_key ON public.commerce_sync_schedules USING btree (connection_id, provider_account_id, resource)"
+              },
+              {
+                "name": "commerce_sync_schedules_lease_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX commerce_sync_schedules_lease_idx ON public.commerce_sync_schedules USING btree (connection_id, provider_account_id, resource, lease_expires_at) WHERE (lease_owner IS NOT NULL)"
+              },
+              {
+                "name": "commerce_sync_schedules_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX commerce_sync_schedules_pkey ON public.commerce_sync_schedules USING btree (id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_c_211604",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_211605",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_211609",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_211610",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_243941",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_243942",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "commerce_sync_schedule_version_guard_v1",
+                "enabled": "O",
+                "internal": false
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "commerce_sync_schedules_last_deep_run_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (last_deep_reconciliation_run_id) REFERENCES commerce_sync_runs(id)"
+              },
+              {
+                "name": "commerce_sync_schedules_organization_id_account_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, account_id) REFERENCES tracekit_organizations(id, owning_account_id)"
+              },
+              {
+                "name": "commerce_sync_schedules_organization_id_connection_id_prov_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "195477",
+            "kind": "r",
+            "name": "journey_events",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "workspace_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "person_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "platform_order_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "session_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "touchpoint_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "event_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "event_time",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "source_platform",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "source_connector",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "source_record_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "amount",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "currency",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "affiliate_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "offer_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "campaign_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "source",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "medium",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub1",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub2",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub3",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub4",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub5",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "transaction_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "journey_id",
+                "type": "uuid",
+                "notnull": false
+              }
+            ],
+            "indexes": [
+              {
+                "name": "journey_events_attribution_dims_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_attribution_dims_idx ON public.journey_events USING btree (workspace_id, affiliate_id, offer_id, campaign_id, source, sub1, sub2, sub3, sub4, sub5) WHERE ((affiliate_id IS NOT NULL) OR (offer_id IS NOT NULL) OR (campaign_id IS NOT NULL) OR (source IS NOT NULL))"
+              },
+              {
+                "name": "journey_events_browser_tkid_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_browser_tkid_idx ON public.journey_events USING btree (workspace_id, ((metadata ->> 'tkid'::text)), event_time, id) WHERE ((source_platform = 'browser'::text) AND (metadata ? 'tkid'::text))"
+              },
+              {
+                "name": "journey_events_customer_explorer_journey_timeline_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_customer_explorer_journey_timeline_idx ON public.journey_events USING btree (workspace_id, journey_id, event_time, id) WHERE (journey_id IS NOT NULL)"
+              },
+              {
+                "name": "journey_events_explorer_affiliate_time_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_explorer_affiliate_time_idx ON public.journey_events USING btree (workspace_id, affiliate_id, event_time DESC, id DESC) WHERE (affiliate_id IS NOT NULL)"
+              },
+              {
+                "name": "journey_events_explorer_source_platform_time_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_explorer_source_platform_time_idx ON public.journey_events USING btree (workspace_id, source_platform, event_time DESC, id DESC)"
+              },
+              {
+                "name": "journey_events_explorer_type_time_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_explorer_type_time_idx ON public.journey_events USING btree (workspace_id, event_type, event_time DESC, id DESC)"
+              },
+              {
+                "name": "journey_events_journey_timeline_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_journey_timeline_idx ON public.journey_events USING btree (workspace_id, journey_id, event_time, id) WHERE (journey_id IS NOT NULL)"
+              },
+              {
+                "name": "journey_events_person_timeline_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_person_timeline_idx ON public.journey_events USING btree (workspace_id, person_id, event_time, id) WHERE (person_id IS NOT NULL)"
+              },
+              {
+                "name": "journey_events_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX journey_events_pkey ON public.journey_events USING btree (id)"
+              },
+              {
+                "name": "journey_events_platform_order_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_platform_order_idx ON public.journey_events USING btree (workspace_id, platform_order_id) WHERE (platform_order_id IS NOT NULL)"
+              },
+              {
+                "name": "journey_events_source_event_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX journey_events_source_event_uidx ON public.journey_events USING btree (workspace_id, source_platform, source_connector, source_record_id, event_type)"
+              },
+              {
+                "name": "journey_events_transaction_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_transaction_idx ON public.journey_events USING btree (workspace_id, transaction_id) WHERE (transaction_id IS NOT NULL)"
+              },
+              {
+                "name": "journey_events_unassigned_backfill_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_unassigned_backfill_idx ON public.journey_events USING btree (workspace_id, person_id, event_time, id) WHERE ((person_id IS NOT NULL) AND (journey_id IS NULL))"
+              },
+              {
+                "name": "journey_events_workspace_event_time_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journey_events_workspace_event_time_idx ON public.journey_events USING btree (workspace_id, event_time, id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_195535",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195536",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195540",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195541",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195587",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195588",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195592",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195593",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195798",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195799",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195875",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195876",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195495",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195496",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195547",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195548",
+                "enabled": "O",
+                "internal": true
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "journey_events_journey_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (journey_id) REFERENCES journeys(id) ON DELETE SET NULL"
+              },
+              {
+                "name": "journey_events_person_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE SET NULL"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "195504",
+            "kind": "r",
+            "name": "journeys",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "workspace_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "person_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "started_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "ended_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "entry_event_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "conversion_event_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "conversion_count",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "purchase_count",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "total_revenue",
+                "type": "numeric",
+                "notnull": true
+              },
+              {
+                "name": "event_count",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "is_active",
+                "type": "boolean",
+                "notnull": true
+              },
+              {
+                "name": "boundary_version",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "boundary_timeout_seconds",
+                "type": "integer",
+                "notnull": true
+              },
+              {
+                "name": "attribution_window_config",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              }
+            ],
+            "indexes": [
+              {
+                "name": "journeys_active_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journeys_active_idx ON public.journeys USING btree (workspace_id, person_id, is_active, ended_at DESC) WHERE (is_active = true)"
+              },
+              {
+                "name": "journeys_attribution_backfill_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journeys_attribution_backfill_idx ON public.journeys USING btree (workspace_id, started_at, id)"
+              },
+              {
+                "name": "journeys_customer_explorer_person_started_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journeys_customer_explorer_person_started_idx ON public.journeys USING btree (workspace_id, person_id, started_at DESC, id DESC)"
+              },
+              {
+                "name": "journeys_customer_explorer_status_started_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journeys_customer_explorer_status_started_idx ON public.journeys USING btree (workspace_id, status, started_at DESC, id DESC)"
+              },
+              {
+                "name": "journeys_entry_event_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX journeys_entry_event_uidx ON public.journeys USING btree (workspace_id, entry_event_id) WHERE (entry_event_id IS NOT NULL)"
+              },
+              {
+                "name": "journeys_person_timeline_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journeys_person_timeline_idx ON public.journeys USING btree (workspace_id, person_id, started_at, id)"
+              },
+              {
+                "name": "journeys_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX journeys_pkey ON public.journeys USING btree (id)"
+              },
+              {
+                "name": "journeys_status_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX journeys_status_idx ON public.journeys USING btree (workspace_id, status, updated_at DESC)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_195545",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195546",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195577",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195578",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195808",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195809",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195870",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195871",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195532",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195533",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195537",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195538",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195542",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_195543",
+                "enabled": "O",
+                "internal": true
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "journeys_conversion_event_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (conversion_event_id) REFERENCES journey_events(id) ON DELETE SET NULL"
+              },
+              {
+                "name": "journeys_entry_event_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (entry_event_id) REFERENCES journey_events(id) ON DELETE SET NULL"
+              },
+              {
+                "name": "journeys_person_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE CASCADE"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "178748",
+            "kind": "r",
+            "name": "people",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "workspace_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "display_name",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "primary_email",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "primary_phone",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "first_name",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "last_name",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "first_seen_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "last_seen_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "merged_into_person_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": false
+              }
+            ],
+            "indexes": [
+              {
+                "name": "people_customer_explorer_updated_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX people_customer_explorer_updated_idx ON public.people USING btree (workspace_id, updated_at DESC, id DESC)"
+              },
+              {
+                "name": "people_organization_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX people_organization_id_uidx ON public.people USING btree (organization_id, id)"
+              },
+              {
+                "name": "people_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX people_pkey ON public.people USING btree (id)"
+              },
+              {
+                "name": "people_workspace_email_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX people_workspace_email_idx ON public.people USING btree (workspace_id, primary_email) WHERE (primary_email IS NOT NULL)"
+              },
+              {
+                "name": "people_workspace_phone_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX people_workspace_phone_idx ON public.people USING btree (workspace_id, primary_phone) WHERE (primary_phone IS NOT NULL)"
+              },
+              {
+                "name": "people_workspace_status_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX people_workspace_status_idx ON public.people USING btree (workspace_id, status, updated_at DESC)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_178762",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178763",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178785",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178786",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178807",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178808",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178830",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178831",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178835",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178836",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178843",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178844",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178850",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_178851",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195493",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195494",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195530",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195531",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195582",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195583",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195803",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195804",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195865",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_195866",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206233",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206234",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263350",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263351",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_178764",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_178765",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206212",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206213",
+                "enabled": "O",
+                "internal": true
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "people_merged_into_person_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (merged_into_person_id) REFERENCES people(id) ON DELETE SET NULL"
+              },
+              {
+                "name": "people_organization_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id) REFERENCES tracekit_organizations(id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "206215",
+            "kind": "r",
+            "name": "person_source_identities",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "person_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "provider_account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "source_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "source_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "normalized_value",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "confidence",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "first_seen_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "last_seen_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "evidence_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              }
+            ],
+            "indexes": [
+              {
+                "name": "person_source_identities_commerce_email_candidate_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX person_source_identities_commerce_email_candidate_idx ON public.person_source_identities USING btree (organization_id, connection_id, source_type, normalized_value, person_id)"
+              },
+              {
+                "name": "person_source_identities_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX person_source_identities_pkey ON public.person_source_identities USING btree (id)"
+              },
+              {
+                "name": "person_source_identities_provider_customer_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX person_source_identities_provider_customer_uidx ON public.person_source_identities USING btree (connection_id, provider_account_id, source_type, source_id) WHERE (source_type = 'provider_customer_id'::text)"
+              },
+              {
+                "name": "person_source_identities_supporting_value_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX person_source_identities_supporting_value_idx ON public.person_source_identities USING btree (organization_id, source_type, normalized_value) WHERE (normalized_value IS NOT NULL)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_c_206235",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206236",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206240",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206241",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206245",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206246",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "trg_backfill_shopify_orders_for_customer_identity",
+                "enabled": "O",
+                "internal": false
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "person_source_identities_evidence_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, evidence_id) REFERENCES commerce_evidence_records(organization_id, id)"
+              },
+              {
+                "name": "person_source_identities_person_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, person_id) REFERENCES people(organization_id, id)"
+              },
+              {
+                "name": "person_source_identities_provider_account_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "27245",
+            "kind": "r",
+            "name": "platform_orders",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "bigint",
+                "notnull": true
+              },
+              {
+                "name": "platform",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "platform_order_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "platform_store_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "tkid",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "everflow_transaction_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "everflow_offer_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "email",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "phone",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "order_ts",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "currency",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "gross_amount",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "product_subtotal",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "shipping_amount",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "tax_amount",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "product_cost",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "shipping_cost",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "gateway_fee",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "chargeback_fee",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "tracking_number",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "shipping_carrier",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "raw",
+                "type": "jsonb",
+                "notnull": false
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "affiliate_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "event_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "order_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "status_norm",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "customer_email",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "customer_email_normalized",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "customer_email_hash",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "transaction_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "source_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub1",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub2",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub3",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub4",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "sub5",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "raw_json",
+                "type": "jsonb",
+                "notnull": false
+              },
+              {
+                "name": "identity_key",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "customer_key",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "identity_confidence",
+                "type": "integer",
+                "notnull": false
+              },
+              {
+                "name": "order_group_key",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "receipt_total",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "applied_product_cost",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "applied_shipping_cost",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "applied_total_cost",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "gross_profit",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "gross_margin_pct",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "cost_rule_id",
+                "type": "bigint",
+                "notnull": false
+              },
+              {
+                "name": "cost_applied_at",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "applied_mid_fee",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "net_profit",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "net_margin_pct",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "mid_fee_rule_id",
+                "type": "bigint",
+                "notnull": false
+              },
+              {
+                "name": "commerce_reference",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "workspace_id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "person_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "canonical_order_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "connection_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "provider_account_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "business_context_id",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "source_mapping_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "evidence_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "provider_product_id",
+                "type": "uuid",
+                "notnull": false
+              },
+              {
+                "name": "provider_fee",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "provider_net",
+                "type": "numeric",
+                "notnull": false
+              },
+              {
+                "name": "payment_reference",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "payment_type",
+                "type": "text",
+                "notnull": false
+              },
+              {
+                "name": "fund_release_on",
+                "type": "timestamp with time zone",
+                "notnull": false
+              },
+              {
+                "name": "fund_released",
+                "type": "boolean",
+                "notnull": false
+              },
+              {
+                "name": "reconciliation_state",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "data_quality_state",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "provider_order_id",
+                "type": "text",
+                "notnull": false
+              }
+            ],
+            "indexes": [
+              {
+                "name": "idx_platform_orders_affiliate_subs",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX idx_platform_orders_affiliate_subs ON public.platform_orders USING btree (affiliate_id, sub1, sub2, sub3, sub4, sub5)"
+              },
+              {
+                "name": "idx_platform_orders_email_hash",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX idx_platform_orders_email_hash ON public.platform_orders USING btree (customer_email_hash)"
+              },
+              {
+                "name": "idx_platform_orders_email_norm",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX idx_platform_orders_email_norm ON public.platform_orders USING btree (customer_email_normalized)"
+              },
+              {
+                "name": "idx_platform_orders_transaction_id",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX idx_platform_orders_transaction_id ON public.platform_orders USING btree (transaction_id)"
+              },
+              {
+                "name": "platform_orders_canonical_order_id_key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_canonical_order_id_key ON public.platform_orders USING btree (canonical_order_id)"
+              },
+              {
+                "name": "platform_orders_commas_product_health_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_commas_product_health_idx ON public.platform_orders USING btree (organization_id, connection_id, provider_account_id, provider_product_id) INCLUDE (canonical_order_id, gross_amount) WHERE ((platform = 'commas'::text) AND (provider_product_id IS NOT NULL))"
+              },
+              {
+                "name": "platform_orders_commerce_dispute_candidate_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_commerce_dispute_candidate_idx ON public.platform_orders USING btree (organization_id, connection_id, person_id, order_ts, gross_amount)"
+              },
+              {
+                "name": "platform_orders_commerce_scope_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_commerce_scope_idx ON public.platform_orders USING btree (organization_id, connection_id, business_context_id, order_ts DESC) WHERE (organization_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_commerce_source_mapping_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_commerce_source_mapping_uidx ON public.platform_orders USING btree (organization_id, source_mapping_id) WHERE (source_mapping_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_customer_explorer_affiliate_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_customer_explorer_affiliate_idx ON public.platform_orders USING btree (workspace_id, affiliate_id, order_ts DESC) WHERE (affiliate_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_customer_explorer_email_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_customer_explorer_email_idx ON public.platform_orders USING btree (workspace_id, customer_email_normalized) WHERE (customer_email_normalized IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_customer_explorer_order_id_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_customer_explorer_order_id_idx ON public.platform_orders USING btree (workspace_id, order_id) WHERE (order_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_customer_explorer_person_order_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_customer_explorer_person_order_idx ON public.platform_orders USING btree (workspace_id, person_id, order_ts DESC, platform_order_id) WHERE (person_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_customer_explorer_platform_order_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_customer_explorer_platform_order_idx ON public.platform_orders USING btree (workspace_id, platform_order_id) WHERE (platform_order_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_customer_explorer_transaction_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_customer_explorer_transaction_idx ON public.platform_orders USING btree (workspace_id, transaction_id) WHERE (transaction_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_event_id_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_event_id_idx ON public.platform_orders USING btree (event_id)"
+              },
+              {
+                "name": "platform_orders_everflow_reconcile_email_time_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_everflow_reconcile_email_time_idx ON public.platform_orders USING btree (organization_id, lower(btrim(email)), order_ts) INCLUDE (canonical_order_id, receipt_total, gross_amount) WHERE ((canonical_order_id IS NOT NULL) AND (email IS NOT NULL))"
+              },
+              {
+                "name": "platform_orders_everflow_reconcile_tid_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_everflow_reconcile_tid_idx ON public.platform_orders USING btree (organization_id, everflow_transaction_id) INCLUDE (canonical_order_id) WHERE ((canonical_order_id IS NOT NULL) AND (everflow_transaction_id IS NOT NULL))"
+              },
+              {
+                "name": "platform_orders_everflow_reconcile_transaction_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_everflow_reconcile_transaction_idx ON public.platform_orders USING btree (organization_id, transaction_id) INCLUDE (canonical_order_id) WHERE ((canonical_order_id IS NOT NULL) AND (transaction_id IS NOT NULL))"
+              },
+              {
+                "name": "platform_orders_financial_issue_order_range_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_financial_issue_order_range_idx ON public.platform_orders USING btree (workspace_id, order_ts, platform, platform_order_id)"
+              },
+              {
+                "name": "platform_orders_financial_issue_status_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_financial_issue_status_idx ON public.platform_orders USING btree (workspace_id, status_norm, platform_order_id, platform)"
+              },
+              {
+                "name": "platform_orders_identity_backfill_linked_count_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_identity_backfill_linked_count_idx ON public.platform_orders USING btree (workspace_id, platform, order_ts) WHERE (person_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_identity_backfill_scan_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_identity_backfill_scan_idx ON public.platform_orders USING btree (workspace_id, platform, order_ts, platform_order_id) WHERE ((person_id IS NULL) AND (platform_order_id IS NOT NULL))"
+              },
+              {
+                "name": "platform_orders_identity_backfill_unlinked_count_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_identity_backfill_unlinked_count_idx ON public.platform_orders USING btree (workspace_id, platform, order_ts) WHERE (person_id IS NULL)"
+              },
+              {
+                "name": "platform_orders_organization_canonical_order_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_organization_canonical_order_uidx ON public.platform_orders USING btree (organization_id, canonical_order_id)"
+              },
+              {
+                "name": "platform_orders_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_pkey ON public.platform_orders USING btree (id)"
+              },
+              {
+                "name": "platform_orders_platform_commerce_reference_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_platform_commerce_reference_idx ON public.platform_orders USING btree (platform, commerce_reference) WHERE (commerce_reference IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_platform_order_id_key",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_platform_order_id_key ON public.platform_orders USING btree (platform_order_id)"
+              },
+              {
+                "name": "platform_orders_platform_order_id_lookup_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_platform_order_id_lookup_idx ON public.platform_orders USING btree (platform, order_id) WHERE (order_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_platform_order_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_platform_order_id_uidx ON public.platform_orders USING btree (platform_order_id)"
+              },
+              {
+                "name": "platform_orders_platform_transaction_id_lookup_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_platform_transaction_id_lookup_idx ON public.platform_orders USING btree (platform, transaction_id) WHERE (transaction_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_provider_source_conflict_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_provider_source_conflict_uidx ON public.platform_orders USING btree (connection_id, provider_account_id, provider_order_id)"
+              },
+              {
+                "name": "platform_orders_provider_source_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_provider_source_uidx ON public.platform_orders USING btree (connection_id, provider_account_id, provider_order_id) WHERE ((connection_id IS NOT NULL) AND (provider_account_id IS NOT NULL) AND (provider_order_id IS NOT NULL))"
+              },
+              {
+                "name": "platform_orders_status_norm_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_status_norm_idx ON public.platform_orders USING btree (status_norm)"
+              },
+              {
+                "name": "platform_orders_tid_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_tid_idx ON public.platform_orders USING btree (everflow_transaction_id)"
+              },
+              {
+                "name": "platform_orders_uq",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX platform_orders_uq ON public.platform_orders USING btree (platform, platform_order_id)"
+              },
+              {
+                "name": "platform_orders_workspace_person_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_workspace_person_idx ON public.platform_orders USING btree (workspace_id, person_id) WHERE (person_id IS NOT NULL)"
+              },
+              {
+                "name": "platform_orders_wowboost_reference_backfill_idx",
+                "ready": true,
+                "valid": true,
+                "unique": false,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE INDEX platform_orders_wowboost_reference_backfill_idx ON public.platform_orders USING btree (platform, order_ts, platform_order_id) WHERE ((platform_order_id IS NOT NULL) AND ((commerce_reference IS NULL) OR (btrim(commerce_reference) = ''::text)) AND (platform = ANY (ARRAY['wowboost'::text, 'wowsuite:wowboost'::text, 'wowsuite'::text])))"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_206366",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206367",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208112",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208113",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208132",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208133",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208244",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208245",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208283",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208284",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208507",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208508",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208605",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_208606",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_210095",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_210096",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211956",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211957",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218844",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_218845",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242573",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242574",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242694",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_242695",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263345",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_263346",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094414",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_4094415",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271194",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_7271195",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_178845",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_178846",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206254",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206255",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206259",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206260",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206264",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206265",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206269",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206270",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206274",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206275",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206279",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206280",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206284",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206285",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206289",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206290",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206299",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206300",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206304",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206305",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206309",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206310",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206314",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206315",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206319",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206320",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206324",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206325",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206329",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_206330",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "platform_orders_apply_provider_account_binding",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "tracekit_shopify_binding_order",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "tracekit_shopify_binding_order_truncate",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "tracekit_shopify_order_attribution_from_journey",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "trg_link_shopify_platform_order_person",
+                "enabled": "O",
+                "internal": false
+              },
+              {
+                "name": "trg_project_platform_order_customer_identity_v1",
+                "enabled": "O",
+                "internal": false
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "platform_orders_account_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (account_id) REFERENCES tracekit_accounts(id)"
+              },
+              {
+                "name": "platform_orders_business_context_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (business_context_id) REFERENCES tracekit_business_contexts(id)"
+              },
+              {
+                "name": "platform_orders_business_context_scope_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id) NOT VALID"
+              },
+              {
+                "name": "platform_orders_connection_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (connection_id) REFERENCES commerce_provider_connections(id)"
+              },
+              {
+                "name": "platform_orders_connection_scope_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, connection_id) REFERENCES commerce_provider_connections(organization_id, id) NOT VALID"
+              },
+              {
+                "name": "platform_orders_evidence_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (evidence_id) REFERENCES commerce_evidence_records(id)"
+              },
+              {
+                "name": "platform_orders_evidence_scope_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, evidence_id) REFERENCES commerce_evidence_records(organization_id, id) NOT VALID"
+              },
+              {
+                "name": "platform_orders_organization_account_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, account_id) REFERENCES tracekit_organizations(id, owning_account_id) NOT VALID"
+              },
+              {
+                "name": "platform_orders_organization_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id) REFERENCES tracekit_organizations(id)"
+              },
+              {
+                "name": "platform_orders_person_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE SET NULL"
+              },
+              {
+                "name": "platform_orders_provider_account_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (provider_account_id) REFERENCES commerce_provider_accounts(id)"
+              },
+              {
+                "name": "platform_orders_provider_account_scope_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id) NOT VALID"
+              },
+              {
+                "name": "platform_orders_provider_product_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (provider_product_id) REFERENCES commerce_provider_products(id)"
+              },
+              {
+                "name": "platform_orders_provider_product_scope_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, provider_product_id) REFERENCES commerce_provider_products(organization_id, id) NOT VALID"
+              },
+              {
+                "name": "platform_orders_source_mapping_id_fkey",
+                "validated": true,
+                "definition": "FOREIGN KEY (source_mapping_id) REFERENCES commerce_source_mappings(id)"
+              },
+              {
+                "name": "platform_orders_source_mapping_scope_fk",
+                "validated": false,
+                "definition": "FOREIGN KEY (organization_id, source_mapping_id) REFERENCES commerce_source_mappings(organization_id, id) NOT VALID"
+              }
+            ],
+            "owner_is_operator": true
+          },
+          {
+            "oid": "205867",
+            "kind": "r",
+            "name": "tracekit_business_contexts",
+            "owner": "postgres",
+            "columns": [
+              {
+                "name": "id",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "organization_id",
+                "type": "uuid",
+                "notnull": true
+              },
+              {
+                "name": "name",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "fulfillment_type",
+                "type": "text",
+                "notnull": true
+              },
+              {
+                "name": "metadata",
+                "type": "jsonb",
+                "notnull": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "notnull": true
+              }
+            ],
+            "indexes": [
+              {
+                "name": "tracekit_business_contexts_org_id_uidx",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": false,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX tracekit_business_contexts_org_id_uidx ON public.tracekit_business_contexts USING btree (organization_id, id)"
+              },
+              {
+                "name": "tracekit_business_contexts_pkey",
+                "ready": true,
+                "valid": true,
+                "unique": true,
+                "primary": true,
+                "immediate": true,
+                "definition": "CREATE UNIQUE INDEX tracekit_business_contexts_pkey ON public.tracekit_business_contexts USING btree (id)"
+              }
+            ],
+            "triggers": [
+              {
+                "name": "RI_ConstraintTrigger_a_205889",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_205890",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206107",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206108",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206272",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206273",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206312",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_206313",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211775",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211776",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211802",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_211803",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_212234",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_212235",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_212334",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_212335",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_241259",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_a_241260",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205885",
+                "enabled": "O",
+                "internal": true
+              },
+              {
+                "name": "RI_ConstraintTrigger_c_205886",
+                "enabled": "O",
+                "internal": true
+              }
+            ],
+            "partition": false,
+            "inheritance": 0,
+            "foreign_keys": [
+              {
+                "name": "tracekit_business_contexts_organization_account_fk",
+                "validated": true,
+                "definition": "FOREIGN KEY (organization_id, account_id) REFERENCES tracekit_organizations(id, owning_account_id)"
+              }
+            ],
+            "owner_is_operator": true
+          }
+        ],
+        "observed_at": "2026-12-21T16:56:08.112384+00:00",
+        "private_schema": null,
+        "migration_ledger": "supabase_migrations.schema_migrations",
+        "publication_objects": [],
+        "existing_publication_functions": []
+      }
+    }
+  ],
+  "source_column_checks": {
+    "missing_required_columns": [],
+    "all_twelve_owned_by_postgres": true,
+    "partition_or_inheritance": []
+  },
+  "role_poststate": [
+    {
+      "exact_created_identity_evidence": {
+        "edges": [
+          {
+            "set": false,
+            "role": "tracekit_issue585_release",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205502",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_lock_owner",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205504",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_permit_writer",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205506",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          },
+          {
+            "set": true,
+            "role": "tracekit_issue585_permit_writer",
+            "admin": false,
+            "member": "tracekit_issue585_permit_operator",
+            "grantor": "postgres",
+            "inherit": false,
+            "role_oid": "58205506",
+            "member_oid": "58205508",
+            "grantor_oid": "16384"
+          },
+          {
+            "set": false,
+            "role": "tracekit_issue585_permit_operator",
+            "admin": true,
+            "member": "postgres",
+            "grantor": "supabase_admin",
+            "inherit": false,
+            "role_oid": "58205508",
+            "member_oid": "16384",
+            "grantor_oid": "10"
+          }
+        ],
+        "roles": [
+          {
+            "oid": "58205504",
+            "name": "tracekit_issue585_lock_owner",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": null,
+            "bypassrls": false,
+            "connlimit": -1,
+            "createrole": false,
+            "replication": false,
+            "valid_until": null
+          },
+          {
+            "oid": "58205508",
+            "name": "tracekit_issue585_permit_operator",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": [
+              "search_path=pg_catalog",
+              "row_security=on",
+              "statement_timeout=5s",
+              "lock_timeout=2s"
+            ],
+            "bypassrls": false,
+            "connlimit": 2,
+            "createrole": false,
+            "replication": false,
+            "valid_until": "2026-12-21T18:43:44.911592+00:00"
+          },
+          {
+            "oid": "58205506",
+            "name": "tracekit_issue585_permit_writer",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": null,
+            "bypassrls": false,
+            "connlimit": -1,
+            "createrole": false,
+            "replication": false,
+            "valid_until": null
+          },
+          {
+            "oid": "58205502",
+            "name": "tracekit_issue585_release",
+            "login": false,
+            "super": false,
+            "inherit": false,
+            "createdb": false,
+            "settings": [
+              "search_path=pg_catalog, public",
+              "row_security=on",
+              "statement_timeout=10s",
+              "lock_timeout=2s",
+              "idle_in_transaction_session_timeout=15s"
+            ],
+            "bypassrls": false,
+            "connlimit": 3,
+            "createrole": false,
+            "replication": false,
+            "valid_until": "2026-12-21T18:43:44.911592+00:00"
+          }
+        ],
+        "cli_roles": 0,
+        "observed_at": "2026-12-21T16:57:18.945061+00:00",
+        "current_user": "postgres",
+        "session_user": "postgres",
+        "incoming_postgres_memberships": 0
+      }
+    }
+  ],
+  "final_prerequisites": [
+    {
+      "final_prerequisites": {
+        "observed_at": "2026-12-21T17:00:37.9718+00:00",
+        "service_role": {
+          "oid": "16482",
+          "login": false,
+          "bypassrls": true
+        },
+        "person_fk_valid": true,
+        "backend_metadata": {
+          "visible_starts": 12,
+          "client_backends": 12
+        },
+        "order_read_model": "tracekit_customer_order_read_model",
+        "order_read_model_fields": [
+          "identity_resolution",
+          "person_id",
+          "resolved_person_id",
+          "workspace_id"
+        ]
+      }
+    }
+  ],
+  "migration_registry_matching_rows": [],
+  "direct_tls": {
+    "observed_at": "2026-12-21T16:57:17.401736Z",
+    "host": "db.uoeosoiegatlqtzemsfv.supabase.co",
+    "port": 5432,
+    "verified_hostname_and_chain": true,
+    "credentials_sent": false,
+    "tls": "TLSv1.2",
+    "ca_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "production_mutations_this_task": 0
+}
+

@@ -1,0 +1,32 @@
+test_crash_atomicity_and_restart_never_reissues_decision (__main__.LedgerTests) ... ok
+test_default_bootstrap_disabled (__main__.LedgerTests) ... ok
+test_duplicate_restart_and_fence (__main__.LedgerTests) ... ok
+test_expiry_during_decision_and_reentrant_authority_fail_closed (__main__.LedgerTests) ... ok
+test_fixed_api_rejects_sql_paths_transactions_and_forgery (__main__.LedgerTests) ... ok
+test_forged_decision_duplicate_dispatch_and_audit (__main__.LedgerTests) ... ok
+test_predecision_revoke_stop_expiry (__main__.LedgerTests) ... ok
+test_success_and_late_revocation (__main__.LedgerTests) ... ok
+test_native_authorized_publication_and_exact_rollback (__main__.NativeControllerTests) ... ok
+test_native_complete_cross_connection_memberships_remain_visible (__main__.NativeControllerTests) ... ok
+test_native_concurrent_authorization_revocation_has_one_winner (__main__.NativeControllerTests) ... ok
+test_native_controller_crash_after_capture (__main__.NativeControllerTests) ... ok
+test_native_controller_crash_after_commit_before_outcome (__main__.NativeControllerTests) ... ok
+test_native_controller_crash_after_decision (__main__.NativeControllerTests) ... ok
+test_native_controller_crash_after_dispatch (__main__.NativeControllerTests) ... ok
+test_native_controller_crash_before_capture (__main__.NativeControllerTests) ... ok
+test_native_expiry_after_decision_does_not_claim_rollback (__main__.NativeControllerTests) ... ok
+test_native_expiry_before_decision_aborts_all_rows (__main__.NativeControllerTests) ... ok
+test_native_forged_decision_ack_and_issuer_role_separation (__main__.NativeControllerTests) ... ok
+test_native_forged_signature_plan_and_sql_requests_denied (__main__.NativeControllerTests) ... ok
+test_native_issuer_crash_after_decision_never_dispatches_commit (__main__.NativeControllerTests) ... ok
+test_native_issuer_partition_before_decision_has_no_commit (__main__.NativeControllerTests) ... ok
+test_native_lost_decision_reply_no_blind_dispatch (__main__.NativeControllerTests) ... ok
+test_native_postdecision_revocation_too_late_and_lost_commit_ack_unknown (__main__.NativeControllerTests) ... ok
+test_native_predecision_revocation_aborts_actual_rows (__main__.NativeControllerTests) ... ok
+test_native_stop_after_decision_reports_pending (__main__.NativeControllerTests) ... ok
+test_native_stop_before_and_after_decision (__main__.NativeControllerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 68.569s
+
+OK

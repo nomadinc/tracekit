@@ -7,20 +7,20 @@ function store(rows: any[], failure=false) {
  return {from(name:string){assert.equal(name,"tracekit_customer_order_read_model");return chain;},filters};
 }
 test("canonical order read includes unresolved evidence and enforces both tenant columns",async()=>{
- const base={workspace_id:"tenant",organization_id:"tenant",person_id:null,platform_order_id:"next29:1",evidence_id:"retained"};
+ const base={organization_id:"tenant",workspace_id:"tenant",organization_id:"tenant",business_context_id:"tenant",person_id:null,platform_order_id:"next29:1",evidence_id:"retained"};
  const db=store([base,{...base,organization_id:"foreign"},{...base,workspace_id:"foreign"}]);
- const result=await listCustomerOrders(db,{workspace_id:"tenant",offset:0,limit:50});
+ const result=await listCustomerOrders(db,{organization_id:"tenant",workspace_id:"tenant",offset:0,limit:50});
  assert.equal(result.orders.length,1);assert.equal(result.orders[0].customer,null);assert.equal(result.orders[0].identity_state,"unresolved");assert.equal(result.orders[0].order.evidence_id,"retained");
- assert.deepEqual(db.filters,[['workspace_id','tenant'],['organization_id','tenant']]);
+ assert.deepEqual(db.filters,[['workspace_id','tenant'],['organization_id','tenant'],['business_context_id','tenant']]);
 });
 test("order pagination is independent of customers and retains deterministic next page",async()=>{
- const rows=Array.from({length:26},(_,i)=>({workspace_id:"tenant",organization_id:"tenant",person_id:i<17?"person":null,platform_order_id:String(i)}));
- const first=await listCustomerOrders(store(rows),{workspace_id:"tenant",offset:0,limit:17});
- const second=await listCustomerOrders(store(rows),{workspace_id:"tenant",offset:first.next_offset!,limit:17});
+ const rows=Array.from({length:26},(_,i)=>({organization_id:"tenant",workspace_id:"tenant",organization_id:"tenant",business_context_id:"tenant",person_id:i<17?"person":null,platform_order_id:String(i)}));
+ const first=await listCustomerOrders(store(rows),{organization_id:"tenant",workspace_id:"tenant",offset:0,limit:17});
+ const second=await listCustomerOrders(store(rows),{organization_id:"tenant",workspace_id:"tenant",offset:first.next_offset!,limit:17});
  assert.equal(first.orders.length,17);assert.equal(second.orders.length,9);assert.equal(second.next_offset,null);assert.ok(second.orders.every((row:any)=>row.customer===null));
 });
 test("order read failure is unavailable and route is GET-only",async()=>{
- await assert.rejects(listCustomerOrders(store([],true),{workspace_id:"tenant",offset:0,limit:50}),/unavailable/);
+ await assert.rejects(listCustomerOrders(store([],true),{organization_id:"tenant",workspace_id:"tenant",offset:0,limit:50}),/unavailable/);
  assert.equal(matchCustomerExplorerRoute("GET","/v1/customer-orders")?.kind,"customer_orders");
  assert.equal(matchCustomerExplorerRoute("POST","/v1/customer-orders")?.kind,"method_not_allowed");
 });

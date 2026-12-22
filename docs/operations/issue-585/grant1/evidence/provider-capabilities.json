@@ -1,0 +1,58 @@
+{
+  "cloudflare": {
+    "account_nomination": "d1517c73e346286969b2ca57d7af7abf",
+    "cli_read_blocker": "workerd native binary unavailable",
+    "credential_refresh_attempted": false,
+    "identity_currently_authenticated": false,
+    "oauth_expired_at": "2026-12-17T23:04:51.518Z",
+    "operator_nomination": "Anthony McCabe",
+    "read_accounts_http": 403,
+    "read_user_http": 403
+  },
+  "credentials_activated": 0,
+  "hetzner": {
+    "address": "5.222.38.151",
+    "existing_operator": "nomadadmin",
+    "host": "nomad-agent-01",
+    "latest_probe": "SSH TCP22 timed out before authentication; no remote command executed",
+    "new_profile_not_verified": true,
+    "reviewer_not_repurposed": true,
+    "ui_terminal_access": "Not available through permitted computer-use surface"
+  },
+  "observed_at": "2026-12-19",
+  "production_mutations": 0,
+  "supabase": {
+    "bootstrap_oid": 10,
+    "bootstrap_role": "supabase_admin",
+    "current_user": "postgres",
+    "database_owner": "postgres",
+    "managed_bootstrap_execution_channel": "NOT_ESTABLISHED",
+    "organization": "pwnnohsqotoaquarqqvr",
+    "postgres_oid": 16384,
+    "project": "uoeosoiegatlqtzemsfv",
+    "proposed_roles_present": false,
+    "publication_schema_installed": false,
+    "schema_operator_bypassrls": true,
+    "schema_operator_createrole": true,
+    "schema_operator_pg_monitor": true,
+    "schema_operator_super": false,
+    "scope_present": true,
+    "server_version_num": 170006,
+    "session_user": "postgres",
+    "source_owners": "postgres",
+    "source_policies_observed": 0,
+    "source_rls_enabled": true,
+    "status": "ACTIVE_HEALTHY"
+  },
+  "vercel": {
+    "authenticated_user_id": "yYkJWuzoYO445j0SJQxGpEnT",
+    "authenticated_username": "anthony-6363",
+    "confirmed_members": 1,
+    "deployment_attempted": false,
+    "github": "nomadinc",
+    "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+    "protection": "all_except_custom_domains",
+    "role": "OWNER",
+    "team_id": "team_QFcd7GbqA7MfBH9bPM0kAqG9"
+  }
+}

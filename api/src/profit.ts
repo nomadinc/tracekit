@@ -1581,3 +1581,6 @@ export function sumProfitTotals(rows: Array<Partial<ProfitTotals> & { order_coun
     event_count: eventCount,
   };
 }
+
+// Read-time configured-cost projection; never appended as duplicate ledger COGS.
+export { projectOrderCosts, summarizeOrderCosts } from "../../shared/product-cost-profitability";

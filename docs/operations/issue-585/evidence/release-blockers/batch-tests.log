@@ -1,0 +1,22 @@
+✔ separate retained order and customer proof qualify without publication grant (5.171167ms)
+✔ metadata excludes failed-order-run (0.095459ms)
+✔ metadata excludes failed-identity-run (0.060084ms)
+✔ metadata excludes tenant (0.049334ms)
+✔ metadata excludes ambiguous (0.060334ms)
+✔ metadata excludes foreign (0.068291ms)
+✔ metadata excludes test (0.053167ms)
+✔ metadata excludes cancelled (0.043708ms)
+✔ metadata excludes missing-guard (0.06325ms)
+✔ metadata excludes identity-scope (0.107042ms)
+✔ identity bytes must match retained metadata (0.225209ms)
+✔ retained provider customer is independently checked despite matching object hash (0.139708ms)
+✔ pilot, test, failed-run and duplicate records cause zero private reads (0.30575ms)
+✔ two selected orders are read first; duplicate evidence is read once per order; errors sanitized (0.553583ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.881583

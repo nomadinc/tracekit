@@ -1,0 +1,135 @@
+{
+  "synthetic_only": true,
+  "raw_records_published": false,
+  "private_parent": "/private/tmp/tracekit-585/op01-native/private-1n3qv5k2",
+  "valid_sealed_publication_receipts": [
+    {
+      "private_directory": "e6f478a5309448d38241419262745bd2",
+      "sha256": "e3f8a81bee832dfdadd8c47e2b8f50112cb51118ae044d90d201ce6e0090a5cb",
+      "bytes": 975491,
+      "records": 475,
+      "lock_mode": "candidate-row",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "a3dbb19054fb403faa2afc4367e1c4e0",
+      "sha256": "96976be0187a3c820a0f95e68a6af13c3e7c0f9e83481e9edad98a4d009381e1",
+      "bytes": 975484,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "945a729979d244cd9135637df0ddf5f9",
+      "sha256": "8b5ed36d0b486264b19dab29a4171725eedfdcbada4f7b6cf0f4f01b74d91dba",
+      "bytes": 975484,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "13540b6b0f3843ceb88779b7159c75e7",
+      "sha256": "73d20f7a4267cc9cb126ceaaf48906ea074a7117c1a18e6d1bbb82cf6846eb50",
+      "bytes": 975491,
+      "records": 475,
+      "lock_mode": "candidate-row",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "b2d209be1c034729ad44a12bfa6507a0",
+      "sha256": "ce763175e63141703450e886753c1c56ff813c7ed97e2d4fee0e228b6a9316b5",
+      "bytes": 975483,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "93f4f076c0bb4653b0f30f47ae095661",
+      "sha256": "a90157159df9baa837834dedebc52e966fe0a2b658d84ae6e5cb04a0752b664b",
+      "bytes": 975484,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "9df8660ec571462685a6429e361afe43",
+      "sha256": "85255e256c7de2e8b45bd5c99a3d49eb75daecd3c49562e41bf44ac27a2258c7",
+      "bytes": 975483,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "b0f0f411b6474236b2c7d4c3c509568a",
+      "sha256": "576cd041e3e73eeb221cae674af0ed75ea9485fa247295c78a1d2b20fc2c73c9",
+      "bytes": 975484,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "9f26739a1aa04616b7a4285de8ee447f",
+      "sha256": "da4b770260e37fb30bd62d44d1ae0f160680ab97a08837d194167d3b39d522e9",
+      "bytes": 975491,
+      "records": 475,
+      "lock_mode": "candidate-row",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "e726ecef6eea4b4182c190f51d2ad9f2",
+      "sha256": "34a40d50aaaf4948149427b2205b693021b130732f60715eb7105a062a39ec13",
+      "bytes": 975491,
+      "records": 475,
+      "lock_mode": "candidate-row",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "9f59400a27174704ab7f016e5bbfcb06",
+      "sha256": "a0bdc22704527131077aad648901fa7c79c24c0374f4f6a4bc847523def7a738",
+      "bytes": 975484,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "01aeb8d5c0144c50b1444d9d0e466941",
+      "sha256": "85e248baefb42c7b1a1c1cad34c471097cce1df5afddfb3d82f5840abc5cb165",
+      "bytes": 975491,
+      "records": 475,
+      "lock_mode": "candidate-row",
+      "journal_status": "COMMITTED",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "f5943e6bcef44d9eb830d95ba07053ba",
+      "sha256": "57ba28be8f88dd88c9359b502968b29833c465e6bd75fcded356d026628db573",
+      "bytes": 975491,
+      "records": 475,
+      "lock_mode": "candidate-row",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    },
+    {
+      "private_directory": "c3ec926825f74f78ac4d9eb5f16b5149",
+      "sha256": "fd97f8b64a75966c17fe4808b4529cbb86c4e4bc52e35cadf93ff1e67faeb6fc",
+      "bytes": 975484,
+      "records": 475,
+      "lock_mode": "global",
+      "journal_status": "ROLLED_BACK",
+      "file_mode": "0o600"
+    }
+  ],
+  "intentionally_invalid_receipts_in_negative_tests": 1,
+  "historical_current_state_not_inferred_from_journal_status": true
+}

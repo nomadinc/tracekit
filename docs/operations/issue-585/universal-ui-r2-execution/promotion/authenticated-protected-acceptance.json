@@ -1,0 +1,19 @@
+{
+  "actual_mitch_acceptance": false,
+  "application_or_database_write_invoked_by_agent": false,
+  "authenticated_client_data_positive": "NOT_VERIFIED; actual Mitch session is a separate post-promotion acceptance step, not replaced by Platform Admin",
+  "authenticated_origin": "https://tracekit-fhx9yke3d-tracekit.vercel.app",
+  "browser_observed_authenticated_platform_shell": true,
+  "callbacks": "Owner-added exact callback; WorkOS bootstrap redirect verified; no agent provider mutation",
+  "deployment_id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "normal_mission_control_state": "No accessible Business Context is available for Mission Control.",
+  "normal_platform_scope": "TraceKit Platform",
+  "normal_session_selected_clients": 0,
+  "protected_read_only_acceptance_completed": true,
+  "readonly_negative_probes": "Customers and Orders307toWorkOS unsigned; anonymous health404 under accepted non-disclosure contract; signedout200; Vercel SSO302",
+  "scope_boundary": "No client context/data inferred or granted. Later owner navigation in NH Discounts ADMIN VIEW to platform/connectors correctly showed outside allowed scope; not used as positive client acceptance. Agent initiated no View-as or session switch.",
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "status": "PASS_FOR_AUTHORIZED_PLATFORM_ADMIN_STAGED_RELEASE_CHECK",
+  "user_confirmed_normal_sign_in": true,
+  "utc": "2026-12-22T14:47:03.737860+00:00"
+}

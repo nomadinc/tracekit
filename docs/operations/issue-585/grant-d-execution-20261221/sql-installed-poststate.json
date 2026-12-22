@@ -1,0 +1,90 @@
+[
+  {
+    "installed_poststate": {
+      "counts": {
+        "approvals": 0,
+        "bindings": 0,
+        "financial_sources": 0,
+        "journeys": 0,
+        "published_orders": 0,
+        "routes": 0,
+        "runtime": 0
+      },
+      "current_user": "postgres",
+      "foreign_keys": [
+        {
+          "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id)",
+          "table": "tracekit_publication_onboarding_bindings",
+          "validated": true
+        },
+        {
+          "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES tracekit_context_publication_routes(organization_id, connection_id, provider_account_id)",
+          "table": "tracekit_publication_onboarding_bindings",
+          "validated": true
+        },
+        {
+          "definition": "FOREIGN KEY (organization_id, business_context_id) REFERENCES tracekit_business_contexts(organization_id, id)",
+          "table": "tracekit_publication_financial_sources",
+          "validated": true
+        },
+        {
+          "definition": "FOREIGN KEY (organization_id, connection_id, provider_account_id) REFERENCES commerce_provider_accounts(organization_id, connection_id, id)",
+          "table": "tracekit_publication_financial_sources",
+          "validated": true
+        }
+      ],
+      "function": {
+        "body_sha256": "edaa3588b1e772ce09fce80ea0ab7e88ec9e1c67320d633f8f0ad3609e1d6de4",
+        "config": [
+          "search_path=pg_catalog, public",
+          "row_security=on",
+          "lock_timeout=2s",
+          "TimeZone=UTC"
+        ],
+        "owner": "postgres",
+        "public_acl": 0,
+        "security_definer": true,
+        "service_execute": true
+      },
+      "migration": [
+        {
+          "name": "commerce_publication_onboarding",
+          "version": "20261221200721"
+        }
+      ],
+      "observed_at": "2026-12-21T20:07:37.477929+00:00",
+      "session_user": "postgres",
+      "source_controls": {
+        "active_runs": 0,
+        "enabled": 3,
+        "schedules": 3
+      },
+      "tables": [
+        {
+          "force_rls": false,
+          "name": "tracekit_publication_financial_sources",
+          "owner": "postgres",
+          "rls": true,
+          "service_select": true,
+          "service_writes": false
+        },
+        {
+          "force_rls": false,
+          "name": "tracekit_publication_onboarding_bindings",
+          "owner": "postgres",
+          "rls": true,
+          "service_select": true,
+          "service_writes": false
+        },
+        {
+          "force_rls": false,
+          "name": "tracekit_publication_onboarding_runtime",
+          "owner": "postgres",
+          "rls": true,
+          "service_select": true,
+          "service_writes": false
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "source": "https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt",
+  "ca_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+  "tls_verified": true,
+  "hostname": "db.uoeosoiegatlqtzemsfv.supabase.co",
+  "protocol": "TLSv1.2",
+  "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+  "certificate": {
+    "subject": [
+      [
+        [
+          "countryName",
+          "US"
+        ]
+      ],
+      [
+        [
+          "stateOrProvinceName",
+          "Delware"
+        ]
+      ],
+      [
+        [
+          "localityName",
+          "New Castle"
+        ]
+      ],
+      [
+        [
+          "organizationName",
+          "Supabase Inc"
+        ]
+      ],
+      [
+        [
+          "commonName",
+          "db.uoeosoiegatlqtzemsfv.supabase.co"
+        ]
+      ]
+    ],
+    "issuer": [
+      [
+        [
+          "countryName",
+          "US"
+        ]
+      ],
+      [
+        [
+          "stateOrProvinceName",
+          "Delware"
+        ]
+      ],
+      [
+        [
+          "localityName",
+          "New Castle"
+        ]
+      ],
+      [
+        [
+          "organizationName",
+          "Supabase Inc"
+        ]
+      ],
+      [
+        [
+          "commonName",
+          "Supabase Intermediate 2021 CA"
+        ]
+      ]
+    ],
+    "version": 3,
+    "serialNumber": "27D3760EC6E83075A1E0A3E728F69D91EEDD9A5A",
+    "notBefore": "May 18 02:49:13 2026 GMT",
+    "notAfter": "May 17 02:49:13 2031 GMT",
+    "subjectAltName": [
+      [
+        "DNS",
+        "db.uoeosoiegatlqtzemsfv.supabase.co"
+      ]
+    ]
+  },
+  "credentials_sent": false
+}

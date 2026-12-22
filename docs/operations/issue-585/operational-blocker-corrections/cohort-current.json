@@ -1,0 +1,12 @@
+{
+  "checked": 158,
+  "eligible_people": 155,
+  "exceptions": [],
+  "observed_at": "2026-12-22T00:12:55.295868+00:00",
+  "original_cohort_preserved": true,
+  "production_mutations": 0,
+  "publication_authorized": false,
+  "storage_gets": 0,
+  "total_exclusions": 87,
+  "unchanged": 158
+}

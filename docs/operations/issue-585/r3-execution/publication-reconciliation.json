@@ -1,0 +1,17 @@
+{
+  "approvals": 158,
+  "assigned": 158,
+  "backend_sessions": 0,
+  "capture_records": 475,
+  "capture_sha256": "5d77b9d8f5bdd7d1c4e684eaf79221cf15ab2be5017de67ffb21f64395443045",
+  "database_mutations": 0,
+  "exact_postimages_match": true,
+  "historical_retry": false,
+  "original_supervisor_evidence_preserved": true,
+  "people": 155,
+  "published": 158,
+  "routes": 1,
+  "status": "COMMITTED_EXACT475_POSTIMAGES_VERIFIED",
+  "unassigned": 0,
+  "utc": "2026-12-22T02:31:26.784214+00:00"
+}

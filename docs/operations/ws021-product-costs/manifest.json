@@ -1,0 +1,177 @@
+{
+  "baseCommit": "872d51f50b1eecdd9831c522bda903b5e594009e",
+  "correctionParent": "56a289a468bcb1623012a577fbe743ce6789de5c",
+  "status": "PC-01/PC-02 corrected; 45 application and 42 native PASS; WS-022 re-review pending; production HOLD",
+  "artifacts": [
+    {
+      "path": "docs/operations/ws021-product-costs/NATIVE-CORRECTIONS.md",
+      "sha256": "0f1de81953008a9d3d15f6dbfa4ea6a698a4e5563b62ee4b8b287457aa84f6f4",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/REVIEW.md",
+      "sha256": "c02a916789204e8556b21c8c654d6dd4ba9b942e7737df6b96ceaf6ef36325ad",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/application-corrections.log",
+      "sha256": "ff0a104ba74304c350bed309628dd24629d80bec01a442755671ba7b53a15a22",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/build.log",
+      "sha256": "86e2c18e3b1c230871cb13e8c4e8f177a9a7288edff89d36371b4d7d6d44fbed",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-after/native-environment.json",
+      "sha256": "ba5c27abf28e31c53a0d778bb17eab97aacc9d249be8be33580ecb0250581e72",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-after/native-postgres.log",
+      "sha256": "1a0aad0c2f62c16e9534c092315f83325afe9296247d0d0c4f41f1da4b4e7ce4",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-after/native-results.json",
+      "sha256": "2eba6a743b657998f72d2519a92b3fe5209c13c14e260917eedabd4f2afeacb5",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-after/supplied-native.log",
+      "sha256": "f6f63920db498733981c69944071dcce66dee8e74fa82c4b84639d59b83916b3",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-before/independent-native-review.py",
+      "sha256": "dafe2690cb6759c99883c7643339dece4df7fc25274d194e01fcaa6f3799104f",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-before/native-environment.json",
+      "sha256": "98763bbb858b459e11731ffe34bd11a692f9317f2de91ba5def00d35ef7dcb70",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-before/native-postgres.log",
+      "sha256": "3357191194ad492088703e36cbc0c5fe7e362ef1abf2f1be51776a58a6ce9833",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-before/native-results.json",
+      "sha256": "07b4580e92fdbd31e9e569e97de93d15d9a1b45e9357222c3f67eb8e380a643c",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-before/supplied-native.log",
+      "sha256": "4ee458f4239edac53cb2c73d09dafae4522939c42b6355478aaca115a83b8db0",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-custody.json",
+      "sha256": "7725eabd37c2e4aa9bacf3722c58c550746b86ae020b6b191826a018297286c4",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-harness-initial/native-environment.json",
+      "sha256": "ba5c27abf28e31c53a0d778bb17eab97aacc9d249be8be33580ecb0250581e72",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/native-harness-initial/native-results.json",
+      "sha256": "ed291cbee2a44c9f50609f9a9add73ddd1fa708209c5dbf34b77e0dd8c2cee7b",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/tests.log",
+      "sha256": "5954c48de4020ceedb032b11b3b72db11f7f5d3463e21ab01e0eb3756c62d46d",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/evidence/typescript.json",
+      "sha256": "5d22947072344028aad4c6ddef35dc72a4797b384118b143b7fc846fcea0d06c",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/install-review.sql",
+      "sha256": "1b7b8f9b1b034a12770389e78beade53aaa5f567f2d661df34fb4f9c6e652ad3",
+      "purpose": "SQL source; isolated native execution only; not installed in production"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/native-acceptance.sql",
+      "sha256": "072f114baaacb8793f1566c2043ea7e1b73ebf2b9ad9e2f7d61a0a147a93cbfd",
+      "purpose": "SQL source; isolated native execution only; not installed in production"
+    },
+    {
+      "path": "docs/operations/ws021-product-costs/native-review.py",
+      "sha256": "819b559801b493995a098ad079a0237c5a0136b65523f4ac9f126f05ed708989",
+      "purpose": "native/application test evidence or runner"
+    },
+    {
+      "path": "ui/app/(app)/settings/layout.tsx",
+      "sha256": "5501637add72a17421ba41c07274d6b4bc18851e8e814462e0020007f1b2009d",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/app/(app)/settings/product-costs/page.tsx",
+      "sha256": "932cc8d4e911aace91694e7de36459d9ba31414191f1a22d87f8428cc9962093",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/app/api/platform/admin/route.ts",
+      "sha256": "a7fd06a0a20744f13c8bf55d5e604ff211612e9c2796462e782377c690273fa1",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/app/api/product-costs/[...path]/route.ts",
+      "sha256": "ad185a73a76e32ce9291d3df8592f5dde155adf197e6e1604b36921fe7aa272a",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/lib/identity/navigation-policy.ts",
+      "sha256": "d23bc9d4d8e2a59b2979c7cb71abd563548475a0fce4c5efa72eb0b576ac1fa2",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/lib/identity/permissions.ts",
+      "sha256": "22930fb4081be2164b22d5f7ca041a5984fba8d39a5e666a159c4187c764d61d",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/lib/identity/route-security.ts",
+      "sha256": "89eb14e73d2d25eac77ad64aa089482080c5531ef87f0096b410afad509c6552",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/lib/identity/shell-navigation.ts",
+      "sha256": "5b76020d5ec483b39a24338eaf4e88b7026e9095bfe2133103e4454fe09697c2",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/lib/product-costs/csv.ts",
+      "sha256": "73da55f39b1b4a9e26c4aad8b02dfedd7125a4fc583392cfe569fc2b1dba4716",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/lib/product-costs/handler.ts",
+      "sha256": "a649f8f30839ce7bd3b77d134ada306f5f353ae49f550c11f74f40815fe0339b",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/tests/ws021-product-costs-admin.test.cjs",
+      "sha256": "d3149dba7de0ff6706a224cf8fd7b954de2e549a52a767be5678de9897719df6",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/tests/ws021-product-costs-mounted.test.cjs",
+      "sha256": "0e061546216ac265b0de638c1a6998672cf02656bd53142cc52dd2a8238af7e4",
+      "purpose": "source or review handoff"
+    },
+    {
+      "path": "ui/tests/ws021-product-costs.test.ts",
+      "sha256": "71569518c2459790e53914574f480fe9243cd5c62352b1ce2004b093e21fbade",
+      "purpose": "source or review handoff"
+    }
+  ]
+}

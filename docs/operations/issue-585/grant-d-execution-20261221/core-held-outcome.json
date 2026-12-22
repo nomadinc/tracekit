@@ -1,0 +1,24 @@
+{
+  "attempts": 1,
+  "exit_code": 0,
+  "inactive_candidate_maintenance_gate": "true",
+  "latest_uploaded_settings_sha256": "57f33b39c62e62eb2b41709c84f8529c48920da5998e066c693dd5a408e01a13",
+  "live_deployment_unchanged": "e1955c47-2b78-4017-bf2a-4ed8a1634195",
+  "live_maintenance_gate": "false",
+  "live_version_metadata_sha256": "20690e638cf931fed585640d284d6e0b11845366b749763c92ce3e449bf9c4e2",
+  "live_versions_unchanged": [
+    {
+      "percentage": 100,
+      "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+    }
+  ],
+  "preview": {
+    "enabled": false,
+    "previews_enabled": false
+  },
+  "retry": false,
+  "status": "INACTIVE_UPLOAD_VERIFIED",
+  "total_core_upload_attempts": 2,
+  "utc": "2026-12-21T20:17:08.760249+00:00",
+  "version_id": "f583da46-f31b-4099-b7ec-2cf180775b3b"
+}

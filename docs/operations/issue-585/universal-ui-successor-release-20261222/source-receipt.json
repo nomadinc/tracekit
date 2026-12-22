@@ -1,0 +1,22 @@
+{
+  "exact_source_commit": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "source_tree": "1d84151745770573b327240c3845d91c42723930",
+  "bounded_findings": [
+    "F-P01",
+    "F-P02",
+    "R-P01"
+  ],
+  "independent_review_status": "REQUESTED_NOT_ACCEPTED",
+  "implementation_manifest_sha256": "0682db50ef13d8e18467079b62ed4a8ee83a9f4522606ba6ec38e33827589fc7",
+  "ui_runtime_delta_from_current": {
+    "ui/app/api/commerce/connections/[connectionId]/publication/route.ts": "d9c38e964a051d5bfa4f64333063cc6d0c52aecaa28b3f384d337e293a07108e",
+    "ui/app/api/next29/connect/route.ts": "c6b224c08669f5e93ab274517ae7df8d34099951f6630d3ce9d6e989ddb779d4",
+    "ui/lib/commerce/next29-financial-persistence.ts": "730ccedf4b1165694d99b0e8a23ccf483609012475ffc4b23a39bdff84a4754f",
+    "ui/lib/commerce/next29-onboarding-webhook-check.ts": "99b6c7082e79c918cb93eb708d1cdae6210e8e639bb47a9f48f75225485a6541",
+    "ui/lib/commerce/next29-webhook-ownership.ts": "aa632f612d162d478903c92b94615420cc8fb0b09d6a1836c8e26b2ec0344233"
+  },
+  "schema_delta": null,
+  "core_delta": null,
+  "holds_required": false,
+  "new_production_credentials_required": false
+}

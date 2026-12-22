@@ -1,0 +1,6 @@
+{
+  "body": "\nbegin\n  if new.schedule_version <> old.schedule_version then raise exception 'schedule version is managed' using errcode='22023'; end if;\n  if row(new.enabled,new.activation_state,new.sync_frequency,new.deep_reconciliation_interval,new.deep_request_budget,new.quota_minimum_remaining,new.next_deep_reconciliation_at,new.last_deep_reconciliation_at,new.last_deep_reconciliation_run_id)\n    is distinct from row(old.enabled,old.activation_state,old.sync_frequency,old.deep_reconciliation_interval,old.deep_request_budget,old.quota_minimum_remaining,old.next_deep_reconciliation_at,old.last_deep_reconciliation_at,old.last_deep_reconciliation_run_id)\n  then new.schedule_version := old.schedule_version + 1; end if;\n  return new;\nend ",
+  "definition": "CREATE TRIGGER commerce_sync_schedule_version_guard_v1 BEFORE UPDATE ON public.commerce_sync_schedules FOR EACH ROW EXECUTE FUNCTION guard_commerce_sync_schedule_version_v1()",
+  "function": "guard_commerce_sync_schedule_version_v1()",
+  "name": "commerce_sync_schedule_version_guard_v1"
+}

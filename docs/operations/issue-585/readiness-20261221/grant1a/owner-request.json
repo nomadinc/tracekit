@@ -1,0 +1,17 @@
+{
+  "accepted_source": "a4b59a33c11c259b00730c3d629644d32e6561fb",
+  "authorized": false,
+  "compiler_sha256": "cd01d1df2425cc49b3af5edf0f8e65c36c2b88a9a7cefd48d30e66b32751e089",
+  "created_at": "2026-12-21T13:11:35.813768+00:00",
+  "credentials": false,
+  "expires_at": "2026-12-21T14:11:35.813768+00:00",
+  "grant": "1A INACTIVE IDENTITIES ONLY",
+  "helper_installation": false,
+  "permission_installation": false,
+  "permit_custodian_nomination": "dedicated automated service; activation requires bounded independent acceptance",
+  "project": "uoeosoiegatlqtzemsfv",
+  "publication": false,
+  "schema_operator_nomination": "Anthony McCabe via existing Supabase postgres session",
+  "schema_version": 1,
+  "sql_template_sha256": "fffc063469895d879b52e4fc8fa39a24ac7a508a8663051a1d16049b88b9ea73"
+}

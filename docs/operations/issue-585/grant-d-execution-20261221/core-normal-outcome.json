@@ -1,0 +1,9 @@
+{
+  "attempts": 1,
+  "error": "LIVE_CONFIGURATION_OR_TRAFFIC_DRIFT",
+  "exit_code": 0,
+  "mode": "normal",
+  "retry": false,
+  "status": "UNKNOWN_OR_BLOCKED_NO_RETRY",
+  "utc": "2026-12-21T20:13:26.968602+00:00"
+}

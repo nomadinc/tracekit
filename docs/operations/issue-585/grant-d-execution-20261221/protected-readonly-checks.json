@@ -1,0 +1,28 @@
+{
+  "bypass_created": false,
+  "checks": [
+    {
+      "body_sha256": "93a022e473be2b5d5537f43cf4275f2cd4979be3dd15a22b76e7806b468480a7",
+      "bytes": 8618,
+      "method": "GET",
+      "path": "/auth/signed-out",
+      "redirect_location": null,
+      "set_cookie_values_retained": false,
+      "status": 200
+    },
+    {
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "bytes": 15,
+      "method": "GET",
+      "path": "/api/commerce/connections/00000000-0000-4000-8000-000000000001/publication",
+      "redirect_location": "https://api.workos.com/user_management/authorize",
+      "redirect_query_redacted": true,
+      "set_cookie_values_retained": false,
+      "status": 307
+    }
+  ],
+  "existing_automation_bypass_present": true,
+  "secret_printed": false,
+  "share_link_created": false,
+  "utc": "2026-12-21T20:19:17.073331+00:00"
+}

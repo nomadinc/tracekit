@@ -1,0 +1,9 @@
+{
+  "after_hit_blocks": 4,
+  "after_ms": 0.103,
+  "after_read_blocks": 0,
+  "before_ms": 1748.208,
+  "before_read_blocks": 3793,
+  "index_used": true,
+  "read_only": true
+}
