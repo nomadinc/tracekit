@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "f114895c98f3e3e72b874975571520db4a8027e18eec86d26aa6ee537b5cdd5d",
+  "manifest_sha256": "5ad715bbc18bbaa2f433c999c2f50bb13bf64e0eb05f9a6995ce3dc434dae4d8",
   "requests": {
     "release-a-staging.json": "a5bc4554ff335accac6bea5845ba6c099d3f0787f7e7d1decb668d920c456d83",
     "release-b-after-a.json": "c4581ae38ef993fb34af4b32ad2126e0d5a4dd3426672f35d7118b1e4bd72237",

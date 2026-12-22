@@ -4,8 +4,8 @@ Prepared 2026-12-22T17:39:07.795615+00:00. **No production operation executed.**
 
 | Scope | Exact integrated commit | Tree |
 |---|---|---|
-| A: PayPal/Stripe + C/O + staging transport | 6416668b4b43392fdddabdcdf5b3e26d09a209d3 | bd60cd1f42d49722f44a990f00d22abe4adb15d1 |
-| B: A + accepted NMI + staging transport | 8120c658c47fb880cb7f365670be65ab78126424 | 9932e9d8ead7bdc774282b251181ce5a83286f0d |
+| A: PayPal/Stripe + C/O + staging transport | 6416668b4b43392fdddabdcdf5b3e26d09a209d3 | cb7102322e6ece0f6f3288905bb4fa371e705b41 |
+| B: A + accepted NMI + staging transport | 8120c658c47fb880cb7f365670be65ab78126424 | 6d7f38abd7d9afaf22914b7fcecbe06febca71b4 |
 
 Both preserve7d8b ancestry and all pinned accepted C/O/release files. Only the five-file server transport/release-test delta need a **bounded delta disposition**; accepted provider/historical/security findings remain closed. [Source identities](source-identity.json), [migration whitelist/envelopes](migration-plan.json), [sequence/recovery](sequence-and-recovery.md), [client instructions](client-acceptance.md), [owner statements](owner-approval.md).
 
