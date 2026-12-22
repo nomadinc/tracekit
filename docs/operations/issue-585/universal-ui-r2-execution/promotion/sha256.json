@@ -1,0 +1,21 @@
+{
+  "source_commit": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "deployed_id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "status": "PROMOTED_VERIFIED_INGESTION_VERIFICATION_BLOCKED_STORAGE504",
+  "files": {
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/README.md": "100fbafecfcdd268641cfa616307fcb164c91706402f15970407aaeac6774603",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/authenticated-protected-acceptance.json": "3ebbdee6f4cd3187465533c3ce2e944a8824deda0278864938161093bcaed5cf",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/callback-after-owner-addition.json": "766e46bf7150b5d46488d5983f6cd38719e54702199617fb2a01616cb8928f7e",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/callback-owner-authorization.json": "6198f5b218709960f8458a107cf88968d69b1300f40de4693d50ab9e51ea4099",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/database-controls-preserved.json": "3ac4235927ebc4604ebcb1ed86dc7c41023bef4706a161c84917c291e7e3aa34",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/first-natural-run.json": "74cd9338c80e8afb0a8e41ae96bb74e68918403c112d94051d32685cf558d76a",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/known-pair-observation.json": "321ab038713edde5c657c46d75d5508905902be64996293e21a7e9f445051c93",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/natural-observation-latest.json": "40190104e12feae16ac6fca5a0fbc889f65ece41b7fec8caac55bf21428f423e",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/pre-promotion-matching.json": "9e95798999b564324ea2affedbc17ca1d2ddd9a2367e592d8c4e7ee98b7d6888",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/production-read-only-smoke.json": "3b2a2c0e21d172d4b31c2d79c3cafef2c690a0cab253805d2f42d6fa3fe68ecd",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/promotion-cli-outcome.json": "1eb36c887a07ff76e749a709e9c974c602194e9d0ffdc72df28d979ad8f5bb46",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/promotion-verified.json": "9dfea1ed85462b06d1bffd4c39d5a962f7643be198dbff65807e8123f8fb73db",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/published-visibility.json": "6ebb597cf84bb983d36ddeee5fee53bd10394a9a9ac5c5b3d10833496e4bc70b",
+    "docs/operations/issue-585/universal-ui-r2-execution/promotion/runtime-error-counts.json": "76024eca121a12ecd08fe82d06c96fbc1e70fa0328a6c0505526905eaee9adaf"
+  }
+}

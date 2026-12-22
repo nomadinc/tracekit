@@ -1,0 +1,21 @@
+{
+  "Core_modified": false,
+  "STOP_modified": false,
+  "actual_mitch_acceptance": false,
+  "candidate": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "cron_target": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "database_mutations_by_agent": 0,
+  "five_cron_cadences_preserved": true,
+  "production_aliases": [
+    "app.trace-kit.io",
+    "tracekit-eta.vercel.app",
+    "tracekit-tracekit.vercel.app"
+  ],
+  "promotion_attempts": 1,
+  "protection_credentials_and_configuration_preserved": true,
+  "retry": false,
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "stage_attempts": 1,
+  "status": "SAME_IMMUTABLE_UI_PROMOTED_VERIFIED",
+  "utc": "2026-12-22T14:47:51.193538+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "after_sha256": "218d711142db2e0c0b8df5187a0fab0b276e5a378b65f951729f5da75123b486",
+  "before_sha256": "ccd432fd29bab94c24c53d3d925c99e4e32f8ccc2329b498ee1c820db64c9aa6",
+  "current_published_before": 159,
+  "cursor_and_lease_handling": "Natural progress preserved; agent made no reset, lease change or scheduling invocation",
+  "database_mutations_by_agent": 0,
+  "historical_approvals_before": 158,
+  "payment_amount_type": "numeric",
+  "schedule_enablement_ownership_frequency_and_control_states_match": true,
+  "schedules": 23,
+  "utc": "2026-12-22T14:50:14.581685+00:00"
+}

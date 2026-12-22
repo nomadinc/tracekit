@@ -1,0 +1,14 @@
+{
+  "run_id": "dbcea19c-44b0-441a-86b2-3e70089a78ea",
+  "status": "failed",
+  "started_at": "2026-12-22T14:50:49.663+00:00",
+  "completed_at": "2026-12-22T14:53:18.957+00:00",
+  "records_seen": 34,
+  "error_code": "next29_live_validation_failed",
+  "sanitized_error": "Commerce Evidence storage POST failed (504).",
+  "financial_guard_error": false,
+  "known_financial_pair_reached": false,
+  "manual_ingestion_or_release_retry": false,
+  "rollback_condition": "No demonstrated UI regression; observed upstream Storage504. Serving UI retained.",
+  "private_receipt_sha256": "33f24a0a41af9500a1ba212d536a92cd264d8979dd10cf5c2e3f1dabad55576b"
+}

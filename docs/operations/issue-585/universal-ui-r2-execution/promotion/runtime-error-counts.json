@@ -1,0 +1,11 @@
+{
+  "observed_window_start": "2026-12-22T14:47:51Z",
+  "deployment": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "filter_levels": [
+    "error",
+    "fatal"
+  ],
+  "group_by": "requestPath",
+  "result": "No matching groups returned in initial short post-promotion observation",
+  "scope_limit": "This is a bounded initial observation, not proof of future absence of errors"
+}
