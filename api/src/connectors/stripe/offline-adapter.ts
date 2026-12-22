@@ -67,7 +67,7 @@ export function normalizeBalance(b: Binding, t: BalanceTransaction, source?: Sou
 export function reconcileOrder(observation: Observation, orders: Array<Binding & { orderId: string; stripeChargeId: string }>) {
   const matches = orders.filter(order => scopeKey(order) === scopeKey(observation.binding) &&
     observation.chargeId !== null && order.stripeChargeId === observation.chargeId);
-  const ids = [...new Set(matches.map(order => order.orderId))];
+  const ids = Array.from(new Set(matches.map(order => order.orderId)));
   return { state: ids.length === 1 ? 'exact' : ids.length ? 'ambiguous' : 'unmatched', orderId: ids.length === 1 ? ids[0] : null, salesRevenue: false };
 }
 export function initialCheckpoint(b: Binding, from: number, to: number): Checkpoint {

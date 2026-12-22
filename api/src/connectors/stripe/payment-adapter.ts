@@ -17,11 +17,11 @@ export function stripeDecimalAmount(minor: number, currency: string): string | n
   if (!Number.isSafeInteger(minor)) throw new StripeReadError('invalid_balance_evidence');
   const digits = MINOR_DIGITS[currency.toUpperCase()];
   if (digits === undefined) return null;
-  const absolute = BigInt(minor < 0 ? -minor : minor);
+  const absolute = String(minor < 0 ? -minor : minor);
   const sign = minor < 0 ? '-' : '';
   if (!digits) return `${sign}${absolute}`;
-  const divisor = 10n ** BigInt(digits);
-  return `${sign}${absolute / divisor}.${String(absolute % divisor).padStart(digits, '0')}`;
+  const padded = absolute.padStart(digits + 1, '0');
+  return `${sign}${padded.slice(0, -digits)}.${padded.slice(-digits)}`;
 }
 function binding(scope: PaymentScope): Binding {
   if (scope.provider !== 'stripe' || !['live', 'sandbox'].includes(scope.environment) ||
