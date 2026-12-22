@@ -6,10 +6,10 @@ import { hasPermission } from "../../lib/identity/authorization";
 
 type Provider = "paypal" | "nmi" | "stripe";
 type Connection = { id: string; provider: string; display_name: string };
-export function PaymentProvidersPanel() {
+export function PaymentProvidersPanel({ initialProvider = null }: { initialProvider?: Provider | null } = {}) {
   const { session, businessContexts } = useIdentity();
   const router = useRouter();
-  const [provider, setProvider] = useState<Provider | null>(null), [message, setMessage] = useState("");
+  const [provider, setProvider] = useState<Provider | null>(initialProvider), [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false), [connections, setConnections] = useState<Connection[]>([]);
   const [connectionsOrganizationId, setConnectionsOrganizationId] = useState<string | null>(null);
   const [listState, setListState] = useState<"loading" | "loaded" | "unavailable">("loading");
@@ -64,7 +64,7 @@ export function PaymentProvidersPanel() {
     try {
       const response = await fetch("/api/commerce/payment-providers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider,
         environment: form.get("environment"), displayName: form.get("displayName"), externalAccountId: form.get("externalAccountId"),
-        businessContextId: form.get("businessContextId"), importFrom: form.get("importFrom"), setupRequestId: requestId.current, secret, ...(provider === "nmi" ? { merchantOwnershipConfirmed: form.get("merchantOwnershipConfirmed") === "on" } : {}) }) });
+        businessContextId: form.get("businessContextId"), importFrom: form.get("importFrom"), setupRequestId: requestId.current, secret, ...(provider === "nmi" ? { assuranceMode: "credential_scoped", merchantOwnershipConfirmed: form.get("merchantOwnershipConfirmed") === "on" } : {}) }) });
       const result = await response.json();
       if (!response.ok || !result.ok) {
         const messages: Record<string, string> = { restricted_key_required: "Use a Stripe restricted read API key.", account_identity_mismatch: "Stripe returned a different merchant account ID.", grant_required_read_permissions: "Grant the required Stripe reporting read permissions.", rotate_or_reauthorize_key: "Stripe rejected this key. Replace or reauthorize it.", stripe_key_environment_mismatch: "Use the Stripe key for the selected live or sandbox environment.", nmi_merchant_confirmation_required: "Confirm your authority and the Gateway ID from the merchant portal. This enables credential-scoped reads; merchant verification remains pending.", nmi_merchant_identity_unavailable: "NMI did not return a verifiable merchant ID. This account is held; its key was not saved.", paypal_merchant_identity_unavailable: "PayPal account identity could not be verified. Check reporting permissions.", paypal_merchant_identity_mismatch: "PayPal returned a different merchant account ID.", payment_connection_unavailable: "TraceKit could not connect this account. Check permissions and account ownership." };
@@ -98,7 +98,7 @@ export function PaymentProvidersPanel() {
     {message ? <p role="status" className="mt-3 text-sm text-amber-200">{message}</p> : null}
     <div className="mt-4 space-y-3">{(connectionsOrganizationId === session.activeOrganizationId ? connections : []).map(connection => { const detail = details[connection.id], health = detail?.health; return <article key={connection.id} className="rounded-xl border border-white/10 p-3">
       <button type="button" onClick={() => inspect(connection.id)} className="text-sm underline">{connection.display_name} · {connection.provider}</button>
-      {health ? <>{connection.provider === "nmi" && detail.ownershipState !== "merchant_verified" ? <p className="mt-2 text-xs text-amber-200">Read access connected. Claimed Gateway ID: {detail.claimedMerchantGatewayId}. Account verification is pending. Imported records require review and do not change financial totals.</p> : null}<p className="mt-2 text-xs">Connected: {health.connected ? "Yes" : "No"} · Initial import complete: {health.initialImportComplete ? "Yes" : "Pending"} · Automatic sync: {health.automaticSyncEnabled ? "Enabled" : "Held"} · Dashboard ready: {health.dashboardReady ? "Yes" : "Pending qualification"}</p>
+      {health ? <>{connection.provider === "nmi" && detail.ownershipState !== "merchant_verified" ? <p className="mt-2 text-xs text-amber-200">Read access connected. Claimed Gateway ID: {detail.claimedMerchantGatewayId}. Merchant identity: UNVERIFIED. Imported records require review and do not change financial totals.</p> : null}<p className="mt-2 text-xs">Connected: {health.connected ? "Yes" : "No"} · Initial import complete: {health.initialImportComplete ? "Yes" : "Pending"} · Automatic sync: {health.automaticSyncEnabled ? "Enabled" : "Held"} · Dashboard ready: {health.dashboardReady ? "Yes" : "Pending qualification"}</p>
         {detail.providerReportingDelay === "up_to_3_hours" ? <p className="mt-1 text-xs">PayPal reporting can lag by up to three hours. Initial import stays pending until a successful sweep after that delay; automatic synchronization can remain enabled.</p> : null}
         {canManage && connection.provider === "nmi" && detail.ownershipState === "credential_scoped" ? <form className="mt-2 grid gap-2 text-xs" onSubmit={event => correctNmiClaim(event, connection.id, detail.businessContextId)}>
           <label>Gateway ID from merchant portal<input name="claimedGatewayId" required defaultValue={detail.claimedMerchantGatewayId || ""} className="input" /></label>
@@ -108,7 +108,7 @@ export function PaymentProvidersPanel() {
         <p className="mt-1 text-xs text-slate-400">Reconciliation evidence only; no sales revenue is recognized here.</p>
         {canManage ? <div className="mt-2 flex gap-3 text-xs">{["pause", "resume", "retry", "disconnect"].map(action => <button type="button" key={action} className="underline" onClick={() => manage(connection.id, detail.businessContextId, action)}>{action}</button>)}</div> : null}
         {detail.observations.length ? <table className="mt-3 w-full text-left text-xs"><thead><tr><th>Observation ID / event</th><th>Amount</th><th>Qualification</th></tr></thead><tbody>{detail.observations.map((row: Record<string, any>) => <tr key={row.source_event_id}><td>{row.id}<br />{row.event_type}</td><td>{row.amount ?? "Unknown"} {row.currency}</td><td>{row.qualification}</td></tr>)}</tbody></table> : null}
-        {session.identity && hasPermission(session.identity, "financials.reconcile") ? <form className="mt-3 grid gap-2 text-xs" onSubmit={event => linkCanonical(event, connection.id, detail.businessContextId)}>
+        {detail.ownershipState !== "credential_scoped" && session.identity && hasPermission(session.identity, "financials.reconcile") ? <form className="mt-3 grid gap-2 text-xs" onSubmit={event => linkCanonical(event, connection.id, detail.businessContextId)}>
           <p>Link corroborating evidence to an existing canonical financial event. Exact processor account and immutable event lineage are required; amount or date alone cannot establish a match.</p>
           <label>Observation ID<input name="observationId" required className="input" /></label><label>Existing canonical financial event ID<input name="canonicalEventId" required className="input" /></label>
           <label>Reconciliation reason<input name="reason" required maxLength={1000} className="input" /></label><button className="underline">Confirm canonical event link</button>

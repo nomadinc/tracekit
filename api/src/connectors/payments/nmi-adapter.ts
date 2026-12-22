@@ -3,27 +3,36 @@ import type { PaymentObservation, PaymentProviderAdapter, PaymentScope } from ".
 import { validatePaymentCursor } from "./runtime.ts";
 
 const hosts = new Set(["https://secure.networkmerchants.com", "https://secure.nmi.com", "https://sandbox.nmi.com"]);
-function credential(secret: string, environment: PaymentScope["environment"]) {
+export function nmiCredential(secret: string, environment: PaymentScope["environment"]) {
   const parsed = JSON.parse(secret) as { securityKey?: string; baseUrl?: string };
   const baseUrl = parsed.baseUrl || (environment === "live" ? "https://secure.networkmerchants.com" : "https://sandbox.nmi.com");
   if (typeof parsed.securityKey !== "string" || !parsed.securityKey.trim() || parsed.securityKey.length > 4096 || !hosts.has(baseUrl) || (environment === "sandbox") !== (baseUrl === "https://sandbox.nmi.com")) throw new Error("nmi_credential_invalid");
   return { securityKey: parsed.securityKey.trim(), baseUrl };
 }
+/** Bounded XML envelope validation before the existing Classic field parser. */
+function validEnvelope(xml: string) {
+  if (/<!DOCTYPE|<!ENTITY/i.test(xml)) return false;
+  const text = xml.replace(/<\?xml[^?]*\?>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, "");
+  const stack: string[] = [];
+  for (const tag of text.match(/<[^>]*>/g) || []) {
+    const name = /^<\/?([A-Za-z_][\w:.-]*)(?:\s[^<>]*)?\/?>(?:)$/.exec(tag)?.[1];
+    if (!name) return false;
+    if (tag.startsWith("</")) { if (stack.pop() !== name) return false; }
+    else if (!tag.endsWith("/>")) stack.push(name);
+  }
+  return stack.length === 0;
+}
 /** Classic Query reads only. Existing certified refund classifier is reused unchanged. */
 export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProviderAdapter {
   async function query(secret: string, environment: PaymentScope["environment"], fields: Record<string, string>) {
-    const keys = credential(secret, environment);
+    const keys = nmiCredential(secret, environment);
     const response = await transport(`${keys.baseUrl}/api/query.php`, { method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
       headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ security_key: keys.securityKey, ...fields }).toString() });
+    if (response.redirected || (response.url && new URL(response.url).origin !== keys.baseUrl)) throw new Error("nmi_response_origin_invalid");
     if (!response.ok) throw new Error(response.status === 429 ? "nmi_rate_limited" : "nmi_query_failed");
     const xml = await response.text();
-    if (xml.length > 4000000 || !/<nm_response[>\s]/.test(xml) || nmiXmlBlocks(xml, "error_response").length) throw new Error("nmi_response_invalid");
+    if (xml.length > 4000000 || !validEnvelope(xml) || !/^\s*(?:<\?xml[^?]*\?>\s*)?<nm_response(?:\s[^>]*)?>[\s\S]*<\/nm_response>\s*$/.test(xml) || nmiXmlBlocks(xml, "error_response").length || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("nmi_response_invalid");
     return xml;
-  }
-  async function accessIdentity(secret: string, environment: PaymentScope["environment"]) {
-    const key = credential(secret, environment).securityKey;
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`nmi:${environment}:${key}`));
-    return `provisional:nmi-key:${Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("")}`;
   }
   return {
     async verify(secret, expected, environment) {
@@ -31,18 +40,17 @@ export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProvi
       const merchants = nmiXmlBlocks(profile, "merchant");
       if (merchants.length !== 1) throw new Error("nmi_profile_access_unavailable");
       const id = nmiXmlValue(merchants[0], "gateway_id");
-      if (id && !expected.startsWith("provisional:nmi-key:") && id !== expected) throw new Error("nmi_merchant_identity_mismatch");
+      if (id && !expected.startsWith("provisional:nmi-access:") && id !== expected) throw new Error("nmi_merchant_identity_mismatch");
       // Check bounded Query read access even for an empty merchant. This is not
       // an import and never asserts that a caller-supplied gateway ID is true.
       const now = new Date(); const from = new Date(now.getTime() - 86400000);
       const stamp = (at: Date) => at.toISOString().replace(/[-:T]/g, "").slice(0, 14);
       await query(secret, environment, { report_type: "transaction", result_limit: "1", page_number: "0", start_date: stamp(from), end_date: stamp(now) });
-      const accessId = await accessIdentity(secret, environment);
-      if (expected.startsWith("provisional:nmi-key:") && accessId !== expected) throw new Error("nmi_access_binding_mismatch");
-      if (id && !expected.startsWith("provisional:nmi-key:")) return { externalAccountId: id, ownershipState: "merchant_verified", identityMethod: "provider_profile",
+
+      if (id && !expected.startsWith("provisional:nmi-access:")) return { externalAccountId: id, ownershipState: "merchant_verified", identityMethod: "provider_profile",
         capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
-      return { externalAccountId: accessId, ownershipState: "credential_scoped", identityMethod: "merchant_query_access",
-        ...(expected.startsWith("provisional:nmi-key:") ? {} : { claimedExternalAccountId: expected }), ...(id ? { observedExternalAccountId: id } : {}),
+      return { externalAccountId: expected, ownershipState: "credential_scoped", identityMethod: "merchant_query_access",
+        ...(expected.startsWith("provisional:nmi-access:") ? {} : { claimedExternalAccountId: expected }), ...(id ? { observedExternalAccountId: id } : {}),
         capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
 
     },

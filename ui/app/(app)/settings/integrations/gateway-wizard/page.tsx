@@ -2,6 +2,7 @@
 "use client";
 
 import * as React from "react";
+import { PaymentProvidersPanel } from "@/components/connections/payment-providers-panel";
 import {
   importGatewayClassicPage,
   listGatewayClassicAccounts,
@@ -210,7 +211,7 @@ React.useEffect(() => {
           Add NMI Classic or PayDiverse gateway accounts without hard-coding new routes.
         </p>
       </div>
-      
+      <section aria-label="NMI merchant security-key connectivity"><h2 className="text-lg font-medium">NMI merchant security key</h2><p className="text-sm">Credential-scoped read access. Merchant identity remains UNVERIFIED; financial publication is held. Existing legacy accounts remain on their current configuration.</p><PaymentProvidersPanel initialProvider="nmi" /></section>
    <section className="rounded-2xl border bg-white p-5 shadow-sm">
   <div className="flex items-center justify-between gap-3">
     <h2 className="text-lg font-medium">Saved gateway accounts</h2>
