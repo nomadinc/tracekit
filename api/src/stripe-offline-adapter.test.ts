@@ -151,3 +151,23 @@ test('representative synthetic workload: 4 isolated bindings, 1000 records each,
     assert.equal(f.observations.size, 1000); assert.equal(f.current().complete, true);
   }));
 });
+
+test('Stripe dispute source retrieval accepts dp and du identities; never guesses unknown sources', async () => {
+  const requested: string[] = [];
+  const reader = stripeReader('rk_test_synthetic', async url => {
+    requested.push(url); const id = new URL(url).pathname.split('/').at(-1)!;
+    return response({ id, object: 'dispute', charge: 'ch_shared', balance_transactions: ['txn_shared'] });
+  }, '2026-12-16.endive');
+  for (const id of ['dp_shared', 'du_shared']) {
+    const source = await reader.source(id);
+    assert.equal(source?.object, 'dispute'); assert.ok(requested.at(-1)?.includes(`/disputes/${id}`));
+  }
+  assert.equal(await reader.source('py_unsupported'), undefined); assert.equal(requested.length, 2);
+  await assert.rejects(reader.source('dp_../../refunds'), /invalid_source_id/);
+});
+
+test('invalid associated references fail closed before financial qualification', () => {
+  assert.throws(() => normalizeBalance(bindings[0], tx(), { ...charge, customer: 'cus_shared/foreign' }), /invalid_source_evidence/);
+  const dispute: Source = { id: 'dp_shared', object: 'dispute', charge: 'foreign', balance_transactions: ['txn_shared'] };
+  assert.throws(() => normalizeBalance(bindings[0], tx({ source: dispute.id }), dispute), /invalid_source_evidence/);
+});

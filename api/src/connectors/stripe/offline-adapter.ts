@@ -41,6 +41,11 @@ export function normalizeBalance(b: Binding, t: BalanceTransaction, source?: Sou
   }
   const sourceId = idOf(t.source);
   if (source && source.id !== sourceId) throw new StripeReadError('source_identity_conflict');
+  if (source && (!['charge', 'refund', 'dispute'].includes(source.object) ||
+      source.charge != null && !/^ch_[A-Za-z0-9_]+$/.test(source.charge) ||
+      source.customer != null && !/^cus_[A-Za-z0-9_]+$/.test(source.customer))) {
+    throw new StripeReadError('invalid_source_evidence');
+  }
   const references = source?.object === 'dispute' ? source.balance_transactions?.map(idOf) : [source?.balance_transaction];
   const linked = !!source && !!references?.includes(t.id);
   let kind: Observation['kind'] = 'unsupported';
@@ -99,24 +104,30 @@ export function stripeReader(key: string, transport: Transport, apiVersion: stri
       if (account.object !== 'account' || !/^acct_[A-Za-z0-9_]+$/.test(account.id) || account.id !== expectedAccount) throw new StripeReadError('account_identity_mismatch');
       return { accountId: account.id as string, permissions: 'not_introspectable' as const };
     },
-    async page(b: Binding, checkpoint: Checkpoint) {
+    async page(b: Binding, checkpoint: Checkpoint, limit = 100) {
       if (checkpoint.scope !== scopeKey(b) || checkpoint.complete) throw new StripeReadError('checkpoint_scope_or_state');
       initialCheckpoint(b, checkpoint.from, checkpoint.to);
       if (checkpoint.after !== null && !/^txn_[A-Za-z0-9_]+$/.test(checkpoint.after)) throw new StripeReadError('invalid_cursor');
-      const query = new URLSearchParams({ limit: '100', 'created[gte]': String(checkpoint.from), 'created[lt]': String(checkpoint.to), 'expand[]': 'data.source' });
+      if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new StripeReadError('invalid_page_size');
+      const query = new URLSearchParams({ limit: String(limit), 'created[gte]': String(checkpoint.from), 'created[lt]': String(checkpoint.to), 'expand[]': 'data.source' });
       if (checkpoint.after) query.set('starting_after', checkpoint.after);
       const page = await get('balance_transactions', query);
-      if (page.object !== 'list' || !Array.isArray(page.data) || page.data.length > 100 || typeof page.has_more !== 'boolean' || page.has_more && !page.data.length) throw new StripeReadError('invalid_stripe_page');
+      if (page.object !== 'list' || !Array.isArray(page.data) || page.data.length > limit || typeof page.has_more !== 'boolean' || page.has_more && !page.data.length) throw new StripeReadError('invalid_stripe_page');
       for (const t of page.data) {
         normalizeBalance(b, t);
         if (t.created < checkpoint.from || t.created >= checkpoint.to || t.id === checkpoint.after) throw new StripeReadError('invalid_page_window_or_cursor');
       }
       return page as { data: BalanceTransaction[]; has_more: boolean };
     },
+    async probe(resource: 'balance_transactions' | 'charges' | 'refunds' | 'disputes') {
+      if (!['balance_transactions', 'charges', 'refunds', 'disputes'].includes(resource)) throw new StripeReadError('invalid_probe_resource');
+      const page = await get(resource, new URLSearchParams({ limit: '1' }));
+      if (page?.object !== 'list' || !Array.isArray(page.data) || page.data.length > 1 || typeof page.has_more !== 'boolean') throw new StripeReadError('invalid_stripe_page');
+    },
     async source(id: string): Promise<Source | undefined> {
-      const resource = id.startsWith('ch_') ? 'charges' : id.startsWith('re_') ? 'refunds' : id.startsWith('du_') ? 'disputes' : null;
+      const resource = id.startsWith('ch_') ? 'charges' : id.startsWith('re_') ? 'refunds' : (id.startsWith('du_') || id.startsWith('dp_')) ? 'disputes' : null;
       if (!resource) return undefined;
-      if (!/^(ch|re|du)_[A-Za-z0-9_]+$/.test(id)) throw new StripeReadError('invalid_source_id');
+      if (!/^(ch|re|du|dp)_[A-Za-z0-9_]+$/.test(id)) throw new StripeReadError('invalid_source_id');
       const source = await get(`${resource}/${id}`);
       const expected = resource === 'charges' ? 'charge' : resource === 'refunds' ? 'refund' : 'dispute';
       if (source.id !== id || source.object !== expected) throw new StripeReadError('source_identity_conflict');
