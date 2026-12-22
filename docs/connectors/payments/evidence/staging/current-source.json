@@ -1,0 +1,15 @@
+{
+  "executable_source": "a8fef17102050080c58ed7236b31222e04ec4bca",
+  "predecessor": "73c94695a17d50367c60c6d9dc49e3d257618846",
+  "review_scope": [
+    "P-P01",
+    "P-S01",
+    "P-A01"
+  ],
+  "evidence_manifest_sha256": "bdee586f5158285ae5bafa5d99ed3f184c7a813cd0a754334163a234b3c959ba",
+  "exact_diff": "../../executable-review-correction.patch",
+  "exact_diff_sha256": "f8718a45a11051228571a677d431fce41d81f02cc55b87a2fb87a4b80a5eb245",
+  "customer_order_required_source": "7d8b1391bf928df07b802e547632343f9f1ab906",
+  "production_authorized": false,
+  "nmi_required": false
+}

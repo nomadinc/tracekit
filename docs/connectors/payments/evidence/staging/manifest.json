@@ -1,5 +1,5 @@
 {
-  "source_candidate": "88b6e35058adff9b9bbbb340ee45304212a780e1",
+  "source_candidate": "a8fef17102050080c58ed7236b31222e04ec4bca",
   "serving_base": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
   "primary_corrections": "818e6dedd9f7abe47d4ec6977aaed8a53301be70",
   "pr586_observed_head": "add150793494ac4395f467d0c49788776443f474",
@@ -12,36 +12,8 @@
     "test_ledger_tables": 1,
     "public_functions": 204,
     "result": "PASS",
-    "host_service_fixtures": "inert cron/Storage plus Supabase roles; no hosted scheduler or Storage proof"
-  },
-  "checks": {
-    "ui": {
-      "pass": 19,
-      "fail": 0
-    },
-    "postgres_groups": {
-      "pass": 6,
-      "fail": 0
-    },
-    "authorization_proposal": {
-      "pass": 3,
-      "fail": 0
-    },
-    "api": {
-      "pass": 206,
-      "fail": 1,
-      "failure": "financial impact keeps ledger types separate and calculates signed net totals",
-      "baseline_comparison": "identical failure reproduced on untouched serving source:21/22 financial cases pass; no waiver"
-    },
-    "production_typecheck": "PASS",
-    "next_production_build": "PASS; existing unrelated warnings",
-    "focused_lint": "PASS",
-    "worker_dry_run": "PASS",
-    "mission_control": {
-      "pass": 50,
-      "fail": 0
-    },
-    "node_runtime_build": "PASS on existing Node v24.24.0 executable, matching serving Node24 major"
+    "host_service_fixtures": "inert cron/Storage plus Supabase roles; no hosted scheduler or Storage proof",
+    "reused_unchanged_sql": true
   },
   "newly_corrected_source_findings": [
     "set/clear existing lease heartbeat with owner and expiry",
@@ -129,8 +101,8 @@
       "bytes": 1744
     },
     "proposed-authorization.json": {
-      "sha256": "90d9f3c70bb659d087cd884c625591a4ba5d50a0b8b495f33c246c1c18bb8cfc",
-      "bytes": 949
+      "sha256": "7cb7e1e19fea62bd475bed94915a76f1f5af831cada6a328fc070826354c324c",
+      "bytes": 1149
     },
     "serving-core.json": {
       "sha256": "b7cdf81a67c35a645dc74b710e9d42fc84bababbe0646619579615fd44d7e347",
@@ -193,5 +165,53 @@
   "cleanup": {
     "isolated_postgresql_cluster": "stopped; retained disposable on-disk proof databases",
     "temporary_nmi_dependency_symlinks": "unlinked; dependency targets preserved"
-  }
+  },
+  "historical_source_candidate": "88b6e35058adff9b9bbbb340ee45304212a780e1",
+  "historical_checks": {
+    "ui": {
+      "pass": 19,
+      "fail": 0
+    },
+    "postgres_groups": {
+      "pass": 6,
+      "fail": 0
+    },
+    "authorization_proposal": {
+      "pass": 3,
+      "fail": 0
+    },
+    "api": {
+      "pass": 206,
+      "fail": 1,
+      "failure": "financial impact keeps ledger types separate and calculates signed net totals",
+      "baseline_comparison": "identical failure reproduced on untouched serving source:21/22 financial cases pass; no waiver"
+    },
+    "production_typecheck": "PASS",
+    "next_production_build": "PASS; existing unrelated warnings",
+    "focused_lint": "PASS",
+    "worker_dry_run": "PASS",
+    "mission_control": {
+      "pass": 50,
+      "fail": 0
+    },
+    "node_runtime_build": "PASS on existing Node v24.24.0 executable, matching serving Node24 major"
+  },
+  "checks": {
+    "api": {
+      "pass": 23,
+      "fail": 0
+    },
+    "ui": {
+      "pass": 8,
+      "fail": 0
+    },
+    "native": {
+      "pass": 8,
+      "fail": 0
+    },
+    "production_typecheck": "PASS"
+  },
+  "corrected_source_receipt": "current-source.json",
+  "required_customer_order_source": "7d8b1391bf928df07b802e547632343f9f1ab906",
+  "optional_nmi_status": "HOLD; separate AMEND corrections, not an accepted release target"
 }

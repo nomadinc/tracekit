@@ -1,0 +1,234 @@
+diff --git a/api/src/connectors/payments/paypal-adapter.ts b/api/src/connectors/payments/paypal-adapter.ts
+index 5c82bae50..9a9363c7d 100644
+--- a/api/src/connectors/payments/paypal-adapter.ts
++++ b/api/src/connectors/payments/paypal-adapter.ts
+@@ -1,4 +1,4 @@
+-import { buildPaypalLedgerEventsFromRecord, extractPaypalAccountId, fetchPaypalAccessToken, fetchPaypalTransactionPage, paypalBaseUrlForEnvironment, paypalTransactionDetails, stablePaypalRecordId, testPaypalConnection } from "../../paypal.ts";
++import { buildPaypalLedgerEventsFromRecord, fetchPaypalAccessToken, fetchPaypalTransactionPage, paypalBaseUrlForEnvironment, paypalTransactionDetails, stablePaypalRecordId } from "../../paypal.ts";
+ import type { PaymentObservation, PaymentProviderAdapter, PaymentScope } from "./contracts.ts";
+ import { validatePaymentCursor } from "./runtime.ts";
+ 
+@@ -9,22 +9,27 @@ function credential(secret: string) {
+ }
+ /** Reuses the accepted PayPal reader and economic classifiers. No legacy writes. */
+ export function paypalPaymentAdapter(transport: typeof fetch = fetch): PaymentProviderAdapter {
++  // Only provider-supported reporting-envelope/balance identity binds ownership.
++  // Transaction counterparty and payer IDs are deliberately not consulted.
++  async function reportingIdentity(report: any, token: string, environment: PaymentScope["environment"]) {
++    if (report.account_number !== undefined && (typeof report.account_number !== "string" || !report.account_number.trim())) throw new Error("paypal_merchant_identity_unavailable");
++    if (typeof report.account_number === "string") return report.account_number.trim();
++    const response = await transport(`${paypalBaseUrlForEnvironment(environment)}/v1/reporting/balances`, {
++      method: "GET", headers: { Authorization: `Bearer ${token}` }, redirect: "error", signal: AbortSignal.timeout(15000),
++    });
++    if (!response.ok) throw new Error("paypal_merchant_identity_unavailable");
++    const balances = await response.json() as { account_id?: unknown };
++    if (typeof balances.account_id !== "string" || !balances.account_id.trim()) throw new Error("paypal_merchant_identity_unavailable");
++    return balances.account_id.trim();
++  }
+   async function identity(secret: string, expected: string, environment: PaymentScope["environment"]) {
+-    const keys = credential(secret);
+-    const result = await testPaypalConnection({ ...keys, environment, fetchImpl: transport });
+-    let accountId = result.merchant_account_id;
+-    if (!accountId) {
+-      const token = await fetchPaypalAccessToken({ ...keys, environment, fetchImpl: transport });
+-      const response = await transport(`${paypalBaseUrlForEnvironment(environment)}/v1/reporting/balances`, {
+-        method: "GET", headers: { Authorization: `Bearer ${token.access_token}` }, redirect: "error", signal: AbortSignal.timeout(15000),
+-      });
+-      if (!response.ok) throw new Error("paypal_merchant_identity_unavailable");
+-      const balances = await response.json() as { account_id?: string };
+-      accountId = balances.account_id || null;
+-    }
+-    if (!accountId || accountId !== expected) throw new Error("paypal_merchant_identity_mismatch");
++    const token = await fetchPaypalAccessToken({ ...credential(secret), environment, fetchImpl: transport });
++    const now = new Date();
++    const report = await fetchPaypalTransactionPage({ baseUrl: paypalBaseUrlForEnvironment(environment), accessToken: token.access_token,
++      startDate: new Date(now.getTime() - 86400000).toISOString(), endDate: now.toISOString(), page: 1, pageSize: 1, fetchImpl: transport });
++    const accountId = await reportingIdentity(report, token.access_token, environment);
++    if (accountId !== expected) throw new Error("paypal_merchant_identity_mismatch");
+     return { externalAccountId: accountId, capabilities: ["payments", "refunds", "fees"] as ("payments" | "refunds" | "fees")[],
+-      // This bounded reader does not ingest dispute lifecycle pages; don't advertise that coverage.
+       unavailable: ["chargebacks"] as "chargebacks"[] };
+   }
+   return {
+@@ -35,12 +40,11 @@ export function paypalPaymentAdapter(transport: typeof fetch = fetch): PaymentPr
+       const report = await fetchPaypalTransactionPage({ baseUrl: paypalBaseUrlForEnvironment(scope.environment), accessToken: token.access_token,
+         startDate: cursor.from, endDate: new Date(Date.parse(cursor.to) - 1).toISOString(), page: cursor.page, pageSize: 100, fetchImpl: transport });
+       await retainEvidence?.(report);
++      if (await reportingIdentity(report, token.access_token, scope.environment) !== scope.externalAccountId) throw new Error("paypal_merchant_identity_mismatch");
+       const records = paypalTransactionDetails(report);
+       if (records.length > 100 || !Array.isArray(report.transaction_details)) throw new Error("paypal_page_invalid");
+       const observations: PaymentObservation[] = [];
+       for (const record of records) {
+-        const account = extractPaypalAccountId(record);
+-        if (account && account !== scope.externalAccountId) throw new Error("paypal_merchant_identity_mismatch");
+         const events = buildPaypalLedgerEventsFromRecord(record, { accountId: scope.externalAccountId });
+         const info = record.transaction_info || {};
+         if (!events.length) observations.push({ sourceEventId: stablePaypalRecordId(record, scope.externalAccountId), transactionId: String(info.transaction_id || "unknown"), parentTransactionId: null,
+diff --git a/api/src/connectors/stripe/payment-adapter.ts b/api/src/connectors/stripe/payment-adapter.ts
+index 452fa1a47..179a376cb 100644
+--- a/api/src/connectors/stripe/payment-adapter.ts
++++ b/api/src/connectors/stripe/payment-adapter.ts
+@@ -120,7 +120,9 @@ export class StripePaymentAdapter implements PaymentProviderAdapter {
+       const fee = stripeDecimalAmount(-transaction.fee, normalized.currency);
+       const qualified = normalized.qualification === 'processor_evidence' && amount !== null && fee !== null;
+       const common = {
+-        transactionId: source?.object === 'charge' ? source.id : source?.id || transaction.id,
++        // The balance page already supplies the immutable source reference, even
++        // when source-resource permission is denied. Hydration cannot rename it.
++        transactionId: sourceId(transaction) || transaction.id,
+         parentTransactionId: normalized.kind === 'payment' ? null : normalized.chargeId,
+         currency: normalized.currency, occurredAt: new Date(transaction.created * 1000).toISOString(),
+         salesRevenue: false as const,
+diff --git a/api/src/payment-review-regressions.test.ts b/api/src/payment-review-regressions.test.ts
+new file mode 100644
+index 000000000..548b0688d
+--- /dev/null
++++ b/api/src/payment-review-regressions.test.ts
+@@ -0,0 +1,11 @@
++import test from 'node:test';import assert from 'node:assert/strict';
++import {paypalPaymentAdapter} from './connectors/payments/paypal-adapter.ts';
++const secret=JSON.stringify({clientId:'fixture',clientSecret:'fixture'}),merchant='REPORTING1';
++const cursor={from:'2026-12-01T00:00:00Z',to:'2026-12-02T00:00:00Z',page:1,after:null};
++const scope:any={accountId:'tk',organizationId:'org',connectionId:'connection',providerAccountId:'provider',businessContextId:'context',provider:'paypal',environment:'sandbox',externalAccountId:merchant};
++function fixture(empty=false,omitReportId=false){const calls:string[]=[];const adapter=paypalPaymentAdapter(async input=>{const u=new URL(String(input));calls.push(u.pathname);if(u.pathname.includes('oauth2'))return Response.json({access_token:'fixture'});if(u.pathname.includes('balances'))return Response.json({account_id:merchant,balances:[]});if(u.pathname.includes('disputes'))return Response.json({items:[]});return Response.json({...(!omitReportId?{account_number:merchant}:{}),total_pages:empty?0:1,transaction_details:empty?[]:[{transaction_info:{paypal_account_id:'COUNTERPARTY',transaction_id:'tx1',transaction_event_code:'T0006',transaction_status:'S',transaction_initiation_date:'2026-12-01T12:00:00Z',transaction_amount:{value:'12.50',currency_code:'USD'}},payer_info:{account_id:'BUYER'}}]})});return {adapter,calls};}
++test('P-P01 reporting owner connects despite different counterparty and payer',async()=>{assert.equal((await fixture().adapter.verify(secret,merchant,'sandbox')).externalAccountId,merchant)});
++test('P-P01 counterparty/payer may never establish reporting ownership',async()=>{for(const id of ['COUNTERPARTY','BUYER'])await assert.rejects(fixture().adapter.verify(secret,id,'sandbox'),/identity_mismatch/)});
++test('P-P01 page ownership uses reporting envelope, not transaction counterparty',async()=>{const page=await fixture().adapter.readPage(scope,secret,cursor);assert.equal(page.observations[0].transactionId,'tx1');assert.equal(page.observations[0].salesRevenue,false)});
++test('P-P01 empty reporting account uses supported balance identity and retains connectivity',async()=>{const f=fixture(true,true);assert.equal((await f.adapter.verify(secret,merchant,'sandbox')).externalAccountId,merchant);assert.ok(f.calls.some(x=>x.includes('balances')))});
++test('P-P01 foreign or malformed reporting owner never falls back to a matching payer',async()=>{for(const owner of ['FOREIGN',{},'']){const a=paypalPaymentAdapter(async input=>String(input).includes('oauth2')?Response.json({access_token:'fixture'}):Response.json({account_number:owner,total_pages:1,transaction_details:[{transaction_info:{paypal_account_id:merchant},payer_info:{account_id:merchant}}]}));await assert.rejects(a.verify(secret,merchant,'sandbox'),/identity_(?:unavailable|mismatch)/)}});
+diff --git a/ui/app/api/commerce/payment-providers/route.ts b/ui/app/api/commerce/payment-providers/route.ts
+index 22d4899b8..6bb4dda63 100644
+--- a/ui/app/api/commerce/payment-providers/route.ts
++++ b/ui/app/api/commerce/payment-providers/route.ts
+@@ -1,3 +1,4 @@
++import { scopedPaymentConnections } from "@/lib/commerce/payment-connection-scope";
+ import { resolveApplicationSession } from "@/lib/identity/application-session";
+ import { onboardPaymentProvider, type PaymentSetup } from "@/lib/commerce/payment-service";
+ import { paymentAdapters, paymentEncryptionKey } from "@/lib/commerce/payment-providers";
+@@ -26,7 +27,8 @@ export async function GET() {
+     const resolution = await resolveApplicationSession();
+     if (resolution.kind !== "authenticated" || !resolution.session.activeOrganization) return Response.json({ ok: false }, { status: 404 });
+     requirePermission(resolution.session, "connectors.view");
+-    const rows = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(resolution.session.activeOrganization.id)}&provider=in.(paypal,nmi,stripe)&metadata->>payment_onboarding_version=eq.1&select=id,provider,display_name,status,capabilities,last_error_code`);
+-    return Response.json({ ok: true, connections: rows }, { headers: { "cache-control": "no-store, private" } });
++    const rows = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(resolution.session.activeOrganization.id)}&provider=in.(paypal,nmi,stripe)&metadata->>payment_onboarding_version=eq.1&select=id,organization_id,account_id,provider,display_name,status,capabilities,last_error_code,metadata`);
++    const scoped = await scopedPaymentConnections(resolution.session, rows, commercePersistenceRequest);
++    return Response.json({ ok: true, connections: scoped.map(({id,provider,display_name,status,capabilities,last_error_code})=>({id,provider,display_name,status,capabilities,last_error_code})) }, { headers: { "cache-control": "no-store, private" } });
+   } catch { return Response.json({ ok: false }, { status: 404 }); }
+ }
+diff --git a/ui/lib/commerce/integration-experience-server.ts b/ui/lib/commerce/integration-experience-server.ts
+index dffee777e..072805336 100644
+--- a/ui/lib/commerce/integration-experience-server.ts
++++ b/ui/lib/commerce/integration-experience-server.ts
+@@ -1,3 +1,4 @@
++import { scopedPaymentConnections } from "./payment-connection-scope";
+ import "server-only";
+ import { resolveApplicationSession } from "@/lib/identity/application-session";
+ import { requirePermission } from "@/lib/identity/authorization-gateway";
+@@ -25,7 +26,7 @@ async function authorizedSession(permission: "connectors.view" | "connectors.man
+ export async function loadConnectionsOverview() {
+   const session = await authorizedSession("connectors.view");
+   const organization = session.activeOrganization!;
+-  const connections = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organization.id)}&order=created_at.asc`) as Row[];
++  const connections = await scopedPaymentConnections(session, await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organization.id)}&order=created_at.asc`) as Row[], commercePersistenceRequest);
+   const marketingConnections = await optionalRows(`marketing_provider_connections?organization_id=eq.${encodeURIComponent(organization.id)}&status=neq.revoked&order=created_at.asc`);
+   const experiences = await Promise.all(connections.map((row) => loadConnectionExperienceRow(organization.name, row, session.effectivePermissions.includes("connectors.manage"), canManageTkidOrigins(session))));
+   const marketingSettled = await Promise.allSettled(marketingConnections.map((row) => loadMarketingConnectionExperienceRow(organization.name, row, session.effectivePermissions.includes("connectors.manage"))));
+@@ -36,7 +37,7 @@ export async function loadConnectionsOverview() {
+ export async function loadConnectionExperiences(): Promise<ConnectionExperience[]> {
+   const session = await authorizedSession("connectors.view");
+   const organizationId = session.activeOrganization!.id;
+-  const connections = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.asc`) as Row[];
++  const connections = await scopedPaymentConnections(session, await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.asc`) as Row[], commercePersistenceRequest);
+   return Promise.all(connections.map((row) => loadConnectionExperienceRow(session.activeOrganization!.name, row, session.effectivePermissions.includes("connectors.manage"), canManageTkidOrigins(session))));
+ }
+ 
+diff --git a/ui/lib/commerce/payment-connection-scope.ts b/ui/lib/commerce/payment-connection-scope.ts
+new file mode 100644
+index 000000000..e937b432e
+--- /dev/null
++++ b/ui/lib/commerce/payment-connection-scope.ts
+@@ -0,0 +1,21 @@
++import {authorizePaymentContext,type PaymentRequest} from './payment-service';
++import type {TraceKitSessionContext} from '../identity/persistent-types';
++type Row=Record<string,unknown>;
++/** Filter shared payment connections before disclosing labels/status or reading
++ * dependent credentials, evidence and summary rows. Legacy connector behavior
++ * is unchanged; shared payment accounts have one exact context binding. */
++export async function scopedPaymentConnections(session:TraceKitSessionContext,rows:Row[],request:PaymentRequest):Promise<Row[]> {
++ const result:Row[]=[];
++ for(const row of rows){
++  const metadata=row.metadata as Record<string,unknown>|undefined;
++  if(metadata?.payment_onboarding_version!==1){result.push(row);continue}
++  if(!session.activeOrganization||row.organization_id!==session.activeOrganization.id||row.account_id!==session.activeAccount.id)continue;
++  const accounts=await request(`commerce_provider_accounts?organization_id=eq.${encodeURIComponent(session.activeOrganization.id)}&connection_id=eq.${encodeURIComponent(String(row.id))}&select=id,organization_id,connection_id,metadata&limit=2`);
++  if(accounts.length!==1||accounts[0].organization_id!==row.organization_id||accounts[0].connection_id!==row.id)continue;
++  const context=(accounts[0].metadata as Record<string,unknown>|undefined)?.payment_context_id;
++  if(typeof context!=='string'||!context)continue;
++  try{const scope=authorizePaymentContext(session,context);if(scope.accountId!==row.account_id)continue}catch{continue}
++  result.push(row);
++ }
++ return result;
++}
+diff --git a/ui/tests/payment-context-list.test.ts b/ui/tests/payment-context-list.test.ts
+new file mode 100644
+index 000000000..fc6f5016e
+--- /dev/null
++++ b/ui/tests/payment-context-list.test.ts
+@@ -0,0 +1,9 @@
++import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';import ts from 'typescript';
++import {requirePermission} from '../lib/identity/authorization-gateway';import * as service from '../lib/commerce/payment-service';import * as experience from '../lib/commerce/integration-experience';import {applyPaymentExperience} from '../lib/commerce/payment-experience';
++const session:any={user:{id:'actor',status:'active'},activeAccount:{id:'account'},activeOrganization:{id:'org',accountId:'account',name:'Synthetic'},availableOrganizations:[{id:'org',accountId:'account'}],membership:{status:'active'},effectivePermissions:['connectors.view'],accessibleBusinessContexts:[{id:'allowed',organizationId:'org'}],assurance:{impersonated:false}};
++function load(file:string,deps:any){const text=ts.transpileModule(readFileSync(new URL(file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;const m={exports:{} as any};new Function('require','module','exports',text)((n:string)=>{if(n in deps)return deps[n];throw Error('Unapproved dependency '+n)},m,m.exports);return m.exports;}
++const rows=[{id:'visible',organization_id:'org',account_id:'account',provider:'paypal',display_name:'Visible',status:'connected',capabilities:{supported:[],unavailable:[]},metadata:{payment_onboarding_version:1}},{id:'hidden',organization_id:'org',account_id:'account',provider:'stripe',display_name:'Hidden scope',status:'connected',capabilities:{supported:[],unavailable:[]},metadata:{payment_onboarding_version:1}}];
++async function setup(){const paths:string[]=[];const request=async(path:string)=>{paths.push(path);if(path.startsWith('commerce_provider_connections?'))return rows;if(path.startsWith('commerce_provider_accounts?')){const id=new URLSearchParams(path.split('?')[1]).get('connection_id')?.slice(3);return [{id:'account-'+id,connection_id:id,organization_id:'org',status:'active',metadata:{payment_context_id:id==='visible'?'allowed':'denied'}}]}return []};const scoped=existsSync(new URL('../lib/commerce/payment-connection-scope.ts',import.meta.url))?await import('../lib/commerce/payment-connection-scope'):{};const deps:any={'server-only':{},'@/lib/identity/application-session':{resolveApplicationSession:async()=>({kind:'authenticated',session})},'@/lib/commerce/supabase-control-repository':{commercePersistenceRequest:request},'./supabase-control-repository':{commercePersistenceRequest:request},'@/lib/identity/authorization-gateway':{requirePermission},'@/lib/commerce/payment-service':service,'@/lib/commerce/payment-providers':{},'@/lib/commerce/payment-connection-scope':scoped,'./payment-connection-scope':scoped,'./integration-experience':experience,'@/lib/tkid/origin-authorization':{canManageTkidOrigins:()=>false},'./connection-health':{activeFailedCheckpointCount:()=>0},'./payment-experience':{applyPaymentExperience}};return {paths,deps};}
++test('P-A01 actual connection list excludes same-organization inaccessible Business Context',async()=>{const f=await setup();const route=load('../app/api/commerce/payment-providers/route.ts',f.deps);const response=await route.GET();assert.equal(response.status,200);assert.deepEqual((await response.json()).connections.map((r:any)=>r.id),['visible'])});
++test('P-A01 actual connection summaries never load hidden-context credentials or health',async()=>{const f=await setup();const server=load('../lib/commerce/integration-experience-server.ts',f.deps);const result=await server.loadConnectionsOverview();assert.deepEqual(result.connections.map((r:any)=>r.id),['visible']);assert.ok(!f.paths.some(p=>p.startsWith('commerce_provider_credentials?')&&p.includes('hidden')))});
++test('P-A01 shared scope filter rejects revoked context, impersonation and wrong account; legacy rows remain intact',async()=>{const {scopedPaymentConnections}=await import('../lib/commerce/payment-connection-scope');const request=async()=>[{id:'a',connection_id:'visible',organization_id:'org',metadata:{payment_context_id:'allowed'}}];for(const s of [{...session,accessibleBusinessContexts:[]},{...session,assurance:{impersonated:true}},{...session,activeAccount:{id:'foreign'}}])assert.deepEqual(await scopedPaymentConnections(s,[rows[0]],request),[]);const legacy={...rows[0],metadata:{}};assert.deepEqual(await scopedPaymentConnections(session,[legacy],request),[legacy])});
+diff --git a/ui/tests/payment-provider-database.test.ts b/ui/tests/payment-provider-database.test.ts
+index 722cc2894..4bc9ff6f0 100644
+--- a/ui/tests/payment-provider-database.test.ts
++++ b/ui/tests/payment-provider-database.test.ts
+@@ -196,7 +196,7 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
+         if (provider === "paypal") {
+           if (url.includes("oauth2/token")) return Response.json({ access_token: "synthetic-access-token" });
+           if (url.includes("customer/disputes")) return Response.json({ items: [] });
+-          return Response.json({ total_pages: 1, transaction_details: [{ transaction_info: { paypal_account_id: external, transaction_id: transaction, transaction_event_code: "T0006", transaction_status: "S", transaction_initiation_date: eventDate.toISOString(), transaction_amount: { value: "25.00", currency_code: "USD" }, fee_amount: { value: "-1.00", currency_code: "USD" } } }] });
++          return Response.json({ account_number: external, total_pages: 1, transaction_details: [{ transaction_info: { paypal_account_id: "COUNTERPARTY", transaction_id: transaction, transaction_event_code: "T0006", transaction_status: "S", transaction_initiation_date: eventDate.toISOString(), transaction_amount: { value: "25.00", currency_code: "USD" }, fee_amount: { value: "-1.00", currency_code: "USD" } } }] });
+         }
+         if (provider === "nmi") return new Response(`<nm_response><merchant><gateway_id>${external}</gateway_id></merchant><transaction><transaction_id>${transaction}</transaction_id><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><date>${eventDate.toISOString().replace(/[-:T]/g, "").slice(0, 14)}</date><amount>25.00</amount><response_code>100</response_code></action></transaction></nm_response>`);
+         if (url.includes("/account?")) return Response.json({ object: "account", id: external });
+@@ -384,3 +384,33 @@ test("provider visibility delay is covered by replay without changing Stripe or
+     }
+   } finally { await db.close(); }
+ });
++
++test('P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence',async()=>{
++ const db=await database();try{
++  const t=await tenant(db),key={id:'review-key',bytes:new Uint8Array(32).fill(9)};
++  const request:PaymentRequest=async(path,init)=>{
++   if(path.startsWith('rpc/')){const name=path.slice(4),body=JSON.parse(String(init?.body));assert.match(name,/^payment_[a-z_]+$/);const keys=Object.keys(body);const r=await db.query<{value:any}>(`SELECT ${name}(${keys.map((k,i)=>`${k}=>$${i+1}`).join(',')}) AS value`,Object.values(body));return r.rows[0].value===null?[]:[r.rows[0].value]}
++   assert.ok(path.startsWith('commerce_provider_credentials?'));const p=new URLSearchParams(path.split('?')[1]);const r=await db.query<any>('SELECT encryption_key_id,encryption_version,secret_iv,secret_ciphertext FROM commerce_provider_credentials WHERE id=$1 AND organization_id=$2 AND connection_id=$3 AND revoked_at IS NULL',[p.get('id')!.slice(3),p.get('organization_id')!.slice(3),p.get('connection_id')!.slice(3)]);return r.rows.map(row=>({...row,secret_iv:typeof row.secret_iv==='string'?row.secret_iv:'\\x'+Buffer.from(row.secret_iv).toString('hex'),secret_ciphertext:typeof row.secret_ciphertext==='string'?row.secret_ciphertext:'\\x'+Buffer.from(row.secret_ciphertext).toString('hex')}));
++  };
++  let denied=true;const day=new Date();day.setUTCHours(0,0,0,0);const from=new Date(day.getTime()-86400000).toISOString(),to=day.toISOString(),created=(day.getTime()-43200000)/1000;
++  const adapter=new StripePaymentAdapter({transport:async input=>{const u=new URL(String(input));if(u.pathname==='/v1/account')return Response.json({object:'account',id:'acct_review'});if(u.pathname==='/v1/charges'||u.pathname==='/v1/charges/ch_review'){if(denied)return Response.json({error:{}},{status:403});if(u.pathname.endsWith('ch_review'))return Response.json({object:'charge',id:'ch_review',balance_transaction:'txn_review',customer:null})}if(u.pathname==='/v1/balance_transactions'&&u.searchParams.get('limit')!=='1')return Response.json({object:'list',has_more:false,data:[{object:'balance_transaction',id:'txn_review',created,amount:2500,fee:100,net:2400,currency:'usd',type:'charge',reporting_category:'charge',source:'ch_review'}]});return Response.json({object:'list',data:[],has_more:false})}});
++  const identity={user:{id:t.actor,status:'active'},externalWorkosUserId:t.identity,activeAccount:{id:t.account},activeOrganization:{id:t.organization,accountId:t.account},availableOrganizations:[{id:t.organization,accountId:t.account}],membership:{id:t.membership,status:'active',organizationId:t.organization},effectivePermissions:['connectors.manage','connectors.view','imports.manage','financials.reconcile'],accessibleBusinessContexts:[{id:t.context,organizationId:t.organization}],assurance:{impersonated:false}} as any;
++  const c=await onboardPaymentProvider(identity,{provider:'stripe',environment:'sandbox',displayName:'Review',externalAccountId:'acct_review',businessContextId:t.context,importFrom:from.slice(0,10),setupRequestId:randomUUID(),secret:'rk_test_review'},{request,key,adapters:{stripe:adapter}});
++  const evidence:CommerceEvidenceStore={async putImmutable(input){const hash=createHash('sha256').update(input.payload).digest('hex');return {storageBackend:'test_memory',storageReference:`commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/payment_page/${hash}`,payloadHash:hash,byteSize:input.payload.byteLength,contentType:input.contentType}},async getAuthorized(){return null},async markErased(){},async verifyHash(){return true}};
++  const host=paymentRuntimeHost({request,evidence,key,workerId:'review-native'}),id=await schedule(db,c.connectionId);
++  assert.equal((await runPaymentSchedule(id,{stripe:adapter},host)).state,'completed');
++  const before=await db.query<any>('SELECT id,source_event_id,raw_json,qualification FROM payment_transactions WHERE connection_id=$1 ORDER BY source_event_id',[c.connectionId]);assert.equal(before.rows.length,2);assert.ok(before.rows.every(x=>x.qualification==='review_required'));
++  denied=false;const replay=async()=>{await db.query('UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1',[id,JSON.stringify({from,to,page:1,after:null})]);return runPaymentSchedule(id,{stripe:adapter},host)};
++  const restored=await replay();assert.equal(restored.state,'completed',JSON.stringify(restored));
++  const after=await db.query<any>('SELECT id,source_event_id,raw_json,qualification FROM payment_transactions WHERE connection_id=$1 ORDER BY source_event_id',[c.connectionId]);assert.deepEqual(after.rows.map(x=>x.id),before.rows.map(x=>x.id));assert.ok(after.rows.every(x=>x.qualification==='processor_evidence'));assert.deepEqual(after.rows.map(x=>x.raw_json.provider_transaction_id),before.rows.map(x=>x.raw_json.provider_transaction_id));assert.equal((await replay()).state,'completed');assert.equal((await db.query<any>('SELECT count(*)::int n FROM payment_transactions WHERE connection_id=$1',[c.connectionId])).rows[0].n,2);assert.equal((await db.query<any>('SELECT count(*)::int n FROM conversions')).rows[0].n,0);
++ }finally{await db.close()}
++});
++
++test('P-A01 native persisted same-tenant contexts are filtered before summary disclosure',async()=>{
++ const db=await database();try{const t=await tenant(db),otherContext='context-'+randomUUID();await db.query("INSERT INTO tracekit_business_contexts VALUES($1,$2,$3,'active')",[otherContext,t.organization,t.account]);await db.query("INSERT INTO tracekit_business_context_access VALUES($1,$2,$3,'active')",[t.membership,t.organization,otherContext]);const visible=await onboard(db,t,'paypal','reporting-visible'),hidden=await onboard(db,{...t,context:otherContext},'stripe','acct_hidden');
++ const rows=(await db.query<any>('SELECT * FROM commerce_provider_connections WHERE organization_id=$1',[t.organization])).rows;
++ const request:PaymentRequest=async path=>{const p=new URLSearchParams(path.split('?')[1]);return (await db.query<any>('SELECT id,organization_id,connection_id,metadata FROM commerce_provider_accounts WHERE organization_id=$1 AND connection_id=$2',[p.get('organization_id')!.slice(3),p.get('connection_id')!.slice(3)])).rows};
++ const identity:any={user:{status:'active'},activeAccount:{id:t.account},activeOrganization:{id:t.organization,accountId:t.account},availableOrganizations:[{id:t.organization,accountId:t.account}],membership:{status:'active'},effectivePermissions:['connectors.view'],accessibleBusinessContexts:[{id:t.context,organizationId:t.organization}],assurance:{impersonated:false}};
++ const {scopedPaymentConnections}=await import('../lib/commerce/payment-connection-scope');assert.deepEqual((await scopedPaymentConnections(identity,rows,request)).map(r=>r.id),[visible.connectionId]);assert.ok(rows.some(r=>r.id===hidden.connectionId));assert.deepEqual(await scopedPaymentConnections({...identity,accessibleBusinessContexts:[]},rows,request),[]);
++ }finally{await db.close()}
++});
