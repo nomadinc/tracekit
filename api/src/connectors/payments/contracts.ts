@@ -22,7 +22,7 @@ export type PaymentObservation = {
 export type PaymentPage = { observations: PaymentObservation[]; evidence: unknown; next: PaymentCursor | null };
 export interface PaymentProviderAdapter {
   verify(secret: string, expectedExternalAccountId: string, environment: PaymentScope["environment"]): Promise<PaymentVerification>;
-  readPage(scope: PaymentScope, secret: string, cursor: PaymentCursor): Promise<PaymentPage>;
+  readPage(scope: PaymentScope, secret: string, cursor: PaymentCursor, retainEvidence?: (evidence: unknown) => Promise<void>): Promise<PaymentPage>;
 }
 export type PaymentHealth = {
   connected: boolean; initialImportComplete: boolean; automaticSyncEnabled: boolean;
