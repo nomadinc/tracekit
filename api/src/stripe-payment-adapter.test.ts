@@ -123,7 +123,7 @@ test('shared cursor pins window and advances page/after; invalid windows cannot 
   const page = await adapter.readPage(scope, 'rk_test_fixture', cursor);
   assert.deepEqual(page.next, { ...cursor, page: 2, after: 'txn_overlap' });
   const denied = new StripePaymentAdapter({ transport: async () => { throw Error('must not call'); } });
-  for (const patch of [{ from: 'not-a-date' }, { to: cursor.from }, { from: '2026-12-01T00:00:00.001Z' }, { page: -1 }]) {
+  for (const patch of [{ from: 'not-a-date' }, { to: cursor.from }, { page: -1 }]) {
     await assert.rejects(denied.readPage(scope, 'rk_test_fixture', { ...cursor, ...patch }), /invalid_window/);
   }
 });
@@ -156,4 +156,33 @@ test('malformed financial page is retained by the shared host before rejection',
   const adapter = new StripePaymentAdapter({ transport: transport(scope, [malformed]) });
   await assert.rejects(adapter.readPage(scope, 'rk_test_fixture', cursor, async evidence => { retained.push(evidence); }), /invalid_balance_evidence/);
   assert.equal(retained.length, 1); assert.equal((retained[0] as any).page.data[0].id, 'txn_overlap');
+});
+
+
+test('fractional shared cursor timestamps preserve exact half-open Stripe second boundaries', async () => {
+  const scope = scopes[0];
+  const fractional = { ...cursor, from: '2026-12-01T12:00:00.100Z', to: '2026-12-01T13:00:00.100Z' };
+  const beginning = Date.parse('2026-12-01T12:00:01Z') / 1000;
+  const ending = Date.parse('2026-12-01T13:00:00Z') / 1000;
+  const adapter = new StripePaymentAdapter({ transport: async url => {
+    const u = new URL(url);
+    if (u.pathname === '/v1/account') return json({ object: 'account', id: scope.externalAccountId });
+    assert.equal(u.searchParams.get('created[gte]'), String(beginning));
+    assert.equal(u.searchParams.get('created[lt]'), String(ending + 1));
+    return json({ object: 'list', has_more: false, data: [payment({ id: 'txn_beginning', created: beginning, source: null }), payment({ id: 'txn_ending', created: ending, source: null })] });
+  } });
+  const page = await adapter.readPage(scope, 'rk_test_fixture', fractional);
+  assert.equal(page.observations.length, 4); assert.equal(page.next, null);
+  assert.deepEqual((page.evidence as any).window, { from: fractional.from, to: fractional.to });
+});
+
+test('a valid fractional window with no integer second completes without a fabricated provider page', async () => {
+  const scope = scopes[0]; let requests = 0;
+  const adapter = new StripePaymentAdapter({ transport: async url => {
+    requests++; assert.equal(new URL(url).pathname, '/v1/account');
+    return json({ object: 'account', id: scope.externalAccountId });
+  } });
+  const page = await adapter.readPage(scope, 'rk_test_fixture', { ...cursor, from: '2026-12-01T12:00:00.100Z', to: '2026-12-01T12:00:00.900Z' });
+  assert.deepEqual(page.observations, []); assert.equal(page.next, null); assert.equal(requests, 1);
+  assert.equal((page.evidence as any).emptyIntegerTimestampWindow, true);
 });

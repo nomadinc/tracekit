@@ -39,8 +39,16 @@ function validateEnvironment(secret: string, environment: PaymentScope['environm
 function window(scope: PaymentScope, cursor: PaymentCursor) {
   if (!cursor || !Number.isSafeInteger(cursor.page) || cursor.page < 1 || cursor.page > 100000 ||
       typeof cursor.from !== 'string' || typeof cursor.to !== 'string') throw new StripeReadError('invalid_window');
-  const from = Date.parse(cursor.from) / 1000, to = Date.parse(cursor.to) / 1000;
-  if (to - from > 86400) throw new StripeReadError('invalid_window');
+  const preciseFrom = Date.parse(cursor.from) / 1000, preciseTo = Date.parse(cursor.to) / 1000;
+  if (!Number.isFinite(preciseFrom) || !Number.isFinite(preciseTo) || preciseFrom < 0 ||
+      preciseTo <= preciseFrom || preciseTo - preciseFrom > 86400 ||
+      cursor.after !== null && (typeof cursor.after !== 'string' || !/^txn_[A-Za-z0-9_]+$/.test(cursor.after))) {
+    throw new StripeReadError('invalid_window');
+  }
+  // Stripe created values are integer seconds. ceil on BOTH bounds represents exactly
+  // the same [from,to) set of integer timestamps, without dropping the final second.
+  const from = Math.ceil(preciseFrom), to = Math.ceil(preciseTo);
+  if (from === to) return null;
   const checkpoint = initialCheckpoint(binding(scope), from, to);
   return { ...checkpoint, after: cursor.after };
 }
@@ -82,6 +90,9 @@ export class StripePaymentAdapter implements PaymentProviderAdapter {
     validateEnvironment(secret, scope.environment);
     const reader = stripeReader(secret, this.transport, this.apiVersion);
     await reader.verifyAccount(scope.externalAccountId);
+    if (!checkpoint) return { observations: [], next: null, evidence: { provider: 'stripe',
+      externalAccountId: scope.externalAccountId, window: { from: cursor.from, to: cursor.to },
+      apiVersion: this.apiVersion, emptyIntegerTimestampWindow: true } };
     // Retain even malformed provider pages before any validation/enrichment can fail.
     const page = await reader.page(b, checkpoint, this.pageSize, async rawPage => {
       await retainEvidence?.({ provider: 'stripe', externalAccountId: scope.externalAccountId,

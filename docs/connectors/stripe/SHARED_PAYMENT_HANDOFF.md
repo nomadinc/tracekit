@@ -82,3 +82,10 @@ Integration sequence of Stripe-owned deltas: `0f7453b1a` → `828d713f9` → `c8
 Recorded shared-contract application was 2026-12-22 12:33:14 UTC; exact-runtime validation completed after 14:04 UTC. This approximately 91-minute elapsed interval includes coordination/shared-dependency waiting and is not a measurement of active engineering effort or end-to-end readiness. Initial reuse assessment was completed before the contract implementation phase and inside its 60-minute ceiling. No provider-side restriction was demonstrated.
 
 Coordinator-reported DB/RPC tests cover two organizations x two accounts x three providers, ownership denials, competing leases, replay, immutable conflicts and legacy hold. Those results were reported by the lead, not independently executed here. Their latest host disposition remains evidence-only reporting with economic projection unavailable and Dashboard Ready false. An adapter/runtime source acceptance therefore must not be described as completed qualified financial customer acceptance.
+
+
+## Shared-host review corrections
+
+Read-only review of coordinator commit `aa91b428df2432ed4165e43feebb4ae1e9ed2f8b` found two concrete integration gaps. Its schedule uses fractional-second timestamp bounds; Stripe now maps both bounds with `ceil` to preserve exactly the set of integer-second Stripe timestamps in `[from,to)`, retaining the original shared cursor strings. A valid interval containing no integer second returns explicit empty-window evidence, rather than fetching or fabricating a page. Two boundary tests cover these cases.
+
+The shared persistence insert also omitted the existing `workspace_id` column, whose real schema defaults to `default`. This was reported directly; the lead confirmed an explicit organization workspace assignment and an extended real-schema fixture assertion. Another reported gap concerned enrichment of known-amount review-required observations; the lead confirmed shared promotion only when every previously known financial/identity field is unchanged. Those shared corrections remain coordinator-owned and require their exact final commit and combined tests; no shared files were edited here.
