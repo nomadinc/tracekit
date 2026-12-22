@@ -5,7 +5,7 @@ import { commercePersistenceRequest } from "./supabase-control-repository";
 import { COMMAS_CAPABILITIES, EVERFLOW_CAPABILITIES, SHOPIFY_CAPABILITIES, NEXT29_CAPABILITIES, type ConnectionExperience, type SafeReadinessGate, type SafeSyncRun, type SyncFrequency } from "./integration-experience";
 import { canManageTkidOrigins } from "@/lib/tkid/origin-authorization";
 import { activeFailedCheckpointCount } from "./connection-health";
-import { authorizedPaymentConnectionRows } from "./payment-list-authorization";
+import { scopedPaymentConnections } from "./payment-connection-scope";
 import { applyPaymentExperience } from "./payment-experience";
 
 type Row = Record<string, unknown>;
@@ -26,7 +26,7 @@ async function authorizedSession(permission: "connectors.view" | "connectors.man
 export async function loadConnectionsOverview() {
   const session = await authorizedSession("connectors.view");
   const organization = session.activeOrganization!;
-  const connections = await authorizedPaymentConnectionRows(session, await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organization.id)}&order=created_at.asc`) as Row[], commercePersistenceRequest);
+  const connections = await scopedPaymentConnections(session, await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organization.id)}&order=created_at.asc`) as Row[], commercePersistenceRequest);
   const marketingConnections = await optionalRows(`marketing_provider_connections?organization_id=eq.${encodeURIComponent(organization.id)}&status=neq.revoked&order=created_at.asc`);
   const experiences = await Promise.all(connections.map((row) => loadConnectionExperienceRow(organization.name, row, session.effectivePermissions.includes("connectors.manage"), canManageTkidOrigins(session))));
   const marketingSettled = await Promise.allSettled(marketingConnections.map((row) => loadMarketingConnectionExperienceRow(organization.name, row, session.effectivePermissions.includes("connectors.manage"))));
@@ -37,7 +37,7 @@ export async function loadConnectionsOverview() {
 export async function loadConnectionExperiences(): Promise<ConnectionExperience[]> {
   const session = await authorizedSession("connectors.view");
   const organizationId = session.activeOrganization!.id;
-  const connections = await authorizedPaymentConnectionRows(session, await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.asc`) as Row[], commercePersistenceRequest);
+  const connections = await scopedPaymentConnections(session, await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.asc`) as Row[], commercePersistenceRequest);
   return Promise.all(connections.map((row) => loadConnectionExperienceRow(session.activeOrganization!.name, row, session.effectivePermissions.includes("connectors.manage"), canManageTkidOrigins(session))));
 }
 

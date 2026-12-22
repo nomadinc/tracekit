@@ -120,7 +120,9 @@ export class StripePaymentAdapter implements PaymentProviderAdapter {
       const fee = stripeDecimalAmount(-transaction.fee, normalized.currency);
       const qualified = normalized.qualification === 'processor_evidence' && amount !== null && fee !== null;
       const common = {
-        transactionId: source?.object === 'charge' ? source.id : source?.id || transaction.id,
+        // The balance page already supplies the immutable source reference, even
+        // when source-resource permission is denied. Hydration cannot rename it.
+        transactionId: sourceId(transaction) || transaction.id,
         parentTransactionId: normalized.kind === 'payment' ? null : normalized.chargeId,
         currency: normalized.currency, occurredAt: new Date(transaction.created * 1000).toISOString(),
         salesRevenue: false as const,

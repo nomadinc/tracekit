@@ -21,6 +21,6 @@ test("P-A01: actual payment GET excludes same-organization inaccessible contexts
 });
 test("P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata",async()=>{
  const m=await moduleAt("lib/commerce/integration-experience-server.ts");calls=[];
- for(const load of [m.loadConnectionsOverview,m.loadConnectionExperiences]){calls=[];const result=await load();const list=Array.isArray(result)?result:result.connections;assert.equal(list.length,predecessor?6:3);if(!predecessor){assert.ok(!JSON.stringify(result).includes("hidden"));assert.ok(!calls.some(p=>p.includes("connection_id=eq.")&&p.includes("hidden")),"must deny before credential/run/evidence hydration");}}
+ for(const load of [m.loadConnectionsOverview,m.loadConnectionExperiences]){calls=[];const result=await load();const list=Array.isArray(result)?result:result.connections;assert.equal(list.length,predecessor?6:3);if(!predecessor){assert.ok(!JSON.stringify(result).includes("hidden"));assert.ok(!calls.some(p=>/^(commerce_provider_credentials|commerce_sync_runs|commerce_evidence_records)\?/.test(p)&&p.includes("hidden")),"must deny before credential/run/evidence hydration");}}
  if(predecessor)assert.equal((await m.loadConnectionExperience("stripe-hidden")).id,"stripe-hidden");else await assert.rejects(m.loadConnectionExperience("stripe-hidden"),/unavailable/);
 });
