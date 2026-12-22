@@ -134,7 +134,7 @@ BEGIN
  UPDATE public.commerce_sync_runs SET status='failed',completed_at=p_now,last_error_code='payment_lease_expired'
  WHERE connection_id=c.id AND organization_id=c.organization_id AND provider_account_id=pa.id AND sync_type='payment_transactions'
  AND status='running' AND metadata->>'schedule_id'=s.id::text;
- UPDATE public.commerce_sync_schedules SET lease_owner=p_owner,lease_expires_at=p_now+interval '5 minutes',last_enqueued_at=p_now,payment_attempts=payment_attempts+1,
+ UPDATE public.commerce_sync_schedules SET lease_owner=p_owner,lease_expires_at=p_now+interval '5 minutes',lease_heartbeat_at=p_now,last_enqueued_at=p_now,payment_attempts=payment_attempts+1,
  active_window_start_at=(cursor_value->>'from')::timestamptz,active_window_end_at=(cursor_value->>'to')::timestamptz,resume_cursor=cursor_value::text WHERE id=s.id;
  INSERT INTO public.commerce_sync_runs(organization_id,connection_id,provider_account_id,sync_type,mode,status,started_at,metadata)
  VALUES(c.organization_id,c.id,pa.id,'payment_transactions','reconciliation','running',p_now,jsonb_build_object('schedule_id',s.id,'version_id',k)) RETURNING id INTO run_id;
@@ -214,7 +214,7 @@ BEGIN
  UPDATE public.commerce_sync_runs SET status='completed',completed_at=clock_timestamp(),pages_completed=1,
  warnings_count=(SELECT count(*) FROM jsonb_array_elements(p_rows) v WHERE v->>'qualification'='review_required'),
  records_seen=jsonb_array_length(p_rows),records_created=inserted_count,records_updated=updated_count,records_unchanged=jsonb_array_length(p_rows)-inserted_count-updated_count WHERE id=p_run;
- UPDATE public.commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,last_completed_at=clock_timestamp(),last_error_code=NULL,payment_attempts=0,
+ UPDATE public.commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,lease_heartbeat_at=NULL,last_completed_at=clock_timestamp(),last_error_code=NULL,payment_attempts=0,
  successful_through_at=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN greatest(successful_through_at,(p_expected->>'to')::timestamptz) ELSE successful_through_at END,
  resume_cursor=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN NULL ELSE p_next::text END,
  active_window_start_at=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN NULL ELSE active_window_start_at END,
@@ -280,7 +280,7 @@ CREATE FUNCTION public.payment_fail_page(p_schedule uuid,p_owner text,p_run uuid
 RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
 BEGIN
  IF coalesce(p_code,'')!~'^[a-z][a-z0-9_]{0,79}$' THEN RAISE EXCEPTION 'payment_error_invalid'; END IF;
- UPDATE public.commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,last_failed_at=now(),last_error_code=p_code,next_overlap_at=now()+interval '5 minutes'
+ UPDATE public.commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,lease_heartbeat_at=NULL,last_failed_at=now(),last_error_code=p_code,next_overlap_at=now()+interval '5 minutes'
  WHERE id=p_schedule AND resource='payment_transactions' AND lease_owner=p_owner;
  IF FOUND THEN UPDATE public.commerce_sync_runs SET status='failed',completed_at=now(),last_error_code=p_code
  WHERE id=p_run AND metadata->>'schedule_id'=p_schedule::text AND status='running'; END IF;

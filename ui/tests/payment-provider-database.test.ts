@@ -47,7 +47,8 @@ async function database() {
   }
   await db.exec("CREATE UNIQUE INDEX ON commerce_provider_credentials(connection_id,credential_type) WHERE revoked_at IS NULL;");
   await db.exec(table(file("050_continuous_commerce_intelligence_v1.sql"), "commerce_sync_schedules"));
-  await db.exec(`ALTER TABLE commerce_sync_schedules ADD activation_state text DEFAULT 'disabled',ADD sync_frequency text DEFAULT 'hourly',ADD lease_owner text,ADD lease_expires_at timestamptz,ADD successful_through_at timestamptz,ADD active_window_start_at timestamptz,ADD active_window_end_at timestamptz,ADD resume_cursor text,ADD last_completed_at timestamptz,ADD last_failed_at timestamptz,ADD last_error_code text;
+  await db.exec(`ALTER TABLE commerce_sync_schedules ADD activation_state text DEFAULT 'disabled',ADD sync_frequency text DEFAULT 'hourly',ADD lease_owner text,ADD lease_expires_at timestamptz,ADD lease_heartbeat_at timestamptz,ADD successful_through_at timestamptz,ADD active_window_start_at timestamptz,ADD active_window_end_at timestamptz,ADD resume_cursor text,ADD last_completed_at timestamptz,ADD last_failed_at timestamptz,ADD last_error_code text;
+    ALTER TABLE commerce_sync_schedules ADD CONSTRAINT commerce_sync_schedules_lease_check CHECK ((lease_owner IS NULL AND lease_expires_at IS NULL AND lease_heartbeat_at IS NULL) OR (nullif(btrim(lease_owner),'') IS NOT NULL AND lease_expires_at IS NOT NULL AND lease_heartbeat_at IS NOT NULL));
     CREATE TABLE tracekit_production_controls(organization_id uuid,capability text,activation_state text);
     CREATE TABLE commerce_connection_pauses(connection_id uuid,organization_id uuid,paused boolean);
     CREATE FUNCTION commerce_schedule_permitted(p_organization_id uuid,p_connection_id uuid) RETURNS boolean LANGUAGE sql AS $$ SELECT coalesce((SELECT activation_state='enabled' FROM tracekit_production_controls WHERE organization_id=p_organization_id AND capability='commerce_scheduler'),false) AND NOT EXISTS(SELECT 1 FROM commerce_connection_pauses WHERE connection_id=p_connection_id AND organization_id=p_organization_id AND paused) $$;`);
@@ -59,7 +60,8 @@ async function database() {
   await db.exec(table(file("000_tracekit_legacy_baseline.sql"), "conversions"));
   await db.exec(`ALTER TABLE conversions ADD account_id uuid,ADD organization_id uuid,ADD connection_id uuid,ADD provider_account_id uuid,
     ADD canonical_order_id uuid,ADD evidence_id uuid,ADD reconciliation_state text DEFAULT 'unreconciled',ADD data_quality_state text DEFAULT 'legacy_unverified',ADD processor_account_id text,ADD source_event_id text;
-    CREATE TABLE platform_orders(canonical_order_id uuid PRIMARY KEY,account_id uuid,organization_id uuid,business_context_id text);`);
+    CREATE TABLE platform_orders(canonical_order_id uuid PRIMARY KEY,account_id uuid,organization_id uuid,business_context_id text,platform text DEFAULT 'legacy');
+    CREATE VIEW tracekit_financial_published_orders AS SELECT * FROM platform_orders WHERE false;`);
   await db.exec(table(commerce, "commerce_source_mappings"));
   await db.exec(file("20261222144054_payment_canonical_evidence_links.sql"));
   return db;
@@ -143,7 +145,7 @@ test("atomic shared onboarding, tenant denial, multiple accounts, replay, leases
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE event_type='sale'")).rows[0].n, 0);
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE workspace_id IS DISTINCT FROM organization_id::text")).rows[0].n, 0);
     const denied = await schedule(db, connections[1].connectionId);
-    await db.query("UPDATE commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,next_overlap_at=now(),payment_attempts=4 WHERE id=$1", [denied]);
+    await db.query("UPDATE commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,lease_heartbeat_at=NULL,next_overlap_at=now(),payment_attempts=4 WHERE id=$1", [denied]);
     assert.equal(await claim(db, denied), null);
     const acl = await db.query<{ allowed: boolean }>("SELECT has_function_privilege('authenticated','payment_onboard_connection(uuid,text,uuid,uuid,text,uuid,text,text,text,text,timestamptz,jsonb,jsonb)','EXECUTE') AS allowed");
     assert.equal(acl.rows[0].allowed, false);
@@ -306,7 +308,7 @@ test("canonical evidence reuses one monetary event with exact lineage, isolated 
     const a = await tenant(db), b = await tenant(db);
     async function event(t: Tenant, provider: string, external: string, source: string, kind: string, amount: string) {
       const order = randomUUID(), id = randomUUID();
-      await db.query("INSERT INTO platform_orders VALUES($1,$2,$3,$4)", [order,t.account,t.organization,t.context]);
+      await db.query("INSERT INTO platform_orders(canonical_order_id,account_id,organization_id,business_context_id) VALUES($1,$2,$3,$4)", [order,t.account,t.organization,t.context]);
       await db.query("INSERT INTO conversions(id,account_id,organization_id,workspace_id,canonical_order_id,ledger_type,amount,currency,platform,processor_account_id,source_event_id,transaction_id,reconciliation_state,data_quality_state) VALUES($1,$2,$3,$4,$5,$6,$7,'USD',$8,$9,$10,'provider-overlap','observed','verified')", [id,t.account,t.organization,t.organization,order,kind,amount,provider,external,source]);
       return id;
     }
@@ -351,6 +353,9 @@ test("canonical evidence reuses one monetary event with exact lineage, isolated 
     await link(a,feeConnection.connectionId,feeObservation,feeEvent);
     await db.query("UPDATE platform_orders SET business_context_id=$2 WHERE canonical_order_id=(SELECT canonical_order_id FROM conversions WHERE id=$1)",[feeEvent,b.context]);
     assert.deepEqual((await view(a,feeConnection.connectionId)).rows[0].value,[]);
+    await db.query("UPDATE platform_orders SET business_context_id=$2,platform='next29' WHERE canonical_order_id=(SELECT canonical_order_id FROM conversions WHERE id=$1)",[feeEvent,a.context]);
+    await assert.rejects(link(a,feeConnection.connectionId,feeObservation,feeEvent),/payment_canonical_fact_conflict/);
+    assert.deepEqual((await view(a,feeConnection.connectionId)).rows[0].value,[],'unpublished Next29 event cannot bypass the serving financial publication boundary');
     const before = JSON.stringify((await db.query("SELECT * FROM conversions ORDER BY id")).rows);
     assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_source_mappings WHERE mapping_version='payment-canonical-v1'")).rows[0].n,13);
     const c = await onboard(db,a,'stripe','held-merchant'), lease = await claim(db,await schedule(db,c.connectionId));

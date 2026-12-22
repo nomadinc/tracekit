@@ -7,6 +7,7 @@ RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,publi
 DECLARE a uuid; t public.payment_transactions%ROWTYPE; e public.conversions%ROWTYPE; m public.commerce_source_mappings%ROWTYPE; expected_kind text; external_id text;
 BEGIN
  a:=public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'financials.reconcile');
+ IF to_regclass('public.tracekit_financial_published_orders') IS NULL THEN RAISE EXCEPTION 'payment_canonical_publication_unavailable'; END IF;
  IF nullif(btrim(p_reason),'') IS NULL OR length(p_reason)>1000 OR NOT public.financial_reconciliation_metadata_is_safe(jsonb_build_object('reason',p_reason))
  THEN RAISE EXCEPTION 'payment_reconciliation_reason_invalid'; END IF;
  -- Lock the scoped observation first; repeated/concurrent decisions converge.
@@ -27,7 +28,8 @@ BEGIN
  SELECT e0.* INTO e FROM public.conversions e0 JOIN public.platform_orders o ON o.canonical_order_id=e0.canonical_order_id
  AND o.organization_id=e0.organization_id AND o.account_id=e0.account_id
  WHERE e0.id=p_event AND e0.organization_id=p_org AND e0.account_id=a AND e0.workspace_id=p_org::text
- AND o.business_context_id=p_context FOR SHARE OF e0,o;
+ AND o.business_context_id=p_context
+ AND (o.platform IS DISTINCT FROM 'next29' OR EXISTS(SELECT 1 FROM public.tracekit_financial_published_orders published WHERE published.canonical_order_id=o.canonical_order_id AND published.organization_id=p_org AND published.business_context_id=p_context)) FOR SHARE OF e0,o;
  IF NOT FOUND OR expected_kind IS NULL OR e.ledger_type IS DISTINCT FROM expected_kind OR e.amount IS DISTINCT FROM t.amount
  OR e.currency IS DISTINCT FROM t.currency
  OR e.platform IS DISTINCT FROM t.platform OR e.processor_account_id IS DISTINCT FROM external_id
@@ -60,6 +62,7 @@ RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,publi
 DECLARE a uuid; result jsonb;
 BEGIN
  a:=public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'financials.view');
+ IF to_regclass('public.tracekit_financial_published_orders') IS NULL THEN RAISE EXCEPTION 'payment_canonical_publication_unavailable'; END IF;
  SELECT coalesce(jsonb_agg(to_jsonb(v)),'[]'::jsonb) INTO result FROM (
  SELECT t.id observation_id,t.source_event_id,e.id canonical_event_id,e.ledger_type,e.amount::text amount,e.currency,e.occurred_at,e.canonical_order_id,
  e.reconciliation_state,e.data_quality_state
@@ -69,6 +72,7 @@ BEGIN
  JOIN public.conversions e ON e.id=m.canonical_object_id AND e.organization_id=t.organization_id AND e.account_id=a AND e.workspace_id=p_org::text
  JOIN public.platform_orders o ON o.canonical_order_id=e.canonical_order_id AND o.organization_id=e.organization_id AND o.account_id=e.account_id
  WHERE t.organization_id=p_org AND t.connection_id=p_connection AND t.business_context_id=p_context AND o.business_context_id=p_context
+ AND (o.platform IS DISTINCT FROM 'next29' OR EXISTS(SELECT 1 FROM public.tracekit_financial_published_orders published WHERE published.canonical_order_id=o.canonical_order_id AND published.organization_id=p_org AND published.business_context_id=p_context))
  AND t.qualification='processor_evidence' AND t.amount=e.amount AND t.currency=e.currency
  AND e.platform=t.platform AND (e.source_event_id=t.source_event_id OR (t.event_type<>'processor_fee' AND e.transaction_id=t.raw_json->>'provider_transaction_id'))
  AND EXISTS(SELECT 1 FROM public.commerce_provider_accounts pa WHERE pa.id=t.provider_account_id AND pa.connection_id=t.connection_id AND pa.organization_id=t.organization_id AND pa.provider_account_external_id=e.processor_account_id)
@@ -108,7 +112,7 @@ BEGIN
  UPDATE public.commerce_sync_runs SET status='failed',completed_at=p_now,last_error_code='payment_lease_expired'
  WHERE connection_id=c.id AND organization_id=c.organization_id AND provider_account_id=pa.id AND sync_type='payment_transactions'
  AND status='running' AND metadata->>'schedule_id'=s.id::text;
- UPDATE public.commerce_sync_schedules SET lease_owner=p_owner,lease_expires_at=p_now+interval '5 minutes',last_enqueued_at=p_now,payment_attempts=payment_attempts+1,
+ UPDATE public.commerce_sync_schedules SET lease_owner=p_owner,lease_expires_at=p_now+interval '5 minutes',lease_heartbeat_at=p_now,last_enqueued_at=p_now,payment_attempts=payment_attempts+1,
  active_window_start_at=(cursor_value->>'from')::timestamptz,active_window_end_at=(cursor_value->>'to')::timestamptz,resume_cursor=cursor_value::text WHERE id=s.id;
  INSERT INTO public.commerce_sync_runs(organization_id,connection_id,provider_account_id,sync_type,mode,status,started_at,metadata)
  VALUES(c.organization_id,c.id,pa.id,'payment_transactions','reconciliation','running',p_now,jsonb_build_object('schedule_id',s.id,'version_id',k)) RETURNING id INTO run_id;
