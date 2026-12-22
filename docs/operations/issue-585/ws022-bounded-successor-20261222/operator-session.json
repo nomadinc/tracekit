@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-22T14:04:51.618480+00:00",
+  "existing_vercel_cli_identity": "anthony-6363",
+  "read_only_whoami_exit_code": 0,
+  "connected_read_identity_matches": true,
+  "existing_serving_deployment": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "serving_state": "READY",
+  "serving_source": "c9b4af1381dfe743f506e16d0e2f52485040d29d",
+  "write_permission_exercised": false,
+  "credential_or_permission_changes": false,
+  "deployments_created": 0
+}

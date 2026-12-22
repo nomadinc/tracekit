@@ -64,7 +64,13 @@ async function fixture(t: {after(fn:()=>Promise<void>):void}, refundReferences:s
       return result;
     });
     try{
-      if(init.method==="POST")return representation((await insert(table,JSON.parse(String(init.body)))).rows as Record<string,unknown>[]);
+      if(init.method==="POST"){
+        const body=JSON.parse(String(init.body));
+        if(!Array.isArray(body))return representation((await insert(table,body)).rows as Record<string,unknown>[]);
+        const keys=Object.keys(body[0]),values:unknown[]=[];
+        const tuples=body.map(row=>'('+keys.map(k=>{values.push(k==='raw_json'?JSON.stringify(row[k]):row[k]);return '$'+values.length;}).join(',')+')');
+        return representation((await db.query(`insert into ${ident(table)} (${keys.map(ident).join(',')}) values ${tuples.join(',')} returning *`,values)).rows as Record<string,unknown>[]);
+      }
       if(init.method==="PATCH"){
         const body=JSON.parse(String(init.body));const set=Object.entries(body).map(([k,v])=>{params.push(k==="raw_json"?JSON.stringify(v):v);return `${ident(k)}=$${params.length}`;}).join(",");
         return representation((await db.query(`update ${ident(table)} set ${set}${filter} returning *`,params)).rows as Record<string,unknown>[]);
@@ -402,7 +408,8 @@ test('parent-linked debit/refund sharing one provider reference retain two exact
  await persistNext29Payments(f.request,f.accountId,f.input);await persistNext29Payments(f.request,f.accountId,f.input);
  const rows=(await f.db.query<any>('select * from payment_transactions order by event_type')).rows;
  assert.equal(rows.length,2);assert.equal(new Set(rows.map(r=>r.external_record_id)).size,2);
- for(const row of rows){assert.match(row.external_record_id,/^next29:event:[a-f0-9]{64}$/);assert.equal(row.raw_json.provider_external_id,'shared-provider-reference');assert.equal(row.raw_json.canonical_order_id,f.input.canonicalOrderId);}
+ assert.equal(rows.filter(r=>r.external_record_id==='shared-provider-reference').length,1);
+ for(const row of rows){if(row.external_record_id!=='shared-provider-reference')assert.match(row.external_record_id,/^next29:event:[a-f0-9]{64}$/);assert.equal(row.raw_json.provider_external_id,'shared-provider-reference');assert.equal(row.raw_json.canonical_order_id,f.input.canonicalOrderId);}
  assert.deepEqual(rows.map(r=>r.event_type),['debit','refund']);assert.deepEqual(rows.map(r=>r.amount),[10,1]);
 });
 
@@ -433,4 +440,41 @@ test('shared references require exact retained bytes and a genuine provider pare
   if(defect==='extra-event')f.input.expansion.transactions.push({...f.input.expansion.transactions[1],providerTransactionId:'extra'});
   await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));assert.equal((await f.db.query<any>('select count(*)::int n from payment_transactions')).rows[0].n,0);
  }
+});
+
+async function replaceSharedEvidence(f:Awaited<ReturnType<typeof sharedReferenceFixture>>,mutate:(payload:any)=>void){
+ const envelope=JSON.parse(new TextDecoder().decode(f.sharedBytes));mutate(envelope.payload);
+ const bytes=new TextEncoder().encode(JSON.stringify(envelope)),hash=createHash('sha256').update(bytes).digest('hex');
+ const ref=`commerce-evidence/${f.input.organizationId}/${f.input.connectionId}/${f.input.providerAccountId}/next29_order/${hash}`;
+ f.evidenceBlobs.set(ref,bytes);await f.db.query('update commerce_evidence_records set payload_hash=$1,storage_reference=$2 where id=$3',[hash,ref,f.input.evidenceId]);await f.db.query('update commerce_source_mappings set payload_hash=$1 where id=$2',[hash,f.input.sourceMappingId]);
+ return envelope.payload;
+}
+for(const defect of ['retained-third','retained-duplicate','raw-unsafe-integer','raw-excess-precision','raw-numeric-token'] as const)test(`complete retained pair rejects ${defect} before any financial write`,async t=>{
+ const f=await sharedReferenceFixture(t);
+ const payload=await replaceSharedEvidence(f,p=>{
+  if(defect==='retained-third')p.transactions.push({...p.transactions[1],id:'omitted-event'});
+  if(defect==='retained-duplicate')p.transactions.push({...p.transactions[1]});
+  if(defect==='raw-unsafe-integer')p.transactions[0].amount='9007199254740993';
+  if(defect==='raw-excess-precision')p.transactions[0].amount='0.100000000000000001';
+  if(defect==='raw-numeric-token')p.transactions[0].amount=9007199254740992;
+ });
+ if(!defect.startsWith('retained-'))f.input.expansion=expandNext29Order(payload);
+ await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));
+ assert.equal((await f.db.query<any>('select count(*)::int n from payment_transactions')).rows[0].n,0);
+ assert.equal(f.traces.filter(r=>r.method==='POST'||r.method==='PATCH').length,0);
+});
+test('same-pair concurrent replay uses atomic POST and yields exactly two events without PATCH',async t=>{
+ const f=await sharedReferenceFixture(t);await Promise.all([persistNext29Payments(f.request,f.accountId,f.input),persistNext29Payments(f.request,f.accountId,f.input)]);
+ assert.equal((await f.db.query<any>('select count(*)::int n from payment_transactions')).rows[0].n,2);
+ assert.equal(f.traces.filter(r=>r.method==='PATCH').length,0);
+});
+test('a later member constraint failure rolls back the whole shared-pair INSERT',async t=>{
+ const f=await sharedReferenceFixture(t);await f.db.exec("alter table payment_transactions add constraint reject_refund check(event_type<>'refund')");
+ await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));
+ assert.equal((await f.db.query<any>('select count(*)::int n from payment_transactions')).rows[0].n,0);
+});
+test('unknown bulk-insert acknowledgment is not retried or followed by a partial write',async t=>{
+ const f=await sharedReferenceFixture(t);let posts=0;const req:FinancialRequest=async(path,init)=>{if(init?.method==='POST'){posts++;await f.request(path,init);throw new Error('synthetic lost acknowledgment');}return f.request(path,init);};req.readEvidence=f.request.readEvidence;
+ await assert.rejects(()=>persistNext29Payments(req,f.accountId,f.input),/lost acknowledgment/);assert.equal(posts,1);
+ assert.equal((await f.db.query<any>('select count(*)::int n from payment_transactions')).rows[0].n,2);
 });

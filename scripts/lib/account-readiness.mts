@@ -17,6 +17,22 @@ export function auditAccountReadiness(s:ReadinessSnapshot,now=Date.now()){
   if(!orgs.length)add('client_organization_missing','error',a.id);
   for(const o of orgs)if(!s.contexts.some(c=>c.account_id===a.id&&c.organization_id===o.id&&c.status==='active'))add('business_context_missing','error',a.id);
  }
+ const ownedTuple=(r:Row)=>{
+  const c=s.connections.find(c=>c.id===r.connection_id);
+  return !!c&&r.account_id===c.account_id&&r.organization_id===c.organization_id&&
+   s.organizations.some(o=>o.id===r.organization_id&&o.account_id===r.account_id)&&
+   s.provider_accounts.some(a=>a.id===r.provider_account_id&&a.connection_id===r.connection_id&&a.organization_id===r.organization_id);
+ };
+ const ownedContext=(r:Row)=>s.contexts.some(b=>b.id===r.business_context_id&&b.account_id===r.account_id&&b.organization_id===r.organization_id&&b.status==='active');
+ for(const b of s.bindings){
+  const routes=s.routes.filter(r=>tuple(r,b));
+  if(!ownedTuple(b)||!ownedContext(b)||routes.length!==1||routes[0].account_id!==b.account_id||routes[0].business_context_id!==b.business_context_id)add('onboarding_binding_scope_conflict','error',b.account_id,b.connection_id);
+ }
+ for(const f of s.financial_sources){
+  const routes=s.routes.filter(r=>tuple(r,f));
+  if(!ownedTuple(f)||!ownedContext(f)||routes.length!==1||routes[0].account_id!==f.account_id||routes[0].business_context_id!==f.business_context_id)add('financial_source_scope_conflict','error',f.account_id,f.connection_id);
+ }
+ for(const sch of s.schedules)if(!ownedTuple(sch))add('schedule_scope_conflict','error',sch.account_id,sch.connection_id);
  for(const c of s.connections){
   if(!s.accounts.some(a=>a.id===c.account_id)||!s.organizations.some(o=>o.id===c.organization_id&&o.account_id===c.account_id)){add('connection_ownership_mismatch','error',c.account_id,c.id);continue;}
   if(['disabled','revoked'].includes(c.status)){add('connection_deliberately_inactive','held',c.account_id,c.id);continue;}
@@ -34,7 +50,7 @@ export function auditAccountReadiness(s:ReadinessSnapshot,now=Date.now()){
    if(!f)add('verified_financial_configuration_missing','warning',c.account_id,c.id);
    else{
     if(f.account_id!==c.account_id||!hash(f.verification_sha256)||!['sales','fulfillment'].includes(f.purpose)||f.provider!==c.provider)add('financial_configuration_invalid','error',c.account_id,c.id);
-    if(f.purpose==='fulfillment'&&!s.financial_sources.some(o=>o.organization_id===f.organization_id&&o.business_context_id===f.business_context_id&&o.purpose==='sales'&&o.connection_id===f.origin_connection_id&&o.provider_account_id===f.origin_provider_account_id))add('fulfillment_origin_unverified','error',c.account_id,c.id);
+    if(f.purpose==='fulfillment'&&!s.financial_sources.some(o=>o.account_id===f.account_id&&ownedTuple(o)&&ownedContext(o)&&o.organization_id===f.organization_id&&o.business_context_id===f.business_context_id&&o.purpose==='sales'&&o.connection_id===f.origin_connection_id&&o.provider_account_id===f.origin_provider_account_id))add('fulfillment_origin_unverified','error',c.account_id,c.id);
     if(f.purpose==='sales'&&c.provider!=='next29')add('guarded_sales_provider_unsupported','warning',c.account_id,c.id);
    }
   }
