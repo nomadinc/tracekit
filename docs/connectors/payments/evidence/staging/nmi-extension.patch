@@ -1,0 +1,821 @@
+diff --git a/api/src/connectors/payments/contracts.ts b/api/src/connectors/payments/contracts.ts
+index 6eaaf457e..837ee39f2 100644
+--- a/api/src/connectors/payments/contracts.ts
++++ b/api/src/connectors/payments/contracts.ts
+@@ -1,4 +1,4 @@
+-/** Existing commerce host boundary. accountId is TraceKit's account; externalAccountId is the merchant. */
++/** Existing host boundary. externalAccountId is a provider merchant ID or an explicitly credential-scoped access identity; assurance is never inferred from a label. */
+ export type PaymentProvider = "paypal" | "nmi" | "stripe";
+ export type PaymentScope = Readonly<{
+   accountId: string; organizationId: string; connectionId: string;
+@@ -9,6 +9,11 @@ export type PaymentCapability = "payments" | "refunds" | "fees" | "chargebacks";
+ export type PaymentVerification = {
+   externalAccountId: string; capabilities: PaymentCapability[];
+   unavailable: PaymentCapability[];
++  /** Access assurance is distinct from a provider-verified merchant identity. */
++  ownershipState?: "merchant_verified" | "credential_scoped";
++  claimedExternalAccountId?: string;
++  observedExternalAccountId?: string;
++  identityMethod?: "provider_profile" | "merchant_query_access";
+ };
+ export type PaymentCursor = { from: string; to: string; page: number; after: string | null };
+ /** Observations are reconciliation evidence. They NEVER recognize sales revenue. */
+diff --git a/api/src/connectors/payments/nmi-adapter.ts b/api/src/connectors/payments/nmi-adapter.ts
+index 4ad9b6640..18aeea216 100644
+--- a/api/src/connectors/payments/nmi-adapter.ts
++++ b/api/src/connectors/payments/nmi-adapter.ts
+@@ -6,8 +6,8 @@ const hosts = new Set(["https://secure.networkmerchants.com", "https://secure.nm
+ function credential(secret: string, environment: PaymentScope["environment"]) {
+   const parsed = JSON.parse(secret) as { securityKey?: string; baseUrl?: string };
+   const baseUrl = parsed.baseUrl || (environment === "live" ? "https://secure.networkmerchants.com" : "https://sandbox.nmi.com");
+-  if (!parsed.securityKey || parsed.securityKey.length > 4096 || !hosts.has(baseUrl) || (environment === "sandbox") !== (baseUrl === "https://sandbox.nmi.com")) throw new Error("nmi_credential_invalid");
+-  return { securityKey: parsed.securityKey, baseUrl };
++  if (typeof parsed.securityKey !== "string" || !parsed.securityKey.trim() || parsed.securityKey.length > 4096 || !hosts.has(baseUrl) || (environment === "sandbox") !== (baseUrl === "https://sandbox.nmi.com")) throw new Error("nmi_credential_invalid");
++  return { securityKey: parsed.securityKey.trim(), baseUrl };
+ }
+ /** Classic Query reads only. Existing certified refund classifier is reused unchanged. */
+ export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProviderAdapter {
+@@ -20,16 +20,31 @@ export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProvi
+     if (xml.length > 4000000 || !/<nm_response[>\s]/.test(xml) || nmiXmlBlocks(xml, "error_response").length) throw new Error("nmi_response_invalid");
+     return xml;
+   }
++  async function accessIdentity(secret: string, environment: PaymentScope["environment"]) {
++    const key = credential(secret, environment).securityKey;
++    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`nmi:${environment}:${key}`));
++    return `provisional:nmi-key:${Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("")}`;
++  }
+   return {
+     async verify(secret, expected, environment) {
+       const profile = await query(secret, environment, { report_type: "profile" });
+-      // Classic's documented profile does not guarantee an immutable merchant ID.
+-      // Never equate company/email, caller label or key possession with gateway identity.
+-      const merchant = nmiXmlBlocks(profile, "merchant")[0] || "";
+-      const id = nmiXmlValue(merchant, "gateway_id");
+-      if (!id) throw new Error("nmi_merchant_identity_unavailable");
+-      if (id !== expected) throw new Error("nmi_merchant_identity_mismatch");
+-      return { externalAccountId: id, capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
++      const merchants = nmiXmlBlocks(profile, "merchant");
++      if (merchants.length !== 1) throw new Error("nmi_profile_access_unavailable");
++      const id = nmiXmlValue(merchants[0], "gateway_id");
++      if (id && !expected.startsWith("provisional:nmi-key:") && id !== expected) throw new Error("nmi_merchant_identity_mismatch");
++      // Check bounded Query read access even for an empty merchant. This is not
++      // an import and never asserts that a caller-supplied gateway ID is true.
++      const now = new Date(); const from = new Date(now.getTime() - 86400000);
++      const stamp = (at: Date) => at.toISOString().replace(/[-:T]/g, "").slice(0, 14);
++      await query(secret, environment, { report_type: "transaction", result_limit: "1", page_number: "0", start_date: stamp(from), end_date: stamp(now) });
++      const accessId = await accessIdentity(secret, environment);
++      if (expected.startsWith("provisional:nmi-key:") && accessId !== expected) throw new Error("nmi_access_binding_mismatch");
++      if (id && !expected.startsWith("provisional:nmi-key:")) return { externalAccountId: id, ownershipState: "merchant_verified", identityMethod: "provider_profile",
++        capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
++      return { externalAccountId: accessId, ownershipState: "credential_scoped", identityMethod: "merchant_query_access",
++        ...(expected.startsWith("provisional:nmi-key:") ? {} : { claimedExternalAccountId: expected }), ...(id ? { observedExternalAccountId: id } : {}),
++        capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
++
+     },
+     async readPage(scope, secret, cursor, retainEvidence) {
+       validatePaymentCursor(cursor);
+diff --git a/api/src/nmi-merchant-key-adapter.test.ts b/api/src/nmi-merchant-key-adapter.test.ts
+new file mode 100644
+index 000000000..3a4e2bd91
+--- /dev/null
++++ b/api/src/nmi-merchant-key-adapter.test.ts
+@@ -0,0 +1,38 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { nmiPaymentAdapter } from "./connectors/payments/nmi-adapter.ts";
++function adapter(profile = "<merchant><company>Same company label</company><time_zone>UTC</time_zone></merchant>", denyTransactions = false) {
++  return nmiPaymentAdapter(async (_url, init) => {
++    const params = new URLSearchParams(String(init?.body));
++    return new Response(params.get("report_type") === "profile" ? `<nm_response>${profile}</nm_response>` : denyTransactions ? "<nm_response><error_response>Access denied</error_response></nm_response>" : "<nm_response></nm_response>");
++  });
++}
++test("normal merchant key authenticates Query access without asserting the claimed Gateway ID", async () => {
++  const verified = await adapter().verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live");
++  assert.equal(verified.ownershipState,"credential_scoped");assert.equal(verified.identityMethod,"merchant_query_access");
++  assert.equal(verified.claimedExternalAccountId,"123456");assert.match(verified.externalAccountId,/^provisional:nmi-key:[a-f0-9]{64}$/);
++  assert.notEqual(verified.externalAccountId,"123456");assert.deepEqual(verified.unavailable,["fees","chargebacks"]);
++});
++test("identity is stable across claimed labels and allowed host aliases; environment and key remain distinct", async () => {
++  const first=await adapter().verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live");
++  const alias=await adapter().verify(JSON.stringify({securityKey:" synthetic-private ",baseUrl:"https://secure.nmi.com"}),"different_claim","live");
++  assert.equal(alias.externalAccountId,first.externalAccountId);
++  const runtime=await adapter().verify(JSON.stringify({securityKey:"synthetic-private"}),first.externalAccountId,"live");
++  assert.equal(runtime.ownershipState,"credential_scoped");assert.equal(runtime.claimedExternalAccountId,undefined);
++  assert.notEqual((await adapter().verify(JSON.stringify({securityKey:"different-key"}),"123456","live")).externalAccountId,first.externalAccountId);
++  assert.notEqual((await adapter().verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","sandbox")).externalAccountId,first.externalAccountId);
++});
++test("a provider-returned merchant mismatch never falls back to credential scope", async () => {
++  await assert.rejects(adapter("<merchant><gateway_id>654321</gateway_id></merchant>").verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live"),/nmi_merchant_identity_mismatch/);
++  const verified=await adapter("<merchant><gateway_id>123456</gateway_id></merchant>").verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live");
++  assert.equal(verified.ownershipState,"merchant_verified");
++  const access=await adapter().verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live");
++  const observed=await adapter("<merchant><gateway_id>123456</gateway_id></merchant>").verify(JSON.stringify({securityKey:"synthetic-private"}),access.externalAccountId,"live");
++  assert.equal(observed.ownershipState,"credential_scoped");assert.equal(observed.observedExternalAccountId,"123456","observed identity is not an automatic binding promotion");
++});
++test("profile, transaction permissions, wrong key binding and malformed key fail closed", async () => {
++  await assert.rejects(adapter("").verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live"),/nmi_profile_access_unavailable/);
++  await assert.rejects(adapter(undefined,true).verify(JSON.stringify({securityKey:"synthetic-private"}),"123456","live"),/nmi_response_invalid/);
++  await assert.rejects(adapter().verify(JSON.stringify({securityKey:"synthetic-private"}),`provisional:nmi-key:${"a".repeat(64)}`,"live"),/nmi_access_binding_mismatch/);
++  await assert.rejects(adapter().verify(JSON.stringify({securityKey:"   "}),"123456","live"),/nmi_credential_invalid/);
++});
+diff --git a/scripts/payments/full-schema-nmi-proof.sql b/scripts/payments/full-schema-nmi-proof.sql
+new file mode 100644
+index 000000000..40fe38d37
+--- /dev/null
++++ b/scripts/payments/full-schema-nmi-proof.sql
+@@ -0,0 +1,63 @@
++-- TEST ONLY. Normal private keys have passed the adapter proof separately.
++-- This exercises the real-schema persistence/authorization hold, not a live key.
++CREATE TABLE payment_test.nmi_access(organization uuid,connection uuid,provider_account uuid,external text);
++GRANT SELECT,INSERT ON payment_test.nmi_access TO service_role;
++SET ROLE service_role;
++DO $$
++DECLARE t record; other_t record; c jsonb; lease jsonb; s uuid; receipt jsonb; observations jsonb; n integer; access_id text; held_id uuid; expected_denials integer:=0; snapshot jsonb; corrected_connection uuid;
++BEGIN
++ FOR t IN SELECT * FROM payment_test.actors LOOP
++  FOR n IN 1..2 LOOP
++   access_id:='provisional:nmi-key:'||encode(sha256(convert_to('nmi:live:synthetic-'||t.organization||'-'||n,'UTF8')),'hex');
++   c:=public.payment_onboard_connection(t.actor,t.identity,t.membership,t.organization,t.context,gen_random_uuid(),'nmi','live','Normal merchant key',access_id,'2026-12-01',
++    jsonb_build_object('supported',jsonb_build_array('payments','refunds'),'unavailable',jsonb_build_array('fees','chargebacks'),'ownership_state','credential_scoped','identity_method','merchant_query_access','claimed_gateway_id',(200000+n)::text,'merchant_confirmation',true),
++    jsonb_build_object('keyId','synthetic','version',1,'iv','\x'||repeat('11',12),'ciphertext','\x'||repeat('22',32)));
++   INSERT INTO payment_test.nmi_access VALUES(t.organization,(c->>'connectionId')::uuid,(c->>'providerAccountId')::uuid,access_id);
++   SELECT id INTO s FROM public.commerce_sync_schedules WHERE connection_id=(c->>'connectionId')::uuid;
++   lease:=public.payment_claim_schedule(s,'nmi-key-native',clock_timestamp());
++   IF lease IS NULL THEN RAISE EXCEPTION 'NMI access schedule unavailable'; END IF;
++   receipt:=jsonb_build_object('payloadHash',repeat('c',64),'byteSize',2,'storageReference','commerce-evidence/'||t.organization||'/'||(c->>'connectionId')||'/'||(c->>'providerAccountId')||'/payment_page/'||repeat('c',64));
++   observations:=jsonb_build_array(jsonb_build_object('sourceEventId','overlap-private-key','transactionId','overlap-private-key','parentTransactionId',NULL,'kind','payment','amount','23.45','currency','USD','occurredAt','2026-12-01T12:00:00Z','qualification','processor_evidence','salesRevenue',false,'fingerprint',repeat('d',64)));
++   PERFORM public.payment_commit_page(s,lease->>'leaseOwner',(lease->>'runId')::uuid,(lease->>'credentialId')::uuid,lease->'cursor',NULL,receipt,observations,
++    '{"supported":["payments","refunds"],"unavailable":["fees","chargebacks"],"ownership_state":"merchant_verified"}');
++   SELECT id INTO held_id FROM public.payment_transactions WHERE connection_id=(c->>'connectionId')::uuid AND source_event_id='overlap-private-key' AND qualification='review_required';
++   IF held_id IS NULL THEN RAISE EXCEPTION 'Unverified NMI financial qualification escaped'; END IF;
++   BEGIN
++    PERFORM public.payment_link_canonical_event(t.actor,t.identity,t.membership,t.organization,t.context,(c->>'connectionId')::uuid,held_id,gen_random_uuid(),'merchant confirmation does not verify Gateway ownership');
++    RAISE EXCEPTION 'Unverified NMI canonical link accepted';
++   EXCEPTION WHEN insufficient_privilege THEN expected_denials:=expected_denials+1;
++   END;
++  END LOOP;
++ END LOOP;
++ SELECT * INTO t FROM payment_test.actors LIMIT 1;
++ SELECT * INTO other_t FROM payment_test.actors WHERE organization<>t.organization LIMIT 1;
++ SELECT external INTO access_id FROM payment_test.nmi_access WHERE organization=t.organization LIMIT 1;
++ BEGIN
++  PERFORM public.payment_onboard_connection(other_t.actor,other_t.identity,other_t.membership,other_t.organization,other_t.context,gen_random_uuid(),'nmi','live','Foreign key claim',access_id,'2026-12-01',
++    '{"supported":["payments"],"unavailable":["fees","chargebacks"],"ownership_state":"credential_scoped","identity_method":"merchant_query_access","claimed_gateway_id":"500001","merchant_confirmation":true}',
++    jsonb_build_object('keyId','synthetic','version',1,'iv','\x'||repeat('11',12),'ciphertext','\x'||repeat('22',32)));
++  RAISE EXCEPTION 'Foreign private-key access binding accepted';
++ EXCEPTION WHEN insufficient_privilege THEN expected_denials:=expected_denials+1;
++ END;
++ -- A claimed Gateway ID cannot take over a known legacy merchant registration.
++ BEGIN
++  PERFORM public.payment_onboard_connection(t.actor,t.identity,t.membership,t.organization,t.context,gen_random_uuid(),'nmi','live','Legacy claim','provisional:nmi-key:'||repeat('e',64),'2026-12-01',
++    '{"supported":["payments"],"unavailable":["fees","chargebacks"],"ownership_state":"credential_scoped","identity_method":"merchant_query_access","claimed_gateway_id":"full-schema-legacy-2","merchant_confirmation":true}',
++    jsonb_build_object('keyId','synthetic','version',1,'iv','\x'||repeat('11',12),'ciphertext','\x'||repeat('22',32)));
++  RAISE EXCEPTION 'Legacy registration adopted';
++ EXCEPTION WHEN insufficient_privilege THEN expected_denials:=expected_denials+1;
++ END;
++ SELECT connection INTO corrected_connection FROM payment_test.nmi_access WHERE organization=t.organization LIMIT 1;
++ PERFORM public.payment_update_nmi_claim(t.actor,t.identity,t.membership,t.organization,t.context,corrected_connection,'corrected-portal-id',true);
++ IF NOT EXISTS(SELECT 1 FROM public.commerce_provider_accounts WHERE connection_id=corrected_connection AND metadata->>'payment_claimed_external_id'='corrected-portal-id' AND metadata->>'payment_ownership_state'='credential_scoped') THEN RAISE EXCEPTION 'Claim correction changed assurance'; END IF;
++ BEGIN
++  PERFORM public.payment_update_nmi_claim(other_t.actor,other_t.identity,other_t.membership,other_t.organization,other_t.context,corrected_connection,'foreign-claim',true);
++  RAISE EXCEPTION 'Foreign claim correction accepted';
++ EXCEPTION WHEN insufficient_privilege THEN expected_denials:=expected_denials+1;
++ END;
++ IF expected_denials<>7 THEN RAISE EXCEPTION 'NMI denial count differs'; END IF;
++ IF EXISTS(SELECT 1 FROM public.conversions WHERE connection_id IN(SELECT connection FROM payment_test.nmi_access)) THEN RAISE EXCEPTION 'NMI access originated money'; END IF;
++ IF EXISTS(SELECT 1 FROM public.commerce_provider_account_bindings WHERE provider='nmi' AND external_account_id IN('200001','200002')) THEN RAISE EXCEPTION 'Portal claim became merchant identity'; END IF;
++END $$;
++RESET ROLE;
++SELECT json_build_object('status','PASS','tenants',2,'nmi_accounts',4,'held_observations',4,'merchant_gateway_bindings_created',0,'cross_tenant_key_and_legacy_claim_denials',2,'canonical_denials',4,'new_monetary_events',0,'partner_access_required',false,'self_service_claim_correction',true,'foreign_claim_correction_denials',1);
+diff --git a/scripts/payments/rehearse-full-schema.py b/scripts/payments/rehearse-full-schema.py
+index 2044e384b..e874105f8 100644
+--- a/scripts/payments/rehearse-full-schema.py
++++ b/scripts/payments/rehearse-full-schema.py
+@@ -67,6 +67,9 @@ try:
+  proof=sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-payment-proof.sql').read_text())
+  manifest['payment_proof']=json.loads(proof)
+  (receipt/'payment-proof.json').write_text(json.dumps(manifest['payment_proof'],indent=2)+'\n')
++ if (source/'supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql').exists():
++  manifest['nmi_access_proof']=json.loads(sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-nmi-proof.sql').read_text()))
++  (receipt/'nmi-access-proof.json').write_text(json.dumps(manifest['nmi_access_proof'],indent=2)+'\n')
+ except Exception as e:
+  manifest['status']='FAIL';manifest['error']=str(e);print(str(e),flush=True)
+ finally:
+diff --git a/supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql b/supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql
+new file mode 100644
+index 000000000..f9758c0f0
+--- /dev/null
++++ b/supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql
+@@ -0,0 +1,275 @@
++-- Additive optional NMI access assurance. Existing merchant identity bindings,
++-- legacy credentials, source authority, controls and financial behavior stay intact.
++-- No gateway ID is verified from a label, key possession or self-attestation.
++-- Canonical financial publication stays unavailable for credential-scoped reads.
++BEGIN;
++CREATE OR REPLACE FUNCTION public.payment_onboard_connection(p_actor uuid,p_identity text,p_membership uuid,p_org uuid,p_context text,
++ p_request uuid,p_provider text,p_environment text,p_label text,p_external text,p_import_from timestamptz,p_capabilities jsonb,p_encrypted jsonb)
++RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE owner_account uuid; c public.commerce_provider_connections%ROWTYPE;
++ pa public.commerce_provider_accounts%ROWTYPE; b public.commerce_provider_account_bindings%ROWTYPE;
++ external_identity text; permitted boolean; access_only boolean; claimed_identity text;
++BEGIN
++ owner_account:=public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'connectors.manage');
++ PERFORM public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'imports.manage');
++ PERFORM public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'financials.reconcile');
++ IF coalesce(p_provider,'') NOT IN('paypal','nmi','stripe') OR coalesce(p_environment,'') NOT IN('live','sandbox') OR p_request IS NULL
++ OR nullif(btrim(p_label),'') IS NULL OR length(p_label)>120 OR nullif(btrim(p_external),'') IS NULL
++ OR length(p_external)>200 OR p_import_from IS NULL OR p_import_from>now() OR p_import_from<'2000-01-01'
++ OR jsonb_typeof(p_capabilities) IS DISTINCT FROM 'object' OR jsonb_typeof(p_encrypted) IS DISTINCT FROM 'object'
++ OR coalesce(p_encrypted->>'version','')<>'1'
++ OR nullif(p_encrypted->>'keyId','') IS NULL OR coalesce(p_encrypted->>'iv','')!~'^\\x[0-9a-f]{24}$'
++ OR coalesce(p_encrypted->>'ciphertext','')!~'^\\x[0-9a-f]{34,}$'
++ THEN RAISE EXCEPTION 'payment_setup_invalid' USING ERRCODE='22023'; END IF;
++ access_only:=p_provider='nmi' AND p_capabilities->>'ownership_state'='credential_scoped';
++ IF p_provider='nmi' THEN
++  IF coalesce(p_capabilities->>'ownership_state','') NOT IN('credential_scoped','merchant_verified')
++   OR (NOT access_only AND (p_capabilities->>'identity_method' IS DISTINCT FROM 'provider_profile' OR p_external LIKE 'provisional:%'))
++   THEN RAISE EXCEPTION 'nmi_identity_assurance_unavailable'; END IF;
++  IF access_only AND (p_external!~'^provisional:nmi-key:[a-f0-9]{64}$' OR p_capabilities->>'identity_method' IS DISTINCT FROM 'merchant_query_access'
++   OR coalesce(p_capabilities->>'merchant_confirmation','')<>'true' OR coalesce(p_capabilities->>'claimed_gateway_id','')!~'^[A-Za-z0-9_-]{1,100}$')
++   THEN RAISE EXCEPTION 'nmi_merchant_confirmation_required'; END IF;
++ END IF;
++ claimed_identity:=CASE WHEN p_environment='sandbox' THEN 'sandbox:' ELSE '' END||coalesce(p_capabilities->>'claimed_gateway_id','');
++ -- Binding identity is provider+environment scoped; preserve existing live IDs.
++ external_identity:=CASE WHEN p_environment='sandbox' AND NOT access_only THEN 'sandbox:'||p_external ELSE p_external END;
++ PERFORM pg_advisory_xact_lock(hashtextextended('payment-owner:'||p_provider||':'||external_identity,0));
++ SELECT * INTO b FROM public.commerce_provider_account_bindings WHERE provider=p_provider AND external_account_id=external_identity FOR UPDATE;
++ IF FOUND THEN
++  IF b.organization_id<>p_org OR b.account_id<>owner_account OR b.state<>'active' THEN
++   RAISE EXCEPTION 'payment_ownership_conflict' USING ERRCODE='42501'; END IF;
++  SELECT * INTO c FROM public.commerce_provider_connections WHERE id=b.connection_id AND organization_id=p_org FOR UPDATE;
++  SELECT * INTO pa FROM public.commerce_provider_accounts WHERE id=b.provider_account_id AND connection_id=c.id AND organization_id=p_org FOR UPDATE;
++  -- Never adopt, rotate, rebind or resume an existing legacy/disabled account implicitly.
++  IF c.metadata->>'payment_onboarding_version' IS DISTINCT FROM '1' OR pa.metadata->>'payment_context_id' IS DISTINCT FROM p_context
++   OR (pa.metadata->>'payment_import_from')::timestamptz IS DISTINCT FROM p_import_from OR c.status<>'connected'
++   OR pa.status<>'active' OR (access_only AND pa.metadata->>'payment_claimed_external_id' IS DISTINCT FROM p_capabilities->>'claimed_gateway_id') THEN RAISE EXCEPTION 'payment_existing_account_held' USING ERRCODE='42501'; END IF;
++  RETURN jsonb_build_object('connectionId',c.id,'providerAccountId',pa.id,'reused',true);
++ END IF;
++ IF access_only THEN
++  PERFORM pg_advisory_xact_lock(hashtextextended('payment-owner:nmi:'||claimed_identity,0));
++  -- A claim cannot adopt an existing verified merchant binding, including NH.
++  IF EXISTS(SELECT 1 FROM public.commerce_provider_account_bindings WHERE provider='nmi' AND external_account_id=claimed_identity)
++  THEN RAISE EXCEPTION 'payment_existing_account_held' USING ERRCODE='42501'; END IF;
++  IF EXISTS(SELECT 1 FROM public.commerce_provider_accounts pa0 JOIN public.commerce_provider_connections c0 ON c0.id=pa0.connection_id AND c0.organization_id=pa0.organization_id
++   WHERE c0.provider='nmi' AND c0.environment=CASE WHEN p_environment='live' THEN 'production' ELSE 'sandbox' END AND pa0.organization_id=p_org AND pa0.status='active' AND pa0.metadata->>'payment_claimed_external_id'=p_capabilities->>'claimed_gateway_id')
++  THEN RAISE EXCEPTION 'payment_claimed_account_already_connected' USING ERRCODE='23505'; END IF;
++ END IF;
++ IF EXISTS(SELECT 1 FROM public.commerce_provider_connections WHERE organization_id=p_org AND setup_request_id=p_request)
++ THEN RAISE EXCEPTION 'payment_setup_request_conflict' USING ERRCODE='23505'; END IF;
++ INSERT INTO public.commerce_provider_connections(account_id,organization_id,provider,display_name,environment,status,
++ external_account_id,capabilities,last_success_at,setup_request_id,metadata)
++ VALUES(owner_account,p_org,p_provider,p_label,CASE WHEN p_environment='live' THEN 'production' ELSE 'sandbox' END,
++ 'connected',external_identity,p_capabilities,now(),p_request,jsonb_build_object('payment_onboarding_version',1)) RETURNING * INTO c;
++ INSERT INTO public.commerce_provider_accounts(connection_id,organization_id,provider_account_external_id,provider_account_label,status,metadata)
++ VALUES(c.id,p_org,external_identity,p_label,'active',jsonb_build_object('payment_context_id',p_context,'payment_import_from',p_import_from::text,
++ 'payment_external_id',p_external,'payment_purpose','reconciliation','payment_ownership_state',coalesce(p_capabilities->>'ownership_state','merchant_verified'),
++ 'payment_claimed_external_id',CASE WHEN access_only THEN p_capabilities->>'claimed_gateway_id' ELSE NULL END,'payment_identity_method',p_capabilities->>'identity_method','payment_merchant_confirmation',access_only,
++ 'payment_confirmed_by',CASE WHEN access_only THEN p_actor::text ELSE NULL END)) RETURNING * INTO pa;
++ INSERT INTO public.commerce_provider_account_bindings(provider,external_account_id,account_id,organization_id,connection_id,provider_account_id)
++ VALUES(p_provider,external_identity,owner_account,p_org,c.id,pa.id);
++ INSERT INTO public.commerce_provider_credentials(organization_id,connection_id,credential_type,storage_backend,encryption_key_id,encryption_version,secret_iv,secret_ciphertext)
++ VALUES(p_org,c.id,'api_key','database_encrypted',p_encrypted->>'keyId',(p_encrypted->>'version')::integer,
++ (p_encrypted->>'iv')::bytea,(p_encrypted->>'ciphertext')::bytea);
++ permitted:=public.commerce_schedule_permitted(p_org,c.id);
++ INSERT INTO public.commerce_sync_schedules(account_id,organization_id,connection_id,provider_account_id,resource,enabled,activation_state,next_overlap_at,sync_frequency,payment_initial_through)
++ VALUES(owner_account,p_org,c.id,pa.id,'payment_transactions',permitted,CASE WHEN permitted THEN 'enabled' ELSE 'ready' END,now(),'5_minutes',now());
++ INSERT INTO public.tracekit_audit_events(actor_user_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
++ VALUES(p_actor,owner_account,p_org,'payment.connection_onboarded','commerce_provider_connection',c.id::text,'success','connectors.manage',p_request::text,
++ jsonb_build_object('provider_account_id',pa.id,'business_context_id',p_context,'purpose','reconciliation'));
++ RETURN jsonb_build_object('connectionId',c.id,'providerAccountId',pa.id,'reused',false);
++END $$;
++
++CREATE OR REPLACE FUNCTION public.payment_commit_page(p_schedule uuid,p_owner text,p_run uuid,p_credential uuid,p_expected jsonb,p_next jsonb,p_evidence jsonb,p_rows jsonb,p_verification jsonb DEFAULT NULL)
++RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE s public.commerce_sync_schedules%ROWTYPE; c public.commerce_provider_connections%ROWTYPE; pa public.commerce_provider_accounts%ROWTYPE;
++ item jsonb; existing public.payment_transactions%ROWTYPE; evidence_uuid uuid; inserted_count integer:=0; updated_count integer:=0; context_id text;
++BEGIN
++ SELECT * INTO s FROM public.commerce_sync_schedules WHERE id=p_schedule AND resource='payment_transactions' FOR UPDATE;
++ IF NOT FOUND OR s.lease_owner IS DISTINCT FROM p_owner OR s.lease_expires_at<=clock_timestamp()
++ OR NOT s.enabled OR s.activation_state<>'enabled' OR s.resume_cursor::jsonb IS DISTINCT FROM p_expected
++ OR NOT public.commerce_schedule_permitted(s.organization_id,s.connection_id)
++ THEN RAISE EXCEPTION 'payment_lease_or_checkpoint_conflict' USING ERRCODE='40001'; END IF;
++ SELECT * INTO c FROM public.commerce_provider_connections WHERE id=s.connection_id AND organization_id=s.organization_id AND account_id=s.account_id AND status='connected' AND metadata->>'payment_onboarding_version'='1' FOR SHARE;
++ IF NOT FOUND THEN RAISE EXCEPTION 'payment_connection_unavailable' USING ERRCODE='42501'; END IF;
++ SELECT * INTO pa FROM public.commerce_provider_accounts WHERE id=s.provider_account_id AND connection_id=c.id AND organization_id=c.organization_id AND status='active' FOR SHARE;
++ context_id:=pa.metadata->>'payment_context_id';
++ IF NOT FOUND OR NOT EXISTS(SELECT 1 FROM public.tracekit_business_contexts WHERE id=context_id AND organization_id=c.organization_id AND account_id=c.account_id AND status='active')
++ OR NOT EXISTS(SELECT 1 FROM public.commerce_provider_account_bindings WHERE connection_id=c.id AND provider_account_id=pa.id AND organization_id=c.organization_id AND provider=c.provider AND external_account_id=pa.provider_account_external_id AND state='active')
++ OR NOT EXISTS(SELECT 1 FROM public.commerce_provider_credentials WHERE id=p_credential AND connection_id=c.id AND organization_id=c.organization_id AND credential_type='api_key' AND revoked_at IS NULL)
++ OR NOT EXISTS(SELECT 1 FROM public.commerce_sync_runs WHERE id=p_run AND connection_id=c.id AND organization_id=c.organization_id AND provider_account_id=pa.id AND status='running' AND metadata->>'schedule_id'=s.id::text AND metadata->>'version_id'=p_credential::text)
++ THEN RAISE EXCEPTION 'payment_binding_or_credential_changed' USING ERRCODE='42501'; END IF;
++ IF jsonb_typeof(p_rows) IS DISTINCT FROM 'array' OR jsonb_array_length(p_rows)>200 OR jsonb_typeof(p_evidence) IS DISTINCT FROM 'object'
++ OR coalesce(p_evidence->>'payloadHash','')!~'^[a-f0-9]{64}$' OR coalesce(p_evidence->>'byteSize','')!~'^[0-9]{1,7}$' OR (p_evidence->>'byteSize')::bigint>4000000
++ OR coalesce(p_evidence->>'storageReference','')<>'commerce-evidence/'||c.organization_id::text||'/'||c.id::text||'/'||pa.id::text||'/payment_page/'||(p_evidence->>'payloadHash')
++ THEN RAISE EXCEPTION 'payment_page_invalid' USING ERRCODE='22023'; END IF;
++ IF p_next IS NOT NULL AND p_next<>'null'::jsonb AND (jsonb_typeof(p_next) IS DISTINCT FROM 'object' OR NOT(p_next ?& ARRAY['from','to','page','after']) OR (p_next->>'from')::timestamptz<>(p_expected->>'from')::timestamptz
++ OR (p_next->>'to')::timestamptz<>(p_expected->>'to')::timestamptz OR (p_next->>'page')::integer<>(p_expected->>'page')::integer+1)
++ THEN RAISE EXCEPTION 'payment_cursor_invalid' USING ERRCODE='22023'; END IF;
++ INSERT INTO public.commerce_evidence_records(organization_id,connection_id,provider_account_id,sync_run_id,source_object_type,source_object_id,payload_hash,
++ storage_backend,storage_reference,content_type,byte_size,observed_at,normalizer_version,pii_classification,retention_policy)
++ VALUES(c.organization_id,c.id,pa.id,p_run,'payment_page',p_evidence->>'payloadHash',p_evidence->>'payloadHash','object_storage',
++ p_evidence->>'storageReference','application/json',(p_evidence->>'byteSize')::bigint,clock_timestamp(),'payment-v1','restricted','commerce-provider-raw-v1')
++ ON CONFLICT DO NOTHING RETURNING id INTO evidence_uuid;
++ IF evidence_uuid IS NULL THEN SELECT id INTO evidence_uuid FROM public.commerce_evidence_records WHERE organization_id=c.organization_id AND connection_id=c.id AND provider_account_id=pa.id AND source_object_type='payment_page' AND payload_hash=p_evidence->>'payloadHash' AND deleted_at IS NULL; END IF;
++ IF evidence_uuid IS NULL THEN RAISE EXCEPTION 'payment_evidence_unavailable'; END IF;
++ IF c.provider='nmi' AND pa.metadata->>'payment_ownership_state' IS DISTINCT FROM 'merchant_verified' THEN
++  IF p_verification->>'observed_gateway_id' IS NOT NULL AND p_verification->>'observed_gateway_id' IS DISTINCT FROM pa.metadata->>'payment_claimed_external_id'
++  THEN RAISE EXCEPTION 'nmi_merchant_identity_mismatch' USING ERRCODE='42501'; END IF;
++  IF p_verification IS NOT NULL THEN p_verification:=p_verification||jsonb_build_object('ownership_state','credential_scoped'); END IF;
++ END IF;
++ FOR item IN SELECT value FROM jsonb_array_elements(p_rows) LOOP
++  IF c.provider='nmi' AND pa.metadata->>'payment_ownership_state' IS DISTINCT FROM 'merchant_verified' THEN item:=jsonb_set(item,'{qualification}','"review_required"'::jsonb); END IF;
++  IF coalesce(item->>'salesRevenue','')<>'false' OR coalesce(item->>'kind','') NOT IN('payment','refund','processor_fee','chargeback','chargeback_reversal','unavailable')
++  OR nullif(item->>'sourceEventId','') IS NULL OR nullif(item->>'transactionId','') IS NULL
++  OR coalesce(item->>'fingerprint','')!~'^[a-f0-9]{64}$' OR coalesce(item->>'qualification','') NOT IN('processor_evidence','review_required')
++  OR (item->>'amount' IS NOT NULL AND item->>'amount'!~'^-?[0-9]{1,20}(\.[0-9]{1,9})?$')
++  OR (item->>'currency' IS NOT NULL AND item->>'currency'!~'^[A-Z]{3}$')
++  OR (item->>'qualification'='processor_evidence' AND (item->>'amount' IS NULL OR item->>'currency' IS NULL OR item->>'occurredAt' IS NULL OR item->>'kind'='unavailable'))
++  THEN RAISE EXCEPTION 'payment_observation_invalid' USING ERRCODE='22023'; END IF;
++  INSERT INTO public.payment_transactions(workspace_id,platform,account_id,transaction_id,event_type,source_event_id,organization_id,connection_id,provider_account_id,business_context_id,
++  parent_transaction_id,amount,currency,transaction_ts,raw_json,financial_fingerprint,evidence_id,qualification,match_status)
++  VALUES(c.organization_id::text,c.provider,'payment:'||pa.id::text,item->>'sourceEventId',item->>'kind',item->>'sourceEventId',c.organization_id,c.id,pa.id,context_id,
++  item->>'parentTransactionId',(item->>'amount')::numeric,item->>'currency',(item->>'occurredAt')::timestamptz,
++  jsonb_build_object('provider_transaction_id',item->>'transactionId','salesRevenue',false),item->>'fingerprint',evidence_uuid,item->>'qualification','unmatched')
++  ON CONFLICT(organization_id,connection_id,provider_account_id,source_event_id) WHERE organization_id IS NOT NULL AND source_event_id IS NOT NULL DO NOTHING;
++  IF FOUND THEN inserted_count:=inserted_count+1; ELSE
++   SELECT * INTO existing FROM public.payment_transactions WHERE organization_id=c.organization_id AND connection_id=c.id AND provider_account_id=pa.id AND source_event_id=item->>'sourceEventId';
++   IF existing.qualification='review_required' AND item->>'qualification'='processor_evidence'
++    AND (existing.amount IS NULL OR existing.amount=(item->>'amount')::numeric)
++    AND (existing.currency IS NULL OR existing.currency=item->>'currency')
++    AND (existing.transaction_ts IS NULL OR existing.transaction_ts=(item->>'occurredAt')::timestamptz)
++    AND (existing.parent_transaction_id IS NULL OR existing.parent_transaction_id IS NOT DISTINCT FROM item->>'parentTransactionId')
++    AND existing.raw_json->>'provider_transaction_id'=item->>'transactionId' THEN
++    UPDATE public.payment_transactions SET event_type=item->>'kind',parent_transaction_id=item->>'parentTransactionId',amount=(item->>'amount')::numeric,
++    currency=item->>'currency',transaction_ts=(item->>'occurredAt')::timestamptz,financial_fingerprint=item->>'fingerprint',evidence_id=evidence_uuid,qualification='processor_evidence' WHERE id=existing.id;
++    updated_count:=updated_count+1;
++   ELSIF existing.financial_fingerprint IS DISTINCT FROM item->>'fingerprint' THEN RAISE EXCEPTION 'payment_financial_fact_conflict' USING ERRCODE='23514'; END IF;
++  END IF;
++ END LOOP;
++ -- This path records processor evidence only. No conversions/sales or rollup writes.
++ IF p_verification IS NOT NULL THEN
++  IF jsonb_typeof(p_verification->'supported') IS DISTINCT FROM 'array' OR jsonb_typeof(p_verification->'unavailable') IS DISTINCT FROM 'array'
++  OR NOT public.financial_reconciliation_metadata_is_safe(p_verification) THEN RAISE EXCEPTION 'payment_capabilities_invalid'; END IF;
++  UPDATE public.commerce_provider_connections SET capabilities=p_verification,last_success_at=clock_timestamp(),last_error_code=NULL WHERE id=c.id AND organization_id=c.organization_id;
++ END IF;
++ UPDATE public.commerce_sync_runs SET status='completed',completed_at=clock_timestamp(),pages_completed=1,
++ warnings_count=(SELECT count(*) FROM jsonb_array_elements(p_rows) v WHERE v->>'qualification'='review_required'),
++ records_seen=jsonb_array_length(p_rows),records_created=inserted_count,records_updated=updated_count,records_unchanged=jsonb_array_length(p_rows)-inserted_count-updated_count WHERE id=p_run;
++ UPDATE public.commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,lease_heartbeat_at=NULL,last_completed_at=clock_timestamp(),last_error_code=NULL,payment_attempts=0,
++ successful_through_at=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN greatest(successful_through_at,(p_expected->>'to')::timestamptz) ELSE successful_through_at END,
++ resume_cursor=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN NULL ELSE p_next::text END,
++ active_window_start_at=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN NULL ELSE active_window_start_at END,
++ active_window_end_at=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN NULL ELSE active_window_end_at END,
++ next_overlap_at=CASE WHEN p_next IS NOT NULL AND p_next<>'null'::jsonb OR (p_expected->>'to')::timestamptz<clock_timestamp()-interval '5 minutes' THEN clock_timestamp() ELSE clock_timestamp()+interval '5 minutes' END WHERE id=s.id;
++ RETURN jsonb_build_object('inserted',inserted_count,'updated',updated_count,'unchanged',jsonb_array_length(p_rows)-inserted_count-updated_count,'salesRevenue',false);
++END $$;
++
++CREATE OR REPLACE FUNCTION public.payment_link_canonical_event(p_actor uuid,p_identity text,p_membership uuid,p_org uuid,p_context text,
++ p_connection uuid,p_observation uuid,p_event uuid,p_reason text)
++RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE a uuid; t public.payment_transactions%ROWTYPE; e public.conversions%ROWTYPE; m public.commerce_source_mappings%ROWTYPE; expected_kind text; external_id text;
++BEGIN
++ a:=public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'financials.reconcile');
++ IF to_regclass('public.tracekit_financial_published_orders') IS NULL THEN RAISE EXCEPTION 'payment_canonical_publication_unavailable'; END IF;
++ IF nullif(btrim(p_reason),'') IS NULL OR length(p_reason)>1000 OR NOT public.financial_reconciliation_metadata_is_safe(jsonb_build_object('reason',p_reason))
++ THEN RAISE EXCEPTION 'payment_reconciliation_reason_invalid'; END IF;
++ -- Lock the scoped observation first; repeated/concurrent decisions converge.
++ SELECT t0.* INTO t FROM public.payment_transactions t0
++ JOIN public.commerce_provider_accounts pa ON pa.id=t0.provider_account_id AND pa.connection_id=t0.connection_id AND pa.organization_id=t0.organization_id
++ JOIN public.commerce_provider_connections c ON c.id=pa.connection_id AND c.organization_id=pa.organization_id
++ JOIN public.commerce_provider_account_bindings b ON b.provider_account_id=pa.id AND b.connection_id=c.id AND b.organization_id=c.organization_id AND b.state='active'
++ WHERE t0.id=p_observation AND t0.organization_id=p_org AND t0.connection_id=p_connection AND t0.business_context_id=p_context
++ AND (c.provider<>'nmi' OR pa.metadata->>'payment_ownership_state'='merchant_verified')
++ AND c.account_id=a AND c.metadata->>'payment_onboarding_version'='1' AND pa.metadata->>'payment_context_id'=p_context
++ FOR UPDATE OF t0;
++ IF NOT FOUND OR t.qualification IS DISTINCT FROM 'processor_evidence' OR t.amount IS NULL OR t.currency IS NULL OR t.transaction_ts IS NULL
++ THEN RAISE EXCEPTION 'payment_reconciliation_scope_denied' USING ERRCODE='42501'; END IF;
++ SELECT provider_account_external_id INTO external_id FROM public.commerce_provider_accounts WHERE id=t.provider_account_id AND organization_id=p_org AND connection_id=p_connection;
++ expected_kind:=CASE t.event_type WHEN 'payment' THEN 'sale' WHEN 'refund' THEN 'refund' WHEN 'processor_fee' THEN 'processor_fee'
++ WHEN 'chargeback' THEN 'chargeback' WHEN 'chargeback_reversal' THEN 'chargeback_reversal' END;
++ -- Explicit operator-confirmed immutable fact identity, not amount/date guessing.
++ -- An existing same-context canonical event remains its sole monetary authority.
++ SELECT e0.* INTO e FROM public.conversions e0 JOIN public.platform_orders o ON o.canonical_order_id=e0.canonical_order_id
++ AND o.organization_id=e0.organization_id AND o.account_id=e0.account_id
++ WHERE e0.id=p_event AND e0.organization_id=p_org AND e0.account_id=a AND e0.workspace_id=p_org::text
++ AND o.business_context_id=p_context
++ AND (o.platform IS DISTINCT FROM 'next29' OR EXISTS(SELECT 1 FROM public.tracekit_financial_published_orders published WHERE published.canonical_order_id=o.canonical_order_id AND published.organization_id=p_org AND published.business_context_id=p_context)) FOR SHARE OF e0,o;
++ IF NOT FOUND OR expected_kind IS NULL OR e.ledger_type IS DISTINCT FROM expected_kind OR e.amount IS DISTINCT FROM t.amount
++ OR e.currency IS DISTINCT FROM t.currency
++ OR e.platform IS DISTINCT FROM t.platform OR e.processor_account_id IS DISTINCT FROM external_id
++ OR NOT coalesce((e.source_event_id=t.source_event_id OR (t.event_type<>'processor_fee' AND e.transaction_id=t.raw_json->>'provider_transaction_id')),false)
++ OR coalesce(e.data_quality_state,'') NOT IN('observed','verified') OR coalesce(e.reconciliation_state,'') NOT IN('observed','reconciled')
++ THEN RAISE EXCEPTION 'payment_canonical_fact_conflict' USING ERRCODE='23514'; END IF;
++ SELECT * INTO m FROM public.commerce_source_mappings WHERE organization_id=p_org AND connection_id=p_connection
++ AND provider_account_id=t.provider_account_id AND source_object_type='payment_observation' AND source_object_id=t.source_event_id FOR UPDATE;
++ IF FOUND THEN
++  IF m.canonical_object_id<>p_event OR m.canonical_object_type<>'financial_event' OR m.state<>'active' OR m.mapping_version<>'payment-canonical-v1'
++  OR m.payload_hash<>t.financial_fingerprint THEN RAISE EXCEPTION 'payment_canonical_mapping_conflict' USING ERRCODE='23514'; END IF;
++  RETURN jsonb_build_object('canonicalEventId',e.id,'reused',true,'economicWrites',0);
++ END IF;
++ INSERT INTO public.commerce_source_mappings(organization_id,connection_id,provider_account_id,source_object_type,source_object_id,
++ canonical_object_type,canonical_object_id,first_seen_at,last_seen_at,source_created_at,payload_hash,mapping_version,state,metadata)
++ VALUES(p_org,p_connection,t.provider_account_id,'payment_observation',t.source_event_id,'financial_event',e.id,now(),now(),t.transaction_ts,
++ t.financial_fingerprint,'payment-canonical-v1','active',jsonb_build_object('business_context_id',p_context,'actor_user_id',p_actor,'reason',btrim(p_reason),'authority','canonical_corroboration','salesRevenue',false));
++ INSERT INTO public.tracekit_audit_events(actor_user_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
++ VALUES(p_actor,a,p_org,'payment.canonical_event_linked','conversion',e.id::text,'success','financials.reconcile',gen_random_uuid()::text,
++ jsonb_build_object('business_context_id',p_context,'observation_id',t.id,'connection_id',p_connection,'economic_writes',0));
++ RETURN jsonb_build_object('canonicalEventId',e.id,'reused',false,'economicWrites',0);
++END $$;
++
++CREATE OR REPLACE FUNCTION public.payment_canonical_events(p_actor uuid,p_identity text,p_membership uuid,p_org uuid,p_context text,p_connection uuid)
++RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE a uuid; result jsonb;
++BEGIN
++ a:=public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'financials.view');
++ IF to_regclass('public.tracekit_financial_published_orders') IS NULL THEN RAISE EXCEPTION 'payment_canonical_publication_unavailable'; END IF;
++ SELECT coalesce(jsonb_agg(to_jsonb(v)),'[]'::jsonb) INTO result FROM (
++ SELECT t.id observation_id,t.source_event_id,e.id canonical_event_id,e.ledger_type,e.amount::text amount,e.currency,e.occurred_at,e.canonical_order_id,
++ e.reconciliation_state,e.data_quality_state
++ FROM public.payment_transactions t JOIN public.commerce_source_mappings m ON m.organization_id=t.organization_id AND m.connection_id=t.connection_id
++ AND m.provider_account_id=t.provider_account_id AND m.source_object_type='payment_observation' AND m.source_object_id=t.source_event_id
++ AND m.canonical_object_type='financial_event' AND m.state='active' AND m.mapping_version='payment-canonical-v1' AND m.payload_hash=t.financial_fingerprint
++ JOIN public.conversions e ON e.id=m.canonical_object_id AND e.organization_id=t.organization_id AND e.account_id=a AND e.workspace_id=p_org::text
++ JOIN public.platform_orders o ON o.canonical_order_id=e.canonical_order_id AND o.organization_id=e.organization_id AND o.account_id=e.account_id
++ WHERE t.organization_id=p_org AND t.connection_id=p_connection AND t.business_context_id=p_context AND o.business_context_id=p_context
++ AND (o.platform IS DISTINCT FROM 'next29' OR EXISTS(SELECT 1 FROM public.tracekit_financial_published_orders published WHERE published.canonical_order_id=o.canonical_order_id AND published.organization_id=p_org AND published.business_context_id=p_context))
++ AND t.qualification='processor_evidence' AND t.amount=e.amount AND t.currency=e.currency
++ AND e.platform=t.platform AND (e.source_event_id=t.source_event_id OR (t.event_type<>'processor_fee' AND e.transaction_id=t.raw_json->>'provider_transaction_id'))
++ AND EXISTS(SELECT 1 FROM public.commerce_provider_accounts pa WHERE pa.id=t.provider_account_id AND pa.connection_id=t.connection_id AND pa.organization_id=t.organization_id AND pa.provider_account_external_id=e.processor_account_id AND (t.platform<>'nmi' OR pa.metadata->>'payment_ownership_state'='merchant_verified'))
++ AND e.ledger_type=CASE t.event_type WHEN 'payment' THEN 'sale' WHEN 'refund' THEN 'refund' WHEN 'processor_fee' THEN 'processor_fee'
++ WHEN 'chargeback' THEN 'chargeback' WHEN 'chargeback_reversal' THEN 'chargeback_reversal' END
++ AND e.data_quality_state IN('observed','verified') AND e.reconciliation_state IN('observed','reconciled')
++ ORDER BY t.created_at DESC LIMIT 100) v;
++ RETURN result;
++END $$;
++
++-- Correct a pending portal claim without rotating credentials, rebinding a
++-- merchant, resuming a schedule or granting financial publication authority.
++CREATE FUNCTION public.payment_update_nmi_claim(p_actor uuid,p_identity text,p_membership uuid,p_org uuid,p_context text,p_connection uuid,p_gateway text,p_confirmed boolean)
++RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE a uuid; c public.commerce_provider_connections%ROWTYPE; pa public.commerce_provider_accounts%ROWTYPE; merchant_identity text;
++BEGIN
++ a:=public.payment_require_actor(p_actor,p_identity,p_membership,p_org,p_context,'connectors.manage');
++ IF p_confirmed IS NOT TRUE OR coalesce(p_gateway,'')!~'^[A-Za-z0-9_-]{1,100}$' THEN RAISE EXCEPTION 'nmi_merchant_confirmation_required'; END IF;
++ SELECT * INTO c FROM public.commerce_provider_connections WHERE id=p_connection AND organization_id=p_org AND account_id=a AND provider='nmi' AND status='connected' AND metadata->>'payment_onboarding_version'='1' FOR UPDATE;
++ IF NOT FOUND THEN RAISE EXCEPTION 'payment_scope_denied' USING ERRCODE='42501'; END IF;
++ SELECT * INTO pa FROM public.commerce_provider_accounts WHERE organization_id=p_org AND connection_id=p_connection AND status='active' AND metadata->>'payment_context_id'=p_context AND metadata->>'payment_ownership_state'='credential_scoped' FOR UPDATE;
++ IF NOT FOUND THEN RAISE EXCEPTION 'payment_scope_denied' USING ERRCODE='42501'; END IF;
++ IF pa.metadata->>'payment_claimed_external_id'=p_gateway THEN RETURN jsonb_build_object('reused',true,'ownershipState','credential_scoped'); END IF;
++ merchant_identity:=CASE WHEN c.environment='sandbox' THEN 'sandbox:' ELSE '' END||p_gateway;
++ PERFORM pg_advisory_xact_lock(hashtextextended('payment-owner:nmi:'||merchant_identity,0));
++ IF EXISTS(SELECT 1 FROM public.commerce_provider_account_bindings WHERE provider='nmi' AND external_account_id=merchant_identity)
++ THEN RAISE EXCEPTION 'payment_existing_account_held' USING ERRCODE='42501'; END IF;
++ IF EXISTS(SELECT 1 FROM public.commerce_provider_accounts p0 JOIN public.commerce_provider_connections c0 ON c0.id=p0.connection_id AND c0.organization_id=p0.organization_id
++ WHERE c0.provider='nmi' AND c0.environment=c.environment AND p0.organization_id=p_org AND p0.status='active' AND p0.id<>pa.id AND p0.metadata->>'payment_claimed_external_id'=p_gateway)
++ THEN RAISE EXCEPTION 'payment_claimed_account_already_connected'; END IF;
++ UPDATE public.commerce_provider_accounts SET metadata=metadata||jsonb_build_object('payment_claimed_external_id',p_gateway,'payment_confirmed_by',p_actor::text,'payment_claim_confirmed_at',clock_timestamp()::text) WHERE id=pa.id;
++ INSERT INTO public.tracekit_audit_events(actor_user_id,account_id,organization_id,action,target_type,target_id,result,permission_evaluated,correlation_id,metadata)
++ VALUES(p_actor,a,p_org,'nmi.portal_claim_corrected','commerce_provider_account',pa.id::text,'success','connectors.manage',gen_random_uuid()::text,jsonb_build_object('business_context_id',p_context,'ownership_state','credential_scoped','financial_publication',false));
++ RETURN jsonb_build_object('reused',false,'ownershipState','credential_scoped','financialPublication',false);
++END $$;
++REVOKE ALL ON FUNCTION public.payment_update_nmi_claim(uuid,text,uuid,uuid,text,uuid,text,boolean) FROM PUBLIC,anon,authenticated;
++GRANT EXECUTE ON FUNCTION public.payment_update_nmi_claim(uuid,text,uuid,uuid,text,uuid,text,boolean) TO service_role;
++
++COMMIT;
+diff --git a/ui/app/api/commerce/payment-providers/[connectionId]/route.ts b/ui/app/api/commerce/payment-providers/[connectionId]/route.ts
+index d53b3b057..f777e2aaf 100644
+--- a/ui/app/api/commerce/payment-providers/[connectionId]/route.ts
++++ b/ui/app/api/commerce/payment-providers/[connectionId]/route.ts
+@@ -18,9 +18,16 @@ export async function POST(request: Request, context: { params: Promise<{ connec
+     const resolution = await resolveApplicationSession();
+     if (resolution.kind !== "authenticated") return Response.json({ ok: false }, { status: 404 });
+     const { connectionId } = await context.params;
+-    const body = await request.json() as { businessContextId: string; action: string; observationId?: string; canonicalEventId?: string; reason?: string };
+-    if (!body || Object.keys(body).some(key => !["businessContextId", "action", "observationId", "canonicalEventId", "reason"].includes(key))) return Response.json({ ok: false }, { status: 400 });
++    const body = await request.json() as { businessContextId: string; action: string; observationId?: string; canonicalEventId?: string; reason?: string; claimedGatewayId?: string; merchantOwnershipConfirmed?: boolean };
++    if (!body || Object.keys(body).some(key => !["businessContextId", "action", "observationId", "canonicalEventId", "reason", "claimedGatewayId", "merchantOwnershipConfirmed"].includes(key))) return Response.json({ ok: false }, { status: 400 });
+     const scope = authorizePaymentContext(resolution.session, body.businessContextId, true);
++    if (body.action === "update_nmi_claim") {
++      if (typeof body.claimedGatewayId !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(body.claimedGatewayId) || body.merchantOwnershipConfirmed !== true) return Response.json({ ok: false }, { status: 400 });
++      await commercePersistenceRequest("rpc/payment_update_nmi_claim", { method: "POST", body: JSON.stringify({ p_actor: resolution.session.user.id,
++        p_identity: resolution.session.externalWorkosUserId, p_membership: resolution.session.membership.id, p_org: scope.organizationId,
++        p_context: body.businessContextId, p_connection: connectionId, p_gateway: body.claimedGatewayId, p_confirmed: true }) });
++      return Response.json({ ok: true, ownershipState: "credential_scoped", financialPublication: false });
++    }
+     if (body.action === "link_canonical_event") {
+       requirePermission(resolution.session, "financials.reconcile");
+       if (![body.observationId, body.canonicalEventId].every(value => typeof value === "string" && /^[0-9a-f-]{36}$/.test(value)) || typeof body.reason !== "string" || body.reason.length > 1000) return Response.json({ ok: false }, { status: 400 });
+diff --git a/ui/app/api/commerce/payment-providers/route.ts b/ui/app/api/commerce/payment-providers/route.ts
+index 22d4899b8..12439e112 100644
+--- a/ui/app/api/commerce/payment-providers/route.ts
++++ b/ui/app/api/commerce/payment-providers/route.ts
+@@ -10,7 +10,7 @@ export async function POST(request: Request) {
+     const resolution = await resolveApplicationSession();
+     if (resolution.kind !== "authenticated") return Response.json({ ok: false }, { status: 404 });
+     const body = await request.json() as PaymentSetup;
+-    const allowed = ["provider", "environment", "displayName", "externalAccountId", "businessContextId", "importFrom", "setupRequestId", "secret"];
++    const allowed = ["provider", "environment", "displayName", "externalAccountId", "businessContextId", "importFrom", "setupRequestId", "secret", "merchantOwnershipConfirmed"];
+     if (!body || Object.keys(body).some(key => !allowed.includes(key))) return Response.json({ ok: false }, { status: 400 });
+     const result = await onboardPaymentProvider(resolution.session, body, { request: commercePersistenceRequest, adapters: paymentAdapters, key: paymentEncryptionKey() });
+     return Response.json({ ok: true, ...result });
+diff --git a/ui/components/connections/payment-providers-panel.tsx b/ui/components/connections/payment-providers-panel.tsx
+index b863810da..680b10c54 100644
+--- a/ui/components/connections/payment-providers-panel.tsx
++++ b/ui/components/connections/payment-providers-panel.tsx
+@@ -36,6 +36,15 @@ export function PaymentProvidersPanel() {
+       await inspect(id); router.refresh();
+     } catch { setMessage("The connection service could not be reached."); }
+   }
++  async function correctNmiClaim(event: React.FormEvent<HTMLFormElement>, connectionId: string, contextId: string) {
++    event.preventDefault(); const form = new FormData(event.currentTarget);
++    try {
++      const response = await fetch(`/api/commerce/payment-providers/${encodeURIComponent(connectionId)}`, { method: "POST", headers: { "Content-Type": "application/json" },
++        body: JSON.stringify({ action: "update_nmi_claim", businessContextId: contextId, claimedGatewayId: form.get("claimedGatewayId"), merchantOwnershipConfirmed: form.get("confirmClaim") === "on" }) });
++      if (!response.ok) { setMessage("The Gateway ID claim could not be corrected. Check permissions and existing account bindings."); return; }
++      setMessage("Gateway ID claim corrected. Account verification is still pending; financial totals are unchanged."); await inspect(connectionId);
++    } catch { setMessage("The connection service could not be reached."); }
++  }
+   async function linkCanonical(event: React.FormEvent<HTMLFormElement>, connectionId: string, contextId: string) {
+     event.preventDefault();
+     const form = new FormData(event.currentTarget);
+@@ -55,10 +64,10 @@ export function PaymentProvidersPanel() {
+     try {
+       const response = await fetch("/api/commerce/payment-providers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider,
+         environment: form.get("environment"), displayName: form.get("displayName"), externalAccountId: form.get("externalAccountId"),
+-        businessContextId: form.get("businessContextId"), importFrom: form.get("importFrom"), setupRequestId: requestId.current, secret }) });
++        businessContextId: form.get("businessContextId"), importFrom: form.get("importFrom"), setupRequestId: requestId.current, secret, ...(provider === "nmi" ? { merchantOwnershipConfirmed: form.get("merchantOwnershipConfirmed") === "on" } : {}) }) });
+       const result = await response.json();
+       if (!response.ok || !result.ok) {
+-        const messages: Record<string, string> = { restricted_key_required: "Use a Stripe restricted read API key.", account_identity_mismatch: "Stripe returned a different merchant account ID.", grant_required_read_permissions: "Grant the required Stripe reporting read permissions.", rotate_or_reauthorize_key: "Stripe rejected this key. Replace or reauthorize it.", stripe_key_environment_mismatch: "Use the Stripe key for the selected live or sandbox environment.", nmi_merchant_identity_unavailable: "NMI did not return a verifiable merchant ID. This account is held; its key was not saved.", paypal_merchant_identity_unavailable: "PayPal account identity could not be verified. Check reporting permissions.", paypal_merchant_identity_mismatch: "PayPal returned a different merchant account ID.", payment_connection_unavailable: "TraceKit could not connect this account. Check permissions and account ownership." };
++        const messages: Record<string, string> = { restricted_key_required: "Use a Stripe restricted read API key.", account_identity_mismatch: "Stripe returned a different merchant account ID.", grant_required_read_permissions: "Grant the required Stripe reporting read permissions.", rotate_or_reauthorize_key: "Stripe rejected this key. Replace or reauthorize it.", stripe_key_environment_mismatch: "Use the Stripe key for the selected live or sandbox environment.", nmi_merchant_confirmation_required: "Confirm your authority and the Gateway ID from the merchant portal. This enables credential-scoped reads; merchant verification remains pending.", nmi_merchant_identity_unavailable: "NMI did not return a verifiable merchant ID. This account is held; its key was not saved.", paypal_merchant_identity_unavailable: "PayPal account identity could not be verified. Check reporting permissions.", paypal_merchant_identity_mismatch: "PayPal returned a different merchant account ID.", payment_connection_unavailable: "TraceKit could not connect this account. Check permissions and account ownership." };
+         setMessage(messages[String(result.code)] || "Account verification did not complete. Check the credentials and account ID."); return;
+       }
+       requestId.current = null; setProvider(null); setMessage("Account connected. Initial import and automatic sync remain subject to the workspace's existing controls."); router.refresh();
+@@ -80,6 +89,7 @@ export function PaymentProvidersPanel() {
+       {provider === "paypal" ? <label>PayPal Client ID<input name="clientId" required autoComplete="off" className="input" /></label> : null}
+       {provider === "nmi" ? <label>Gateway endpoint<select name="baseUrl" className="input"><option value="https://secure.networkmerchants.com">NMI live</option><option value="https://secure.nmi.com">NMI secure</option><option value="https://sandbox.nmi.com">NMI sandbox</option></select></label> : null}
+       <label>{provider === "paypal" ? "Client secret" : provider === "stripe" ? "Restricted read API key" : "Security key"}<input name="secret" type="password" autoComplete="new-password" required className="input" /></label>
++      {provider === "nmi" ? <label className="text-xs"><input type="checkbox" name="merchantOwnershipConfirmed" required /> I am authorized to connect this merchant&apos;s private Query key and have copied its Gateway ID from the merchant portal. This connects read access; account verification is still required before these records can affect financial totals.</label> : null}
+       <p className="text-xs text-slate-400">One merchant account per connection. Add more accounts with Connect. Secrets are encrypted and never returned.</p>
+       <div className="flex gap-3"><button disabled={busy} className="rounded-lg bg-white px-4 py-2 text-slate-950">{busy ? "Verifying…" : "Verify and connect"}</button><button type="button" onClick={() => setProvider(null)}>Cancel</button></div>
+     </form> : null}
+@@ -88,8 +98,12 @@ export function PaymentProvidersPanel() {
+     {message ? <p role="status" className="mt-3 text-sm text-amber-200">{message}</p> : null}
+     <div className="mt-4 space-y-3">{(connectionsOrganizationId === session.activeOrganizationId ? connections : []).map(connection => { const detail = details[connection.id], health = detail?.health; return <article key={connection.id} className="rounded-xl border border-white/10 p-3">
+       <button type="button" onClick={() => inspect(connection.id)} className="text-sm underline">{connection.display_name} · {connection.provider}</button>
+-      {health ? <><p className="mt-2 text-xs">Connected: {health.connected ? "Yes" : "No"} · Initial import complete: {health.initialImportComplete ? "Yes" : "Pending"} · Automatic sync: {health.automaticSyncEnabled ? "Enabled" : "Held"} · Dashboard ready: {health.dashboardReady ? "Yes" : "Pending qualification"}</p>
++      {health ? <>{connection.provider === "nmi" && detail.ownershipState !== "merchant_verified" ? <p className="mt-2 text-xs text-amber-200">Read access connected. Claimed Gateway ID: {detail.claimedMerchantGatewayId}. Account verification is pending. Imported records require review and do not change financial totals.</p> : null}<p className="mt-2 text-xs">Connected: {health.connected ? "Yes" : "No"} · Initial import complete: {health.initialImportComplete ? "Yes" : "Pending"} · Automatic sync: {health.automaticSyncEnabled ? "Enabled" : "Held"} · Dashboard ready: {health.dashboardReady ? "Yes" : "Pending qualification"}</p>
+         {detail.providerReportingDelay === "up_to_3_hours" ? <p className="mt-1 text-xs">PayPal reporting can lag by up to three hours. Initial import stays pending until a successful sweep after that delay; automatic synchronization can remain enabled.</p> : null}
++        {canManage && connection.provider === "nmi" && detail.ownershipState === "credential_scoped" ? <form className="mt-2 grid gap-2 text-xs" onSubmit={event => correctNmiClaim(event, connection.id, detail.businessContextId)}>
++          <label>Gateway ID from merchant portal<input name="claimedGatewayId" required defaultValue={detail.claimedMerchantGatewayId || ""} className="input" /></label>
++          <label><input type="checkbox" name="confirmClaim" required /> I confirm this ID came from the merchant portal. Verification remains pending.</label><button className="underline">Correct Gateway ID</button>
++        </form> : null}
+         <p className="mt-1 text-xs">Unavailable: {health.unavailable.join(", ") || "Economic dashboard projection"}. {health.errorCode ? `Sync needs attention: ${health.errorCode}` : ""}</p>
+         <p className="mt-1 text-xs text-slate-400">Reconciliation evidence only; no sales revenue is recognized here.</p>
+         {canManage ? <div className="mt-2 flex gap-3 text-xs">{["pause", "resume", "retry", "disconnect"].map(action => <button type="button" key={action} className="underline" onClick={() => manage(connection.id, detail.businessContextId, action)}>{action}</button>)}</div> : null}
+diff --git a/ui/lib/commerce/payment-experience.ts b/ui/lib/commerce/payment-experience.ts
+index 3d3f1dd13..31a58228e 100644
+--- a/ui/lib/commerce/payment-experience.ts
++++ b/ui/lib/commerce/payment-experience.ts
+@@ -4,6 +4,7 @@ import { paymentHealth } from "./payment-health";
+ type Row = Record<string, unknown>;
+ export function applyPaymentExperience(experience: ConnectionExperience, input: { connection: Row; accounts: Row[]; credentials: Row[]; bindings: Row[]; schedules: Row[]; controls: Row[]; pauses: Row[] }, now = Date.now()): ConnectionExperience {
+   const schedule = input.schedules[0] || {}, capabilities = input.connection.capabilities as { supported?: string[]; unavailable?: PaymentCapability[] };
++  const accessOnly = input.connection.provider === "nmi" && (input.accounts[0]?.metadata as Record<string, unknown> | undefined)?.payment_ownership_state !== "merchant_verified";
+   const text = (value: unknown) => value == null ? null : String(value);
+   const health = paymentHealth({ provider: String(input.connection.provider), connected: input.connection.status === "connected", credentialActive: input.credentials.some(row => row.credential_type === "api_key" && !row.revoked_at),
+     scopeBound: input.accounts.length === 1 && input.accounts[0].status === "active" && input.bindings.length === 1,
+@@ -15,7 +16,7 @@ export function applyPaymentExperience(experience: ConnectionExperience, input:
+   return { ...experience,
+     capabilities: (["payments", "refunds", "fees", "chargebacks"] as PaymentCapability[]).map(name => ({ name, state: capabilities.supported?.includes(name) ? "supported" as const : "unavailable" as const,
+       reason: capabilities.supported?.includes(name) ? "Bounded provider evidence is supported; economic dashboard publication remains separately qualified." : "This financial coverage is unavailable for this connection." })),
+-    readiness: gates.map(([id, label, passed]) => ({ id, label, status: passed ? "passed" : "pending", explanation: id === "dashboard" ? "Qualified economic dashboard publication is unavailable; connected accounts can still ingest reconciliation evidence." : id === "automatic_sync" ? "Uses the workspace's existing scheduler controls and connection pause state." : id === "initial_import" ? input.connection.provider === "paypal" ? "Requires durable initial coverage and a successful sweep after PayPal’s reporting delay of up to three hours." : "Requires durable coverage through the original setup target." : "Requires verified identity, an active scoped credential and an ownership binding.", evidenceAt: health.lastSuccessAt })),
++    readiness: gates.map(([id, label, passed]) => ({ id, label, status: passed ? "passed" : "pending", explanation: id === "dashboard" ? "Qualified economic dashboard publication is unavailable; connected accounts can still ingest reconciliation evidence." : id === "automatic_sync" ? "Uses the workspace's existing scheduler controls and connection pause state." : id === "initial_import" ? input.connection.provider === "paypal" ? "Requires durable initial coverage and a successful sweep after PayPal’s reporting delay of up to three hours." : "Requires durable coverage through the original setup target." : accessOnly ? "Requires authenticated Query access, an active tenant-scoped credential binding and merchant-side confirmation. Gateway ownership verification remains pending." : "Requires verified identity, an active scoped credential and an ownership binding.", evidenceAt: health.lastSuccessAt })),
+     productionReadiness: { ...experience.productionReadiness, schedulerState: health.automaticSyncEnabled ? "enabled" : String(schedule.activation_state || "disabled") as "disabled" | "ready" | "paused", blockers: [...(!health.automaticSyncEnabled ? ["Automatic synchronization is held by connection or workspace controls."] : []), "Economic dashboard publication unavailable."] },
+     freshness: { ...experience.freshness, status: health.errorCode ? "failed" : !health.lastSuccessAt || !health.initialImportComplete ? "unknown" : fresh ? "current" : "stale", lastSuccessfulAt: health.lastSuccessAt,
+       lastAttemptedAt: text(schedule.last_enqueued_at), lastNormalizedRecordAt: health.lastSuccessAt, stoppingReason: health.errorCode || (!health.initialImportComplete ? "initial_import_pending" : null) },
+diff --git a/ui/lib/commerce/payment-host-core.ts b/ui/lib/commerce/payment-host-core.ts
+index 806aa8d42..8db7e7aff 100644
+--- a/ui/lib/commerce/payment-host-core.ts
++++ b/ui/lib/commerce/payment-host-core.ts
+@@ -28,12 +28,12 @@ export function paymentRuntimeHost(deps: { request: PaymentRequest; evidence: Co
+       const rows = await Promise.all(page.observations.map(async row => ({
+         sourceEventId: row.sourceEventId, transactionId: row.transactionId, parentTransactionId: row.parentTransactionId,
+         kind: row.kind, amount: row.amount, currency: row.currency, occurredAt: row.occurredAt,
+-        qualification: row.qualification, salesRevenue: false,
++        qualification: (lease.scope.provider === "nmi" && verification?.ownershipState !== "merchant_verified") ? "review_required" : row.qualification, salesRevenue: false,
+         fingerprint: await sha256Hex(new TextEncoder().encode(JSON.stringify([row.sourceEventId, row.transactionId, row.parentTransactionId, row.kind, row.amount, row.currency, row.occurredAt]))),
+       })));
+       return rpc("payment_commit_page", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_credential: lease.credentialId,
+         p_expected: lease.cursor, p_next: page.next, p_evidence: evidence, p_rows: rows,
+-        p_verification: verification ? { supported: verification.capabilities, unavailable: verification.unavailable } : null });
++        p_verification: verification ? { supported: verification.capabilities, unavailable: verification.unavailable, ownership_state: verification.ownershipState || (lease.scope.provider === "nmi" ? "unverified" : "merchant_verified"), ...(verification.observedExternalAccountId ? { observed_gateway_id: verification.observedExternalAccountId } : {}) } : null });
+     },
+     async fail(lease, code) { await rpc("payment_fail_page", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_code: code }); },
+   };
+diff --git a/ui/lib/commerce/payment-service.ts b/ui/lib/commerce/payment-service.ts
+index 815fc6cd2..b36d3be8f 100644
+--- a/ui/lib/commerce/payment-service.ts
++++ b/ui/lib/commerce/payment-service.ts
+@@ -5,7 +5,7 @@ import type { PaymentProvider, PaymentProviderAdapter } from "../../../api/src/c
+ 
+ export type PaymentRequest = (path: string, init?: RequestInit) => Promise<Record<string, unknown>[]>;
+ export type PaymentSetup = { provider: PaymentProvider; environment: "live" | "sandbox"; displayName: string;
+-  externalAccountId: string; businessContextId: string; importFrom: string; setupRequestId: string; secret: string };
++  externalAccountId: string; businessContextId: string; importFrom: string; setupRequestId: string; secret: string; merchantOwnershipConfirmed?: boolean };
+ export function authorizePaymentContext(session: TraceKitSessionContext, contextId: string, manage = false) {
+   requirePermission(session, manage ? "connectors.manage" : "connectors.view");
+   if (!session.activeOrganization || session.assurance.impersonated) throw new AuthorizationDeniedError();
+@@ -26,13 +26,18 @@ export async function onboardPaymentProvider(session: TraceKitSessionContext, in
+   const importFrom = `${input.importFrom}T00:00:00.000Z`;
+   if (!Number.isFinite(Date.parse(importFrom)) || new Date(importFrom).toISOString() !== importFrom || Date.parse(importFrom) > Date.now() || input.importFrom < "2000-01-01") throw new Error("payment_import_date_invalid");
+   const verified = await adapter.verify(input.secret, input.externalAccountId, input.environment);
+-  if (verified.externalAccountId !== input.externalAccountId) throw new Error("payment_identity_mismatch");
++  if (input.provider === "nmi" && !["merchant_verified", "credential_scoped"].includes(verified.ownershipState || "")) throw new Error("nmi_identity_assurance_unavailable");
++  const accessOnly = input.provider === "nmi" && verified.ownershipState === "credential_scoped";
++  if (accessOnly) {
++    if (input.merchantOwnershipConfirmed !== true || verified.claimedExternalAccountId !== input.externalAccountId || !/^provisional:nmi-key:[a-f0-9]{64}$/.test(verified.externalAccountId) || !/^[A-Za-z0-9_-]{1,100}$/.test(input.externalAccountId)) throw new Error("nmi_merchant_confirmation_required");
++  } else if (verified.externalAccountId !== input.externalAccountId) throw new Error("payment_identity_mismatch");
+   const encrypted = await encryptCommerceCredential(input.secret, deps.key.bytes, deps.key.id);
+   const result = await deps.request("rpc/payment_onboard_connection", { method: "POST", body: JSON.stringify({
+     p_actor: session.user.id, p_identity: session.externalWorkosUserId, p_membership: session.membership.id,
+     p_org: scope.organizationId, p_context: input.businessContextId, p_request: input.setupRequestId,
+     p_provider: input.provider, p_environment: input.environment, p_label: input.displayName.trim(), p_external: verified.externalAccountId,
+-    p_import_from: importFrom, p_capabilities: { supported: verified.capabilities, unavailable: verified.unavailable },
++    p_import_from: importFrom, p_capabilities: { supported: verified.capabilities, unavailable: verified.unavailable,
++      ...(accessOnly ? { ownership_state: "credential_scoped", identity_method: verified.identityMethod, claimed_gateway_id: input.externalAccountId, merchant_confirmation: true } : { ownership_state: "merchant_verified", ...(verified.identityMethod ? { identity_method: verified.identityMethod } : {}) }) },
+     p_encrypted: { keyId: encrypted.keyId, version: encrypted.encryptionVersion, iv: `\\x${Buffer.from(encrypted.iv).toString("hex")}`, ciphertext: `\\x${Buffer.from(encrypted.ciphertext).toString("hex")}` },
+   }) });
+   if (!result[0]?.connectionId) throw new Error("payment_setup_acknowledgement_missing");
+diff --git a/ui/lib/commerce/payment-view.ts b/ui/lib/commerce/payment-view.ts
+index 6384943a8..a86e92c44 100644
+--- a/ui/lib/commerce/payment-view.ts
++++ b/ui/lib/commerce/payment-view.ts
+@@ -40,6 +40,6 @@ export async function paymentConnectionView(session: TraceKitSessionContext, con
+       canonicalReportingStatus = "available";
+     } catch { canonicalReportingStatus = "unavailable"; }
+   }
+-  return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations, canonicalFinancialEvents, canonicalReportingStatus,
++  return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations, canonicalFinancialEvents, canonicalReportingStatus, ownershipState: metadata.payment_ownership_state || (c.provider === "nmi" ? "unverified" : "merchant_verified"), claimedMerchantGatewayId: metadata.payment_claimed_external_id || null,
+     providerReportingDelay: c.provider === "paypal" ? "up_to_3_hours" : "not_measured", financialAuthority: "reconciliation_only", salesRevenue: false, economicProjection: "unavailable", attempts: Number(s.payment_attempts || 0) };
+ }
+diff --git a/ui/tests/payment-provider-database.test.ts b/ui/tests/payment-provider-database.test.ts
+index 722cc2894..465fc9118 100644
+--- a/ui/tests/payment-provider-database.test.ts
++++ b/ui/tests/payment-provider-database.test.ts
+@@ -64,6 +64,7 @@ async function database() {
+     CREATE VIEW tracekit_financial_published_orders AS SELECT * FROM platform_orders WHERE false;`);
+   await db.exec(table(commerce, "commerce_source_mappings"));
+   await db.exec(file("20261222144054_payment_canonical_evidence_links.sql"));
++  await db.exec(file("20261222154713_nmi_merchant_key_access_binding.sql"));
+   return db;
+ }
+ async function tenant(db: Awaited<ReturnType<typeof database>>) {
+@@ -81,7 +82,7 @@ async function tenant(db: Awaited<ReturnType<typeof database>>) {
+ type Tenant = Awaited<ReturnType<typeof tenant>>;
+ const encrypted = { keyId: "synthetic", version: 1, iv: "\\x" + "11".repeat(12), ciphertext: "\\x" + "22".repeat(32) };
+ async function onboard(db: Awaited<ReturnType<typeof database>>, t: Tenant, provider: string, external: string, request = randomUUID()) {
+-  const result = await db.query<{ value: any }>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,$7,'live','Synthetic merchant',$8,'2026-01-01T00:00:00Z',$9,$10) AS value", [t.actor, t.identity, t.membership, t.organization, t.context, request, provider, external, { supported: ["payments"], unavailable: ["fees", "chargebacks"] }, encrypted]);
++  const result = await db.query<{ value: any }>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,$7,'live','Synthetic merchant',$8,'2026-01-01T00:00:00Z',$9,$10) AS value", [t.actor, t.identity, t.membership, t.organization, t.context, request, provider, external, { supported: ["payments"], unavailable: ["fees", "chargebacks"], ...(provider === "nmi" ? { ownership_state: "merchant_verified", identity_method: "provider_profile" } : {}) }, encrypted]);
+   return result.rows[0].value;
+ }
+ async function schedule(db: Awaited<ReturnType<typeof database>>, connection: string) {
+@@ -229,9 +230,10 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
+     }
+     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM commerce_provider_credentials")).rows[0].n, 12);
+     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE event_type='sale'")).rows[0].n, 0);
+-    // Documented NMI profile without an immutable ID fails before an onboarding transaction.
++    // Standard NMI profiles can authenticate access but cannot verify a merchant Gateway ID.
+     const nmi = nmiPaymentAdapter(async () => new Response("<nm_response><merchant><company>Synthetic company</company></merchant></nm_response>"));
+-    await assert.rejects(nmi.verify(JSON.stringify({ securityKey: "synthetic" }), "caller-label", "live"), /nmi_merchant_identity_unavailable/);
++    const scoped = await nmi.verify(JSON.stringify({ securityKey: "synthetic" }), "caller-label", "live");
++    assert.equal(scoped.ownershipState, "credential_scoped"); assert.match(scoped.externalAccountId, /^provisional:nmi-key:[a-f0-9]{64}$/); assert.equal(scoped.claimedExternalAccountId, "caller-label");
+   } finally { await db.close(); }
+ });
+ 
+@@ -384,3 +386,97 @@ test("provider visibility delay is covered by replay without changing Stripe or
+     }
+   } finally { await db.close(); }
+ });
++
++
++test("standard NMI private keys use isolated access bindings, automatic reads and strict financial holds", async () => {
++  const db = await database();
++  try {
++    const a = await tenant(db), b = await tenant(db);
++    const request: PaymentRequest = async (path, init) => {
++      if (path.startsWith("rpc/")) {
++        const name = path.slice(4), body = JSON.parse(String(init?.body));
++        assert.match(name, /^payment_[a-z_]+$/);
++        const keys = Object.keys(body); keys.forEach(key => assert.match(key, /^p_[a-z_]+$/));
++        const result = await db.query<{ value: any }>(`SELECT ${name}(${keys.map((key, i) => `${key}=>$${i + 1}`).join(",")}) AS value`, Object.values(body));
++        return result.rows[0].value === null ? [] : [result.rows[0].value];
++      }
++      assert.ok(path.startsWith("commerce_provider_credentials?"));
++      const params = new URLSearchParams(path.split("?")[1]);
++      const result = await db.query<Record<string, unknown>>("SELECT encryption_key_id,encryption_version,secret_iv,secret_ciphertext FROM commerce_provider_credentials WHERE id=$1 AND organization_id=$2 AND connection_id=$3 AND revoked_at IS NULL", [params.get("id")!.slice(3), params.get("organization_id")!.slice(3), params.get("connection_id")!.slice(3)]);
++      // PostgREST bytea wire representation, rather than PGlite's Uint8Array.
++      const bytea = (value: unknown) => typeof value === "string" ? value : "\\x" + Buffer.from(value as Uint8Array).toString("hex");
++      return result.rows.map(row => ({ ...row, secret_iv: bytea(row.secret_iv), secret_ciphertext: bytea(row.secret_ciphertext) }));
++    };
++    const store: CommerceEvidenceStore = {
++      async putImmutable(input) { const hash = createHash("sha256").update(input.payload).digest("hex"); return { storageBackend: "test_memory", storageReference: `commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/payment_page/${hash}`, contentType: input.contentType, payloadHash: hash, byteSize: input.payload.byteLength }; },
++      async getAuthorized() { return null; }, async markErased() {}, async verifyHash() { return true; },
++    };
++    const key = { id: "synthetic-key", bytes: new Uint8Array(32).fill(7) };
++    const session = (t: Tenant) => ({ user: { id: t.actor, status: "active" }, externalWorkosUserId: t.identity,
++      activeAccount: { id: t.account }, activeOrganization: { id: t.organization, accountId: t.account },
++      availableOrganizations: [{ id: t.organization, accountId: t.account }], membership: { id: t.membership, status: "active", organizationId: t.organization },
++      effectivePermissions: ["connectors.manage", "connectors.view", "imports.manage", "financials.reconcile"],
++      accessibleBusinessContexts: [{ id: t.context, organizationId: t.organization }], assurance: { impersonated: false } } as unknown as TraceKitSessionContext);
++
++    const keys = new Map<string, string>(); let fresh = false;
++    const transport: typeof fetch = async (_url, init) => {
++      const params = new URLSearchParams(String(init?.body)), securityKey = params.get("security_key") || "";
++      if (!keys.has(securityKey)) return new Response("<nm_response><error_response>Denied</error_response></nm_response>");
++      if (params.get("report_type") === "profile") return new Response("<nm_response><merchant><company>Same display label</company><time_zone>UTC</time_zone></merchant></nm_response>");
++      if (params.get("result_limit") === "1") return new Response("<nm_response></nm_response>");
++      return new Response(`<nm_response><transaction><transaction_id>${fresh ? "fresh-fact" : "same-fact"}</transaction_id><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><date>${params.get("start_date")!.slice(0,8)}120000</date><amount>${keys.get(securityKey)}</amount><response_code>100</response_code></action></transaction></nm_response>`);
++    };
++    const adapter = nmiPaymentAdapter(transport), connections: {t:Tenant;id:string;secret:string;claimed:string}[] = [];
++    const connect = (t: Tenant, secret: string, claimed: string, confirmed = true) => onboardPaymentProvider(session(t), {provider:"nmi",environment:"live",displayName:"Customer merchant",externalAccountId:claimed,businessContextId:t.context,importFrom:"2026-12-01",setupRequestId:randomUUID(),secret:JSON.stringify({securityKey:secret}),merchantOwnershipConfirmed:confirmed}, {request,adapters:{nmi:adapter},key});
++    for (const t of [a,b]) for (const n of [1,2]) {
++      const secret = `synthetic-${t.organization}-${n}`, claimed = String(1000+n); keys.set(secret, t===a?"10.25":"20.50");
++      const c=await connect(t,secret,claimed); connections.push({t,id:c.connectionId,secret,claimed});
++      const row=(await db.query<{external_account_id:string;metadata:any}>("SELECT c.external_account_id,pa.metadata FROM commerce_provider_connections c JOIN commerce_provider_accounts pa ON pa.connection_id=c.id WHERE c.id=$1",[c.connectionId])).rows[0];
++      assert.match(row.external_account_id,/^provisional:nmi-key:[a-f0-9]{64}$/);assert.equal(row.external_account_id.startsWith("provisional:"),true,"existing framework must recognize this account as unverified");assert.equal(row.metadata.payment_claimed_external_id,claimed);assert.equal(row.metadata.payment_ownership_state,"credential_scoped");
++      assert.equal(row.metadata.payment_merchant_confirmation,true);
++    }
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_account_bindings WHERE external_account_id IN('1001','1002')")).rows[0].n,0,'a claimed Gateway ID never reserves or verifies merchant ownership');
++    await assert.rejects(connect(b,connections[0].secret,"different_claim"),/payment_ownership_conflict/);
++    await assert.rejects(connect(a,connections[0].secret,"different_claim"),/payment_existing_account_held/);
++    const before=(await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_credentials")).rows[0].n;
++    keys.set("unconfirmed","1.00");await assert.rejects(connect(a,"unconfirmed","9998",false),/nmi_merchant_confirmation_required/);
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_credentials")).rows[0].n,before);
++    await assert.rejects(onboardPaymentProvider(session(a), {provider:"nmi",environment:"live",displayName:"Missing assurance",externalAccountId:"5555",businessContextId:a.context,importFrom:"2026-12-01",setupRequestId:randomUUID(),secret:"synthetic",merchantOwnershipConfirmed:true}, {request,adapters:{nmi:{verify:async()=>({externalAccountId:"5555",capabilities:[],unavailable:[]}),readPage:async()=>({observations:[],evidence:{},next:null})}},key}),/nmi_identity_assurance_unavailable/);
++    keys.set("contender-one","1.00");keys.set("contender-two","1.00");
++    const competing = await Promise.allSettled([connect(a,"contender-one","9999"),connect(a,"contender-two","9999")]);
++    assert.equal(competing.filter(value=>value.status==='fulfilled').length,1,'one pending connection per claimed merchant within a tenant');
++    const legacy = await onboard(db,a,"nmi","77777");
++    await db.query("UPDATE commerce_provider_connections SET metadata='{}' WHERE id=$1",[legacy.connectionId]);
++    const legacyBefore=JSON.stringify((await db.query("SELECT * FROM commerce_provider_connections WHERE id=$1",[legacy.connectionId])).rows);
++    keys.set("cannot-adopt-legacy","1.00");await assert.rejects(connect(b,"cannot-adopt-legacy","77777"),/payment_existing_account_held/);
++    assert.equal(JSON.stringify((await db.query("SELECT * FROM commerce_provider_connections WHERE id=$1",[legacy.connectionId])).rows),legacyBefore);
++    const baseHost=paymentRuntimeHost({request,evidence:store,key,workerId:"nmi-access-proof"});const leases = new Map<string,any>();
++    const host = {...baseHost,claim:async(id:string)=>{const lease=await baseHost.claim(id);if(lease)leases.set(id,lease);return lease;}};
++    const ids=await Promise.all(connections.map(c=>schedule(db,c.id)));
++    const results=await Promise.all(ids.map(id=>runPaymentSchedule(id,{nmi:adapter},host)));assert.ok(results.every(value=>value.state==='completed'));
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM payment_transactions WHERE qualification='review_required'")).rows[0].n,4);
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM conversions")).rows[0].n,0);
++    for(const id of ids) await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1",[id,JSON.stringify(leases.get(id).cursor)]);
++    await Promise.all(ids.map(id=>runPaymentSchedule(id,{nmi:adapter},host)));
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM payment_transactions")).rows[0].n,4);
++    fresh=true;
++    for(const id of ids){const previous=leases.get(id).cursor;await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1",[id,JSON.stringify({...previous,from:previous.to,to:new Date(Date.parse(previous.to)+86400000).toISOString()})]);}
++    await Promise.all(ids.map(id=>runPaymentSchedule(id,{nmi:adapter},host)));
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM payment_transactions WHERE qualification='review_required'")).rows[0].n,8);
++    const firstClaim=connections[0];
++    const correct=(t:Tenant,id:string,gateway:string,confirmed=true)=>db.query("SELECT payment_update_nmi_claim($1,$2,$3,$4,$5,$6,$7,$8)",[t.actor,t.identity,t.membership,t.organization,t.context,id,gateway,confirmed]);
++    await assert.rejects(correct(b,firstClaim.id,"2000"),/payment_scope_denied/);
++    await assert.rejects(correct(a,firstClaim.id,"77777"),/payment_existing_account_held/);
++    await assert.rejects(correct(a,firstClaim.id,"2000",false),/nmi_merchant_confirmation_required/);
++    await correct(a,firstClaim.id,"2000");
++    const corrected=(await db.query<{metadata:any}>("SELECT metadata FROM commerce_provider_accounts WHERE connection_id=$1",[firstClaim.id])).rows[0].metadata;
++    assert.equal(corrected.payment_claimed_external_id,"2000");assert.equal(corrected.payment_ownership_state,"credential_scoped");
++    const first=connections[0], observation=(await db.query<{id:string}>("SELECT id FROM payment_transactions WHERE connection_id=$1 LIMIT 1",[first.id])).rows[0].id;
++    await assert.rejects(db.query("SELECT payment_link_canonical_event($1,$2,$3,$4,$5,$6,$7,$8,'merchant confirmation is not merchant identity proof')",[first.t.actor,first.t.identity,first.t.membership,first.t.organization,first.t.context,first.id,observation,randomUUID()]),/payment_reconciliation_scope_denied/);
++    // Even a caller presenting qualified rows cannot bypass the database hold.
++    await db.query("UPDATE commerce_sync_schedules SET next_overlap_at=now() WHERE id=$1",[ids[0]]);
++    const lease=await claim(db,ids[0]);await commit(db,lease,[row('forged-qualification')]);
++    assert.equal((await db.query<{qualification:string}>("SELECT qualification FROM payment_transactions WHERE source_event_id='forged-qualification'")).rows[0].qualification,"review_required");
++    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM conversions")).rows[0].n,0);
++  } finally { await db.close(); }
++});
+diff --git a/ui/vercel.json b/ui/vercel.json
+index 711110413..a0deca2a3 100644
+--- a/ui/vercel.json
++++ b/ui/vercel.json
+@@ -29,7 +29,8 @@
+   "git": {
+     "deploymentEnabled": {
+       "feature/shared-payment-providers": false,
+-      "assess/shared-payment-staging-20261222": false
++      "assess/shared-payment-staging-20261222": false,
++      "feature/nmi-merchant-key-onboarding": false
+     }
+   }
+ }
+diff --git a/vercel.json b/vercel.json
+index f42ec9d5f..2587df72c 100644
+--- a/vercel.json
++++ b/vercel.json
+@@ -3,7 +3,8 @@
+   "git": {
+     "deploymentEnabled": {
+       "feature/shared-payment-providers": false,
+-      "assess/shared-payment-staging-20261222": false
++      "assess/shared-payment-staging-20261222": false,
++      "feature/nmi-merchant-key-onboarding": false
+     }
+   }
+ }

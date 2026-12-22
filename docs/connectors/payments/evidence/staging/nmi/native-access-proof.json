@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "tenants": 2,
+  "nmi_accounts": 4,
+  "held_observations": 4,
+  "merchant_gateway_bindings_created": 0,
+  "cross_tenant_key_and_legacy_claim_denials": 2,
+  "canonical_denials": 4,
+  "new_monetary_events": 0,
+  "partner_access_required": false,
+  "self_service_claim_correction": true,
+  "foreign_claim_correction_denials": 1
+}

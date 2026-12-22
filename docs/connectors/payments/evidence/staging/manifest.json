@@ -1,0 +1,197 @@
+{
+  "source_candidate": "88b6e35058adff9b9bbbb340ee45304212a780e1",
+  "serving_base": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "primary_corrections": "818e6dedd9f7abe47d4ec6977aaed8a53301be70",
+  "pr586_observed_head": "add150793494ac4395f467d0c49788776443f474",
+  "created_at": "2026-12-22T16:21:53.513971+00:00",
+  "original_intake_at": "2026-12-22T12:13:47.936000+00:00",
+  "elapsed_seconds": 15174,
+  "full_schema": {
+    "migrations": 231,
+    "application_tables": 189,
+    "test_ledger_tables": 1,
+    "public_functions": 204,
+    "result": "PASS",
+    "host_service_fixtures": "inert cron/Storage plus Supabase roles; no hosted scheduler or Storage proof"
+  },
+  "checks": {
+    "ui": {
+      "pass": 19,
+      "fail": 0
+    },
+    "postgres_groups": {
+      "pass": 6,
+      "fail": 0
+    },
+    "authorization_proposal": {
+      "pass": 3,
+      "fail": 0
+    },
+    "api": {
+      "pass": 206,
+      "fail": 1,
+      "failure": "financial impact keeps ledger types separate and calculates signed net totals",
+      "baseline_comparison": "identical failure reproduced on untouched serving source:21/22 financial cases pass; no waiver"
+    },
+    "production_typecheck": "PASS",
+    "next_production_build": "PASS; existing unrelated warnings",
+    "focused_lint": "PASS",
+    "worker_dry_run": "PASS",
+    "mission_control": {
+      "pass": 50,
+      "fail": 0
+    },
+    "node_runtime_build": "PASS on existing Node v24.24.0 executable, matching serving Node24 major"
+  },
+  "newly_corrected_source_findings": [
+    "set/clear existing lease heartbeat with owner and expiry",
+    "honor existing Next29 canonical financial publication fence"
+  ],
+  "deployment_created": false,
+  "live_provider_requests": false,
+  "workos_mutations": false,
+  "production_changes": false,
+  "artifacts": {
+    "api.tap": {
+      "sha256": "01d017f9309443a5c0ac5c93c94fd455011b6625cecbc374e98a4b3819a5211b",
+      "bytes": 46030
+    },
+    "authorization-proposal.tap": {
+      "sha256": "fa1b5426787c6225839c2b81c2bd823c081a73b404c5d7c7ec3e5851859095db",
+      "bytes": 760
+    },
+    "baseline-financial.tap": {
+      "sha256": "e3cb7f35a7bc7162e02b74e84499335d9c94b6c16d04f60a2e078a7d92fa94fd",
+      "bytes": 6288
+    },
+    "compatibility-observation.json": {
+      "sha256": "c448f9815f8f0cc8a2cabe6dec91a6bff8c605e94406ad2d5364e6fc66af37e8",
+      "bytes": 1375
+    },
+    "full-schema-payment-proof.json": {
+      "sha256": "c713103987f18bb423cc5c0eaeaf8de7dee05790152ce53eed24acbb18948ca8",
+      "bytes": 382
+    },
+    "full-schema-replay.json": {
+      "sha256": "fd3b66c38b7481280fb9137073f751775baf870198d816eadfef847b0354f702",
+      "bytes": 48267
+    },
+    "mission-control.tap": {
+      "sha256": "a03eb624954f82c950ce248d146d25bfdcd9796e75b495684314756729cd3351",
+      "bytes": 11504
+    },
+    "nmi/adapter.tap": {
+      "sha256": "66e7e1394840851f226a480fad6b8845765c2152873b2be73db97ea9ec9a6d27",
+      "bytes": 1092
+    },
+    "nmi/api.tap": {
+      "sha256": "6f269e35afb2b3fa6d6647c20a940876cfc95e98ead3f7deec190820b1af3a42",
+      "bytes": 46991
+    },
+    "nmi/full-schema-replay.json": {
+      "sha256": "957696a4ebc66bc542d8f824bf0c13b42f9bd0f42ba85af36900e994909eefe4",
+      "bytes": 48927
+    },
+    "nmi/mission-control.tap": {
+      "sha256": "c063a18da937721e99906f6f83ff5db75f41ccd9c85637fc8018b370598e5407",
+      "bytes": 11504
+    },
+    "nmi/native-access-proof.json": {
+      "sha256": "3d59022bd8d5b2b545cd91eafc977f721e9488165c78dd7c0918c54ddc1161f8",
+      "bytes": 350
+    },
+    "nmi/native-paypal-stripe-proof.json": {
+      "sha256": "c713103987f18bb423cc5c0eaeaf8de7dee05790152ce53eed24acbb18948ca8",
+      "bytes": 382
+    },
+    "nmi/postgres.tap": {
+      "sha256": "e99891813da555ab3c2ff16d4d7cc0eb3bc988a26040d43750294bcaedfcd662",
+      "bytes": 2012
+    },
+    "nmi/proposed-authorization.json": {
+      "sha256": "efce2e2067e3247353c08fd65bce5caf579d1f133d3bedb4142c4a02b6db91b0",
+      "bytes": 949
+    },
+    "nmi/ui.tap": {
+      "sha256": "d1d298945670acf48860106fbd14fe8888011098803b988e7dc654505542b7a3",
+      "bytes": 5210
+    },
+    "nmi-extension.patch": {
+      "sha256": "4c4e9d900acec57dc8c72c92e75856bb7eaaa39beb1a39b14a3757d9a410bf6b",
+      "bytes": 90199
+    },
+    "paypal-stripe-source.patch": {
+      "sha256": "e27338dc9828ef72fa7a3eac6e406ebe8e195ffb3a32aca1a7a043e96f155425",
+      "bytes": 439858
+    },
+    "postgres.tap": {
+      "sha256": "628d09af1cbcb67da1e4599ad1b044ad8b676a2956c45843628fe4a9d83fee2b",
+      "bytes": 1744
+    },
+    "proposed-authorization.json": {
+      "sha256": "90d9f3c70bb659d087cd884c625591a4ba5d50a0b8b495f33c246c1c18bb8cfc",
+      "bytes": 949
+    },
+    "serving-core.json": {
+      "sha256": "b7cdf81a67c35a645dc74b710e9d42fc84bababbe0646619579615fd44d7e347",
+      "bytes": 234
+    },
+    "ui.tap": {
+      "sha256": "b19448a49a5dd5f294c09da28131013e664226ab051ba4fe5ba715ca9c2c528c",
+      "bytes": 4940
+    }
+  },
+  "worker_artifact": {
+    "sha256": "7095d377bfeadba036c68486795a9c448a1a3b90a27b8b1d83da5f608d96778b",
+    "bytes": 2663274
+  },
+  "migration_sha256": {
+    "20261222122632_shared_payment_provider_readiness.sql": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+    "20261222144054_payment_canonical_evidence_links.sql": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512",
+    "20261222154713_nmi_merchant_key_access_binding.sql": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771"
+  },
+  "optional_nmi_candidate": "ec31851c2491f6fcbe7c190b561814f31152840b",
+  "pr586_latest_observed_head": "e5ae1536607c142a68ff5ffed54fc93273dc6d75",
+  "staging_request_at": "2026-12-22T15:05:45.111Z",
+  "nmi_merchant_key_clarification_at": "2026-12-22T15:37:04.752Z",
+  "nmi": {
+    "source": "ec31851c2491f6fcbe7c190b561814f31152840b",
+    "migration_count": 232,
+    "application_tables": 189,
+    "public_functions": 205,
+    "ui": {
+      "pass": 20,
+      "fail": 0
+    },
+    "postgres_groups": {
+      "pass": 7,
+      "fail": 0
+    },
+    "adapter": {
+      "pass": 4,
+      "fail": 0
+    },
+    "api": {
+      "pass": 210,
+      "fail": 1,
+      "baseline_failure": "same null vs -10 reporting expectation as untouched serving source"
+    },
+    "mission_control": {
+      "pass": 50,
+      "fail": 0
+    },
+    "production_typecheck": "PASS",
+    "es5_adapter_typecheck": "PASS",
+    "node24_build": "PASS",
+    "focused_lint": "PASS",
+    "partner_access_required": false,
+    "ownership": "explicit credential-scoped provisional identity; claimed Gateway ID not verified",
+    "canonical_publication": "HELD; no automatic assurance promotion",
+    "self_service_claim_correction": "implemented without changing key, assurance or scheduling controls"
+  },
+  "packaged_at": "2026-12-22T16:26:42.143511+00:00",
+  "cleanup": {
+    "isolated_postgresql_cluster": "stopped; retained disposable on-disk proof databases",
+    "temporary_nmi_dependency_symlinks": "unlinked; dependency targets preserved"
+  }
+}
