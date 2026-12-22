@@ -1,0 +1,16 @@
+{
+  "blind_retry": false,
+  "checksums_verified": true,
+  "historical_sql_executed": false,
+  "preflight_parser_note": "OID JSON is text16384, matches exact approved identity; evaluated preserved query result without another connection.",
+  "private_tls_operator_verified": true,
+  "production_mutations": 0,
+  "provider_mutations": 0,
+  "request_id": "issue585-final-publication-cutover-20261222-r2",
+  "root_configuration_changed": false,
+  "schedule_drift": [],
+  "status": "SCHEDULE_PRECHECK_PASS_CONTINUE_PROVIDER_PREFLIGHT",
+  "stop_changed": false,
+  "utc": "2026-12-22T01:06:36.616946+00:00",
+  "within_window": true
+}

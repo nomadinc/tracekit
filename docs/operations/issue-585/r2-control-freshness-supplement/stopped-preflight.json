@@ -1,0 +1,9 @@
+{
+  "firewall_draft_only": true,
+  "production_mutations": 0,
+  "schedule_drift": [
+    "5cd312a5-8905-4fbc-a748-b79030a21e58"
+  ],
+  "status": "STOPPED_DRIFT",
+  "utc": "2026-12-22T01:11:50.533542+00:00"
+}

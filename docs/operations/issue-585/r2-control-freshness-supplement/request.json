@@ -1,0 +1,43 @@
+{
+  "acquisition": "Existing row locks and transaction-returned COMPLETE pre/postimages; UPDATE retains exact full-row CAS; fsync/checksum/readback before one explicit COMMIT",
+  "allowed_retry_fields": [
+    "updated_at",
+    "last_failed_at",
+    "next_overlap_at",
+    "last_enqueued_at"
+  ],
+  "authorized": false,
+  "cohort_orders": 158,
+  "cohort_people": 155,
+  "effective": "immediately upon explicit owner approval",
+  "expires_utc": "2026-12-22T02:04:21Z",
+  "firewall_draft_operations_so_far": 1,
+  "firewall_owner_publish_required": true,
+  "firewall_provider_assigned_id": "rule_issue585_fixed_release_next29_webhook_hold_YfvArB",
+  "firewall_retired_id": "rule_issue585_fixed_release_next29_webhook_hold_vFumYC",
+  "firewall_rule_sha256": "b73ffa6d39306f58fdfca0bf88b7efa58a1d2e9535da4394639df9506213fa01",
+  "firewall_scope_change": false,
+  "forbidden": [
+    "No changes to parent source/cohort/cutoff/nonce/deployments/STOP",
+    "No business data publication before actual private grant signature",
+    "No automatic global fallback or COMMIT retry",
+    "No generic hash refresh or omission of additional fields",
+    "No publication of firewall draft without owner checkpoint"
+  ],
+  "hold_sql_sha256": "d0ced8afe89690dff6a231c2389f8451d013fda9b4d337345a672e0760b2f79f",
+  "native_tests_passed": 18,
+  "orders_schedule_id": "5cd312a5-8905-4fbc-a748-b79030a21e58",
+  "orders_stable_sha256": "e8d87a86bd984cddd2194c09ddb9cc5fe5c48a6f4444bada6c3a62ac99dcf143",
+  "other_orders_fields": "Exact approved stable projection digest; no changes permitted to ownership,permissions,enabled,activation,frequency,version,lease,cursors,watermarks or any unlisted field",
+  "other_two_schedules": "Existing R2 complete-row preimage hashes unchanged; abort on drift",
+  "parent_package_sha256": "05139b05f1d3be2db0aaa7940ed3a4cccc9c5cd35cebc864c87a197e9cc9bd0b",
+  "parent_request": "issue585-final-publication-cutover-20261222-r2",
+  "parent_request_sha256": "f370f7e68486974a5d0afdb1060c331e492cf582ea3c502270c91068454744b5",
+  "private_publication_capture_records": 475,
+  "production_mutations_so_far": 0,
+  "publication_cutoff_unchanged": "2026-12-22T01:04:21Z",
+  "publication_kernel_changes": 0,
+  "request_id": "issue585-r2-control-freshness-r1",
+  "restoration": "FULL postimage CAS across all fields, including these4timestamp fields; separately signed exact captured receipt; no timestamp exemption during restoration",
+  "retry_timestamp_constraints": "last_failed_at>=2026-12-22T01:00:48.256Z and<=server clock; updated_at=last_enqueued_at=last_failed_at; next_overlap_at=last_failed_at+5minutes; none NULL"
+}
