@@ -28,12 +28,12 @@ export function paymentRuntimeHost(deps: { request: PaymentRequest; evidence: Co
       const rows = await Promise.all(page.observations.map(async row => ({
         sourceEventId: row.sourceEventId, transactionId: row.transactionId, parentTransactionId: row.parentTransactionId,
         kind: row.kind, amount: row.amount, currency: row.currency, occurredAt: row.occurredAt,
-        qualification: row.qualification, salesRevenue: false,
+        qualification: (lease.scope.provider === "nmi" && verification?.ownershipState !== "merchant_verified") ? "review_required" : row.qualification, salesRevenue: false,
         fingerprint: await sha256Hex(new TextEncoder().encode(JSON.stringify([row.sourceEventId, row.transactionId, row.parentTransactionId, row.kind, row.amount, row.currency, row.occurredAt]))),
       })));
       return rpc("payment_commit_page", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_credential: lease.credentialId,
         p_expected: lease.cursor, p_next: page.next, p_evidence: evidence, p_rows: rows,
-        p_verification: verification ? { supported: verification.capabilities, unavailable: verification.unavailable } : null });
+        p_verification: verification ? { supported: verification.capabilities, unavailable: verification.unavailable, ownership_state: verification.ownershipState || (lease.scope.provider === "nmi" ? "unverified" : "merchant_verified"), ...(verification.observedExternalAccountId ? { observed_gateway_id: verification.observedExternalAccountId } : {}) } : null });
     },
     async fail(lease, code) { await rpc("payment_fail_page", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_code: code }); },
   };

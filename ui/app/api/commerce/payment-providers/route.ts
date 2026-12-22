@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     const resolution = await resolveApplicationSession();
     if (resolution.kind !== "authenticated") return Response.json({ ok: false }, { status: 404 });
     const body = await request.json() as PaymentSetup;
-    const allowed = ["provider", "environment", "displayName", "externalAccountId", "businessContextId", "importFrom", "setupRequestId", "secret"];
+    const allowed = ["provider", "environment", "displayName", "externalAccountId", "businessContextId", "importFrom", "setupRequestId", "secret", "merchantOwnershipConfirmed"];
     if (!body || Object.keys(body).some(key => !allowed.includes(key))) return Response.json({ ok: false }, { status: 400 });
     const result = await onboardPaymentProvider(resolution.session, body, { request: commercePersistenceRequest, adapters: paymentAdapters, key: paymentEncryptionKey() });
     return Response.json({ ok: true, ...result });
