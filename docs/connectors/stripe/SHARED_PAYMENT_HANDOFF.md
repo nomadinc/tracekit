@@ -8,7 +8,7 @@ This handoff supersedes the standalone preparation plan in ASSESSMENT.md. It doe
 - Coordinator: Codex task `01a29dab-624f-7d72-934e-63a9231b80d5` (Accelerate PayPal and NMI onboarding).
 - Integration worktree/branch: `/private/tmp/tracekit-shared-payment-providers`, `feature/shared-payment-providers`.
 - Exact common integration baseline: `dd6c3c420ed685d38559a149084194a9c645ae42`, plus replay of ONLY the initial Stripe commit as `549508e3d`. The Stripe branch's older ancestry must not replace the shared baseline.
-- Agreed contract: `a1f46f61aa7d4c1ada72a5570e239ecea387b763`, `api/src/connectors/payments/contracts.ts`; exact cherry-pick on Stripe branch is `23850a957`. Evidence-first amendment `f8395281f827bce8c57780b7a91b69ea5ee93523` is applied as `151482207`.
+- Agreed contract: `a1f46f61aa7d4c1ada72a5570e239ecea387b763`, `api/src/connectors/payments/contracts.ts`; exact cherry-pick on Stripe branch is `23850a957`. Evidence-first amendment `f8395281f827bce8c57780b7a91b69ea5ee93523` is applied as `151482207`. Shared runtime `f29ec0f70` is applied exactly as `d0768aba8`.
 - Coordinator owns `api/src/connectors/payments/*`, shared migrations/RPCs, `ui/lib/commerce/payment-*`, payment UI/API/cron/health and minimal existing-surface registrations; also PayPal and NMI adapters.
 - Stripe owns `api/src/connectors/stripe/*`, Stripe tests and this documentation. No shared deficiency is independently corrected here.
 
@@ -55,11 +55,11 @@ Stripe-specific source preparation is complete for the agreed initial contract. 
 Node v22.22.1. All HTTP transports synthetic; no live keys, provider calls, database mutations or deployment.
 
 ```sh
-node --experimental-transform-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test api/src/stripe-offline-adapter.test.ts api/src/stripe-payment-adapter.test.ts api/src/paypal.test.ts api/src/nmi-refunds.test.ts api/src/nmi-refund-dry-run.test.ts api/src/nmi-lifecycle-diagnostics.test.ts api/src/connector-runtime.test.ts api/src/financial-reconciliation.test.ts api/src/financial-import-monitor.test.ts api/src/gateway-classic-admin.test.ts api/src/integration-run-now.test.ts api/src/profit.test.ts
-# 241 passed, 0 failed in the final run, including 24 Stripe tests.
+node --experimental-transform-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test api/src/stripe-offline-adapter.test.ts api/src/stripe-payment-adapter.test.ts api/src/stripe-shared-runtime.test.ts api/src/paypal.test.ts api/src/nmi-refunds.test.ts api/src/nmi-refund-dry-run.test.ts api/src/nmi-lifecycle-diagnostics.test.ts api/src/connector-runtime.test.ts api/src/financial-reconciliation.test.ts api/src/financial-import-monitor.test.ts api/src/gateway-classic-admin.test.ts api/src/integration-run-now.test.ts api/src/profit.test.ts
+# 245 passed, 0 failed in the final run, including 28 Stripe tests (4 against the exact shared runtime).
 
-/Users/nomadm/Projects/tracekit-main/api/node_modules/.bin/tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions --lib es2022,dom api/src/connectors/stripe/payment-adapter.ts
-# passed
+/Users/nomadm/Projects/tracekit-main/api/node_modules/.bin/tsc --noEmit --strict --target es5 --module esnext --moduleResolution bundler --allowImportingTsExtensions --lib es2022,dom api/src/connectors/stripe/payment-adapter.ts api/src/connectors/payments/runtime.ts
+# passed, including existing UI ES5 target compatibility
 ```
 
 The original 82-test candidate is reused. The expanded run includes both existing Stripe fixture tests and provider bridge tests, plus broader relevant legacy suites; counts overlap and must not be added to 82.
@@ -69,3 +69,16 @@ Bridge matrix: two organizations x two merchant accounts with overlapping source
 UAAS v1.0 at `dd6c3c420ed685d38559a149084194a9c645ae42`: UAC-01 PASS for configurable Stripe adapter scope. UAC-02/03/04/05/06/07/08 NOT VERIFIED for full connector acceptance: account verification, scope negatives, financial normalization and bounded behavior have offline evidence; actual shared onboarding, legacy adoption, authenticated tenant enforcement, concurrent mirror dedupe, durable scheduled operation, health/readiness and client/report/release outcomes require composite tests. No exceptions or waivers. Existing accepted findings are not reopened.
 
 Actual elapsed work is recorded by the adapter delta commit after the initial `fc5c5e06d` preparation and shared contract `23850a957`; coordination and shared-dependency waiting are separate from provider restrictions. No external Stripe restriction was demonstrated. No production-connected merge, live credential activation/import, deployment or STOP change was performed.
+
+
+## Exact-runtime follow-up
+
+The coordinator's `f29ec0f70` runtime was cherry-picked to the Stripe worktree, then `stripe-shared-runtime.test.ts` executed against that exact source rather than an invented Stripe runtime. Four tests passed: two isolated organizations x two merchant accounts, overlapping identifiers, duplicate page replay and fresh incremental window, atomic-commit failure/retry, evidence retention on failed source enrichment, and unclaimed paused/foreign schedule rejection before credential access. The host in these four tests is explicitly an in-memory fixture; actual RPC/authorization integration evidence belongs to the coordinator's consolidated package.
+
+Final focused suite: 245 passed / 0 failed; strict ES5 adapter + shared runtime typecheck passed. No full UI build is claimed. The initial BigInt-based exact formatting exposed a UI ES5 compatibility issue during coordinated integration; `c8e0f8575` replaced it with exact safe-integer string slicing and removed Set-spread iteration. The final typecheck and regression run include that correction.
+
+Integration sequence of Stripe-owned deltas: `0f7453b1a` → `828d713f9` → `c8e0f8575` → the final Stripe runtime-test/evidence commit. Dependencies owned by the lead are contracts `a1f46f61a`, callback `f8395281f`, runtime `f29ec0f70`. The integration lead confirmed `bf6151871` already includes the first three Stripe deltas; only the final test/evidence delta remains to replay after that identity.
+
+Recorded shared-contract application was 2026-12-22 12:33:14 UTC; exact-runtime validation completed after 14:04 UTC. This approximately 91-minute elapsed interval includes coordination/shared-dependency waiting and is not a measurement of active engineering effort or end-to-end readiness. Initial reuse assessment was completed before the contract implementation phase and inside its 60-minute ceiling. No provider-side restriction was demonstrated.
+
+Coordinator-reported DB/RPC tests cover two organizations x two accounts x three providers, ownership denials, competing leases, replay, immutable conflicts and legacy hold. Those results were reported by the lead, not independently executed here. Their latest host disposition remains evidence-only reporting with economic projection unavailable and Dashboard Ready false. An adapter/runtime source acceptance therefore must not be described as completed qualified financial customer acceptance.
