@@ -1,0 +1,28 @@
+name: Mission Control regression
+
+on:
+  pull_request:
+    paths: ["ui/**", "api/src/**", "supabase/**", ".github/workflows/mission-control-regression.yml"]
+  push:
+    branches: [main, implement/585-stem-labs-beta]
+    paths: ["ui/**", "api/src/**", "supabase/**", ".github/workflows/mission-control-regression.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reporting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+        working-directory: ui
+      - name: Reporting, authorization, outage and recovery regressions
+        run: npm run test:mission-control
+        working-directory: ui

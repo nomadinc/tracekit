@@ -61,6 +61,8 @@ try:
   sql("INSERT INTO payment_rehearsal_migrations VALUES('"+f.name+"','"+digest+"')")
   manifest['migrations'].append({'file':f.name,'sha256':digest,'host_extension_substitutions':n})
  manifest['schema_counts']=json.loads(sql("SELECT json_build_object('public_tables',(SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r'),'public_functions',(SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public'))"))
+ manifest['schema_counts']['application_tables']=manifest['schema_counts']['public_tables']-1
+ manifest['migration_count']=len(manifest['migrations'])
  manifest['status']='PASS_APPLICATION_SCHEMA_REPLAY'
  proof=sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-payment-proof.sql').read_text())
  manifest['payment_proof']=json.loads(proof)
