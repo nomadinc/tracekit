@@ -12,15 +12,17 @@ export function PaymentProvidersPanel() {
   const [provider, setProvider] = useState<Provider | null>(null), [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false), [connections, setConnections] = useState<Connection[]>([]);
   const [connectionsOrganizationId, setConnectionsOrganizationId] = useState<string | null>(null);
+  const [listState, setListState] = useState<"loading" | "loaded" | "unavailable">("loading");
+  const [listRetry, setListRetry] = useState(0);
   const [details, setDetails] = useState<Record<string, any>>({});
   const requestId = useRef<string | null>(null);
   const canManage = hasPermission(session.identity, "connectors.manage");
   useEffect(() => {
     let active = true;
-    setDetails({});
-    fetch("/api/commerce/payment-providers", { cache: "no-store" }).then(response => response.json()).then(result => { if (active && result.ok) { setConnections(result.connections); setConnectionsOrganizationId(session.activeOrganizationId); } }).catch(() => {});
+    setDetails({}); setListState("loading");
+    fetch("/api/commerce/payment-providers", { cache: "no-store" }).then(response => response.json()).then(result => { if (!active) return; if (result.ok && Array.isArray(result.connections)) { setConnections(result.connections); setConnectionsOrganizationId(session.activeOrganizationId); setListState("loaded"); } else setListState("unavailable"); }).catch(() => { if (active) setListState("unavailable"); });
     return () => { active = false; };
-  }, [session.activeOrganizationId]);
+  }, [session.activeOrganizationId, listRetry]);
   async function inspect(id: string) {
     const response = await fetch(`/api/commerce/payment-providers/${encodeURIComponent(id)}`, { cache: "no-store" });
     const result = await response.json();
@@ -81,6 +83,8 @@ export function PaymentProvidersPanel() {
       <p className="text-xs text-slate-400">One merchant account per connection. Add more accounts with Connect. Secrets are encrypted and never returned.</p>
       <div className="flex gap-3"><button disabled={busy} className="rounded-lg bg-white px-4 py-2 text-slate-950">{busy ? "Verifying…" : "Verify and connect"}</button><button type="button" onClick={() => setProvider(null)}>Cancel</button></div>
     </form> : null}
+    {listState === "loading" ? <p role="status" className="mt-3 text-xs">Loading payment connections…</p> : null}
+    {listState === "unavailable" ? <p role="alert" className="mt-3 text-xs">Payment connections could not be loaded. This does not mean there are no accounts. <button type="button" className="underline" onClick={() => setListRetry(value => value + 1)}>Retry connections</button></p> : null}
     {message ? <p role="status" className="mt-3 text-sm text-amber-200">{message}</p> : null}
     <div className="mt-4 space-y-3">{(connectionsOrganizationId === session.activeOrganizationId ? connections : []).map(connection => { const detail = details[connection.id], health = detail?.health; return <article key={connection.id} className="rounded-xl border border-white/10 p-3">
       <button type="button" onClick={() => inspect(connection.id)} className="text-sm underline">{connection.display_name} · {connection.provider}</button>
