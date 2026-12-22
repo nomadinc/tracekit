@@ -1873,7 +1873,14 @@ export async function getCustomerJourneyDetail(supabase: any, params: CustomerJo
 
 // Commerce evidence belongs to a tenant even while person resolution is pending.
 // Do not manufacture people or attach orders using name/email similarity.
-export async function listCustomerOrders(supabase: any, args: { workspace_id: string; organization_id: string; scope_mode?: ExplorerReadMode; offset: number; limit: number; order_id?: string; person_id?: string }) {
+// Response negotiation is not authorization: admin auth and tenant scope still
+// precede this read. Older immutable UIs never opt in to the richer shape.
+export function requestedOrderCommerce(request: Request) {
+  return request.headers.get("x-tracekit-order-projection") === "commerce-v1";
+}
+export const CUSTOMER_ORDER_READ_HEADERS = { "Cache-Control": "private, no-store", Vary: "x-tracekit-order-projection" };
+
+export async function listCustomerOrders(supabase: any, args: { workspace_id: string; organization_id: string; scope_mode?: ExplorerReadMode; offset: number; limit: number; order_id?: string; person_id?: string; commerce_projection?: boolean }) {
   requireExplorerArguments(args);
   const limit = Math.max(1, Math.min(100, Math.floor(args.limit || 50)));
   const offset = Math.max(0, Math.floor(args.offset || 0));
@@ -1881,7 +1888,8 @@ export async function listCustomerOrders(supabase: any, args: { workspace_id: st
   // Exact-order commerce is independent of optional customer history. The raw
   // provider envelope is read only here and immediately reduced to an allowlist;
   // list pages retain the existing bounded summary shape.
-  const select = args.order_id ? `${summarySelect},shipping_amount,tax_amount,product_subtotal,affiliate_id,everflow_offer_id,source_id,raw_json` : summarySelect;
+  const enriched = Boolean(args.order_id && args.commerce_projection);
+  const select = enriched ? `${summarySelect},shipping_amount,tax_amount,product_subtotal,affiliate_id,everflow_offer_id,source_id,raw_json` : summarySelect;
   let query = supabase.from("tracekit_customer_order_read_model")
     .select(select)
     .eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id)[args.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", args.scope_mode === "legacy_organization" ? null : args.workspace_id);
@@ -1892,7 +1900,7 @@ export async function listCustomerOrders(supabase: any, args: { workspace_id: st
   const rows = (data || []).slice(0, limit);
   return { ok: true, organization_id: args.organization_id, business_context_id: args.scope_mode === "legacy_organization" ? null : args.workspace_id, scope_mode: args.scope_mode || "business_context", workspace_id: args.workspace_id, orders: rows.map((row: any) => {
     const { raw_json, ...summary } = row;
-    const order = args.order_id ? { ...summary, ...projectOrderCommerce(row) } : summary;
+    const order = enriched ? { ...summary, ...projectOrderCommerce(row) } : summary;
     return { order, customer: row.resolved_person_id ? { id: row.resolved_person_id } : null, identity_state: row.identity_resolution || "unresolved" };
   }), next_offset: (data || []).length > limit ? offset + limit : null };
 }

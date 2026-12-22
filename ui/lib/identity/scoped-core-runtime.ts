@@ -53,6 +53,7 @@ async function scopedCoreGet(
   permission: Permission | readonly Permission[],
   project?: (body: any, session: TraceKitSessionContext) => unknown,
   preflight?: (session: TraceKitSessionContext) => Promise<void>,
+  orderProjection?: "commerce-v1",
 ) {
   const scope = await authorizedScope(permission);
   if (!scope) return unavailable();
@@ -92,7 +93,12 @@ async function scopedCoreGet(
   try { res = await dependencies.fetch(`${dependencies.apiBaseUrl()}${upstreamPath}${query ? `?${query}` : ""}`, {
     method: "GET",
     cache: "no-store",
-    headers: { accept: "application/json", "x-tk-secret": secret },
+    headers: { accept: "application/json", "x-tk-secret": secret,
+      // Server-selected response negotiation, never forwarded browser input.
+      // Older immutable UIs retain the summary response on newer Core.
+      ...(orderProjection === "commerce-v1" && upstreamPath === "/v1/customer-orders" && params.get("order_id")
+        ? { "x-tracekit-order-projection": "commerce-v1" } : {}),
+    },
   });
   } catch { return { status: 503, body: { error: "The requested data is unavailable." } }; }
   if (!res.ok) {

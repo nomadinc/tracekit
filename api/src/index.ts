@@ -292,7 +292,7 @@ import {
   getCustomerDetail,
   getCustomerJourneyDetail,
   listCustomers,
-  listCustomerOrders,
+  listCustomerOrders, requestedOrderCommerce, CUSTOMER_ORDER_READ_HEADERS,
   matchCustomerExplorerRoute,
   normalizeCustomerJourneyDetailParams,
   normalizeCustomerListParams,
@@ -17036,9 +17036,9 @@ async function router(req: Request, env: Env): Promise<Response> {
     if (auth) return auth;
     try {
       const workspaceId = explorerScope!.workspace_id;
-      const result = await listCustomerOrders(await publishedExplorerRepository(getSupabase(env), explorerScope!), { ...explorerScope!, workspace_id: workspaceId, offset: Number(url.searchParams.get("offset") || 0), limit: Number(url.searchParams.get("limit") || 50), order_id: url.searchParams.get("order_id") || undefined, person_id: url.searchParams.get("person_id") || undefined });
-      return json(assertExplorerCoreResult(result, explorerScope!));
-    } catch { return json({ error: "Customer order evidence is unavailable." }, 503); }
+      const result = await listCustomerOrders(await publishedExplorerRepository(getSupabase(env), explorerScope!), { ...explorerScope!, workspace_id: workspaceId, offset: Number(url.searchParams.get("offset") || 0), limit: Number(url.searchParams.get("limit") || 50), order_id: url.searchParams.get("order_id") || undefined, person_id: url.searchParams.get("person_id") || undefined, commerce_projection: requestedOrderCommerce(req) });
+      return json(assertExplorerCoreResult(result, explorerScope!), 200, CUSTOMER_ORDER_READ_HEADERS);
+    } catch { return json({ error: "Customer order evidence is unavailable." }, 503, CUSTOMER_ORDER_READ_HEADERS); }
   }
 
   if (customerExplorerRoute?.kind === "customer_list") {

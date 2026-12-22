@@ -1,0 +1,382 @@
+TAP version 13
+# Subtest: authorized commerce details survive absent Journey/profit and financial denials remove every amount
+ok 1 - authorized commerce details survive absent Journey/profit and financial denials remove every amount
+  ---
+  duration_ms: 2.577625
+  type: 'test'
+  ...
+# Subtest: timestamps retain the actual order instant, with an explicit display timezone
+ok 2 - timestamps retain the actual order instant, with an explicit display timezone
+  ---
+  duration_ms: 15.491833
+  type: 'test'
+  ...
+# Subtest: eligible newly ingested orders appear on refresh for existing-tenant
+ok 3 - eligible newly ingested orders appear on refresh for existing-tenant
+  ---
+  duration_ms: 26.02925
+  type: 'test'
+  ...
+# Subtest: eligible newly ingested orders appear on refresh for new-tenant
+ok 4 - eligible newly ingested orders appear on refresh for new-tenant
+  ---
+  duration_ms: 1.910958
+  type: 'test'
+  ...
+# Subtest: customer-filtered Orders traverses every canonical page and deduplicates overlaps
+ok 5 - customer-filtered Orders traverses every canonical page and deduplicates overlaps
+  ---
+  duration_ms: 1.860834
+  type: 'test'
+  ...
+# Subtest: authorized order facts remain visible when customer enrichment is denied
+ok 6 - authorized order facts remain visible when customer enrichment is denied
+  ---
+  duration_ms: 1.943709
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=denied
+ok 7 - Core -> projected route -> client: unresolved, financial=denied
+  ---
+  duration_ms: 67.62
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=financials.view
+ok 8 - Core -> projected route -> client: unresolved, financial=financials.view
+  ---
+  duration_ms: 12.428458
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=orders.view_financials
+ok 9 - Core -> projected route -> client: unresolved, financial=orders.view_financials
+  ---
+  duration_ms: 10.741833
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=financials.view+orders.view_financials
+ok 10 - Core -> projected route -> client: unresolved, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 8.648458
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=denied
+ok 11 - Core -> projected route -> client: customer-denied, financial=denied
+  ---
+  duration_ms: 12.877458
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=financials.view
+ok 12 - Core -> projected route -> client: customer-denied, financial=financials.view
+  ---
+  duration_ms: 8.395083
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=orders.view_financials
+ok 13 - Core -> projected route -> client: customer-denied, financial=orders.view_financials
+  ---
+  duration_ms: 5.819708
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=financials.view+orders.view_financials
+ok 14 - Core -> projected route -> client: customer-denied, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 5.703042
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=denied
+ok 15 - Core -> projected route -> client: outside-history, financial=denied
+  ---
+  duration_ms: 78.952334
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=financials.view
+ok 16 - Core -> projected route -> client: outside-history, financial=financials.view
+  ---
+  duration_ms: 66.85775
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=orders.view_financials
+ok 17 - Core -> projected route -> client: outside-history, financial=orders.view_financials
+  ---
+  duration_ms: 64.903917
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=financials.view+orders.view_financials
+ok 18 - Core -> projected route -> client: outside-history, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 60.798
+  type: 'test'
+  ...
+# Subtest: foreign tenant hints deny before Core; list reads do not request raw commerce
+ok 19 - foreign tenant hints deny before Core; list reads do not request raw commerce
+  ---
+  duration_ms: 6.480292
+  type: 'test'
+  ...
+# Subtest: older immutable UI keeps summary shape and cannot forward browser projection hints
+ok 20 - older immutable UI keeps summary shape and cannot forward browser projection hints
+  ---
+  duration_ms: 25.714583
+  type: 'test'
+  ...
+# Subtest: corrected UI remains usable with the old Core summary contract during rollout or recovery
+ok 21 - corrected UI remains usable with the old Core summary contract during rollout or recovery
+  ---
+  duration_ms: 4.975416
+  type: 'test'
+  ...
+# Subtest: Core response negotiation is exact and never inferred from query flags
+ok 22 - Core response negotiation is exact and never inferred from query flags
+  ---
+  duration_ms: 0.31675
+  type: 'test'
+  ...
+# Subtest: release acceptance accepts two scoped client controls and exact targets
+ok 23 - release acceptance accepts two scoped client controls and exact targets
+  ---
+  duration_ms: 1.5775
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects outage
+ok 24 - release acceptance rejects outage
+  ---
+  duration_ms: 0.511167
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects shell
+ok 25 - release acceptance rejects shell
+  ---
+  duration_ms: 0.500625
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects admin
+ok 26 - release acceptance rejects admin
+  ---
+  duration_ms: 0.234041
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects stale
+ok 27 - release acceptance rejects stale
+  ---
+  duration_ms: 0.255917
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects tenant
+ok 28 - release acceptance rejects tenant
+  ---
+  duration_ms: 0.154167
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects denial
+ok 29 - release acceptance rejects denial
+  ---
+  duration_ms: 0.304583
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects filter
+ok 30 - release acceptance rejects filter
+  ---
+  duration_ms: 0.163834
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects source
+ok 31 - release acceptance rejects source
+  ---
+  duration_ms: 0.509667
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects evidence
+ok 32 - release acceptance rejects evidence
+  ---
+  duration_ms: 0.395917
+  type: 'test'
+  ...
+# Subtest: post-promotion requires exact candidate, matching account selection, reconciliation and natural ingestion
+ok 33 - post-promotion requires exact candidate, matching account selection, reconciliation and natural ingestion
+  ---
+  duration_ms: 6.637792
+  type: 'test'
+  ...
+# Subtest: release receipt CLI exits nonzero on missing evidence and zero on a valid synthetic receipt
+ok 34 - release receipt CLI exits nonzero on missing evidence and zero on a valid synthetic receipt
+  ---
+  duration_ms: 69.478542
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: UI only
+ok 35 - release rejects incomplete or mutable identity: UI only
+  ---
+  duration_ms: 0.217958
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: missing schema
+ok 36 - release rejects incomplete or mutable identity: missing schema
+  ---
+  duration_ms: 0.046542
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: UI mutable alias
+ok 37 - release rejects incomplete or mutable identity: UI mutable alias
+  ---
+  duration_ms: 0.07275
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: UI version URL instead of ID
+ok 38 - release rejects incomplete or mutable identity: UI version URL instead of ID
+  ---
+  duration_ms: 0.043833
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: Core mutable name
+ok 39 - release rejects incomplete or mutable identity: Core mutable name
+  ---
+  duration_ms: 0.037958
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: schema mutable label
+ok 40 - release rejects incomplete or mutable identity: schema mutable label
+  ---
+  duration_ms: 0.033208
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: schema file path
+ok 41 - release rejects incomplete or mutable identity: schema file path
+  ---
+  duration_ms: 0.038167
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: unvalidated extra target
+ok 42 - release rejects incomplete or mutable identity: unvalidated extra target
+  ---
+  duration_ms: 0.035916
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: omit-organization
+ok 43 - post rejects changed complete coverage: omit-organization
+  ---
+  duration_ms: 0.347625
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: omit-context
+ok 44 - post rejects changed complete coverage: omit-context
+  ---
+  duration_ms: 0.114708
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: add-context
+ok 45 - post rejects changed complete coverage: add-context
+  ---
+  duration_ms: 0.092458
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: duplicate-context
+ok 46 - post rejects changed complete coverage: duplicate-context
+  ---
+  duration_ms: 0.060166
+  type: 'test'
+  ...
+# Subtest: identical full account/context coverage may be reordered
+ok 47 - identical full account/context coverage may be reordered
+  ---
+  duration_ms: 0.082083
+  type: 'test'
+  ...
+# Subtest: CLI blocks partial target evidence and omitted post context with nonzero exit
+ok 48 - CLI blocks partial target evidence and omitted post context with nonzero exit
+  ---
+  duration_ms: 66.216
+  type: 'test'
+  ...
+# Subtest: Orders consume every canonical page including exact provider identities without inventing contacts
+ok 49 - Orders consume every canonical page including exact provider identities without inventing contacts
+  ---
+  duration_ms: 13.730458
+  type: 'test'
+  ...
+# Subtest: private read gateway denies unauthenticated, inactive, and foreign scope before Core transport
+ok 50 - private read gateway denies unauthenticated, inactive, and foreign scope before Core transport
+  ---
+  duration_ms: 1.0045
+  type: 'test'
+  ...
+# Subtest: read gateway injects canonical tenant, retains pagination and projects restricted details
+ok 51 - read gateway injects canonical tenant, retains pagination and projects restricted details
+  ---
+  duration_ms: 13.682709
+  type: 'test'
+  ...
+# Subtest: aggregate financial permission cannot authorize detailed financial reads or reconcile mutations
+ok 52 - aggregate financial permission cannot authorize detailed financial reads or reconcile mutations
+  ---
+  duration_ms: 0.986584
+  type: 'test'
+  ...
+# Subtest: authorized detailed financial read preserves genuine zero
+ok 53 - authorized detailed financial read preserves genuine zero
+  ---
+  duration_ms: 0.293791
+  type: 'test'
+  ...
+# Subtest: chargeback financial scope rejects read-only roles, expired membership and conflicting tenant hints
+ok 54 - chargeback financial scope rejects read-only roles, expired membership and conflicting tenant hints
+  ---
+  duration_ms: 0.170875
+  type: 'test'
+  ...
+# Subtest: Explorer derives exact org/context, retains pagination/filtering and masks detail money
+ok 55 - Explorer derives exact org/context, retains pagination/filtering and masks detail money
+  ---
+  duration_ms: 13.881917
+  type: 'test'
+  ...
+# Subtest: foreign, nonselected, repeated and mismatched hints never reach Core
+ok 56 - foreign, nonselected, repeated and mismatched hints never reach Core
+  ---
+  duration_ms: 2.07525
+  type: 'test'
+  ...
+# Subtest: authorized legacy hints retain explicit organization scope without inventing a context
+ok 57 - authorized legacy hints retain explicit organization scope without inventing a context
+  ---
+  duration_ms: 2.056583
+  type: 'test'
+  ...
+# Subtest: legacy requests require independent organization read authority, never one-context access
+ok 58 - legacy requests require independent organization read authority, never one-context access
+  ---
+  duration_ms: 1.114375
+  type: 'test'
+  ...
+# Subtest: legacy returned drift fails closed; monetary projection and navigation scope remain intact
+ok 59 - legacy returned drift fails closed; monetary projection and navigation scope remain intact
+  ---
+  duration_ms: 1.602541
+  type: 'test'
+  ...
+# Subtest: returned organization/context drift cannot be serialized
+ok 60 - returned organization/context drift cannot be serialized
+  ---
+  duration_ms: 0.442
+  type: 'test'
+  ...
+# Subtest: order client validates returned scope and preserves unavailable monetary values
+ok 61 - order client validates returned scope and preserves unavailable monetary values
+  ---
+  duration_ms: 1.114292
+  type: 'test'
+  ...
+# Subtest: production order client retains the legacy linked order and exact NULL context
+ok 62 - production order client retains the legacy linked order and exact NULL context
+  ---
+  duration_ms: 0.771916
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1088.298667
