@@ -1,3 +1,4 @@
+import { scopedPaymentConnections } from "@/lib/commerce/payment-connection-scope";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
 import { onboardPaymentProvider, type PaymentSetup } from "@/lib/commerce/payment-service";
 import { paymentAdapters, paymentEncryptionKey } from "@/lib/commerce/payment-providers";
@@ -26,7 +27,8 @@ export async function GET() {
     const resolution = await resolveApplicationSession();
     if (resolution.kind !== "authenticated" || !resolution.session.activeOrganization) return Response.json({ ok: false }, { status: 404 });
     requirePermission(resolution.session, "connectors.view");
-    const rows = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(resolution.session.activeOrganization.id)}&provider=in.(paypal,nmi,stripe)&metadata->>payment_onboarding_version=eq.1&select=id,provider,display_name,status,capabilities,last_error_code`);
-    return Response.json({ ok: true, connections: rows }, { headers: { "cache-control": "no-store, private" } });
+    const rows = await commercePersistenceRequest(`commerce_provider_connections?organization_id=eq.${encodeURIComponent(resolution.session.activeOrganization.id)}&provider=in.(paypal,nmi,stripe)&metadata->>payment_onboarding_version=eq.1&select=id,organization_id,account_id,provider,display_name,status,capabilities,last_error_code,metadata`);
+    const scoped = await scopedPaymentConnections(resolution.session, rows, commercePersistenceRequest);
+    return Response.json({ ok: true, connections: scoped.map(({id,provider,display_name,status,capabilities,last_error_code})=>({id,provider,display_name,status,capabilities,last_error_code})) }, { headers: { "cache-control": "no-store, private" } });
   } catch { return Response.json({ ok: false }, { status: 404 }); }
 }

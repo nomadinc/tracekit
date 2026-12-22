@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: P-A01 actual connection list excludes same-organization inaccessible Business Context
+not ok 1 - P-A01 actual connection list excludes same-organization inaccessible Business Context
+  ---
+  duration_ms: 53.714708
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-staging-20261222/ui/tests/payment-context-list.test.ts:1:3231'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'visible',
+    +   'hidden'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'visible'
+  actual:
+    0: 'visible'
+    1: 'hidden'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/tracekit-payment-staging-20261222/ui/tests/payment-context-list.test.ts:7:274)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: P-A01 actual connection summaries never load hidden-context credentials or health
+not ok 2 - P-A01 actual connection summaries never load hidden-context credentials or health
+  ---
+  duration_ms: 48.422083
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-staging-20261222/ui/tests/payment-context-list.test.ts:1:3578'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'visible',
+    +   'hidden'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'visible'
+  actual:
+    0: 'visible'
+    1: 'hidden'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/tracekit-payment-staging-20261222/ui/tests/payment-context-list.test.ts:8:258)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 679.9915

@@ -1,4 +1,4 @@
-import { buildPaypalLedgerEventsFromRecord, extractPaypalAccountId, fetchPaypalAccessToken, fetchPaypalTransactionPage, paypalBaseUrlForEnvironment, paypalTransactionDetails, stablePaypalRecordId, testPaypalConnection } from "../../paypal.ts";
+import { buildPaypalLedgerEventsFromRecord, fetchPaypalAccessToken, fetchPaypalTransactionPage, paypalBaseUrlForEnvironment, paypalTransactionDetails, stablePaypalRecordId } from "../../paypal.ts";
 import type { PaymentObservation, PaymentProviderAdapter, PaymentScope } from "./contracts.ts";
 import { validatePaymentCursor } from "./runtime.ts";
 
@@ -9,22 +9,27 @@ function credential(secret: string) {
 }
 /** Reuses the accepted PayPal reader and economic classifiers. No legacy writes. */
 export function paypalPaymentAdapter(transport: typeof fetch = fetch): PaymentProviderAdapter {
+  // Only provider-supported reporting-envelope/balance identity binds ownership.
+  // Transaction counterparty and payer IDs are deliberately not consulted.
+  async function reportingIdentity(report: any, token: string, environment: PaymentScope["environment"]) {
+    if (report.account_number !== undefined && (typeof report.account_number !== "string" || !report.account_number.trim())) throw new Error("paypal_merchant_identity_unavailable");
+    if (typeof report.account_number === "string") return report.account_number.trim();
+    const response = await transport(`${paypalBaseUrlForEnvironment(environment)}/v1/reporting/balances`, {
+      method: "GET", headers: { Authorization: `Bearer ${token}` }, redirect: "error", signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error("paypal_merchant_identity_unavailable");
+    const balances = await response.json() as { account_id?: unknown };
+    if (typeof balances.account_id !== "string" || !balances.account_id.trim()) throw new Error("paypal_merchant_identity_unavailable");
+    return balances.account_id.trim();
+  }
   async function identity(secret: string, expected: string, environment: PaymentScope["environment"]) {
-    const keys = credential(secret);
-    const result = await testPaypalConnection({ ...keys, environment, fetchImpl: transport });
-    let accountId = result.merchant_account_id;
-    if (!accountId) {
-      const token = await fetchPaypalAccessToken({ ...keys, environment, fetchImpl: transport });
-      const response = await transport(`${paypalBaseUrlForEnvironment(environment)}/v1/reporting/balances`, {
-        method: "GET", headers: { Authorization: `Bearer ${token.access_token}` }, redirect: "error", signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw new Error("paypal_merchant_identity_unavailable");
-      const balances = await response.json() as { account_id?: string };
-      accountId = balances.account_id || null;
-    }
-    if (!accountId || accountId !== expected) throw new Error("paypal_merchant_identity_mismatch");
+    const token = await fetchPaypalAccessToken({ ...credential(secret), environment, fetchImpl: transport });
+    const now = new Date();
+    const report = await fetchPaypalTransactionPage({ baseUrl: paypalBaseUrlForEnvironment(environment), accessToken: token.access_token,
+      startDate: new Date(now.getTime() - 86400000).toISOString(), endDate: now.toISOString(), page: 1, pageSize: 1, fetchImpl: transport });
+    const accountId = await reportingIdentity(report, token.access_token, environment);
+    if (accountId !== expected) throw new Error("paypal_merchant_identity_mismatch");
     return { externalAccountId: accountId, capabilities: ["payments", "refunds", "fees"] as ("payments" | "refunds" | "fees")[],
-      // This bounded reader does not ingest dispute lifecycle pages; don't advertise that coverage.
       unavailable: ["chargebacks"] as "chargebacks"[] };
   }
   return {
@@ -35,12 +40,11 @@ export function paypalPaymentAdapter(transport: typeof fetch = fetch): PaymentPr
       const report = await fetchPaypalTransactionPage({ baseUrl: paypalBaseUrlForEnvironment(scope.environment), accessToken: token.access_token,
         startDate: cursor.from, endDate: new Date(Date.parse(cursor.to) - 1).toISOString(), page: cursor.page, pageSize: 100, fetchImpl: transport });
       await retainEvidence?.(report);
+      if (await reportingIdentity(report, token.access_token, scope.environment) !== scope.externalAccountId) throw new Error("paypal_merchant_identity_mismatch");
       const records = paypalTransactionDetails(report);
       if (records.length > 100 || !Array.isArray(report.transaction_details)) throw new Error("paypal_page_invalid");
       const observations: PaymentObservation[] = [];
       for (const record of records) {
-        const account = extractPaypalAccountId(record);
-        if (account && account !== scope.externalAccountId) throw new Error("paypal_merchant_identity_mismatch");
         const events = buildPaypalLedgerEventsFromRecord(record, { accountId: scope.externalAccountId });
         const info = record.transaction_info || {};
         if (!events.length) observations.push({ sourceEventId: stablePaypalRecordId(record, scope.externalAccountId), transactionId: String(info.transaction_id || "unknown"), parentTransactionId: null,

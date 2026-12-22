@@ -1,0 +1,34 @@
+{
+  "native_postgresql": "17.11",
+  "test_transport": "private Unix socket only; listen_addresses empty",
+  "before": {
+    "P-P01": "3 failing regressions /4; supported empty balance case passed",
+    "P-A01": "2/2 reproduce unauthorized same-org context disclosure",
+    "P-S01": "1 native regression reproduces failed permission recovery"
+  },
+  "after": {
+    "api": {
+      "tests": 23,
+      "pass": 23,
+      "fail": 0
+    },
+    "ui": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "native": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "production_typecheck": "PASS"
+  },
+  "native_scope": "Actual adapter -> encrypted credential host -> existing SQL/RPC fixture persistence, lease, replay, canonical guard and legacy checks; synthetic tenants/provider transports",
+  "schema_sql_changed": false,
+  "full_schema_rehearsal": "Accepted rehearsal reused; no SQL source changed",
+  "known_financial_test_exception": "Independently classified nonblocking for connectivity; unchanged and not silently waived",
+  "production_mutations": 0,
+  "nmi_wait_required": false,
+  "customer_order_required_source": "7d8b1391bf928df07b802e547632343f9f1ab906"
+}

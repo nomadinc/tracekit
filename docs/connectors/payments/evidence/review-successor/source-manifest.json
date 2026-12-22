@@ -1,0 +1,18 @@
+{
+  "predecessor": "73c94695a17d50367c60c6d9dc49e3d257618846",
+  "findings": [
+    "P-P01",
+    "P-S01",
+    "P-A01"
+  ],
+  "files": {
+    "api/src/connectors/payments/paypal-adapter.ts": "acedae6885cc8a280d7a060861e5b04ba9405e1ab6eaf62b20e6715f869f08d5",
+    "api/src/connectors/stripe/payment-adapter.ts": "30ce0433de2b554889bd64c15304a08682b2e1d2dc76de6b9c5f637a46320f21",
+    "ui/app/api/commerce/payment-providers/route.ts": "2ffb8e62ff9ef7e893a4622effdcba8877befd606b93871011d94b2add06c89f",
+    "ui/lib/commerce/integration-experience-server.ts": "cf8b9da55f1ada4dfa53dc660a047c12ee552bd92abe459f7f14fecfccade258",
+    "ui/lib/commerce/payment-connection-scope.ts": "5ae00d6b059cb5ddf757fbcf4e319ac03594652d9c02e1f47108270bc758c94d",
+    "api/src/payment-review-regressions.test.ts": "158ca34743831a80611ccf4d6a0e2b8f3e7c0ca9ac5f48bfc2d9e306fd13e876",
+    "ui/tests/payment-context-list.test.ts": "52125cf74197f26dade509b9c016278cef315272131de143e8a405aed7b09413",
+    "ui/tests/payment-provider-database.test.ts": "922cd810528d3c62ddd4d68314392c3933e0c973a371bad525904b5023265047"
+  }
+}
