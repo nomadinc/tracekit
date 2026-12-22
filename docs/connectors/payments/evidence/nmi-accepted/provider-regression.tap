@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: normal merchant key authenticates Query access without asserting the claimed Gateway ID
+ok 1 - normal merchant key authenticates Query access without asserting the claimed Gateway ID
+  ---
+  duration_ms: 10.855708
+  type: 'test'
+  ...
+# Subtest: identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+ok 2 - identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+  ---
+  duration_ms: 2.012
+  type: 'test'
+  ...
+# Subtest: a provider-returned merchant mismatch never falls back to credential scope
+ok 3 - a provider-returned merchant mismatch never falls back to credential scope
+  ---
+  duration_ms: 1.788833
+  type: 'test'
+  ...
+# Subtest: profile, transaction permissions, wrong key binding and malformed key fail closed
+ok 4 - profile, transaction permissions, wrong key binding and malformed key fail closed
+  ---
+  duration_ms: 0.313
+  type: 'test'
+  ...
+# Subtest: invalid XML, denied keys, redirects and off-host responses cannot prove access
+ok 5 - invalid XML, denied keys, redirects and off-host responses cannot prove access
+  ---
+  duration_ms: 0.492083
+  type: 'test'
+  ...
+# Subtest: Classic refund observations retain exact negative amounts, parents, event IDs and evidence
+ok 6 - Classic refund observations retain exact negative amounts, parents, event IDs and evidence
+  ---
+  duration_ms: 6.5055
+  type: 'test'
+  ...
+# Subtest: 1. successful full refund is an eligible negative economic event
+ok 7 - 1. successful full refund is an eligible negative economic event
+  ---
+  duration_ms: 14.340208
+  type: 'test'
+  ...
+# Subtest: 2. successful partial refund preserves its independent amount and parent
+ok 8 - 2. successful partial refund preserves its independent amount and parent
+  ---
+  duration_ms: 1.068834
+  type: 'test'
+  ...
+# Subtest: 3. failed refund records attempted amount but no economic effect
+ok 9 - 3. failed refund records attempted amount but no economic effect
+  ---
+  duration_ms: 0.725417
+  type: 'test'
+  ...
+# Subtest: 4. two successful refund children remain independent and cumulative
+ok 10 - 4. two successful refund children remain independent and cumulative
+  ---
+  duration_ms: 0.699959
+  type: 'test'
+  ...
+# Subtest: 5. failed then successful attempts count only the successful child
+ok 11 - 5. failed then successful attempts count only the successful child
+  ---
+  duration_ms: 0.599084
+  type: 'test'
+  ...
+# Subtest: 6. unresolved parent does not invalidate source evidence
+ok 12 - 6. unresolved parent does not invalidate source evidence
+  ---
+  duration_ms: 0.956958
+  type: 'test'
+  ...
+# Subtest: 7. missing attribution is absent from financial evidence and does not block classification
+ok 13 - 7. missing attribution is absent from financial evidence and does not block classification
+  ---
+  duration_ms: 0.547125
+  type: 'test'
+  ...
+# Subtest: 8. identical replay and normalized raw formatting retain identity and financial fingerprint
+ok 14 - 8. identical replay and normalized raw formatting retain identity and financial fingerprint
+  ---
+  duration_ms: 1.759
+  type: 'test'
+  ...
+# Subtest: 9. conflicting replay changes the material financial fingerprint
+ok 15 - 9. conflicting replay changes the material financial fingerprint
+  ---
+  duration_ms: 0.902
+  type: 'test'
+  ...
+# Subtest: 10. unknown response code is ambiguous
+ok 16 - 10. unknown response code is ambiguous
+  ---
+  duration_ms: 0.910417
+  type: 'test'
+  ...
+# Subtest: 11. prospective pending refund has zero economic effect
+ok 17 - 11. prospective pending refund has zero economic effect
+  ---
+  duration_ms: 0.399625
+  type: 'test'
+  ...
+# Subtest: 12. multiple refund actions in one transaction are quarantined as ambiguous
+ok 18 - 12. multiple refund actions in one transaction are quarantined as ambiguous
+  ---
+  duration_ms: 0.54175
+  type: 'test'
+  ...
+# Subtest: 13. cumulative refund above sale is preserved and flagged for review
+ok 19 - 13. cumulative refund above sale is preserved and flagged for review
+  ---
+  duration_ms: 1.200334
+  type: 'test'
+  ...
+# Subtest: 14. later parent arrival advances reconciliation without changing refund identity
+ok 20 - 14. later parent arrival advances reconciliation without changing refund identity
+  ---
+  duration_ms: 0.646875
+  type: 'test'
+  ...
+# Subtest: invalid amount, currency, and timestamp remain ambiguous diagnostics
+ok 21 - invalid amount, currency, and timestamp remain ambiguous diagnostics
+  ---
+  duration_ms: 0.748416
+  type: 'test'
+  ...
+# Subtest: alternate certified failure response remains a zero-effect attempt
+ok 22 - alternate certified failure response remains a zero-effect attempt
+  ---
+  duration_ms: 0.368333
+  type: 'test'
+  ...
+# Subtest: success-shaped action without processor response evidence remains ambiguous
+ok 23 - success-shaped action without processor response evidence remains ambiguous
+  ---
+  duration_ms: 0.789916
+  type: 'test'
+  ...
+# Subtest: certifies only the retained RETURN reference family with exact settlement corroboration
+ok 24 - certifies only the retained RETURN reference family with exact settlement corroboration
+  ---
+  duration_ms: 3.007917
+  type: 'test'
+  ...
+# Subtest: nearby or insufficiently corroborated RETURN evidence remains ambiguous
+ok 25 - nearby or insufficiently corroborated RETURN evidence remains ambiguous
+  ---
+  duration_ms: 1.825542
+  type: 'test'
+  ...
+# Subtest: RETURN reference replay fingerprint is stable and settlement changes are material
+ok 26 - RETURN reference replay fingerprint is stable and settlement changes are material
+  ---
+  duration_ms: 1.03
+  type: 'test'
+  ...
+# Subtest: legacy payment controls require server admin credentials without changing authorized legacy behavior
+ok 27 - legacy payment controls require server admin credentials without changing authorized legacy behavior
+  ---
+  duration_ms: 19.387958
+  type: 'test'
+  ...
+# Subtest: shared adapter verifies identity and actual read permissions for empty eligible accounts
+ok 28 - shared adapter verifies identity and actual read permissions for empty eligible accounts
+  ---
+  duration_ms: 23.626792
+  type: 'test'
+  ...
+# Subtest: two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+ok 29 - two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+  ---
+  duration_ms: 4.191417
+  type: 'test'
+  ...
+# Subtest: partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+ok 30 - partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+  ---
+  duration_ms: 4.2255
+  type: 'test'
+  ...
+# Subtest: currency decimal formatting is exact; unknown denominations never become assumed monetary values
+ok 31 - currency decimal formatting is exact; unknown denominations never become assumed monetary values
+  ---
+  duration_ms: 0.5875
+  type: 'test'
+  ...
+# Subtest: missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+ok 32 - missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+  ---
+  duration_ms: 0.525209
+  type: 'test'
+  ...
+# Subtest: permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+ok 33 - permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+  ---
+  duration_ms: 0.717958
+  type: 'test'
+  ...
+# Subtest: foreign identity, wrong provider, missing scope and environment mismatch deny reads
+ok 34 - foreign identity, wrong provider, missing scope and environment mismatch deny reads
+  ---
+  duration_ms: 0.332708
+  type: 'test'
+  ...
+# Subtest: shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+ok 35 - shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+  ---
+  duration_ms: 0.591291
+  type: 'test'
+  ...
+# Subtest: shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+ok 36 - shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+  ---
+  duration_ms: 0.7365
+  type: 'test'
+  ...
+# Subtest: failed shared evidence retention prevents source enrichment and checkpoint result
+ok 37 - failed shared evidence retention prevents source enrichment and checkpoint result
+  ---
+  duration_ms: 0.597042
+  type: 'test'
+  ...
+# Subtest: malformed financial page is retained by the shared host before rejection
+ok 38 - malformed financial page is retained by the shared host before rejection
+  ---
+  duration_ms: 0.251458
+  type: 'test'
+  ...
+# Subtest: fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+ok 39 - fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+  ---
+  duration_ms: 2.266792
+  type: 'test'
+  ...
+# Subtest: a valid fractional window with no integer second completes without a fabricated provider page
+ok 40 - a valid fractional window with no integer second completes without a fabricated provider page
+  ---
+  duration_ms: 0.503666
+  type: 'test'
+  ...
+# Subtest: actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+ok 41 - actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+  ---
+  duration_ms: 27.427958
+  type: 'test'
+  ...
+# Subtest: shared runtime leaves failed page uncommitted and recovers with identical financial identities
+ok 42 - shared runtime leaves failed page uncommitted and recovers with identical financial identities
+  ---
+  duration_ms: 1.201375
+  type: 'test'
+  ...
+# Subtest: shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+ok 43 - shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+  ---
+  duration_ms: 2.275458
+  type: 'test'
+  ...
+# Subtest: unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+ok 44 - unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+  ---
+  duration_ms: 0.12125
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 266.901833

@@ -1,5 +1,7 @@
 # Payment providers — consolidated staging and release package
 
+NMI implementation update: [accepted-contract acceptance package](NMI_ACCEPTED_IMPLEMENTATION.md) supersedes the optional NMI checkpoint below. PayPal/Stripe candidate and independent release gates remain unchanged.
+
 Prepared offline from `21b779a1c`. **No production migration, credential activation, deployment, live import, branch merge, WorkOS mutation or STOP change was performed.** This package is reviewable preparation, not execution authorization. [Pinned receipts and hashes](evidence/staging/manifest.json).
 
 ## Independent activation dispositions

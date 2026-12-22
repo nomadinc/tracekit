@@ -1,0 +1,1221 @@
+{
+  "started_at": "2026-12-22T16:46:51.105889+00:00",
+  "database": "payment_full_50bce4cd42404c5787f02a86b5d2cd0c",
+  "socket_only": true,
+  "production_connections": false,
+  "source": "/private/tmp/nmi-accepted-full-source",
+  "host_fixtures": [
+    "inert Storage bucket/object catalog",
+    "inert cron schedule/job catalog",
+    "Supabase API roles/default privileges",
+    "pgcrypto extension namespace"
+  ],
+  "migrations": [
+    {
+      "file": "000_tracekit_legacy_baseline.sql",
+      "sha256": "e03f879662126e5a1c1f3f3eafdc004457a87ccf41fac2af2b1749a6c55d6363",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "001_tracekit_core_ledger.sql",
+      "sha256": "fa3619821916f39124649d9ca5efe8ff47194902f934b343b80013021330888e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "002_profit_engine_rollups.sql",
+      "sha256": "31d2f7c80dbaf3b40dbb13ba916fd235881d73e81c9d06e22c4bbee755005017",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "003_profit_order_rollup_persistence_key.sql",
+      "sha256": "35595515d05fea6c2406416aa03964a18f8815ede55c70b13364aa67b2afcb39",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "004_integrations_credentials_metadata.sql",
+      "sha256": "25e29d420b28fe49a6878e1062ae74489850316b3ff9457a28197f6a5248386d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "005_payment_transaction_match_details.sql",
+      "sha256": "196946db336ea66e4a46d57aa6ff61ac5a005cfd414b541fe63d05cfbf0cbc1b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "006_import_jobs_progress.sql",
+      "sha256": "b5078c1fc201bdc908a9d889d8f3e7af3164730c11e99da0eeb5b127260a4300",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "007_paypal_platform_order_lookup_indexes.sql",
+      "sha256": "e18bab03e137cae4841cb3f09d4634b0cc5a159ca9e6417cacc8cb9a5f2f7d6c",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "008_commerce_reference_paypal_event_fields.sql",
+      "sha256": "085f5e048095749e483bd2644fae3f39fd5ea87e837b294cd73db0095dc9af8c",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "009_commerce_reference_maintenance_rpcs.sql",
+      "sha256": "e4d9bc807c7b1f5171dbd61103e416621c52da13bd22bcab3ca1f019e6112adb",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "010_wowboost_commerce_reference_backfill_index.sql",
+      "sha256": "7090f36443592d23f2b79c6532754501734ac24794b9f363b4cf7d7d51d1cdd1",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "011_connector_runtime_v1.sql",
+      "sha256": "ec940836feb3847f664de9f762df3c8ad1542531e409695bff2171c88b49c713",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "012_wowboost_runtime_targeted_staging.sql",
+      "sha256": "d19da7737e6979eb0c68be61b047d40ee0c56fed397bf5c9a321242d54b29f2b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "013_wowboost_runtime_finalize_counts.sql",
+      "sha256": "6bac2e5d2c6cad4a38e23354d931c352d8aa99d29031d714662b4bfdc0f08af7",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "014_identity_service_v1.sql",
+      "sha256": "8747907ebce9280c184b1c5386cd8ebf7da393d88a8955f4190e332426982091",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "015_identity_backfill_runtime_v1.sql",
+      "sha256": "1781bef92e5138b9a293fdcbd1a8f73ba244db6ac9e326d3f80fdbea0a27fc5d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "016_identity_backfill_finalize_count_indexes.sql",
+      "sha256": "82cff0391c132a76d6e4d382f5ab7ec145f006a1cc2f48e786a97334314a4d19",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "017_journey_events_ledger.sql",
+      "sha256": "db8980df2d2eb426d93a7a1e3eb9817d3b41a6273faf84e761e43a680315a3cb",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "018_journeys_engine.sql",
+      "sha256": "2e5b34ab7aa2716f46699d396231a640b6b382af6a5521bc4b62cdea28290f4e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "019_attribution_engine_v1.sql",
+      "sha256": "d3ced4430339ec76fc31f23d1b4c9839f0b6c0ae0feffe2fea580b5fc12d01ee",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "020_browser_touchpoint_ingestion_v1.sql",
+      "sha256": "7f3174905dd2d9e8a944ef014f17668ccea892608a091518cd4872911ca07841",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "021_browser_events_raw.sql",
+      "sha256": "14423046e32ffb6bb4974355f90d5271f57663a0794fc7af9b27073b18f0ce90",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "022_journey_events_identify_event_type.sql",
+      "sha256": "41159b0bcd3364ce5724c5714b0eaca971961d63ebc23a0bbb27f89593092011",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "023_browser_purchase_smoke_event.sql",
+      "sha256": "ea0e58d224143c9418789fa0009340e13d09d1953ececa964b0a4fb95a5d8037",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "024_payout_engine_v1.sql",
+      "sha256": "07a22f4b16b1b142524e68e2c83c638febf69a5794adb1f88e019cecef13e22c",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "025_workspace_onboarding_setup_wizard.sql",
+      "sha256": "25182215fd673182f1757b37968a317dcc87ec6247d2a54579ea8190036d085d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "026_event_explorer_indexes.sql",
+      "sha256": "920c05e9086b044fe39e0dc381fdc8092dda847053e1afaf77f09beb5329f421",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "027_notification_engine_state.sql",
+      "sha256": "ec5f699977b76538dcec7edbea3211681b0285468357f0c385b532d6cccd6c5a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "028_customer_journey_explorer_indexes.sql",
+      "sha256": "4412eb0b17fd3b2f71029b5e06634719e23c9db40fb67cb6d5ae86f6f3e250f9",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "029_operations_work_items.sql",
+      "sha256": "fa43af901379601ce89c74fd1f9132a943f00c6ca5a6c5c2c42f840b0ff9e76e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "030_live_workspace_domain_events.sql",
+      "sha256": "90bcff0957fdb4a688304fb28002f2de34302f9182eda843ff94d76b74f3fb1e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "031_live_workspace_operational_hardening.sql",
+      "sha256": "1eb55d598c1f324a09768a455ec2938071dce7dcf9b0d1b5589ce049cfd75b4a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "032_live_workspace_claim_consumer_rpc_fix.sql",
+      "sha256": "076c7e40f5e61978b7e5b90d8dbf19b282be6841c68f044eb487c8e09e0e4706",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "033_wowboost_receipt_refund_events.sql",
+      "sha256": "ffb280fe170377da56aec553587ed0976b543afe6efaccde6c0e062f0cb60229",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "034_financial_issue_analysis_indexes.sql",
+      "sha256": "f9ed6ac2952b0d8d6e81d6a5fa46e167e2a4a08821fcc1b0bef675f491d26d90",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "035_chargeback_ingestion_v1.sql",
+      "sha256": "3e277832217f7ba396b86c9e090d6b4b125c994ca9b49aa29f2e4fd1cbabe2f7",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "036_financial_event_matches.sql",
+      "sha256": "f9726ed2bf71eedb04f10ca15eb3bc6b7e70951778696d2d2fcb45d029af4ede",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "037_integrations_settings_scheduled_import_columns.sql",
+      "sha256": "61b449793b2e74a7fc7ae675c69513afe36156f4d265c5e5a43abcbc31f2866a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "038_persistent_identity_and_tenancy.sql",
+      "sha256": "ea090bfdd422f07fea6bcf542c846bca1f1c7c21d335a04201149689ca6cbfb4",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "039_commerce_persistence_v1.sql",
+      "sha256": "17b7cb7ca2cb40d38010aa665c37a96be9158e903386b8d6deb6b4bf3d30ba07",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "040_commerce_control_plane_v1.sql",
+      "sha256": "989c97b5334545cd373ef98be87d445ce9fe25ac7572a78b2f28763a674427e5",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "041_commerce_connection_setup_idempotency.sql",
+      "sha256": "6b7fb1735e756ffaafd3fb62a49bdd37291874adeb943872d3eba79ad39d32a4",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "042_commerce_evidence_storage_v1.sql",
+      "sha256": "84dc9bb2347fe5ffc96d3b2bd4e9d205f78f04137d779b93cd3ce13e7b17c780",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "043_commerce_shadow_ingestion_v1.sql",
+      "sha256": "38a692ac8553f85183f608d45c0d3b865747bcfaa93966f1b550bead6271e396",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "044_commerce_refund_normalization_v1.sql",
+      "sha256": "f98b58280b7f8487484ae331031f35f9f09a7db4792b4e859ab3326aa022af99",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "045_commerce_dispute_reconciliation_v1.sql",
+      "sha256": "4fee3d6341e75cf1a60a21d5580c4f42500ca907a77c3c836953aef9a159db13",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "046_chargeback_investigation_foundation.sql",
+      "sha256": "cde0b949895707448c4fbbdce4d95b9b4c8bb92915bcd5a1fb3a331cce41b2f9",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "047_everflow_commas_linkage_v2.sql",
+      "sha256": "a57f7e20cd4edfbd03f9cc9af3c382ab58085b11f4d693d2f4da66e06478e004",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "048_investigation_runtime_v1.sql",
+      "sha256": "f115d188af92dc78ef63bdfceebde87bc79f4c3940bcbcda800809766a15e4c0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "049_investigation_branches_v1.sql",
+      "sha256": "37ac23b7f1ec7f1eb63d75600ce21a2fc56a297821740f06f5359207e9b18671",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "050_continuous_commerce_intelligence_v1.sql",
+      "sha256": "a9084ed2ed68602de01a75b70e8165aa2ec48b0203b2d35bda907f0051d88c28",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "051_tkid_journey_evidence_v1.sql",
+      "sha256": "f909e08dd0e9937003fd3f32bf5a9891df51f221948a6a782eed25ab8e1c391d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "052_production_intelligence_readiness_v1.sql",
+      "sha256": "142f316d937755a13680f78a344cba1aeb4a5ff36a3384dac7f560456abfafa6",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "053_production_worker_abuse_erasure_v1.sql",
+      "sha256": "677dbff73f94ab83b44a032d88d58d348274eb669c1c0d5fd3f4156569442067",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "054_managed_tkid_origin_registry_v1.sql",
+      "sha256": "1e584bb554a5383dcad023b4a20b6f5b9f2137e4da3371c9a8d8b7caa89e00ff",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "055_tkid_continuity_relay_v1.sql",
+      "sha256": "ebe2f0498197d63c46895c16d82037635f35349010e0d2ba28581f8f347860bc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "056_database_quiescence_observability_v1.sql",
+      "sha256": "c043ebaa7ca818643c54465b5bd100716e7131eb90677e8a02f23c39d6e60eed",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "057_integration_credential_key_versioning_v1.sql",
+      "sha256": "5d831ece9abf9d3643f42312f1a05b6fd02bcbf5c0d34ead8570c721b05e5847",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "058_integrations_credentials_authorization_hardening.sql",
+      "sha256": "d65628ef79c19eb4cea6b105974a0f1b802f98beb260b433de56348346a2b052",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "059_integration_credential_legacy_lineages_v1.sql",
+      "sha256": "c560dc40db40dd8675566b155cdf1be018c7c481df3ce5775b38af6cb15696ea",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "060_systemic_service_role_table_acl_convergence.sql",
+      "sha256": "81978811526bff9435814e82eca948fa923690ff54ed01dfa41b3b4415178ee5",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "061_systemic_function_acl_convergence.sql",
+      "sha256": "14fa02aa2379f507e5c6feb91fd35cd69ea4043b97ff4c9f799f15fab435eb53",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "062_tkid_relay_trigger_function_acl_convergence.sql",
+      "sha256": "7c46f91fa0f0e06180ee65a7f184068bf8eadb77b75d1ffc4b56f6074995a0ba",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "063_first_admin_bootstrap.sql",
+      "sha256": "48838cff4ff533ae2070a9af16aac7631a09a96e3084f9b59b468fd9a6c99996",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "064_commerce_sync_frequency.sql",
+      "sha256": "08716a1882e741508ae4ec85ba1daf67162185d96d249e9f985213e5d0d0ffb6",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "065_quota_bootstrap_retry_recovery.sql",
+      "sha256": "1f7ba8688d937e936d187d76abb20ef1a464220641ca054e128f395c98cc0e31",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "066_quota_bootstrap_chain_recovery.sql",
+      "sha256": "07041f87ae50d689ba4c2928fbde8d4726dc9729e73ea4746e7972ce53e6b93b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "067_quota_bootstrap_root_self_reference_fix.sql",
+      "sha256": "64721abcb8a91a948c062934e3497ac9e5b50c236b34007c30f3b9c00e7c3bb6",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "068_runtime_dispatch_diagnostic_replay.sql",
+      "sha256": "53b8048cc371e902896ce9daa8f13955fe945e4986e26152bda8489d57231945",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "069_early_ack_observability_replay.sql",
+      "sha256": "210432eb13770c67a7b94c391acb10febc98ea083abc98f2dcc8d6e19fa0f7d1",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "070_workers_request_cache_fixed_replay.sql",
+      "sha256": "4be9d6cfe4dfc043287b7a7d042ccb6fecaf8a19f16d3f2fbe4a17ef64e7a935",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "071_commerce_dispute_webhooks_v1.sql",
+      "sha256": "5158f0cfc77141d792be4ae32710883b9627c5646c38797c0598d2b15b910bce",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "072_commerce_dispute_webhooks_071_recovery.sql",
+      "sha256": "edf33d577ca1bdf7c9824e7d2daa449f37346846d502f589e39aeeb47b78071d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "073_commerce_dispute_webhook_acl_hardening.sql",
+      "sha256": "d4386b55accfb42798399dbc4a747e9edd9ec90c01562be5fa8c9f72911fede2",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "074_historical_backfill_resumable_release.sql",
+      "sha256": "e3a76aaebd4c131631e9a8adeb52152e4ec117a49a26ac468fccf79ccfc998a8",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "075_legacy_historical_backfill_recovery.sql",
+      "sha256": "31afa71f585199a2ccfea6d97a857b4a7ca6328e836555b657b8ee1d9ca21e84",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "076_legacy_historical_backfill_recovery_075_repair.sql",
+      "sha256": "2f5ad66cff6a4602c790520fc62c145d08ec1a3447045eb1f2387b2a93fd7d4d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "077_operator_one_shot_continuous_shadow.sql",
+      "sha256": "e21f52cba3203f18d56a868a313d5387a0b1ce4931186d73dde775752c3b6f21",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "078_requeue_stranded_operator_one_shot.sql",
+      "sha256": "c0dbc565c3cf55e27f37563b31806d1b7f1cc33355001003491fc2b2825cfbbe",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "079_requeue_stranded_operator_one_shot_qualified.sql",
+      "sha256": "2b0bbf98c1f65c03942a9a711be51841cfc608bded2d951c6855fe1623cc4e2b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "080_provider_ordering_verification_dispatch.sql",
+      "sha256": "1d258415bc62dcdef25a103d7c72195f4a04d69831618e816ffa4e07ec2336a3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "081_ordering_evidence_only_recovery.sql",
+      "sha256": "1a16b54bab4e24f6cfe94a0e3e7b480a7e1c9fb1c743bf6e3db72507375644c9",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "089_everflow_affiliates_v1.sql",
+      "sha256": "de3b7c03e844a5cc136ae158aa9eba58ca235a6194ab440d02b8294521d7439d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "090_everflow_advertisers_v1.sql",
+      "sha256": "906293725f9ea4a40c99bb41a9275f9a73c8f1cf238e68bb9fa33568a987ce05",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "091_everflow_offers_v1.sql",
+      "sha256": "f98cbc8f9fd9b19e0cadf258602825ddf168853507aaddd217d842f3b6b3efcc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "092_everflow_conversion_api_ingestion.sql",
+      "sha256": "f162874b7b649a3b0dda1313ec8b6db3b8cc297afac8268d82a86752d9037560",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "093_everflow_event_reversal_history.sql",
+      "sha256": "e8d948b14bb3c1fcb823ca67754867809e7cf2f51800cb1da447c71f48cafbd8",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "094_everflow_api_raw_evidence.sql",
+      "sha256": "442d900432b7d3587f2f997c3b82f4e1bd293401144fe15fdeb969d5ddc50a3c",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "095_allow_normalized_evidence_hash_metadata.sql",
+      "sha256": "a5d86979f8405aab51545a5fb0da54c2182dacde8aa5de2bfad7c6cd30698bd2",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "096_everflow_scheduler_runtime.sql",
+      "sha256": "9def6aab4a202f21d762674c8d09515c5ef05b33da93b556d5c1205ba52e1c5a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260829070453_commas_order_identity_projection.sql",
+      "sha256": "97a6a8cf61eaa94c2d45768ec6d5e69ef0e6f59cd9ee8a3740ae5fc4171a62e0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830025716_everflow_batched_order_backfill.sql",
+      "sha256": "57fc9b3c799bf4de4ba76695115ab9ae6d0b259350d880d31468940e2f193799",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830032255_everflow_order_linkage_v2.sql",
+      "sha256": "1b56af3c0d2abe6757508420d7aeb30903640ff687d1bea6d8cc510877da2c5e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830032304_everflow_order_linkage_v2_metadata_fix.sql",
+      "sha256": "5986583224f80fefd30980bbaa9a9f9e235977ad74219ef99b8a5f58aef887fc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830041705_everflow_cron_runtime_telemetry.sql",
+      "sha256": "be4728c610e94773882a10920aa0f3b9e617e6f7ca7b899d0f10ce8515b990d3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830053340_everflow_reconciliation_lookup_indexes.sql",
+      "sha256": "9a437af46edb073673d8c258d1c2fae23fa7a53bf41aeab42d02de28097f245b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830053927_everflow_reconciliation_pg_cron.sql",
+      "sha256": "2cccc10978ddbca32c18010f7dc91efdc6faa1d70091e1f3389af48ab44e4a4b",
+      "host_extension_substitutions": 1
+    },
+    {
+      "file": "20260830193227_product_mapping_intelligence_foundation.sql",
+      "sha256": "08e9cd8b7ab7fb79871127de893f4c75405b28651430aee41eb07d4ea689c6bc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830193240_expand_pbs_catalog_and_seed_mapping_intelligence.sql",
+      "sha256": "ba46df06ed546dd6e58d94e126a511ea1fd6c2bcbafc4490bfe0ae14ef7a706c",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830193247_correct_pbs_mapping_seed_normalization.sql",
+      "sha256": "9179074b6bbc268c62b8360f4016fb70b3d3136535f67467eb2be136186ed2a6",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830193254_atomic_bulk_product_mapping_decisions.sql",
+      "sha256": "7b39bb60197369365b778f08ef4ad63be5dfc93d933f67531756118268a505a1",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830194215_everflow_financial_projection_idempotency.sql",
+      "sha256": "584b8760eccafea35e3927d4f21d75dbc899ec5c1219761e5a711cce7bc49cb0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830220012_add_product_mapping_price_evidence_and_correct_growth_partner.sql",
+      "sha256": "ae9ffb6e9a62d1cf85c67e0c66830ccfe6a12e10520d07bacaede705a3d64c89",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830222732_everflow_checkout_bundle_linkage_v3.sql",
+      "sha256": "35c27f2754330ca8fcc0207291ef56272abbceacb4f05f05bfd21d5e3341dbaa",
+      "host_extension_substitutions": 1
+    },
+    {
+      "file": "20260830224050_complete_commas_canonical_catalog.sql",
+      "sha256": "ac63befcce2c851ffb200de48f215b4b2d40deef5e7a91bb61aa0b6fd4b02ee4",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260830224941_add_millionaire_interview_order_bump.sql",
+      "sha256": "a5e725fc62bed482cbeb3a8e16eda046b7cb60fb14d16f9c664f483479c9e2ff",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831010201_add_commas_economic_order_allocations.sql",
+      "sha256": "5bcf6ac2e198c5bdee3c13bc4d94fa42c7702ee583d03f031a197ac2ffe07b14",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831014400_frozen_commas_economic_allocation_manifest.sql",
+      "sha256": "4344f696bb13cd929cf5b624dcf498bfa60e1989b3cdf03e816d48d280457fd3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831031559_everflow_linkage_refinements_v4.sql",
+      "sha256": "b9d25e8eae0e70c88002808f5c5e683facb71c7fd6ed27c95c8bbf6a9e66e4bc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831031651_everflow_duplicate_confidence_band.sql",
+      "sha256": "4e205b702de38f5ae14759fce061c026e7fa0ecbdd2f63ae4a697508ef737bca",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831032600_recommend_5m6yv_oto2_platinum.sql",
+      "sha256": "b022f8951864a9cf3680214cbaa7de56b858144b940ece591283caef5128f175",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831040203_everflow_financial_reconciliation_v1.sql",
+      "sha256": "851272ea99b5f1af715d44eae421b0f885954436fab01c6b0407b5f88e41d332",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831043314_everflow_financial_reconciliation_v2.sql",
+      "sha256": "b6afddc5cc68ff6376d31a714e808ad8fa5a724d4593a361ac650dfdaf94ed00",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260831054841_commas_deep_reconciliation_cadence_lifecycle.sql",
+      "sha256": "b6397643a2330ff89039620a7c9545f93cb606e363f5e15c6f9fe14c1bc5fe6b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260902024816_everflow_click_events.sql",
+      "sha256": "3cc37a778f7944ff51ee6ce746136a13b3419e2ef1c029df6f99afb112b3a08d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260903054329_commas_provider_observed_attribution_foundation.sql",
+      "sha256": "73c1d86c0c1542e6dc7bc106c9de7189a8099b35da3c4be87a27260d15df8071",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260904052500_everflow_cron_deployment_provenance.sql",
+      "sha256": "45967e1a9534aff69152e915470e09c79514d0610cb8e6f575aadb3d01dc27d0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260910161316_everflow_firehose_v1.sql",
+      "sha256": "5edfaac30a1c4297e8008b77fc4044473fa412707392c2d8f1cff9599bda9c1b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260911211717_commas_dispute_overlap_idempotency.sql",
+      "sha256": "a0453e866a0c7f71cc945fcb5b98706178cee38629ba8d116d561efbe3926c0d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260913224039_reconcile_commas_provider_observations_v2.sql",
+      "sha256": "891fedc6797eadb3b208d0f50adfe8e4024cbc712f85e0d5ff7150a990a531e0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260914043832_commas_attribution_measurement_epoch_v1.sql",
+      "sha256": "08d9a8be6b247451b799cdb882629f7f9e2f6628671314ff85b22f0a1add5da7",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260914043837_commas_attribution_quality_read_v1.sql",
+      "sha256": "dfddd3dece4d6d70a6638d5818b0b2b13a47d0df3c9af92f1dd3faa12d35e98a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260914045641_commas_attribution_conflicts_set_based_v2.sql",
+      "sha256": "6c7983a18700ca7e368bfd8c502ee89e342d07f24a1829ebf78c8c265f689a48",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260914203000_everflow_firehose_routing_observations.sql",
+      "sha256": "a3c3e58c4a56bcf4b2c06350b1c6d7dd7777e1719ba5a0fd1a7d89585a6b87b8",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260915051911_commas_refund_seller_cost_correction_foundation.sql",
+      "sha256": "160c53935a50c9df27b446c32a5c4732873b91ca840b6c3006560de2efc61b0d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260915051929_commas_refund_seller_cost_correction_execution.sql",
+      "sha256": "2c8026db23e405053993c4b3386f8ef0ce7568eb4a38d5ee7a4c7f8f3a76b9b5",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260915051946_commas_refund_seller_cost_correction_fingerprint.sql",
+      "sha256": "b8dc4d622cbe2aedf9372009bd758d5edafa8a7a0c39ed3d6c7837c109848ce2",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260915054632_shopify_order_person_link.sql",
+      "sha256": "375f99e1bee34d20ed4f6584317a9576df8c090c0647090047f036c309942790",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260915152942_shopify_everflow_utm_normalization.sql",
+      "sha256": "8bf6f9300f9d81c6f34d9ee165aa488238568b26ea050143bf1121ab303bc8c0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260917175606_commas_refund_forward_ownership_v1.sql",
+      "sha256": "ec1126d6bf64c06bd60aa136049d7893c5a4ac80b724ca20ff67c3e4959fbddc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260917175610_commas_refund_created_observations_v1.sql",
+      "sha256": "ab30e7515e32092c975ebd8cf173e5c9c40b29b508286580caf9390a35a0dce8",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260917175616_commas_refund_transaction_epoch_guard.sql",
+      "sha256": "8f7004d537c5303c914a65fc758ef0437fc1261074438e23c46f00fdf9c87939",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260917175617_commas_refund_created_financial_gate.sql",
+      "sha256": "8278a5a515e5b9734528f9eb3fd2d2393a96422242dc3b44e0ffd6df4435405e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260917213752_typed_credential_active_uniqueness.sql",
+      "sha256": "0024f780ac1a474cffe78ad55adb9871c2b687dc81c3695ee070f6c757be0a89",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260917222939_restore_commerce_webhook_receipts.sql",
+      "sha256": "3104b3b8042f36f388930cbd89795d09991008d62aca845d278985649df6005f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260918032437_restore_commerce_order_lines_id_default.sql",
+      "sha256": "0b362bdc314b25c8e1f0824d821f0a4a6ecd7f20876de3eaccc34c4bc67126aa",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260918051637_restore_next29_subscription_dispute_schema.sql",
+      "sha256": "379167c881f10c75fdf4a5ee97a61ffb11c122f133445652adb0a138669ec068",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260918054652_restore_next29_scheduler_rpcs.sql",
+      "sha256": "0878cd78d197ec33fae3bfaae326d089871c38926453ea1a93d63e5947fa3161",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260919053748_core_commerce_relationships_explain_v1.sql",
+      "sha256": "91d4aed5aae65534f384c956e90c268d879aa5ac2c10e7367ce311c4edf0a85f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260919060613_backfill_explain_provider_relationships.sql",
+      "sha256": "2b5aa5ccc9c225b8fb7e859277b62d0d582aa698d324c2571be6562808fd9237",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260919062742_explain_method_relationship_safety.sql",
+      "sha256": "8e09577f798f98fab5b93a753517dbf92365c31b329f5757f19c0c97e8ce2608",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260919214602_commerce_transaction_relationship_evidence.sql",
+      "sha256": "ea21fdb718e87274398a2278e012851c241a5b8f3ebbf688009bf0227c18e650",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260919233921_checkoutchamp_transaction_attribution_evidence.sql",
+      "sha256": "8036aa93e98f95882905f5aa0ab75f6e37cdf969a722177070620d484841b172",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260920000304_checkoutchamp_managed_evidence_payload.sql",
+      "sha256": "a278eb1ed7c9282d0c19574d7c84dffa56e2548993f098217a23851bd2efdacc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260921222059_commas_direct_attribution_hardening.sql",
+      "sha256": "382bdf1884b17839fe42631b4da00653d9a3394b44ae41f99dbafaf3b1a49716",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260922025056_commas_journey_assignment_repair.sql",
+      "sha256": "4b65086ad004032ee72cb4bb37dc6c24513c5823f83e285d275d1bb580ed771e",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260922034620_fix_commas_journey_repair_status.sql",
+      "sha256": "fb5461bf6aa5bdcf853a7bbdb039123345a548bb3e80e86e931e51d0229896b3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260922034633_fix_commas_journey_repair_status.sql",
+      "sha256": "56d0970e4d50797275c285c74568ad034c58cbb68a0392f0ede89f78378e7eac",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260922043023_commas_everflow_backfill_batched.sql",
+      "sha256": "4ef0c0bfbbe709b20c9f674afc3c1fe2057fbecc85242ff4bb2ae877512c6395",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260922054757_commas_everflow_fast_batch_v2.sql",
+      "sha256": "10b4859d9864fabdae9fdceb957afb6a1376c8d71f5f9f9ee5b63ce70eda8a84",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260923052449_commas_provider_tkid_contract.sql",
+      "sha256": "731aedfa0542ac4bc2ebd939a52850379b3818d5c2dd0b603616da4b33966ab6",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260923062629_push_button_tkid_source.sql",
+      "sha256": "5529eacaeeebbcb050c5d7f9546f604b5639362c0b9c662c58e9768597c45a8c",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260924024012_ecowatt_tkid_pilot_source.sql",
+      "sha256": "76fcd6b733dc530f91e7e4409ea67c92690a957874e65c0042097d71702f7256",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260924053000_converge_operational_product_health_state.sql",
+      "sha256": "10145c25242bfd0b0e2a31a4d11f8da84c6259c710654bee009a237e625ebaa5",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260924053100_enable_subscription_source_mapping_type.sql",
+      "sha256": "64387ebfeba240d609bfb29f9930995a8d69de4774d53f3a930483a130af5af7",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260924053200_correct_typed_credential_rotation.sql",
+      "sha256": "f09f5f8ccbe2326d425f82e57155385ea5c2e8b5882e8851fb9d381d3ab4ea8d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260924055441_provision_tkid_origin_registry_access_v1.sql",
+      "sha256": "aad5bdce15249abb87f7e1590f9d1dbe772f854b65b81441bc4853f8549f96bc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260926060810_tkid_bounded_proof_enforcement_v1.sql",
+      "sha256": "bdd147bcc5e56447880e26448f277c1386e5a525dd78b98e321a67c48dd195df",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260926190838_tkid_retention_erasure_execution_v1.sql",
+      "sha256": "0d993b1a8e242cf76ab947f1d508f5d304681cb381be0272a626b11e4f702d9f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260926231339_mcp_action_authorization_atomic_consumption.sql",
+      "sha256": "e6ebfc3e69976024a7e63e2dec1bc4812c692a14b44f7eacf0f41c498ee365da",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927023307_fix_mcp_action_authorization_rpc_ambiguity.sql",
+      "sha256": "efe28595a5b09ee17fb2ac8171b87167f7a5cec2005387787e8c49044984c653",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927023943_mcp_action_authorization_consumption_invariant.sql",
+      "sha256": "c8d9ca85f38f12d7bd5af706d44eb4b9a64aa14859fcb0e9097303978662a716",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927033211_mcp_internal_marker_execution_adapter.sql",
+      "sha256": "662c3df9c4bc2490634d582773620f24e8dd072b96dff6564eb11152adab60f2",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927041927_tkid_interrupted_event_recovery_v1.sql",
+      "sha256": "ead8f92c85ed1ee1ac1a412e106910b5e315662f1edd8b78235f02cd288144ad",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927175604_mcp_external_action_audit.sql",
+      "sha256": "05ccde3a48450f9f17f1dcfa5bc165778b8d1fdc4b4eec74500caeb7ce54dc25",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927180625_tkid_browser_instrumentation_config_v1.sql",
+      "sha256": "b6be1e458977fd8c167bde10a4cd8988ece370f8e87a1c49daa6e1fb37777564",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927232349_mcp_external_mutation_audit_table.sql",
+      "sha256": "a16d282e73c67b93e120eeff5f7a83540ad8d53287841a4e0e00d45869fcedb0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260927232403_mcp_external_mutation_audit_rpc.sql",
+      "sha256": "1c318aee76ed535e1e1a517f140e38569252686b91ef800d791a14c4da2c34fe",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260928020850_mcp_action_execution_results.sql",
+      "sha256": "afe45f07b77f49272d760c0abb8ae35e9915c6ce92c49876f3a9dee9fd8ba1d0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260928020904_mcp_action_execution_results_service_role_acl_hardening.sql",
+      "sha256": "267c26835cc084fccc2445439b1239b8cfa97fb756efec12ab91cd863bf2a686",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260928023029_mcp_action_intents_confirmations.sql",
+      "sha256": "39e2fbdbb0178e68872ebde946146aeeb3698eefa445064b953c9e67db1e7e6f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260928043149_mcp_authorization_envelope_created_at.sql",
+      "sha256": "53ecc69ebd0152cab82938b821983d3e53a5ca17d8d42b4e9265ffa53245065d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260928053335_mcp_evidence_limit_acceptances.sql",
+      "sha256": "ba0c03435d4e9a0496a395e592f07813aa73748ec185602482cce119397be56b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260928053346_mcp_evidence_limit_acceptances_acl_hardening.sql",
+      "sha256": "1aee8461f1883f2d898e7ce1c7b0431a51e35570acf0d31469ad5613eab676ad",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260929050225_ws016_m5_everflow_provider_order_reconciliation_v5.sql",
+      "sha256": "a213e96fbd9006616a0291a815e41e5147dc99130da22f55215727902d95c7f0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260929050643_ws016_m5_everflow_provider_order_reconciliation_v5_finalize.sql",
+      "sha256": "0addc762523395b4a1a505c921c090bce55b9ea40644ac3c816fa7c59d15458f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260929051428_ws016_m5_provider_agnostic_connection_pause.sql",
+      "sha256": "6f55dbe3aac36e98972a87c187f108a0b6f6d4a956a7b342efb2a9648fc13cb9",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260929052158_ws016_m5_provider_account_bindings.sql",
+      "sha256": "59bedd472868d9b56a5e0eeb3494a692d49ee6e14526eee58dbc12c2771d7636",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260929052231_ws016_m5_platform_order_tenancy_binding.sql",
+      "sha256": "34b15960182129bfed833c7f2207bff9803ef26636dd3456572899dfd3504933",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20260929055114_ws016_m5_platform_order_default_tenancy_binding.sql",
+      "sha256": "1e6c6af84f71cea7a377b1eec430d3fb277e8e384de75e1f879bd54917900211",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001030159_ws016_m6_platform_owner_bootstrap.sql",
+      "sha256": "1cfdec0ae8c4d46a2534e650b1c09e953023d53227894ed1ab0c78917294d8d2",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001032507_m14_pbs_accufy_tenancy_convergence_v2_definition.sql",
+      "sha256": "d93dab2a1269fc14351bdab0a110e85377371c72ac57ffc8b6a877a1168cb3d3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001034853_m14_pbs_accufy_uuid_fix_definition.sql",
+      "sha256": "338f8c16d5cec51becf442b5f22399e5d8ea66d1710a1f9620ef2300cab4ad60",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001053657_ws016_m6_platform_owner_service_execute.sql",
+      "sha256": "1c9f659f48f038bbdbab6ed73194b5a842eac516267e54813870c730ddc7def3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001053738_m14_pbs_accufy_confidence_fix_definition.sql",
+      "sha256": "fbae4eeb78de807bc144acec0e13b7fe87375c710a1a9ed0c571cb3101a189c3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001061138_mcp_provider_action_intents.sql",
+      "sha256": "f082dfd1adb0b75ffdacce5612ac98ec01183cf218a574f733bb4a664697e69d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001210243_m15_stem_labs_workspace_authorization.sql",
+      "sha256": "4ad57c0227ef533f6c8494974dcc8dfe8668fa5bb16c0573c09f66b4b888c1ba",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001220612_m15_commerce_cron_runtime_telemetry.sql",
+      "sha256": "b55b2d2b822ea3db62599949b310dc83aae4e604d86c5c89696e846fd5b87587",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001221715_ws016_m6_platform_org_catalog_rpc.sql",
+      "sha256": "363dd85a597fe3942688970761a04acd8c83af4f538aa1366d7564d82250f732",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001222109_m15_resumable_scheduled_deep_chunks.sql",
+      "sha256": "4fb56e7af74b14e68a492b5125820efcdabb1969ccc8fbeede9252c62f8064e5",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261001231454_m15_shopify_mutation_recovery.sql",
+      "sha256": "9fb37b35027bdebdc9be74b5c46b63b2ab586b6e16fbf07adeba5d74ea033584",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261002002800_m15_shopify_confirmation_resolver.sql",
+      "sha256": "b2767e524747a893619d64e709203a60e0bd01061941427b0b22fe961a5e77cc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261002035918_ws016_marketing_authorization_foundation.sql",
+      "sha256": "3690a7ae3c0964b1ae1a18caf8f3d224929c961820d6e5ed98ee2e74d6d8d354",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261002040259_fix_scheduled_deep_completion_identity.sql",
+      "sha256": "70b8ac01659c95f05afbdd92213c6ce5c0c43e0ac2b306df8a04bc98d4cc6367",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004024308_shopify_tenant_safe_order_identity.sql",
+      "sha256": "d9e29e42f7a02da00372dbc2a7ba18c1f5d175a1e8d085ad6df8f64e23161c4a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004040000_edge_intelligence_v1_delivery_credentials.sql",
+      "sha256": "1365cd3f68f4dfab818ac926bb4184dd8d58aa6df1186a59233b22c63bdf9fb3",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004063517_20261004060000_atomic_governed_action_confirmation.sql",
+      "sha256": "299981c2cbf7b085c306e1041577e3a8070bfc52b2ab7381da30976fbc7a9d3a",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004175820_authoritative_shopify_execution_replay.sql",
+      "sha256": "a103d13ddd33f93b19ff6604b070177ab388b4c611332b8e5a21f4cdd4ff9e55",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004182846_ws016_marketing_reporting_foundation.sql",
+      "sha256": "a63f3f81402ee36be9c3bc3508e94fc1caaa4caedcfec17e9071cefbbb330e65",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004191407_ws016_marketing_incremental_runtime.sql",
+      "sha256": "c710ed84321b661482f237565947bfe372a1b22882399b6b2571ea8cca19b169",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004193919_ws016_google_ads_scheduler_control_plane.sql",
+      "sha256": "241cacb225705143d852aebb01a9b449b2cb4f81eaf6c8d6be610e91ccce70d5",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004200654_ws016_google_ads_one_shot_scheduler_proof.sql",
+      "sha256": "515575b7e029ce566e78077d169aea5d7b7c52e281d596b80ae4477c8d78a5dc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004201500_runtime_schema_readiness_v1.sql",
+      "sha256": "c10fea264891e196c0e81b75adc0ca85bc616ac122a3c1aab756de400b343dd4",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004202000_m5b_action_notification_state.sql",
+      "sha256": "b3842d0463eeee30c411f2755494faed5567f10be2ca208764adb7f35fa77f78",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004204330_edge_intelligence_v1_ingestion.sql",
+      "sha256": "3207acb58b11b543eec3077f9e95761cba4e8da0ed7bee309939e4d8a7bebfbb",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004204336_fix_edge_intelligence_pgcrypto_resolution.sql",
+      "sha256": "db6d8ecd5c936fa8d611b3467850d61c579105347bfd231df9436a1d43d66029",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004204342_edge_intelligence_multitenant_delivery.sql",
+      "sha256": "f544b2dd62b0621df5bb80ba2395b46168fe079d048d74044442e5ee250b9d62",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261004222824_ws016_marketing_cron_runtime_telemetry.sql",
+      "sha256": "416edfc1afcb090505f174f13b787e63b1b5fa8bd69931689b862502e818a899",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007033258_m5b_action_notification_state_acl_hardening.sql",
+      "sha256": "50bad24fe25f693115f72cc652816cf8da15ec4a612d9b095cf7d4628989c386",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007045242_ws016_google_ads_daily_canary_activation.sql",
+      "sha256": "2c687192836e4eee2f6d565ba2a74de765c4bdad6e8884537cbf3aa05c894de8",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007052825_ws019_m44_phase_b_acceptance_fixture.sql",
+      "sha256": "5831bb6155c8ad5e6507375f4bef5cc443f0709016aeba46e835674134858e1d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007055014_ws020_customer_invitations.sql",
+      "sha256": "66d62c60f2c3803dc8fd4c6979e92de7c9f9ff0759c88466e6ada9764292098b",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007055158_ws021_platform_admin_provisioning.sql",
+      "sha256": "284d1ed135632009265fe3f4324687aa2a1255e36c3de5e42a51486370176f02",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007055937_ws020_canonical_customer_order_read_model.sql",
+      "sha256": "7069b80b7e3ab5fe990472cd8697b3eafeb848a9cde3edec1801f8fc414be7be",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007174059_ws020_invitation_email_delivery.sql",
+      "sha256": "0bfd88a17c474f5e6cd738a7429ff821a90323abf65b8fec619cd67f7fbf51cc",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261007175026_ws019_m44_phase_b_confirmation_boundary_repair.sql",
+      "sha256": "4312155306be9ebeec8af46059fd57ed43ec71ebf5c0f63385f692955b9d373f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261009040000_ws016_google_ads_daily_due_alignment.sql",
+      "sha256": "87410c696b2149ed0cd4ce583839294468966bd7e5ea1d8ab6da790bce1a891f",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261011213724_ws001_everflow_provider_order_lookup_index.sql",
+      "sha256": "bbfaa7dfd31b7818b7825b1982d42bfe6929aabf2353fd45c9ebc982c0a26199",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261011214746_ws001_commas_refund_uuid_lookup.sql",
+      "sha256": "9b41810f1615f8348a0205e7a65cd9208a29ddbc93a2b3bebe4e9a947d12584d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261012231715_ws001_everflow_source_coverage_certification.sql",
+      "sha256": "7c2db26cc84583da02328cafa4e090bad88ead0e3a8b0078615abf087895d9c4",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261013001508_ws001_everflow_certificate_safe_digest_references.sql",
+      "sha256": "e6a7db56bb6dd8e23eff738f1986f00944273e3440f09443072530caaefc4b48",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261013175844_commas_refund_created_test_data_exclusions.sql",
+      "sha256": "128650b423d80e030907d220c04ee8d1e0bcc69aa30c201c848b85a779288fa1",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261105162517_ws021_client_context_orders_only_onboarding.sql",
+      "sha256": "99f1d757e0770edc67a1bbe77c0837dcef771959add947083ee677680f3dfd64",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261127060000_ws021_existing_workos_invitation.sql",
+      "sha256": "8169a30c4f685b0756da670e6c8ac29128df0cb8bd9f115c9fe1c95cd1e25be9",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261129235500_ws001_disabled_connection_run_gate.sql",
+      "sha256": "b58518b6d4692bbdeb01d21309949d366b5b899f23d2625ef6d833b30b6363af",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261211200000_business_context_publication.sql",
+      "sha256": "7349a4aa5d46f4f96ca38fe1af3e349b2797d26fac968ab11d6516da743ae1fd",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261221170900_publication_service_acl_boundary.sql",
+      "sha256": "e5a54f7e4330e37ec66fffc6970dace123aecf12e3ca627f659c00ef3a5b6556",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261221171000_commerce_publication_onboarding.sql",
+      "sha256": "8a4a7bea3e09e601b3f2a2ab58d288097b04fafae1f7b8a5decb5bcfda05fcc7",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261222001334_next29_webhook_order_schedule_lease.sql",
+      "sha256": "98125dc20adfee852296dc9e78055cf2b0a201adc3b3d92f594c84d9cb60e9e0",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261222122632_shared_payment_provider_readiness.sql",
+      "sha256": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261222144054_payment_canonical_evidence_links.sql",
+      "sha256": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261222154713_nmi_merchant_key_access_binding.sql",
+      "sha256": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771",
+      "host_extension_substitutions": 0
+    },
+    {
+      "file": "20261222163418_nmi_accepted_credential_scoped_contract.sql",
+      "sha256": "a5f6a826dd815b3323ba2f5720872d6302d2c1342c6a9a0464a9fd9ed22535c8",
+      "host_extension_substitutions": 0
+    }
+  ],
+  "status": "PASS_APPLICATION_SCHEMA_REPLAY",
+  "m15_test_only_fixture": true,
+  "legacy_before_migration_fixture": true,
+  "schema_counts": {
+    "public_tables": 190,
+    "public_functions": 207,
+    "application_tables": 189
+  },
+  "migration_count": 233,
+  "payment_proof": {
+    "status": "PASS",
+    "tenants": 2,
+    "merchant_accounts_per_tenant_per_provider": 2,
+    "providers": [
+      "paypal",
+      "stripe"
+    ],
+    "scoped_observations": 8,
+    "replay_denials": 8,
+    "legacy_connections_preserved": 12,
+    "canonical_fixture_events": 8,
+    "canonical_corroborations": 8,
+    "next29_unpublished_denials": 8,
+    "new_monetary_events_by_payment_import_or_link": 0
+  },
+  "nmi_access_proof": {
+    "status": "PASS",
+    "tenants": 2,
+    "nmi_accounts": 4,
+    "held_observations": 4,
+    "merchant_gateway_bindings_created": 0,
+    "cross_tenant_key_and_legacy_claim_denials": 2,
+    "canonical_denials": 4,
+    "new_monetary_events": 0,
+    "partner_access_required": false,
+    "self_service_claim_correction": true,
+    "foreign_claim_correction_denials": 1,
+    "direct_assurance_promotion_denied": true,
+    "shared_rotation_rpc_denied_atomically": true
+  },
+  "finished_at": "2026-12-22T16:47:08.727906+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "accepted_contract": "54c8910c766b4df2c45f2c269b9ff2548761be5c",
+  "source": "8f3791914fbaa7d5b2e56ca09ffc60dbab5f1b7f",
+  "branch": "feature/shared-payment-providers",
+  "original_intake": "2026-12-22T12:13:47.936000+00:00",
+  "captured_at": "2026-12-22T16:50:06.527938+00:00",
+  "elapsed_seconds": 16578,
+  "native_acceptance": {
+    "pass": 14,
+    "fail": 0,
+    "independent_postgresql_groups": 7
+  },
+  "provider_regression": {
+    "pass": 44,
+    "fail": 0
+  },
+  "full_application_schema": {
+    "migrations": 233,
+    "application_tables": 189,
+    "rehearsal_ledger_tables": 1,
+    "public_functions": 207,
+    "host_fixtures": "inert cron/Storage; no hosted-service proof",
+    "baseline": "serving f8bc5d4d schema plus exact payment migration overlays"
+  },
+  "application_typecheck": "PASS",
+  "broad_typecheck": "FAIL: preexisting unrelated/test ES5 diagnostics; application-only scope passes",
+  "node24_build": "PASS",
+  "focused_lint": "PASS",
+  "production_changes": false,
+  "live_credentials_or_imports": false,
+  "deployment": false,
+  "merchant_identity": "UNVERIFIED in credential-scoped mode",
+  "new_canonical_monetary_events": 0,
+  "nh_compatibility": "eleven NMI plus one PayPal synthetic preimages preserved; no production writes or new production validation",
+  "artifacts": {
+    "application-typecheck.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "broad-typecheck-diagnostic.log": {
+      "sha256": "d64d7c81919a6063532015d9bb378804f4960b476e7007d952ea6e6cf2c54ef6",
+      "bytes": 18777
+    },
+    "focused-lint.log": {
+      "sha256": "126461655dea274e8fd1cbc5d718d82dc6d4bec6d9cc7a0696270bf8b8130728",
+      "bytes": 267
+    },
+    "full-schema-replay.json": {
+      "sha256": "e8fa3bb599505b72cfecd995d1ea97fff94f5b33931f975caaae8b2cbbdf6472",
+      "bytes": 49228
+    },
+    "native-acceptance.tap": {
+      "sha256": "0122e651e5294b60861446c2a5b39eafbb69be4cad9f6873dda0428511175062",
+      "bytes": 3658
+    },
+    "nmi-full-schema-proof.json": {
+      "sha256": "0448cf1c914ac2d5b85afcc41eef473a9e6b4c3e3cb3420e296f0610edbe4438",
+      "bytes": 444
+    },
+    "node24-build.log": {
+      "sha256": "5ea4643a7f94cdc74202d0ddc67cd447f9c341532e5f0c0571d5971654c5d4c9",
+      "bytes": 24357
+    },
+    "paypal-stripe-native-proof.json": {
+      "sha256": "c713103987f18bb423cc5c0eaeaf8de7dee05790152ce53eed24acbb18948ca8",
+      "bytes": 382
+    },
+    "provider-regression.tap": {
+      "sha256": "fb46cc4c8d834816f78881844232a1ebf5dee433a9c137a7fc827e91a4a30b5f",
+      "bytes": 10370
+    },
+    "status-copy-lint.log": {
+      "sha256": "126461655dea274e8fd1cbc5d718d82dc6d4bec6d9cc7a0696270bf8b8130728",
+      "bytes": 267
+    }
+  },
+  "migration_sha256": {
+    "20261222163418_nmi_accepted_credential_scoped_contract.sql": "a5f6a826dd815b3323ba2f5720872d6302d2c1342c6a9a0464a9fd9ed22535c8",
+    "20261222122632_shared_payment_provider_readiness.sql": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+    "20261222154713_nmi_merchant_key_access_binding.sql": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771",
+    "20261222144054_payment_canonical_evidence_links.sql": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512"
+  },
+  "execution_source": "b26ff6e93d2971ab70d634ddf1298d1a7af1ac33",
+  "subsequent_source_delta": "status copy only; application typecheck and focused lint rerun PASS",
+  "local_cluster": "stopped after native proofs"
+}
