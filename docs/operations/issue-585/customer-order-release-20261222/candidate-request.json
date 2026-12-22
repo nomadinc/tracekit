@@ -1,0 +1,38 @@
+{
+  "id": "issue585-record-candidates-r1",
+  "status": "PROPOSED_INACTIVE_ONLY_NOT_AUTHORIZED",
+  "source": "c9c5d9355be69c388c0121bcc66b07b8c02bc64d",
+  "validity": "Starts at recorded explicit owner approval UTC; ends two hours later. Expired approvals do not apply.",
+  "operators": {
+    "owner": "Anthony / nomadinc",
+    "vercel": "existing anthony-6363 TraceKit operator",
+    "cloudflare": "existing authenticated operator for d1517c73e346286969b2ca57d7af7abf; fresh whoami required"
+  },
+  "prerequisites": [
+    "Bounded WS-022 acceptance of changed read/UI/release-gate scope",
+    "Fresh exact live rollback and effective configuration readback; stop on drift",
+    "Verified existing provider identity; no credential extraction or new permissions"
+  ],
+  "allowed": [
+    "Create at most one protected production-target staged Vercel deployment using vercel-command.json; no domain assignment",
+    "Upload at most one inactive Core tracekit-api version using exact source and a checksum-bound config preserving current 1e7 effective configuration/bindings/secrets; no traffic, preview, routing, trigger or queue changes"
+  ],
+  "rollback_targets": {
+    "ui": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+    "core": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+  },
+  "forbidden": [
+    "Promotion or alias/traffic/cron-target change",
+    "Database/onboarding writes or migration",
+    "Credentials/permissions/callback change",
+    "Historical reconciliation/republication",
+    "Maintenance holds or STOP change",
+    "Merge"
+  ],
+  "uncertainty": "Stop; read exact provider state before further action. No blind retry, fallback upload or deployment.",
+  "expected_evidence": [
+    "Immutable candidate IDs/URLs/source/build/configuration hashes",
+    "Original traffic/aliases and all five cron definitions/targets unchanged",
+    "Actual protected client pre-acceptance receipt or explicit BLOCKED"
+  ]
+}
