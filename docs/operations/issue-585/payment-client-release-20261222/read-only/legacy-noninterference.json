@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-22T17:24:30.983132Z",
+  "connections": {
+    "NH Discounts": {
+      "nmi": {
+        "connected": 7,
+        "degraded": 4
+      },
+      "paypal": {
+        "connected": 1
+      }
+    }
+  },
+  "total": 12,
+  "shared_payment_onboarding_connections": 0,
+  "active_payment_runs": 0,
+  "legacy_registry_sha256": "80cc0f87a5143f449aaa13283a12f20bd4f7f45d5144d5db9b86904b5d6b547e",
+  "pending_table_locks": 0,
+  "payment_transactions": {
+    "approximate_rows": 12492,
+    "total_bytes": 32514048
+  },
+  "observation": "Inventory preserved; four NMI connections were already degraded. No health repair or new financial validation waiver is inferred."
+}

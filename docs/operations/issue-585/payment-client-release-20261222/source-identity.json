@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-12-22T17:39:07.795615+00:00",
+  "first_recorded_preflight": "2026-12-22T17:23:03Z",
+  "original_qualified_intake": "2026-12-22T12:13:47.936000+00:00",
+  "elapsed_from_intake_seconds": 20022,
+  "accepted": {
+    "customers_orders": "7d8b1391bf928df07b802e547632343f9f1ab906",
+    "paypal_stripe": "d4813e9081e4a87e6b3cd6a347143cf80663f9c6",
+    "shared_nmi": "78e8a0ae416e7129c2922d01d31acaeff3c69137"
+  },
+  "integrated": {
+    "A": {
+      "commit": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+      "tree": "cb7102322e6ece0f6f3288905bb4fa371e705b41"
+    },
+    "B": {
+      "commit": "8120c658c47fb880cb7f365670be65ab78126424",
+      "tree": "6d7f38abd7d9afaf22914b7fcecbe06febca71b4"
+    }
+  },
+  "review": {
+    "accepted_receipt": "https://github.com/nomadinc/tracekit/pull/586#issuecomment-7960793212",
+    "accepted_receipt_sha256": "ba0de4f3444c5e1d93b1f66db11b4383c1260613b8c79b30ea03b5aac43dfcb1",
+    "handoff": "https://github.com/nomadinc/tracekit/issues/585#issuecomment-7960801876",
+    "transport_delta": "51f77279e47c3158b8e2a2d514504727a5db304d",
+    "transport_independent_disposition": "PENDING_BOUNDED_REVIEW_ONLY",
+    "accepted_findings_reopened": false,
+    "mandatory_transport_test_wiring": "6416668b4b43392fdddabdcdf5b3e26d09a209d3"
+  },
+  "whole_candidate_tree_replacement": false,
+  "production_authorized": false,
+  "updated_at": "2026-12-22T17:47:30.778780+00:00",
+  "preparation_elapsed_seconds": 1467
+}

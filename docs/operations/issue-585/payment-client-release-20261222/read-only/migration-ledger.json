@@ -1,0 +1,916 @@
+{
+  "migrations": [
+    {
+      "version": "000",
+      "name": "tracekit_legacy_baseline"
+    },
+    {
+      "version": "001",
+      "name": "tracekit_core_ledger"
+    },
+    {
+      "version": "002",
+      "name": "profit_engine_rollups"
+    },
+    {
+      "version": "003",
+      "name": "profit_order_rollup_persistence_key"
+    },
+    {
+      "version": "004",
+      "name": "integrations_credentials_metadata"
+    },
+    {
+      "version": "005",
+      "name": "payment_transaction_match_details"
+    },
+    {
+      "version": "006",
+      "name": "import_jobs_progress"
+    },
+    {
+      "version": "007",
+      "name": "paypal_platform_order_lookup_indexes"
+    },
+    {
+      "version": "008",
+      "name": "commerce_reference_paypal_event_fields"
+    },
+    {
+      "version": "009",
+      "name": "commerce_reference_maintenance_rpcs"
+    },
+    {
+      "version": "010",
+      "name": "wowboost_commerce_reference_backfill_index"
+    },
+    {
+      "version": "011",
+      "name": "connector_runtime_v1"
+    },
+    {
+      "version": "012",
+      "name": "wowboost_runtime_targeted_staging"
+    },
+    {
+      "version": "013",
+      "name": "wowboost_runtime_finalize_counts"
+    },
+    {
+      "version": "014",
+      "name": "identity_service_v1"
+    },
+    {
+      "version": "015",
+      "name": "identity_backfill_runtime_v1"
+    },
+    {
+      "version": "016",
+      "name": "identity_backfill_finalize_count_indexes"
+    },
+    {
+      "version": "017",
+      "name": "journey_events_ledger"
+    },
+    {
+      "version": "018",
+      "name": "journeys_engine"
+    },
+    {
+      "version": "019",
+      "name": "attribution_engine_v1"
+    },
+    {
+      "version": "020",
+      "name": "browser_touchpoint_ingestion_v1"
+    },
+    {
+      "version": "021",
+      "name": "browser_events_raw"
+    },
+    {
+      "version": "022",
+      "name": "journey_events_identify_event_type"
+    },
+    {
+      "version": "023",
+      "name": "browser_purchase_smoke_event"
+    },
+    {
+      "version": "024",
+      "name": "payout_engine_v1"
+    },
+    {
+      "version": "025",
+      "name": "workspace_onboarding_setup_wizard"
+    },
+    {
+      "version": "026",
+      "name": "event_explorer_indexes"
+    },
+    {
+      "version": "027",
+      "name": "notification_engine_state"
+    },
+    {
+      "version": "028",
+      "name": "customer_journey_explorer_indexes"
+    },
+    {
+      "version": "029",
+      "name": "operations_work_items"
+    },
+    {
+      "version": "030",
+      "name": "live_workspace_domain_events"
+    },
+    {
+      "version": "031",
+      "name": "live_workspace_operational_hardening"
+    },
+    {
+      "version": "032",
+      "name": "live_workspace_claim_consumer_rpc_fix"
+    },
+    {
+      "version": "033",
+      "name": "wowboost_receipt_refund_events"
+    },
+    {
+      "version": "034",
+      "name": "financial_issue_analysis_indexes"
+    },
+    {
+      "version": "035",
+      "name": "chargeback_ingestion_v1"
+    },
+    {
+      "version": "036",
+      "name": "financial_event_matches"
+    },
+    {
+      "version": "037",
+      "name": "integrations_settings_scheduled_import_columns"
+    },
+    {
+      "version": "038",
+      "name": "persistent_identity_and_tenancy"
+    },
+    {
+      "version": "039",
+      "name": "commerce_persistence_v1"
+    },
+    {
+      "version": "040",
+      "name": "commerce_control_plane_v1"
+    },
+    {
+      "version": "041",
+      "name": "commerce_connection_setup_idempotency"
+    },
+    {
+      "version": "042",
+      "name": "commerce_evidence_storage_v1"
+    },
+    {
+      "version": "043",
+      "name": "commerce_shadow_ingestion_v1"
+    },
+    {
+      "version": "044",
+      "name": "commerce_refund_normalization_v1"
+    },
+    {
+      "version": "045",
+      "name": "commerce_dispute_reconciliation_v1"
+    },
+    {
+      "version": "046",
+      "name": "chargeback_investigation_foundation"
+    },
+    {
+      "version": "047",
+      "name": "everflow_commas_linkage_v2"
+    },
+    {
+      "version": "048",
+      "name": "investigation_runtime_v1"
+    },
+    {
+      "version": "049",
+      "name": "investigation_branches_v1"
+    },
+    {
+      "version": "050",
+      "name": "continuous_commerce_intelligence_v1"
+    },
+    {
+      "version": "051",
+      "name": "tkid_journey_evidence_v1"
+    },
+    {
+      "version": "052",
+      "name": "production_intelligence_readiness_v1"
+    },
+    {
+      "version": "053",
+      "name": "production_worker_abuse_erasure_v1"
+    },
+    {
+      "version": "054",
+      "name": "managed_tkid_origin_registry_v1"
+    },
+    {
+      "version": "055",
+      "name": "tkid_continuity_relay_v1"
+    },
+    {
+      "version": "056",
+      "name": "database_quiescence_observability_v1"
+    },
+    {
+      "version": "057",
+      "name": "integration_credential_key_versioning_v1"
+    },
+    {
+      "version": "058",
+      "name": "integrations_credentials_authorization_hardening"
+    },
+    {
+      "version": "059",
+      "name": "integration_credential_legacy_lineages_v1"
+    },
+    {
+      "version": "060",
+      "name": "systemic_service_role_table_acl_convergence"
+    },
+    {
+      "version": "061",
+      "name": "systemic_function_acl_convergence"
+    },
+    {
+      "version": "062",
+      "name": "tkid_relay_trigger_function_acl_convergence"
+    },
+    {
+      "version": "063",
+      "name": "first_admin_bootstrap"
+    },
+    {
+      "version": "064",
+      "name": "commerce_sync_frequency"
+    },
+    {
+      "version": "065",
+      "name": "quota_bootstrap_retry_recovery"
+    },
+    {
+      "version": "066",
+      "name": "quota_bootstrap_chain_recovery"
+    },
+    {
+      "version": "067",
+      "name": "quota_bootstrap_root_self_reference_fix"
+    },
+    {
+      "version": "068",
+      "name": "runtime_dispatch_diagnostic_replay"
+    },
+    {
+      "version": "069",
+      "name": "early_ack_observability_replay"
+    },
+    {
+      "version": "070",
+      "name": "workers_request_cache_fixed_replay"
+    },
+    {
+      "version": "071",
+      "name": "commerce_dispute_webhooks_v1"
+    },
+    {
+      "version": "072",
+      "name": "commerce_dispute_webhooks_071_recovery"
+    },
+    {
+      "version": "073",
+      "name": "commerce_dispute_webhook_acl_hardening"
+    },
+    {
+      "version": "074",
+      "name": "historical_backfill_resumable_release"
+    },
+    {
+      "version": "075",
+      "name": "legacy_historical_backfill_recovery"
+    },
+    {
+      "version": "076",
+      "name": "legacy_historical_backfill_recovery_075_repair"
+    },
+    {
+      "version": "077",
+      "name": "operator_one_shot_continuous_shadow"
+    },
+    {
+      "version": "078",
+      "name": "requeue_stranded_operator_one_shot"
+    },
+    {
+      "version": "079",
+      "name": "requeue_stranded_operator_one_shot_qualified"
+    },
+    {
+      "version": "080",
+      "name": "provider_ordering_verification_dispatch"
+    },
+    {
+      "version": "081",
+      "name": "ordering_evidence_only_recovery"
+    },
+    {
+      "version": "089",
+      "name": "everflow_affiliates_v1"
+    },
+    {
+      "version": "090",
+      "name": "everflow_advertisers_v1"
+    },
+    {
+      "version": "091",
+      "name": "everflow_offers_v1"
+    },
+    {
+      "version": "092",
+      "name": "everflow_conversion_api_ingestion"
+    },
+    {
+      "version": "093",
+      "name": "everflow_event_reversal_history"
+    },
+    {
+      "version": "094",
+      "name": "everflow_api_raw_evidence"
+    },
+    {
+      "version": "095",
+      "name": "allow_normalized_evidence_hash_metadata"
+    },
+    {
+      "version": "096",
+      "name": "everflow_scheduler_runtime"
+    },
+    {
+      "version": "20260829070453",
+      "name": "commas_order_identity_projection"
+    },
+    {
+      "version": "20260830025716",
+      "name": "everflow_batched_order_backfill"
+    },
+    {
+      "version": "20260830032255",
+      "name": "everflow_order_linkage_v2"
+    },
+    {
+      "version": "20260830032304",
+      "name": "everflow_order_linkage_v2_metadata_fix"
+    },
+    {
+      "version": "20260830041705",
+      "name": "everflow_cron_runtime_telemetry"
+    },
+    {
+      "version": "20260830053340",
+      "name": "everflow_reconciliation_lookup_indexes"
+    },
+    {
+      "version": "20260830053927",
+      "name": "everflow_reconciliation_pg_cron"
+    },
+    {
+      "version": "20260830193227",
+      "name": "product_mapping_intelligence_foundation"
+    },
+    {
+      "version": "20260830193240",
+      "name": "expand_pbs_catalog_and_seed_mapping_intelligence"
+    },
+    {
+      "version": "20260830193247",
+      "name": "correct_pbs_mapping_seed_normalization"
+    },
+    {
+      "version": "20260830193254",
+      "name": "atomic_bulk_product_mapping_decisions"
+    },
+    {
+      "version": "20260830194215",
+      "name": "everflow_financial_projection_idempotency"
+    },
+    {
+      "version": "20260830220012",
+      "name": "add_product_mapping_price_evidence_and_correct_growth_partner"
+    },
+    {
+      "version": "20260830222732",
+      "name": "everflow_checkout_bundle_linkage_v3"
+    },
+    {
+      "version": "20260830224050",
+      "name": "complete_commas_canonical_catalog"
+    },
+    {
+      "version": "20260830224941",
+      "name": "add_millionaire_interview_order_bump"
+    },
+    {
+      "version": "20260831010201",
+      "name": "add_commas_economic_order_allocations"
+    },
+    {
+      "version": "20260831014400",
+      "name": "frozen_commas_economic_allocation_manifest"
+    },
+    {
+      "version": "20260831031559",
+      "name": "everflow_linkage_refinements_v4"
+    },
+    {
+      "version": "20260831031651",
+      "name": "everflow_duplicate_confidence_band"
+    },
+    {
+      "version": "20260831032600",
+      "name": "recommend_5m6yv_oto2_platinum"
+    },
+    {
+      "version": "20260831040203",
+      "name": "everflow_financial_reconciliation_v1"
+    },
+    {
+      "version": "20260831043314",
+      "name": "everflow_financial_reconciliation_v2"
+    },
+    {
+      "version": "20260831054841",
+      "name": "commas_deep_reconciliation_cadence_lifecycle"
+    },
+    {
+      "version": "20260902024816",
+      "name": "everflow_click_events"
+    },
+    {
+      "version": "20260903054329",
+      "name": "commas_provider_observed_attribution_foundation"
+    },
+    {
+      "version": "20260904052500",
+      "name": "everflow_cron_deployment_provenance"
+    },
+    {
+      "version": "20260910161316",
+      "name": "everflow_firehose_v1"
+    },
+    {
+      "version": "20260911211717",
+      "name": "commas_dispute_overlap_idempotency"
+    },
+    {
+      "version": "20260913224039",
+      "name": "reconcile_commas_provider_observations_v2"
+    },
+    {
+      "version": "20260914043832",
+      "name": "commas_attribution_measurement_epoch_v1"
+    },
+    {
+      "version": "20260914043837",
+      "name": "commas_attribution_quality_read_v1"
+    },
+    {
+      "version": "20260914045641",
+      "name": "commas_attribution_conflicts_set_based_v2"
+    },
+    {
+      "version": "20260914203000",
+      "name": "everflow_firehose_routing_observations"
+    },
+    {
+      "version": "20260915051911",
+      "name": "commas_refund_seller_cost_correction_foundation"
+    },
+    {
+      "version": "20260915051929",
+      "name": "commas_refund_seller_cost_correction_execution"
+    },
+    {
+      "version": "20260915051946",
+      "name": "commas_refund_seller_cost_correction_fingerprint"
+    },
+    {
+      "version": "20260915054632",
+      "name": "shopify_order_person_link"
+    },
+    {
+      "version": "20260915152942",
+      "name": "shopify_everflow_utm_normalization"
+    },
+    {
+      "version": "20260917175606",
+      "name": "commas_refund_forward_ownership_v1"
+    },
+    {
+      "version": "20260917175610",
+      "name": "commas_refund_created_observations_v1"
+    },
+    {
+      "version": "20260917175616",
+      "name": "commas_refund_transaction_epoch_guard"
+    },
+    {
+      "version": "20260917175617",
+      "name": "commas_refund_created_financial_gate"
+    },
+    {
+      "version": "20260917213752",
+      "name": "typed_credential_active_uniqueness"
+    },
+    {
+      "version": "20260917222939",
+      "name": "restore_commerce_webhook_receipts"
+    },
+    {
+      "version": "20260918032437",
+      "name": "restore_commerce_order_lines_id_default"
+    },
+    {
+      "version": "20260918051637",
+      "name": "restore_next29_subscription_dispute_schema"
+    },
+    {
+      "version": "20260918054652",
+      "name": "restore_next29_scheduler_rpcs"
+    },
+    {
+      "version": "20260919053748",
+      "name": "core_commerce_relationships_explain_v1"
+    },
+    {
+      "version": "20260919060613",
+      "name": "backfill_explain_provider_relationships"
+    },
+    {
+      "version": "20260919062742",
+      "name": "explain_method_relationship_safety"
+    },
+    {
+      "version": "20260919214602",
+      "name": "commerce_transaction_relationship_evidence"
+    },
+    {
+      "version": "20260919233921",
+      "name": "checkoutchamp_transaction_attribution_evidence"
+    },
+    {
+      "version": "20260920000304",
+      "name": "checkoutchamp_managed_evidence_payload"
+    },
+    {
+      "version": "20260921222059",
+      "name": "commas_direct_attribution_hardening"
+    },
+    {
+      "version": "20260922025056",
+      "name": "commas_journey_assignment_repair"
+    },
+    {
+      "version": "20260922034620",
+      "name": "fix_commas_journey_repair_status"
+    },
+    {
+      "version": "20260922034633",
+      "name": "fix_commas_journey_repair_status"
+    },
+    {
+      "version": "20260922043023",
+      "name": "commas_everflow_backfill_batched"
+    },
+    {
+      "version": "20260922054757",
+      "name": "commas_everflow_fast_batch_v2"
+    },
+    {
+      "version": "20260923052449",
+      "name": "commas_provider_tkid_contract"
+    },
+    {
+      "version": "20260923062629",
+      "name": "push_button_tkid_source"
+    },
+    {
+      "version": "20260924024012",
+      "name": "ecowatt_tkid_pilot_source"
+    },
+    {
+      "version": "20260924053000",
+      "name": "converge_operational_product_health_state"
+    },
+    {
+      "version": "20260924053100",
+      "name": "enable_subscription_source_mapping_type"
+    },
+    {
+      "version": "20260924053200",
+      "name": "correct_typed_credential_rotation"
+    },
+    {
+      "version": "20260924055441",
+      "name": "provision_tkid_origin_registry_access_v1"
+    },
+    {
+      "version": "20260926060810",
+      "name": "tkid_bounded_proof_enforcement_v1"
+    },
+    {
+      "version": "20260926190838",
+      "name": "tkid_retention_erasure_execution_v1"
+    },
+    {
+      "version": "20260926231339",
+      "name": "mcp_action_authorization_atomic_consumption"
+    },
+    {
+      "version": "20260927023307",
+      "name": "fix_mcp_action_authorization_rpc_ambiguity"
+    },
+    {
+      "version": "20260927023943",
+      "name": "mcp_action_authorization_consumption_invariant"
+    },
+    {
+      "version": "20260927033211",
+      "name": "mcp_internal_marker_execution_adapter"
+    },
+    {
+      "version": "20260927041927",
+      "name": "tkid_interrupted_event_recovery_v1"
+    },
+    {
+      "version": "20260927175604",
+      "name": "mcp_external_action_audit"
+    },
+    {
+      "version": "20260927180625",
+      "name": "tkid_browser_instrumentation_config_v1"
+    },
+    {
+      "version": "20260927232349",
+      "name": "mcp_external_mutation_audit_table"
+    },
+    {
+      "version": "20260927232403",
+      "name": "mcp_external_mutation_audit_rpc"
+    },
+    {
+      "version": "20260928020850",
+      "name": "mcp_action_execution_results"
+    },
+    {
+      "version": "20260928020904",
+      "name": "mcp_action_execution_results_service_role_acl_hardening"
+    },
+    {
+      "version": "20260928023029",
+      "name": "mcp_action_intents_confirmations"
+    },
+    {
+      "version": "20260928043149",
+      "name": "mcp_authorization_envelope_created_at"
+    },
+    {
+      "version": "20260928053335",
+      "name": "mcp_evidence_limit_acceptances"
+    },
+    {
+      "version": "20260928053346",
+      "name": "mcp_evidence_limit_acceptances_acl_hardening"
+    },
+    {
+      "version": "20260929050225",
+      "name": "ws016_m5_everflow_provider_order_reconciliation_v5"
+    },
+    {
+      "version": "20260929050643",
+      "name": "ws016_m5_everflow_provider_order_reconciliation_v5_finalize"
+    },
+    {
+      "version": "20260929051428",
+      "name": "ws016_m5_provider_agnostic_connection_pause"
+    },
+    {
+      "version": "20260929052158",
+      "name": "ws016_m5_provider_account_bindings"
+    },
+    {
+      "version": "20260929052231",
+      "name": "ws016_m5_platform_order_tenancy_binding"
+    },
+    {
+      "version": "20260929055114",
+      "name": "ws016_m5_platform_order_default_tenancy_binding"
+    },
+    {
+      "version": "20261001030159",
+      "name": "ws016_m6_platform_owner_bootstrap"
+    },
+    {
+      "version": "20261001032507",
+      "name": "m14_pbs_accufy_tenancy_convergence_v2_definition"
+    },
+    {
+      "version": "20261001034853",
+      "name": "m14_pbs_accufy_uuid_fix_definition"
+    },
+    {
+      "version": "20261001053657",
+      "name": "ws016_m6_platform_owner_service_execute"
+    },
+    {
+      "version": "20261001053738",
+      "name": "m14_pbs_accufy_confidence_fix_definition"
+    },
+    {
+      "version": "20261001061138",
+      "name": "mcp_provider_action_intents"
+    },
+    {
+      "version": "20261001210243",
+      "name": "m15_stem_labs_workspace_authorization"
+    },
+    {
+      "version": "20261001220612",
+      "name": "m15_commerce_cron_runtime_telemetry"
+    },
+    {
+      "version": "20261001221715",
+      "name": "ws016_m6_platform_org_catalog_rpc"
+    },
+    {
+      "version": "20261001222109",
+      "name": "m15_resumable_scheduled_deep_chunks"
+    },
+    {
+      "version": "20261001231454",
+      "name": "m15_shopify_mutation_recovery"
+    },
+    {
+      "version": "20261002002800",
+      "name": "m15_shopify_confirmation_resolver"
+    },
+    {
+      "version": "20261002035918",
+      "name": "ws016_marketing_authorization_foundation"
+    },
+    {
+      "version": "20261002040259",
+      "name": "fix_scheduled_deep_completion_identity"
+    },
+    {
+      "version": "20261004024308",
+      "name": "shopify_tenant_safe_order_identity"
+    },
+    {
+      "version": "20261004040000",
+      "name": "edge_intelligence_v1_delivery_credentials"
+    },
+    {
+      "version": "20261004063517",
+      "name": "20261004060000_atomic_governed_action_confirmation"
+    },
+    {
+      "version": "20261004175820",
+      "name": "authoritative_shopify_execution_replay"
+    },
+    {
+      "version": "20261004182846",
+      "name": "ws016_marketing_reporting_foundation"
+    },
+    {
+      "version": "20261004191407",
+      "name": "ws016_marketing_incremental_runtime"
+    },
+    {
+      "version": "20261004193919",
+      "name": "ws016_google_ads_scheduler_control_plane"
+    },
+    {
+      "version": "20261004200654",
+      "name": "ws016_google_ads_one_shot_scheduler_proof"
+    },
+    {
+      "version": "20261004201500",
+      "name": "runtime_schema_readiness_v1"
+    },
+    {
+      "version": "20261004202000",
+      "name": "m5b_action_notification_state"
+    },
+    {
+      "version": "20261004204330",
+      "name": "edge_intelligence_v1_ingestion"
+    },
+    {
+      "version": "20261004204336",
+      "name": "fix_edge_intelligence_pgcrypto_resolution"
+    },
+    {
+      "version": "20261004204342",
+      "name": "edge_intelligence_multitenant_delivery"
+    },
+    {
+      "version": "20261004222824",
+      "name": "ws016_marketing_cron_runtime_telemetry"
+    },
+    {
+      "version": "20261007033258",
+      "name": "m5b_action_notification_state_acl_hardening"
+    },
+    {
+      "version": "20261007045242",
+      "name": "ws016_google_ads_daily_canary_activation"
+    },
+    {
+      "version": "20261007052825",
+      "name": "ws019_m44_phase_b_acceptance_fixture"
+    },
+    {
+      "version": "20261007055014",
+      "name": "ws020_customer_invitations"
+    },
+    {
+      "version": "20261007055158",
+      "name": "ws021_platform_admin_provisioning"
+    },
+    {
+      "version": "20261007055937",
+      "name": "ws020_canonical_customer_order_read_model"
+    },
+    {
+      "version": "20261007174059",
+      "name": "ws020_invitation_email_delivery"
+    },
+    {
+      "version": "20261007175026",
+      "name": "ws019_m44_phase_b_confirmation_boundary_repair"
+    },
+    {
+      "version": "20261009045312",
+      "name": "ws016_google_ads_daily_due_alignment"
+    },
+    {
+      "version": "20261011213724",
+      "name": "ws001_everflow_provider_order_lookup_index"
+    },
+    {
+      "version": "20261011214746",
+      "name": "ws001_commas_refund_uuid_lookup"
+    },
+    {
+      "version": "20261012233629",
+      "name": "ws001_everflow_source_coverage_certification"
+    },
+    {
+      "version": "20261013001508",
+      "name": "ws001_everflow_certificate_safe_digest_references"
+    },
+    {
+      "version": "20261013175844",
+      "name": "commas_refund_created_test_data_exclusions"
+    },
+    {
+      "version": "20261014034517",
+      "name": "ws001_dispute_source_currency_contract"
+    },
+    {
+      "version": "20261105162517",
+      "name": "ws021_client_context_orders_only_onboarding"
+    },
+    {
+      "version": "20261221170810",
+      "name": "business_context_publication"
+    },
+    {
+      "version": "20261221191210",
+      "name": "publication_service_acl_boundary"
+    },
+    {
+      "version": "20261221200721",
+      "name": "commerce_publication_onboarding"
+    },
+    {
+      "version": "20261222001334",
+      "name": "next29_webhook_order_schedule_lease"
+    }
+  ]
+}

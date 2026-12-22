@@ -1,0 +1,35 @@
+{
+  "id": "issue585-nmi-after-payment-a-r1",
+  "authorized": false,
+  "window": "actual approval UTC+2h",
+  "source": "8120c658c47fb880cb7f365670be65ab78126424",
+  "requires": "Exact prior Release A acceptance and compatible source/readback; regenerate migration/schema/rollback targets from actual A deployment, never reuse old9Ti/1e7 as assumed current.",
+  "migrations": [
+    {
+      "version": "20261222154713",
+      "name": "nmi_merchant_key_access_binding",
+      "path": "supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql",
+      "sha256": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771",
+      "bytes": 31233
+    },
+    {
+      "version": "20261222163418",
+      "name": "nmi_accepted_credential_scoped_contract",
+      "path": "supabase/migrations/20261222163418_nmi_accepted_credential_scoped_contract.sql",
+      "sha256": "a5f6a826dd815b3323ba2f5720872d6302d2c1342c6a9a0464a9fd9ed22535c8",
+      "bytes": 15476
+    },
+    {
+      "version": "20261222170849",
+      "name": "nmi_cross_assurance_key_guard",
+      "path": "supabase/migrations/20261222170849_nmi_cross_assurance_key_guard.sql",
+      "sha256": "0253116d80ed19f7b362619c94231603fc2c6d79e0b671b2de08e5a92e40bc15",
+      "bytes": 14344
+    }
+  ],
+  "install_artifact_sha256": "73d1f1cef4fb11ac27c3f69bcc1da7cbe8978aa6c7de000e3d4282ea8f262d9d",
+  "Core_uploads": 0,
+  "UI_builds": 1,
+  "reason": "Core reachable source identical; reuse accepted active Core. New NMI UI is changed.",
+  "activation": "Separate eligible client onboarding authorization; UNVERIFIED merchant financial hold remains."
+}

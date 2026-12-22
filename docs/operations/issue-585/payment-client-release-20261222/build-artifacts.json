@@ -1,0 +1,42 @@
+{
+  "A": {
+    "source": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+    "local_build_path": "/private/tmp/issue585-payment-release-integration-20261222/ui/.next-build",
+    "build_id": "GipU6PwS7A7ggnzWBuBP7",
+    "runtime_files": 1142,
+    "files_manifest_sha256": "d3c508819ee341e15b6443d4ec5cc396c74ffb1e17e4e890eac350989a62b0ef",
+    "node": "24",
+    "production_typecheck": "PASS",
+    "hosted_candidate": "NOT_CREATED",
+    "deployment_artifact": "New protected production-target hosted build required with inherited production configuration; do not upload this local test build as production prebuilt.",
+    "build_source": "51f77279e47c3158b8e2a2d514504727a5db304d",
+    "reuse_reason": "Only mandatory test command changed after this successful build; all runtime files and dependencies byte-identical. No unchanged component rebuild."
+  },
+  "B": {
+    "source": "8120c658c47fb880cb7f365670be65ab78126424",
+    "local_build_path": "/private/tmp/issue585-nmi-release-integration-20261222/ui/.next-build",
+    "build_id": "IrYtv65dtSYpcew9X3df5",
+    "runtime_files": 1146,
+    "files_manifest_sha256": "66408a52b38067c0f28dba02cbaad9bda05a50916a19136c9cd975150e7c79c4",
+    "node": "24",
+    "production_typecheck": "PASS",
+    "hosted_candidate": "NOT_CREATED",
+    "deployment_artifact": "New protected production-target hosted build required with inherited production configuration; do not upload this local test build as production prebuilt.",
+    "build_source": "886d33ddb2fa3c068ab14782c360239374a23356",
+    "reuse_reason": "Only mandatory test command changed after this successful build; all runtime files and dependencies byte-identical. No unchanged component rebuild."
+  },
+  "Core": {
+    "local_bundle": "/private/tmp/issue585-payment-release-preflight-20261222/release-a/core-artifact/index.js",
+    "sha256": "db1561fccef3de833ead30fd04f2de6c2b1e748ccfc0ca89d025280e2370cc25",
+    "source_map_sha256": "3be967e99220b0cc44fbaab3a1c0a10f0fe555925a1aff697ca0416a38938592",
+    "shared_by": [
+      "A",
+      "B"
+    ],
+    "reachable_repository_files_unchanged": 64,
+    "upload_count": 1,
+    "uploaded": false,
+    "no_bundle_dry_run": "PASS; emitted artifact SHA-256 identical",
+    "rendered_local_config_sha256": "b4a5aab361bbeb747d0eb1cce6b61968b43ebde4ead6db1449ed0d87c5edf8ef"
+  }
+}

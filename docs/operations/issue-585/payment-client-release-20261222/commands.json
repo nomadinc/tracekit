@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_ONLY_NOT_AUTHORIZED",
+  "source_archive": "Create a clean git archive of the selected full immutable integrated source; do not deploy an older provider tree or untracked files.",
+  "database": {
+    "executable": "/private/etc/tracekit-owner-release/bin/psql",
+    "argv": ["-X", "--no-password", "-v", "ON_ERROR_STOP=1", "service=issue585-admin", "--file", "EXACT_SELECTED_CHECKSUM_BOUND_INSTALL_ENVELOPE"],
+    "environment_names": ["PGSERVICEFILE", "PGPASSFILE"],
+    "scope": "Existing owner-private verify-full service and passfile. Only after exact owner staging approval and matching fresh checks; capture private output. Never supabase db push. On uncertainty, catalog/ledger reconciliation only."
+  },
+  "Core": {
+    "render": ["python3", "render-core-config.py", "--bundle", "HASH_VERIFIED_COMPILED_INDEX_JS", "--out", "OWNER_PRIVATE_RENDERED_CONFIG"],
+    "upload_argv": ["node", "EXISTING_PINNED_WRANGLER_BIN", "versions", "upload", "--config", "OWNER_PRIVATE_RENDERED_CONFIG"],
+    "constraint": "Exactly one inactive version; no_bundle preserves tested artifact bytes. Render/upload config retains preview_urls=false and keep_vars=true; Access protection and separately approved preview enablement are distinct operations. Bind actual returned ID/config/version URL before UI creation; no preview alias or traffic deployment."
+  },
+  "UI": {
+    "node": "/Users/nomadm/.npm/_npx/fc23813621ce8aaa/node_modules/node/bin/node",
+    "cli": "/private/tmp/issue585-grantd-vercel-cli/node_modules/vercel/dist/vc.js",
+    "argv": ["deploy", "--prod", "--skip-domain", "--project", "prj_vHEklwWR4NABtKnmlasXrDNbudfH", "--scope", "tracekit", "--yes", "--no-wait", "--json", "--meta", "githubCommitSha=EXACT_SELECTED_SOURCE"],
+    "cwd": "ui directory of selected exact-source archive",
+    "per_deployment": "Preserve the three existing publication/webhook overrides in configuration.json. Bind staging mode, exact returned Core version/origin,2h expiry, live origins, and Access identity privately. Never pass secret values in OS process arguments. Use the prepared in-process CLI wrapper with a0600 private invocation JSON after owner authority is verified. No project-wide env changes."
+  },
+  "promotion": {
+    "render": ["python3", "render-promotion.py", "--variant", "A_OR_B", "--pre", "PRIVATE_ACTUAL_CLIENT_PRE_RECEIPT", "--out", "FRESH_EXACT_OWNER_REQUEST"],
+    "execute": "Only after exact owner promotion authorization: activate the exact accepted Core first, then vercel promote the exact same staged production-target UI. Bind complete actual UI/Core/schema targets and full account/context coverage; never alias-only identity."
+  },
+  "callback": "Use workos-callback-supplement.json; derive both exact URIs from the actual one READY protected deployment, read/CAS/read preserving all other entries and defaults.",
+  "checks": ["node scripts/release/validate-acceptance.mjs --phase pre --source FULL_SELECTED_COMMIT --receipt PRIVATE_PRE", "node scripts/release/validate-acceptance.mjs --phase post --source FULL_SELECTED_COMMIT --receipt PRIVATE_POST --pre PRIVATE_PRE"]
+}

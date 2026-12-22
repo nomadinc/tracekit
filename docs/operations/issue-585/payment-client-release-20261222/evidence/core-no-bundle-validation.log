@@ -1,0 +1,44 @@
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mFailed to write to log file Error: EPERM: operation not permitted, open '/Users/nomadm/Library/Preferences/.wrangler/logs/wrangler-2026-12-22_17-39-50_717.log'[0m
+
+      at async open (node:internal/fs/promises:1345:25)
+      at async writeFile (node:internal/fs/promises:1972:14)
+      at async /private/tmp/tracekit-payment-staging-20261222/api/node_modules/wrangler/wrangler-dist/cli.js:41759:7
+      at async Mutex.runWith (/private/tmp/tracekit-payment-staging-20261222/api/node_modules/miniflare/dist/src/index.js:51730:48)
+      at async appendToDebugLogFile (/private/tmp/tracekit-payment-staging-20261222/api/node_modules/wrangler/wrangler-dist/cli.js:41756:3) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'open',
+    path: '/Users/nomadm/Library/Preferences/.wrangler/logs/wrangler-2026-12-22_17-39-50_717.log'
+  }
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mWould have written: [0m
+
+  --- 2026-12-22T17:39:50.814Z debug
+  🪵  Writing logs to "/Users/nomadm/Library/Preferences/.wrangler/logs/wrangler-2026-12-22_17-39-50_717.log"
+  ---
+  
+
+
+
+ ⛅️ wrangler 4.63.0 (update available 4.177.0)
+──────────────────────────────────────────────
+Total Upload: 2609.89 KiB / gzip: 486.72 KiB
+Your Worker has access to the following bindings:
+Binding                                                                                       Resource                  
+env.continuous_commerce (continuous-commerce)                                                 Queue                     
+env.everflow_firehose (tracekit-everflow-firehose)                                            Queue                     
+env.wowboost_imports (wowboost-imports)                                                       Queue                     
+env.CONTINUOUS_COMMERCE_RUNTIME (tracekit-continuous-runtime)                                 Worker                    
+env.SUPABASE_URL ("https://uoeosoiegatlqtzemsfv.supabase...")                                 Environment Variable      
+env.TRACEKIT_AUTO_LINK_OUTBOUND ("true")                                                      Environment Variable      
+env.TRACEKIT_COMMERCE_KILL_SWITCH ("enabled")                                                 Environment Variable      
+env.TRACEKIT_COMMERCE_SCHEDULER_ENABLED ("true")                                              Environment Variable      
+env.TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED ("false")                                         Environment Variable      
+env.TRACEKIT_ROOT_DOMAIN ("buyecowatt.com")                                                   Environment Variable      
+env.TRACEKIT_TKID_ERASURE_EXECUTOR_ENABLED ("false")                                          Environment Variable      
+env.TRACEKIT_TKID_RELAY_ENABLED ("false")                                                     Environment Variable      
+env.TRACEKIT_TKID_RELAY_ORIGIN ("https://journey.trace-kit.io")                               Environment Variable      
+
+--dry-run: exiting now.
+🪵  Logs were written to "/Users/nomadm/Library/Preferences/.wrangler/logs/wrangler-2026-12-22_17-39-50_717.log"

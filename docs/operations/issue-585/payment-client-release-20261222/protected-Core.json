@@ -1,0 +1,68 @@
+{
+  "status": "OFFLINE_TRANSPORT_IMPLEMENTED_PENDING_DELTA_ACCEPTANCE_AND_OWNER_SETUP",
+  "worker": "tracekit-api",
+  "worker_tag": "31573ad90dc34277b780da162ce97a2c",
+  "account": "d1517c73e346286969b2ca57d7af7abf",
+  "current_workers_dev": false,
+  "current_version_urls": false,
+  "existing_Access_apps": 0,
+  "Zero_Trust_admin_capability": "NOT_ESTABLISHED: existing refreshed Wrangler session Access organization read403; no Access write scopes. Owner must use existing authorized Cloudflare administrator session; no token/permission creation inferred.",
+  "minimum_setup": [
+    "Confirm existing Zero Trust administration; never enable all-workers/all-traffic protection.",
+    "Create one2hour Service Auth identity, one self_hosted Access app, destination preview_worker for this exact Worker only, default deny and single-token policy.",
+    "Keep workers_dev=false and version URLs disabled during upload. Only after the preview-only deny policy and exact inactive version are verified, set previews_enabled=true in the explicitly authorized separate subdomain operation; verify deny/readback.",
+    "Upload only one inactive Core version; no0percent deployment override or traffic mutation. Bind actual returned version ID/URL/code/config.",
+    "Verify anonymous deny and authenticated GET exact candidate/config/evidence. Staged UI sends Access headers only for pinned read paths; no writes, redirects or fallback.",
+    "After post acceptance, disable version URLs first and verify; revoke exact service token; remove only created Access app if authorized. Never remove protection first."
+  ],
+  "provider_requests": {
+    "app": {
+      "method": "POST",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/access/apps",
+      "body": {
+        "type": "self_hosted",
+        "name": "issue585-payment-staging-r1",
+        "destinations": [
+          {
+            "type": "preview_worker",
+            "worker_id": "31573ad90dc34277b780da162ce97a2c"
+          }
+        ],
+        "policies": [
+          {
+            "name": "exact-staged-server-only",
+            "decision": "non_identity",
+            "include": [
+              {
+                "service_token": {
+                  "token_id": "BIND_ACTUAL_RETURNED_PRIVATE_ID"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "service_token": {
+      "method": "POST",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/access/service_tokens",
+      "body": {
+        "name": "issue585-payment-staging-r1",
+        "duration": "2h"
+      }
+    },
+    "enable_after_deny_verified": {
+      "method": "POST",
+      "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/workers/scripts/tracekit-api/subdomain",
+      "body": {
+        "enabled": false,
+        "previews_enabled": true
+      }
+    }
+  },
+  "references": [
+    "https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/",
+    "https://developers.cloudflare.com/workers/configuration/cloudflare-access/"
+  ],
+  "wrangler_session": "Existing session refreshed with whoami; Workers verified. Apps read empty and organization read403 under refreshed session at2026-12-22T17:35:16Z."
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-22T17:46:57.163960Z",
+  "commerce_scheduler": {
+    "8f6bb14b-2126-49b8-bfdb-c60edbc3549b": "enabled",
+    "ab757103-4ad9-4fd8-a3f1-3f5adaee9b03": "enabled"
+  },
+  "mutations": 0,
+  "connection_specific_pauses": "preserve; new connection scheduling still checks existing commerce_schedule_permitted"
+}

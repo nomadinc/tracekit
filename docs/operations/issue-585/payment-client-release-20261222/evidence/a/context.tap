@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: proxy rejects unauthenticated and unauthorized persistent sessions before upstream access
+ok 1 - proxy rejects unauthenticated and unauthorized persistent sessions before upstream access
+  ---
+  duration_ms: 21.132125
+  type: 'test'
+  ...
+# Subtest: authorized list request uses only the fixed upstream path and injects the server secret
+ok 2 - authorized list request uses only the fixed upstream path and injects the server secret
+  ---
+  duration_ms: 2.275625
+  type: 'test'
+  ...
+# Subtest: proxy rejects arbitrary operations, query injection, tenant overrides, and malformed imports
+ok 3 - proxy rejects arbitrary operations, query injection, tenant overrides, and malformed imports
+  ---
+  duration_ms: 5.629375
+  type: 'test'
+  ...
+# Subtest: authorized import preserves the bounded contract and sanitizes the upstream result
+ok 4 - authorized import preserves the bounded contract and sanitizes the upstream result
+  ---
+  duration_ms: 1.364041
+  type: 'test'
+  ...
+# Subtest: status is available through the same fixed proxy boundary and unsafe upstream errors are sanitized
+ok 5 - status is available through the same fixed proxy boundary and unsafe upstream errors are sanitized
+  ---
+  duration_ms: 1.163375
+  type: 'test'
+  ...
+# Subtest: cross-origin browser requests are rejected before authorization
+ok 6 - cross-origin browser requests are rejected before authorization
+  ---
+  duration_ms: 0.190167
+  type: 'test'
+  ...
+# Subtest: Gateway Wizard uses only the narrow application proxy and its client boundary contains no admin secret reference
+ok 7 - Gateway Wizard uses only the narrow application proxy and its client boundary contains no admin secret reference
+  ---
+  duration_ms: 0.409542
+  type: 'test'
+  ...
+# Subtest: two tenant organizations see only owned legacy accounts and foreign direct imports are denied
+ok 8 - two tenant organizations see only owned legacy accounts and foreign direct imports are denied
+  ---
+  duration_ms: 1.347208
+  type: 'test'
+  ...
+# Subtest: P-A01 actual connection list excludes same-organization inaccessible Business Context
+ok 9 - P-A01 actual connection list excludes same-organization inaccessible Business Context
+  ---
+  duration_ms: 62.202709
+  type: 'test'
+  ...
+# Subtest: P-A01 actual connection summaries never load hidden-context credentials or health
+ok 10 - P-A01 actual connection summaries never load hidden-context credentials or health
+  ---
+  duration_ms: 55.348708
+  type: 'test'
+  ...
+# Subtest: P-A01 shared scope filter rejects revoked context, impersonation and wrong account; legacy rows remain intact
+ok 11 - P-A01 shared scope filter rejects revoked context, impersonation and wrong account; legacy rows remain intact
+  ---
+  duration_ms: 0.901125
+  type: 'test'
+  ...
+# Subtest: P-A01: actual payment GET excludes same-organization inaccessible contexts for all providers
+ok 12 - P-A01: actual payment GET excludes same-organization inaccessible contexts for all providers
+  ---
+  duration_ms: 61.674417
+  type: 'test'
+  ...
+# Subtest: P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata
+ok 13 - P-A01: actual overview, summaries, direct detail and sync-run loaders exclude hidden payment metadata
+  ---
+  duration_ms: 15.236333
+  type: 'test'
+  ...
+# Subtest: unsupported fees and chargebacks do not block connected and automatic-ingestion states
+ok 14 - unsupported fees and chargebacks do not block connected and automatic-ingestion states
+  ---
+  duration_ms: 2.649375
+  type: 'test'
+  ...
+# Subtest: a credential and a completed page do not imply initial import or automatic sync
+ok 15 - a credential and a completed page do not imply initial import or automatic sync
+  ---
+  duration_ms: 0.099084
+  type: 'test'
+  ...
+# Subtest: server context authority rejects a foreign tenant, impersonation and missing permission
+ok 16 - server context authority rejects a foreign tenant, impersonation and missing permission
+  ---
+  duration_ms: 0.31875
+  type: 'test'
+  ...
+# Subtest: PayPal and Stripe connection status survives unavailable canonical reporting and absent NMI
+ok 17 - PayPal and Stripe connection status survives unavailable canonical reporting and absent NMI
+  ---
+  duration_ms: 10.726375
+  type: 'test'
+  ...
+# Subtest: PayPal initial completion waits for a successful sweep after reporting delay
+ok 18 - PayPal initial completion waits for a successful sweep after reporting delay
+  ---
+  duration_ms: 0.211375
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 695.185166

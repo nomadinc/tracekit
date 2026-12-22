@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: actual server adapter + scoped runtime uses pinned Core and preserves permission projection
+ok 1 - actual server adapter + scoped runtime uses pinned Core and preserves permission projection
+  ---
+  duration_ms: 36.569875
+  type: 'test'
+  ...
+# Subtest: actual protected adapter never sends foreign context or denied membership
+ok 2 - actual protected adapter never sends foreign context or denied membership
+  ---
+  duration_ms: 5.445959
+  type: 'test'
+  ...
+# Subtest: actual staged POST denied without issuing request; unknown host fails unavailable
+ok 3 - actual staged POST denied without issuing request; unknown host fails unavailable
+  ---
+  duration_ms: 4.183208
+  type: 'test'
+  ...
+# Subtest: same immutable adapter uses ordinary live routing after staging expiry
+ok 4 - same immutable adapter uses ordinary live routing after staging expiry
+  ---
+  duration_ms: 4.051583
+  type: 'test'
+  ...
+# Subtest: disabled by default: original fetch and configuration remain untouched
+ok 5 - disabled by default: original fetch and configuration remain untouched
+  ---
+  duration_ms: 0.55825
+  type: 'test'
+  ...
+# Subtest: live routing survives expiry and missing staging secrets: https://app.trace-kit.io
+ok 6 - live routing survives expiry and missing staging secrets: https://app.trace-kit.io
+  ---
+  duration_ms: 0.136583
+  type: 'test'
+  ...
+# Subtest: live routing survives expiry and missing staging secrets: https://tracekit-eta.vercel.app
+ok 7 - live routing survives expiry and missing staging secrets: https://tracekit-eta.vercel.app
+  ---
+  duration_ms: 0.049833
+  type: 'test'
+  ...
+# Subtest: exact staged GET retains scope/projection and adds server Access headers only at pinned version
+ok 8 - exact staged GET retains scope/projection and adds server Access headers only at pinned version
+  ---
+  duration_ms: 9.572583
+  type: 'test'
+  ...
+# Subtest: fail closed missingId
+ok 9 - fail closed missingId
+  ---
+  duration_ms: 0.264542
+  type: 'test'
+  ...
+# Subtest: fail closed missingSecret
+ok 10 - fail closed missingSecret
+  ---
+  duration_ms: 0.051583
+  type: 'test'
+  ...
+# Subtest: fail closed expired
+ok 11 - fail closed expired
+  ---
+  duration_ms: 0.042333
+  type: 'test'
+  ...
+# Subtest: fail closed excessive
+ok 12 - fail closed excessive
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  ...
+# Subtest: fail closed wrongMode
+ok 13 - fail closed wrongMode
+  ---
+  duration_ms: 0.16775
+  type: 'test'
+  ...
+# Subtest: fail closed wrongVersion
+ok 14 - fail closed wrongVersion
+  ---
+  duration_ms: 0.259667
+  type: 'test'
+  ...
+# Subtest: fail closed alias
+ok 15 - fail closed alias
+  ---
+  duration_ms: 0.057459
+  type: 'test'
+  ...
+# Subtest: fail closed foreign
+ok 16 - fail closed foreign
+  ---
+  duration_ms: 0.038875
+  type: 'test'
+  ...
+# Subtest: fail closed preview
+ok 17 - fail closed preview
+  ---
+  duration_ms: 0.035584
+  type: 'test'
+  ...
+# Subtest: fail closed missingHostname
+ok 18 - fail closed missingHostname
+  ---
+  duration_ms: 0.036375
+  type: 'test'
+  ...
+# Subtest: fail closed wrongWorker
+ok 19 - fail closed wrongWorker
+  ---
+  duration_ms: 0.034917
+  type: 'test'
+  ...
+# Subtest: fail closed headerInjection
+ok 20 - fail closed headerInjection
+  ---
+  duration_ms: 0.053541
+  type: 'test'
+  ...
+# Subtest: fail closed badOrigins
+ok 21 - fail closed badOrigins
+  ---
+  duration_ms: 0.03375
+  type: 'test'
+  ...
+# Subtest: reject unbound incoming host https://other-tracekit.vercel.app/api/customers
+ok 22 - reject unbound incoming host https://other-tracekit.vercel.app/api/customers
+  ---
+  duration_ms: 0.043417
+  type: 'test'
+  ...
+# Subtest: reject unbound incoming host https://attacker.invalid/api/customers
+ok 23 - reject unbound incoming host https://attacker.invalid/api/customers
+  ---
+  duration_ms: 0.031916
+  type: 'test'
+  ...
+# Subtest: reject unbound incoming host http://tracekit-synthetic123-tracekit.vercel.app/api/customers
+ok 24 - reject unbound incoming host http://tracekit-synthetic123-tracekit.vercel.app/api/customers
+  ---
+  duration_ms: 0.032625
+  type: 'test'
+  ...
+# Subtest: reject unbound incoming host https://tracekit-synthetic123-tracekit.vercel.app:444/api/customers
+ok 25 - reject unbound incoming host https://tracekit-synthetic123-tracekit.vercel.app:444/api/customers
+  ---
+  duration_ms: 0.029583
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/customer-orders",{"method":"POST"}]
+ok 26 - reject forbidden method/path/header ["/v1/customer-orders",{"method":"POST"}]
+  ---
+  duration_ms: 0.107541
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/customer-orders",{"method":"DELETE"}]
+ok 27 - reject forbidden method/path/header ["/v1/customer-orders",{"method":"DELETE"}]
+  ---
+  duration_ms: 0.0475
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/next29/import",{"method":"GET"}]
+ok 28 - reject forbidden method/path/header ["/v1/next29/import",{"method":"GET"}]
+  ---
+  duration_ms: 0.086875
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/customer-orders",{"method":"GET","body":"{}"}]
+ok 29 - reject forbidden method/path/header ["/v1/customer-orders",{"method":"GET","body":"{}"}]
+  ---
+  duration_ms: 0.044167
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/customer-orders",{"method":"GET","headers":{"cookie":"private"}}]
+ok 30 - reject forbidden method/path/header ["/v1/customer-orders",{"method":"GET","headers":{"cookie":"private"}}]
+  ---
+  duration_ms: 0.124792
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/customer-orders",{"method":"GET","headers":{"CF-Access-Client-Secret":"forged"}}]
+ok 31 - reject forbidden method/path/header ["/v1/customer-orders",{"method":"GET","headers":{"CF-Access-Client-Secret":"forged"}}]
+  ---
+  duration_ms: 0.109333
+  type: 'test'
+  ...
+# Subtest: reject forbidden method/path/header ["/v1/customers/%2fadmin",{"method":"GET"}]
+ok 32 - reject forbidden method/path/header ["/v1/customers/%2fadmin",{"method":"GET"}]
+  ---
+  duration_ms: 0.054375
+  type: 'test'
+  ...
+# Subtest: no credential forwarding to foreign Core origin
+ok 33 - no credential forwarding to foreign Core origin
+  ---
+  duration_ms: 0.054792
+  type: 'test'
+  ...
+# Subtest: redirect response cannot escape pinned target
+ok 34 - redirect response cannot escape pinned target
+  ---
+  duration_ms: 0.161125
+  type: 'test'
+  ...
+# Subtest: network denial propagates without retry/fallback
+ok 35 - network denial propagates without retry/fallback
+  ---
+  duration_ms: 0.128334
+  type: 'test'
+  ...
+# Subtest: partial dedicated configuration cannot silently fall back
+ok 36 - partial dedicated configuration cannot silently fall back
+  ---
+  duration_ms: 0.050834
+  type: 'test'
+  ...
+# Subtest: staged origin cannot be relabeled as a live origin
+ok 37 - staged origin cannot be relabeled as a live origin
+  ---
+  duration_ms: 0.044541
+  type: 'test'
+  ...
+# Subtest: private read gateway denies unauthenticated, inactive, and foreign scope before Core transport
+ok 38 - private read gateway denies unauthenticated, inactive, and foreign scope before Core transport
+  ---
+  duration_ms: 1.038917
+  type: 'test'
+  ...
+# Subtest: read gateway injects canonical tenant, retains pagination and projects restricted details
+ok 39 - read gateway injects canonical tenant, retains pagination and projects restricted details
+  ---
+  duration_ms: 10.0635
+  type: 'test'
+  ...
+# Subtest: aggregate financial permission cannot authorize detailed financial reads or reconcile mutations
+ok 40 - aggregate financial permission cannot authorize detailed financial reads or reconcile mutations
+  ---
+  duration_ms: 1.339708
+  type: 'test'
+  ...
+# Subtest: authorized detailed financial read preserves genuine zero
+ok 41 - authorized detailed financial read preserves genuine zero
+  ---
+  duration_ms: 0.341625
+  type: 'test'
+  ...
+# Subtest: chargeback financial scope rejects read-only roles, expired membership and conflicting tenant hints
+ok 42 - chargeback financial scope rejects read-only roles, expired membership and conflicting tenant hints
+  ---
+  duration_ms: 0.19375
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 504.126042

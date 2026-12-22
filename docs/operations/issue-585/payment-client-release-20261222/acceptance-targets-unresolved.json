@@ -1,0 +1,36 @@
+{
+  "status": "BLOCKED_UNTIL_ACTUAL_CREATION_AND_SCHEMA_READBACK",
+  "targets": {
+    "ui": null,
+    "core": null,
+    "schema": null
+  },
+  "source_candidates": {
+    "A": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+    "B": "8120c658c47fb880cb7f365670be65ab78126424"
+  },
+  "coverage": [
+    {
+      "organizationId": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+      "businessContextId": "stem-labs-8f6bb14b",
+      "label": "Stem Labs"
+    },
+    {
+      "organizationId": "ab757103-4ad9-4fd8-a3f1-3f5adaee9b03",
+      "businessContextId": "client-ab757103-4ad9-4fd8-a3f1-3f5adaee9b03",
+      "label": "NH Discounts"
+    }
+  ],
+  "selection": {
+    "from": "2026-12-01T00:00:00Z",
+    "to": "2026-12-22T00:00:00Z",
+    "currency": "USD",
+    "provider": "all",
+    "mode": "business_context"
+  },
+  "immutable_ids_required": true,
+  "aliases_are_not_identity": true,
+  "pre_post_same_target_and_full_coverage": true,
+  "validator": "scripts/release/validate-acceptance.mjs",
+  "cannot_pass_in_current_unresolved_state": true
+}

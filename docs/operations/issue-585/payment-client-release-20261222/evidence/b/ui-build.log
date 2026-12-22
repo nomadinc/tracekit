@@ -1,0 +1,286 @@
+   ▲ Next.js 15.5.23
+
+   Creating an optimized production build ...
+   Using tsconfig file: tsconfig.production.json
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   Using tsconfig file: tsconfig.production.json
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (312kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+ ⚠ Compiled with warnings in 914ms
+
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/factory-BdXIrbcU.mjs
+A Node.js API is used (process.release at line: 4669) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/factory-BdXIrbcU.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/index.worker.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/authkit-nextjs/dist/esm/workos.js
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/authkit-nextjs/dist/esm/index.js
+
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/webapi-BgpV54gi.mjs
+A Node.js API is used (CompressionStream at line: 1632) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/webapi-BgpV54gi.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/factory-BdXIrbcU.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/index.worker.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/authkit-nextjs/dist/esm/workos.js
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/authkit-nextjs/dist/esm/index.js
+
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/webapi-BgpV54gi.mjs
+A Node.js API is used (DecompressionStream at line: 1647) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/webapi-BgpV54gi.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/factory-BdXIrbcU.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/node/lib/index.worker.mjs
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/authkit-nextjs/dist/esm/workos.js
+../../tracekit-shared-payment-providers/ui/node_modules/@workos-inc/authkit-nextjs/dist/esm/index.js
+
+   Using tsconfig file: tsconfig.production.json
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully in 15.3s
+   Linting and checking validity of types ...
+
+./components/connections/everflow-admin-controls.tsx
+26:206  Warning: React Hook useEffect has a missing dependency: 'refreshStatus'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./components/customers/customer-workspace.tsx
+158:6  Warning: React Hook React.useEffect has missing dependencies: 'session.activeBusinessContextId' and 'session.activeOrganizationId'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./components/offers/commerce-product-mapping-review.tsx
+135:166  Warning: React Hook React.useEffect has a missing dependency: 'group.products'. Either include it or remove the dependency array. If 'setSelected' needs the current value of 'group.products', you can also switch to useReducer instead of useState and read 'group.products' in the reducer.  react-hooks/exhaustive-deps
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/87) ...
+   Generating static pages (21/87) 
+   Generating static pages (43/87) 
+   Generating static pages (65/87) 
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+ ✓ Generating static pages (87/87)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                                      Size  First Load JS
+┌ ƒ /                                                                           14 kB         278 kB
+├ ○ /_not-found                                                                  1 kB         104 kB
+├ ƒ /.well-known/oauth-protected-resource                                       444 B         103 kB
+├ ƒ /activity                                                                   168 B         110 kB
+├ ƒ /api/action-notifications                                                   444 B         103 kB
+├ ƒ /api/action-notifications/[...actionNotificationPath]                       444 B         103 kB
+├ ƒ /api/action-notifications/acceptance-fixtures/ws019-m4-4/[operation]        444 B         103 kB
+├ ƒ /api/actions/commas/m15-stranded-deep-recovery                              444 B         103 kB
+├ ƒ /api/actions/commas/webhook-test-delivery                                   444 B         103 kB
+├ ƒ /api/actions/provider-confirm                                               444 B         103 kB
+├ ƒ /api/actions/provider-discovery                                             444 B         103 kB
+├ ƒ /api/actions/provider-prepare                                               444 B         103 kB
+├ ƒ /api/actions/shopify/controlled-webhook-proof                               444 B         103 kB
+├ ƒ /api/actions/shopify/webhook-remediation-readiness                          444 B         103 kB
+├ ƒ /api/admin/edge-tenant-bindings                                             444 B         103 kB
+├ ƒ /api/audit-events                                                           444 B         103 kB
+├ ƒ /api/chargebacks                                                            444 B         103 kB
+├ ƒ /api/chargebacks/[id]                                                       444 B         103 kB
+├ ƒ /api/chargebacks/exposure                                                   444 B         103 kB
+├ ƒ /api/chargebacks/portfolio                                                  444 B         103 kB
+├ ƒ /api/commerce/[...commercePath]                                             444 B         103 kB
+├ ƒ /api/commerce/attribution-quality                                           444 B         103 kB
+├ ƒ /api/commerce/commas/raw-evidence-audit                                     444 B         103 kB
+├ ƒ /api/commerce/connections/[connectionId]/customer-source-audit              444 B         103 kB
+├ ƒ /api/commerce/connections/[connectionId]/historical-import                  444 B         103 kB
+├ ƒ /api/commerce/connections/[connectionId]/historical-source-certification    444 B         103 kB
+├ ƒ /api/commerce/connections/[connectionId]/historical-source-inventory        444 B         103 kB
+├ ƒ /api/commerce/connections/[connectionId]/publication                        444 B         103 kB
+├ ƒ /api/commerce/connections/[connectionId]/sync-now                           444 B         103 kB
+├ ƒ /api/commerce/create-push-button-system-catalog                             444 B         103 kB
+├ ƒ /api/commerce/diagnostics-build                                             444 B         103 kB
+├ ƒ /api/commerce/normal-continuous-acceptance                                  444 B         103 kB
+├ ƒ /api/commerce/one-shot-shadow                                               444 B         103 kB
+├ ƒ /api/commerce/ordering-verification                                         444 B         103 kB
+├ ƒ /api/commerce/payment-providers                                             444 B         103 kB
+├ ƒ /api/commerce/payment-providers/[connectionId]                              444 B         103 kB
+├ ƒ /api/commerce/product-mappings                                              444 B         103 kB
+├ ƒ /api/commerce/product-mappings/approved-stem-offer                          444 B         103 kB
+├ ƒ /api/commerce/product-mappings/bulk                                         444 B         103 kB
+├ ƒ /api/commerce/recover-ordering-evidence-only                                444 B         103 kB
+├ ƒ /api/commerce/recover-stranded-one-shot                                     444 B         103 kB
+├ ƒ /api/commerce/redeliver-normal-continuous-acceptance                        444 B         103 kB
+├ ƒ /api/commerce/resume-ordering-evidence-only                                 444 B         103 kB
+├ ƒ /api/cron/commas-scheduler                                                  444 B         103 kB
+├ ƒ /api/cron/everflow-scheduler                                                444 B         103 kB
+├ ƒ /api/cron/google-ads-scheduler                                              444 B         103 kB
+├ ƒ /api/cron/next29-scheduler                                                  444 B         103 kB
+├ ƒ /api/cron/payment-providers                                                 444 B         103 kB
+├ ƒ /api/cron/shopify-scheduler                                                 444 B         103 kB
+├ ƒ /api/customer-orders                                                        444 B         103 kB
+├ ƒ /api/customers                                                              444 B         103 kB
+├ ƒ /api/customers/[...customerPath]                                            444 B         103 kB
+├ ƒ /api/customers/[customerId]                                                 444 B         103 kB
+├ ƒ /api/customers/[customerId]/journeys/[journeyId]                            444 B         103 kB
+├ ƒ /api/edge/intelligence-v1                                                   444 B         103 kB
+├ ƒ /api/entities/[...entityPath]                                               444 B         103 kB
+├ ƒ /api/events                                                                 444 B         103 kB
+├ ƒ /api/events/[...eventKey]                                                   444 B         103 kB
+├ ƒ /api/events/stream                                                          444 B         103 kB
+├ ƒ /api/executive-dashboard                                                    444 B         103 kB
+├ ƒ /api/financial-import-monitor                                               444 B         103 kB
+├ ƒ /api/financial-reconciliation                                               444 B         103 kB
+├ ƒ /api/financial-reconciliation/matches                                       444 B         103 kB
+├ ƒ /api/gateway-classic/[operation]                                            444 B         103 kB
+├ ƒ /api/health                                                                 444 B         103 kB
+├ ƒ /api/home                                                                   444 B         103 kB
+├ ƒ /api/identity/bootstrap                                                     444 B         103 kB
+├ ƒ /api/intelligence/action-history/[intentId]                                 444 B         103 kB
+├ ƒ /api/internal/edge-intelligence-v1-staging-proof                            444 B         103 kB
+├ ƒ /api/investigations/[...investigationPath]                                  444 B         103 kB
+├ ƒ /api/invitations                                                            444 B         103 kB
+├ ƒ /api/mcp                                                                    444 B         103 kB
+├ ƒ /api/mission-control/financial-series                                       444 B         103 kB
+├ ƒ /api/mission-control/order-value                                            444 B         103 kB
+├ ƒ /api/mission-control/profitability                                          444 B         103 kB
+├ ƒ /api/next29/connect                                                         444 B         103 kB
+├ ƒ /api/next29/live-validation                                                 444 B         103 kB
+├ ƒ /api/next29/webhook-canary/[connectionId]                                   444 B         103 kB
+├ ƒ /api/next29/webhook-characterize/[connectionId]                             444 B         103 kB
+├ ƒ /api/next29/webhook/[connectionId]                                          444 B         103 kB
+├ ƒ /api/notifications                                                          444 B         103 kB
+├ ƒ /api/notifications/[...notificationPath]                                    444 B         103 kB
+├ ƒ /api/offers                                                                 444 B         103 kB
+├ ƒ /api/operations/summary                                                     444 B         103 kB
+├ ƒ /api/orders/[id]/profitability                                              444 B         103 kB
+├ ƒ /api/platform/admin                                                         444 B         103 kB
+├ ƒ /api/platform/bootstrap-owner                                               444 B         103 kB
+├ ƒ /api/product-costs/[...path]                                                444 B         103 kB
+├ ƒ /api/product-costs/profitability                                            444 B         103 kB
+├ ƒ /api/search                                                                 444 B         103 kB
+├ ƒ /api/session/admin-view                                                     444 B         103 kB
+├ ƒ /api/session/business-context                                               444 B         103 kB
+├ ƒ /api/session/organization                                                   444 B         103 kB
+├ ƒ /api/setup-wizard                                                           444 B         103 kB
+├ ƒ /api/shopify/backfill                                                       444 B         103 kB
+├ ƒ /api/shopify/incremental                                                    444 B         103 kB
+├ ƒ /api/shopify/ingest                                                         444 B         103 kB
+├ ƒ /api/shopify/oauth/callback                                                 444 B         103 kB
+├ ƒ /api/shopify/oauth/start                                                    444 B         103 kB
+├ ƒ /api/shopify/smoke                                                          444 B         103 kB
+├ ƒ /api/shopify/webhook-secret                                                 444 B         103 kB
+├ ƒ /api/shopify/webhook-subscriptions                                          444 B         103 kB
+├ ƒ /api/staging/schema-readiness                                               444 B         103 kB
+├ ƒ /api/tkid/origins/[...originPath]                                           444 B         103 kB
+├ ƒ /api/tkid/sources/[...sourcePath]                                           444 B         103 kB
+├ ƒ /api/webhooks/shopify                                                       444 B         103 kB
+├ ƒ /api/work-items                                                             444 B         103 kB
+├ ƒ /api/work-items/[...workItemPath]                                           444 B         103 kB
+├ ƒ /api/work-items/acceptance-fixtures/ws019-m4-2                              444 B         103 kB
+├ ƒ /auth/callback                                                              444 B         103 kB
+├ ƒ /auth/invitation-sign-in                                                    444 B         103 kB
+├ ƒ /auth/invitation-switch-account                                             444 B         103 kB
+├ ƒ /auth/sign-in                                                               444 B         103 kB
+├ ƒ /auth/sign-out                                                              444 B         103 kB
+├ ○ /auth/signed-out                                                            176 B         107 kB
+├ ƒ /branding                                                                 2.23 kB         109 kB
+├ ƒ /clients                                                                  2.23 kB         109 kB
+├ ○ /concepts/customer-workspace                                              13.2 kB         116 kB
+├ ○ /concepts/mission-control                                                 8.21 kB         227 kB
+├ ○ /concepts/offer-workspace                                                 17.6 kB         233 kB
+├ ○ /concepts/order-workspace                                                 18.5 kB         122 kB
+├ ƒ /connections                                                                174 B         124 kB
+├ ƒ /connections/commerce                                                       185 B         128 kB
+├ ƒ /connections/commerce/[connectionId]                                      2.89 kB         125 kB
+├ ƒ /connections/commerce/[connectionId]/diagnostics                            171 B         117 kB
+├ ƒ /connections/commerce/[connectionId]/readiness                              171 B         117 kB
+├ ƒ /connections/marketing/[connectionId]                                     5.59 kB         112 kB
+├ ƒ /connections/readiness                                                      167 B         117 kB
+├ ƒ /connections/sync-runs                                                      168 B         117 kB
+├ ƒ /customers                                                                10.2 kB         126 kB
+├ ƒ /customers/[person_id]                                                    17.8 kB         242 kB
+├ ƒ /dashboard                                                                1.31 kB         104 kB
+├ ƒ /dashboard/chargebacks                                                     5.2 kB         112 kB
+├ ƒ /dashboard/chargebacks/exposure                                           2.86 kB         109 kB
+├ ƒ /dashboard/financial-import-monitor                                       10.9 kB         117 kB
+├ ƒ /dashboard/financial-reconciliation                                       15.2 kB         122 kB
+├ ƒ /dashboard/refunds                                                        5.94 kB         112 kB
+├ ƒ /events                                                                   6.29 kB         109 kB
+├ ƒ /integrations                                                               444 B         103 kB
+├ ƒ /investigations                                                             130 B         110 kB
+├ ƒ /investigations/[investigationId]                                           130 B         110 kB
+├ ƒ /invitations                                                                176 B         107 kB
+├ ƒ /invitations/[id]                                                           648 B         104 kB
+├ ƒ /journeys                                                                 1.61 kB         108 kB
+├ ƒ /journeys/[tkid]                                                          1.82 kB         111 kB
+├ ƒ /money                                                                       3 kB         113 kB
+├ ƒ /notifications                                                            7.82 kB         114 kB
+├ ƒ /offers                                                                   16.1 kB         239 kB
+├ ƒ /operations                                                               9.26 kB         119 kB
+├ ƒ /orders                                                                    9.9 kB         126 kB
+├ ƒ /orders/[platform_order_id]                                                 176 B         107 kB
+├ ƒ /overview                                                                   444 B         103 kB
+├ ƒ /platform                                                                 3.83 kB         110 kB
+├ ƒ /platform/[section]                                                       1.23 kB         111 kB
+├ ƒ /platform/clients                                                         2.55 kB         109 kB
+├ ƒ /platform/clients/[accountId]                                             4.26 kB         111 kB
+├ ƒ /platform/connectors                                                      1.45 kB         108 kB
+├ ƒ /platform/users                                                           1.45 kB         108 kB
+├ ƒ /platforms                                                                  444 B         103 kB
+├ ƒ /reports                                                                  2.24 kB         112 kB
+├ ƒ /reports/commas-attribution                                               2.33 kB         109 kB
+├ ƒ /scrubber                                                                   444 B         103 kB
+├ ƒ /settings                                                                 2.23 kB         109 kB
+├ ƒ /settings/integrations                                                      176 B         107 kB
+├ ƒ /settings/integrations/[integration]                                        190 B         116 kB
+├ ƒ /settings/integrations/everflow                                             190 B         116 kB
+├ ƒ /settings/integrations/gateway-wizard                                     2.95 kB         114 kB
+├ ƒ /settings/integrations/konnektive                                           190 B         116 kB
+├ ƒ /settings/integrations/manual-postback                                      190 B         116 kB
+├ ƒ /settings/integrations/shopify                                              190 B         116 kB
+├ ƒ /settings/integrations/wowboost                                             190 B         116 kB
+├ ƒ /settings/integrations/wowpay                                               190 B         116 kB
+├ ƒ /settings/integrations/wowsuite                                           2.88 kB         119 kB
+├ ƒ /settings/merchant-fees                                                   3.83 kB         114 kB
+├ ƒ /settings/product-costs                                                   6.12 kB         113 kB
+├ ƒ /setup                                                                    10.3 kB         113 kB
+├ ƒ /team                                                                     2.23 kB         109 kB
+├ ƒ /v1/integrations/everflow/advertisers                                       444 B         103 kB
+├ ƒ /v1/integrations/everflow/advertisers/sync                                  444 B         103 kB
+├ ƒ /v1/integrations/everflow/affiliates                                        444 B         103 kB
+├ ƒ /v1/integrations/everflow/affiliates/sync                                   444 B         103 kB
+├ ƒ /v1/integrations/everflow/connect                                           444 B         103 kB
+├ ƒ /v1/integrations/everflow/conversions/incremental                           444 B         103 kB
+├ ƒ /v1/integrations/everflow/conversions/sync                                  444 B         103 kB
+├ ƒ /v1/integrations/everflow/offers                                            444 B         103 kB
+├ ƒ /v1/integrations/everflow/offers/sync                                       444 B         103 kB
+├ ƒ /v1/integrations/everflow/order-linkage/resolve                             444 B         103 kB
+├ ƒ /v1/integrations/everflow/scheduler/run                                     444 B         103 kB
+├ ƒ /v1/integrations/everflow/status                                            444 B         103 kB
+├ ƒ /v1/integrations/google-ads/accounts                                        444 B         103 kB
+├ ƒ /v1/integrations/google-ads/oauth/callback                                  444 B         103 kB
+├ ƒ /v1/integrations/google-ads/oauth/start                                     444 B         103 kB
+├ ƒ /v1/integrations/google-ads/reporting-ingest                                444 B         103 kB
+├ ƒ /v1/integrations/google-ads/reporting-proof                                 444 B         103 kB
+├ ƒ /v1/integrations/google-ads/scheduler/one-shot                              444 B         103 kB
+├ ƒ /v1/integrations/google-ads/scheduler/run                                   444 B         103 kB
+├ ƒ /v1/integrations/meta/oauth/callback                                        444 B         103 kB
+└ ƒ /v1/integrations/meta/oauth/start                                           444 B         103 kB
++ First Load JS shared by all                                                  103 kB
+  ├ chunks/5c26220e-8d893857e512bd72.js                                       54.2 kB
+  ├ chunks/6371-da63430545776ef1.js                                           46.7 kB
+  └ other shared chunks (total)                                               2.11 kB
+
+
+ƒ Middleware                                                                  99.7 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
