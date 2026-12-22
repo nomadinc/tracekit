@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: proxy rejects unauthenticated and unauthorized persistent sessions before upstream access
+ok 1 - proxy rejects unauthenticated and unauthorized persistent sessions before upstream access
+  ---
+  duration_ms: 15.560541
+  type: 'test'
+  ...
+# Subtest: authorized list request uses only the fixed upstream path and injects the server secret
+ok 2 - authorized list request uses only the fixed upstream path and injects the server secret
+  ---
+  duration_ms: 0.683375
+  type: 'test'
+  ...
+# Subtest: proxy rejects arbitrary operations, query injection, tenant overrides, and malformed imports
+ok 3 - proxy rejects arbitrary operations, query injection, tenant overrides, and malformed imports
+  ---
+  duration_ms: 2.98325
+  type: 'test'
+  ...
+# Subtest: authorized import preserves the bounded contract and sanitizes the upstream result
+ok 4 - authorized import preserves the bounded contract and sanitizes the upstream result
+  ---
+  duration_ms: 0.653042
+  type: 'test'
+  ...
+# Subtest: status is available through the same fixed proxy boundary and unsafe upstream errors are sanitized
+ok 5 - status is available through the same fixed proxy boundary and unsafe upstream errors are sanitized
+  ---
+  duration_ms: 0.504833
+  type: 'test'
+  ...
+# Subtest: cross-origin browser requests are rejected before authorization
+ok 6 - cross-origin browser requests are rejected before authorization
+  ---
+  duration_ms: 0.140292
+  type: 'test'
+  ...
+# Subtest: Gateway Wizard uses only the narrow application proxy and its client boundary contains no admin secret reference
+ok 7 - Gateway Wizard uses only the narrow application proxy and its client boundary contains no admin secret reference
+  ---
+  duration_ms: 0.643375
+  type: 'test'
+  ...
+# Subtest: two tenant organizations see only owned legacy accounts and foreign direct imports are denied
+ok 8 - two tenant organizations see only owned legacy accounts and foreign direct imports are denied
+  ---
+  duration_ms: 0.569791
+  type: 'test'
+  ...
+# Subtest: atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+ok 9 - atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+  ---
+  duration_ms: 737.815709
+  type: 'test'
+  ...
+# Subtest: all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+ok 10 - all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+  ---
+  duration_ms: 607.188083
+  type: 'test'
+  ...
+# Subtest: twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+ok 11 - twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+  ---
+  duration_ms: 397.75275
+  type: 'test'
+  ...
+# Subtest: parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+ok 12 - parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+  ---
+  duration_ms: 352.025792
+  type: 'test'
+  ...
+# Subtest: canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay
+ok 13 - canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay
+  ---
+  duration_ms: 544.769584
+  type: 'test'
+  ...
+# Subtest: provider visibility delay is covered by replay without changing Stripe or NMI windows
+ok 14 - provider visibility delay is covered by replay without changing Stripe or NMI windows
+  ---
+  duration_ms: 354.363541
+  type: 'test'
+  ...
+# Subtest: standard NMI private keys use isolated access bindings, automatic reads and strict financial holds
+ok 15 - standard NMI private keys use isolated access bindings, automatic reads and strict financial holds
+  ---
+  duration_ms: 454.36675
+  type: 'test'
+  ...
+# Subtest: unsupported fees and chargebacks do not block connected and automatic-ingestion states
+ok 16 - unsupported fees and chargebacks do not block connected and automatic-ingestion states
+  ---
+  duration_ms: 4.519
+  type: 'test'
+  ...
+# Subtest: a credential and a completed page do not imply initial import or automatic sync
+ok 17 - a credential and a completed page do not imply initial import or automatic sync
+  ---
+  duration_ms: 0.064334
+  type: 'test'
+  ...
+# Subtest: server context authority rejects a foreign tenant, impersonation and missing permission
+ok 18 - server context authority rejects a foreign tenant, impersonation and missing permission
+  ---
+  duration_ms: 0.283292
+  type: 'test'
+  ...
+# Subtest: PayPal and Stripe connection status survives unavailable canonical reporting and absent NMI
+ok 19 - PayPal and Stripe connection status survives unavailable canonical reporting and absent NMI
+  ---
+  duration_ms: 3.786792
+  type: 'test'
+  ...
+# Subtest: PayPal initial completion waits for a successful sweep after reporting delay
+ok 20 - PayPal initial completion waits for a successful sweep after reporting delay
+  ---
+  duration_ms: 0.149
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3718.325791

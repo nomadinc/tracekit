@@ -1,0 +1,324 @@
+
+> tracekit-ui@0.1.0 test:mission-control
+> node scripts/run-tests.mjs mission-control-repository.test.ts ws021-mission-control-financial-qualification.test.ts mission-control-portfolio.test.ts auth-return-url.test.ts && node --test tests/ws001-financial-period-mounted.test.cjs
+
+TAP version 13
+# Subtest: production logout supplies an absolute same-origin signed-out destination
+ok 1 - production logout supplies an absolute same-origin signed-out destination
+  ---
+  duration_ms: 0.3945
+  type: 'test'
+  ...
+# Subtest: preview authentication keeps its explicitly configured deployment origin
+ok 2 - preview authentication keeps its explicitly configured deployment origin
+  ---
+  duration_ms: 0.09675
+  type: 'test'
+  ...
+# Subtest: untrusted origins, credentials and protocol downgrade cannot become return destinations
+ok 3 - untrusted origins, credentials and protocol downgrade cannot become return destinations
+  ---
+  duration_ms: 0.131166
+  type: 'test'
+  ...
+# Subtest: local development remains available without authorizing production localhost
+ok 4 - local development remains available without authorizing production localhost
+  ---
+  duration_ms: 0.06525
+  type: 'test'
+  ...
+# Subtest: a stale preview callback configuration cannot redirect a production logout
+ok 5 - a stale preview callback configuration cannot redirect a production logout
+  ---
+  duration_ms: 0.111625
+  type: 'test'
+  ...
+# Subtest: portfolio financial totals preserve signed ledger math before display normalization
+ok 6 - portfolio financial totals preserve signed ledger math before display normalization
+  ---
+  duration_ms: 0.496292
+  type: 'test'
+  ...
+# Subtest: portfolio aggregation treats missing and non-numeric amounts as zero
+ok 7 - portfolio aggregation treats missing and non-numeric amounts as zero
+  ---
+  duration_ms: 0.058667
+  type: 'test'
+  ...
+# Subtest: portfolio aggregation does not infer values from unrelated fields
+ok 8 - portfolio aggregation does not infer values from unrelated fields
+  ---
+  duration_ms: 0.043125
+  type: 'test'
+  ...
+# Subtest: unobserved Mission Control has no fabricated health, financial totals or trends
+ok 9 - unobserved Mission Control has no fabricated health, financial totals or trends
+  ---
+  duration_ms: 0.493584
+  type: 'test'
+  ...
+# Subtest: Mission Control scope still rejects unauthenticated input before exposing a snapshot
+ok 10 - Mission Control scope still rejects unauthenticated input before exposing a snapshot
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# Subtest: Mission Control renders explicit unavailable state and preserves the persistent real-data path
+ok 11 - Mission Control renders explicit unavailable state and preserves the persistent real-data path
+  ---
+  duration_ms: 0.797125
+  type: 'test'
+  ...
+# Subtest: refund: absent and partial coverage never certifies zero or a total
+ok 12 - refund: absent and partial coverage never certifies zero or a total
+  ---
+  duration_ms: 0.389375
+  type: 'test'
+  ...
+# Subtest: refund: certified zero and verified nonzero preserve aggregation
+ok 13 - refund: certified zero and verified nonzero preserve aggregation
+  ---
+  duration_ms: 0.200625
+  type: 'test'
+  ...
+# Subtest: refund: missing or malformed financial fields never coerce to zero
+ok 14 - refund: missing or malformed financial fields never coerce to zero
+  ---
+  duration_ms: 0.100833
+  type: 'test'
+  ...
+# Subtest: chargeback: absent and partial coverage never certifies zero or a total
+ok 15 - chargeback: absent and partial coverage never certifies zero or a total
+  ---
+  duration_ms: 0.030375
+  type: 'test'
+  ...
+# Subtest: chargeback: certified zero and verified nonzero preserve aggregation
+ok 16 - chargeback: certified zero and verified nonzero preserve aggregation
+  ---
+  duration_ms: 0.034875
+  type: 'test'
+  ...
+# Subtest: chargeback: missing or malformed financial fields never coerce to zero
+ok 17 - chargeback: missing or malformed financial fields never coerce to zero
+  ---
+  duration_ms: 0.062875
+  type: 'test'
+  ...
+# Subtest: actual Stem reader and cards remove false verification while preserving revenue and count
+ok 18 - actual Stem reader and cards remove false verification while preserving revenue and count
+  ---
+  duration_ms: 4.643416
+  type: 'test'
+  ...
+# Subtest: restricted and foreign organization reads reject before persistence
+ok 19 - restricted and foreign organization reads reject before persistence
+  ---
+  duration_ms: 0.157708
+  type: 'test'
+  ...
+# Subtest: actual cards preserve certified zero and nonzero
+ok 20 - actual cards preserve certified zero and nonzero
+  ---
+  duration_ms: 0.500833
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.620667
+TAP version 13
+# Subtest: approved portfolio defaults to Entire Business and stale approval cannot follow an organization switch
+ok 1 - approved portfolio defaults to Entire Business and stale approval cannot follow an organization switch
+  ---
+  duration_ms: 110.7205
+  type: 'test'
+  ...
+# Subtest: no approved portfolio retains restricted workspace default and hides portfolio option
+ok 2 - no approved portfolio retains restricted workspace default and hides portfolio option
+  ---
+  duration_ms: 38.9465
+  type: 'test'
+  ...
+# Subtest: successful empty workspace has guidance, never loading or invented zero money
+ok 3 - successful empty workspace has guidance, never loading or invented zero money
+  ---
+  duration_ms: 23.551583
+  type: 'test'
+  ...
+# Subtest: failed request presents retry and a fresh request can recover
+ok 4 - failed request presents retry and a fresh request can recover
+  ---
+  duration_ms: 26.308791
+  type: 'test'
+  ...
+# Subtest: timeout is a canceled state with manual retry, not indefinite loading
+ok 5 - timeout is a canceled state with manual retry, not indefinite loading
+  ---
+  duration_ms: 21.298208
+  type: 'test'
+  ...
+# Subtest: period financial ownership organization hides old amounts immediately
+ok 6 - period financial ownership organization hides old amounts immediately
+  ---
+  duration_ms: 20.128083
+  type: 'test'
+  ...
+# Subtest: period financial ownership context hides old amounts immediately
+ok 7 - period financial ownership context hides old amounts immediately
+  ---
+  duration_ms: 21.694458
+  type: 'test'
+  ...
+# Subtest: period financial ownership session hides old amounts immediately
+ok 8 - period financial ownership session hides old amounts immediately
+  ---
+  duration_ms: 18.506958
+  type: 'test'
+  ...
+# Subtest: period financial ownership logout hides old amounts immediately
+ok 9 - period financial ownership logout hides old amounts immediately
+  ---
+  duration_ms: 18.974875
+  type: 'test'
+  ...
+# Subtest: A -> B -> A rejects late results then automatically recovers with fresh authorized response
+ok 10 - A -> B -> A rejects late results then automatically recovers with fresh authorized response
+  ---
+  duration_ms: 17.844041
+  type: 'test'
+  ...
+# Subtest: denied replacement never restores previous A amounts
+ok 11 - denied replacement never restores previous A amounts
+  ---
+  duration_ms: 18.038625
+  type: 'test'
+  ...
+# Subtest: reject reused ownerKey envelope
+ok 12 - reject reused ownerKey envelope
+  ---
+  duration_ms: 15.178167
+  type: 'test'
+  ...
+# Subtest: reject reused requestId envelope
+ok 13 - reject reused requestId envelope
+  ---
+  duration_ms: 15.153541
+  type: 'test'
+  ...
+# Subtest: reject reused scope envelope
+ok 14 - reject reused scope envelope
+  ---
+  duration_ms: 14.313167
+  type: 'test'
+  ...
+# Subtest: qualified trends and previous-period values use the authorized currency
+ok 15 - qualified trends and previous-period values use the authorized currency
+  ---
+  duration_ms: 18.968583
+  type: 'test'
+  ...
+# Subtest: premium layout uses a single period response in visual order and offers combined reporting
+ok 16 - premium layout uses a single period response in visual order and offers combined reporting
+  ---
+  duration_ms: 16.854334
+  type: 'test'
+  ...
+# Subtest: qualified default series are selected and can be toggled without refetching
+ok 17 - qualified default series are selected and can be toggled without refetching
+  ---
+  duration_ms: 16.17625
+  type: 'test'
+  ...
+# Subtest: All Platforms replaces source-specific values and displays accepted reporting fields
+ok 18 - All Platforms replaces source-specific values and displays accepted reporting fields
+  ---
+  duration_ms: 16.470042
+  type: 'test'
+  ...
+# Subtest: nonselected context loss with unchanged owner key revokes portfolio, recovers workspace and rejects late portfolio response
+ok 19 - nonselected context loss with unchanged owner key revokes portfolio, recovers workspace and rejects late portfolio response
+  ---
+  duration_ms: 22.020041
+  type: 'test'
+  ...
+# Subtest: explicit denial of portfolio and workspace stops reporting and shows access denied without retry
+ok 20 - explicit denial of portfolio and workspace stops reporting and shows access denied without retry
+  ---
+  duration_ms: 16.05775
+  type: 'test'
+  ...
+# Subtest: transient or unclassified 503 preserves portfolio approval and manual retry
+ok 21 - transient or unclassified 503 preserves portfolio approval and manual retry
+  ---
+  duration_ms: 17.717625
+  type: 'test'
+  ...
+# Subtest: transient or unclassified 404 preserves portfolio approval and manual retry
+ok 22 - transient or unclassified 404 preserves portfolio approval and manual retry
+  ---
+  duration_ms: 17.271375
+  type: 'test'
+  ...
+# Subtest: uncorrelated scope denial ownerKey cannot revoke current approval
+ok 23 - uncorrelated scope denial ownerKey cannot revoke current approval
+  ---
+  duration_ms: 17.365375
+  type: 'test'
+  ...
+# Subtest: uncorrelated scope denial requestId cannot revoke current approval
+ok 24 - uncorrelated scope denial requestId cannot revoke current approval
+  ---
+  duration_ms: 17.325708
+  type: 'test'
+  ...
+# Subtest: Commerce Profit and Profit Margin render qualified and prior values independently of Net Profit
+ok 25 - Commerce Profit and Profit Margin render qualified and prior values independently of Net Profit
+  ---
+  duration_ms: 18.39975
+  type: 'test'
+  ...
+# Subtest: Commerce Profit and margin preserve response qualifications across currencies
+ok 26 - Commerce Profit and margin preserve response qualifications across currencies
+  ---
+  duration_ms: 17.308708
+  type: 'test'
+  ...
+# Subtest: UTC reporting end replaces the prior selection without reusing stale financial values
+ok 27 - UTC reporting end replaces the prior selection without reusing stale financial values
+  ---
+  duration_ms: 17.445834
+  type: 'test'
+  ...
+# Subtest: Mission Control recovers after backend 521 for existing-stem without false zero totals
+ok 28 - Mission Control recovers after backend 521 for existing-stem without false zero totals
+  ---
+  duration_ms: 19.067917
+  type: 'test'
+  ...
+# Subtest: Mission Control recovers after backend 521 for existing-other without false zero totals
+ok 29 - Mission Control recovers after backend 521 for existing-other without false zero totals
+  ---
+  duration_ms: 19.43775
+  type: 'test'
+  ...
+# Subtest: Mission Control recovers after backend 521 for new-organization without false zero totals
+ok 30 - Mission Control recovers after backend 521 for new-organization without false zero totals
+  ---
+  duration_ms: 24.783
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 797.115417

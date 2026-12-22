@@ -1,5 +1,7 @@
 # Independent payment-provider release readiness
 
+**Historical checkpoint — superseded:** use [Consolidated staging release package](STAGING_RELEASE_PACKAGE.md). It pins the serving-compatible candidate, corrected lease contract, current PR #586 tests and normal NMI merchant-key read-access extension. Earlier all-or-nothing NMI holds do not describe that explicit provisional mode.
+
 This is the current consolidated owner package, continuing `bbb62543a` without restarting. Branch: **feature/shared-payment-providers**. Tested code: **58f208fd64a59cc1a6d73c0b5a01cb7b68e5d76b**. Follow-up commits: `ba3cb958e` (canonical corroboration and isolated push guards), `58f208fd6` (PayPal reporting-delay correction). Earlier Stripe `bd8288fab` and its compatible corrections remain integrated. [Earlier acceptance and reproduction package](ACCEPTANCE.md) and its receipts remain historical evidence; the dispositions below supersede their open-gate descriptions.
 
 ## Release decision
