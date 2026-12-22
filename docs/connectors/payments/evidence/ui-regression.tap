@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: proxy rejects unauthenticated and unauthorized persistent sessions before upstream access
+ok 1 - proxy rejects unauthenticated and unauthorized persistent sessions before upstream access
+  ---
+  duration_ms: 17.944959
+  type: 'test'
+  ...
+# Subtest: authorized list request uses only the fixed upstream path and injects the server secret
+ok 2 - authorized list request uses only the fixed upstream path and injects the server secret
+  ---
+  duration_ms: 1.601417
+  type: 'test'
+  ...
+# Subtest: proxy rejects arbitrary operations, query injection, tenant overrides, and malformed imports
+ok 3 - proxy rejects arbitrary operations, query injection, tenant overrides, and malformed imports
+  ---
+  duration_ms: 3.808125
+  type: 'test'
+  ...
+# Subtest: authorized import preserves the bounded contract and sanitizes the upstream result
+ok 4 - authorized import preserves the bounded contract and sanitizes the upstream result
+  ---
+  duration_ms: 0.70875
+  type: 'test'
+  ...
+# Subtest: status is available through the same fixed proxy boundary and unsafe upstream errors are sanitized
+ok 5 - status is available through the same fixed proxy boundary and unsafe upstream errors are sanitized
+  ---
+  duration_ms: 0.55275
+  type: 'test'
+  ...
+# Subtest: cross-origin browser requests are rejected before authorization
+ok 6 - cross-origin browser requests are rejected before authorization
+  ---
+  duration_ms: 0.111709
+  type: 'test'
+  ...
+# Subtest: Gateway Wizard uses only the narrow application proxy and its client boundary contains no admin secret reference
+ok 7 - Gateway Wizard uses only the narrow application proxy and its client boundary contains no admin secret reference
+  ---
+  duration_ms: 0.358084
+  type: 'test'
+  ...
+# Subtest: two tenant organizations see only owned legacy accounts and foreign direct imports are denied
+ok 8 - two tenant organizations see only owned legacy accounts and foreign direct imports are denied
+  ---
+  duration_ms: 0.686125
+  type: 'test'
+  ...
+# Subtest: atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+ok 9 - atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+  ---
+  duration_ms: 670.07875
+  type: 'test'
+  ...
+# Subtest: all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+ok 10 - all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+  ---
+  duration_ms: 566.413333
+  type: 'test'
+  ...
+# Subtest: twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+ok 11 - twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+  ---
+  duration_ms: 363.980375
+  type: 'test'
+  ...
+# Subtest: parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+ok 12 - parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+  ---
+  duration_ms: 340.818333
+  type: 'test'
+  ...
+# Subtest: unsupported fees and chargebacks do not block connected and automatic-ingestion states
+ok 13 - unsupported fees and chargebacks do not block connected and automatic-ingestion states
+  ---
+  duration_ms: 1.835791
+  type: 'test'
+  ...
+# Subtest: a credential and a completed page do not imply initial import or automatic sync
+ok 14 - a credential and a completed page do not imply initial import or automatic sync
+  ---
+  duration_ms: 0.124875
+  type: 'test'
+  ...
+# Subtest: server context authority rejects a foreign tenant, impersonation and missing permission
+ok 15 - server context authority rejects a foreign tenant, impersonation and missing permission
+  ---
+  duration_ms: 0.296833
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2334.742209

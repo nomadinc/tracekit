@@ -1,0 +1,25 @@
+{
+  "source_candidate": "b66c7053a5bcf09217980b6b121fc8172ff20854",
+  "application_typecheck": {
+    "command": "ui/node_modules/.bin/tsc --noEmit --incremental false -p ui/tsconfig.application.json",
+    "exit_code": 0
+  },
+  "provider_typecheck": {
+    "target": "ES5",
+    "exit_code": 0
+  },
+  "eslint": {
+    "scope": "changed payment host/UI/routes and legacy gateway client/proxy",
+    "exit_code": 0
+  },
+  "next_build": {
+    "command": "npm run build (ui)",
+    "exit_code": 0,
+    "compiled_payment_routes": true
+  },
+  "worker": {
+    "command": "wrangler deploy --dry-run",
+    "exit_code": 0,
+    "deployed": false
+  }
+}

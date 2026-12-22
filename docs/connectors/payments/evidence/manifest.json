@@ -1,0 +1,57 @@
+{
+  "source_candidate": "b66c7053a5bcf09217980b6b121fc8172ff20854",
+  "source_tree": "b8d917edd2dd2b8ed47ae8cb8c00de474268019e",
+  "baseline": "dd6c3c420ed685d38559a149084194a9c645ae42",
+  "stripe_requested_candidate": "bd8288fab",
+  "stripe_integrated_code_deltas": [
+    "0f7453b1a",
+    "828d713f9",
+    "c8e0f8575",
+    "bd8288fab",
+    "669cae2ba"
+  ],
+  "stripe_provider_evidence_delta": "027f45e17",
+  "acceptance_captured_at": "2026-12-22T14:31:05.071258+00:00",
+  "measured_start": "2026-12-22T07:26:32-05:00",
+  "elapsed_seconds": 7473,
+  "elapsed_basis": "First shared-contract commit through acceptance capture; prior coordination not separately clocked. Includes tool/test time; not billable engineer-hours.",
+  "checks": {
+    "api_regressions": {
+      "pass": 207,
+      "fail": 0
+    },
+    "ui_service_database_regressions": {
+      "pass": 15,
+      "fail": 0
+    },
+    "independent_postgres_proofs": {
+      "pass": 4,
+      "fail": 0
+    },
+    "application_typecheck": "PASS",
+    "provider_runtime_es5_typecheck": "PASS",
+    "focused_eslint": "PASS",
+    "next_production_build": "PASS (existing unrelated hook warnings)",
+    "worker_dry_run": "PASS",
+    "diff_check": "PASS"
+  },
+  "production_actions": false,
+  "live_provider_requests": false,
+  "test_database": "isolated temporary PostgreSQL Unix socket plus PGlite; no production URLs",
+  "financial_economic_projection": "unavailable",
+  "nmi_standard_profile_identity": "blocked_missing_immutable_identity",
+  "artifacts": {
+    "api-regression.tap": {
+      "sha256": "8008871ecb1b99a159b9af75a9c91233f1cc2bdfb678b710ae2cb2c669679957",
+      "bytes": 45191
+    },
+    "ui-regression.tap": {
+      "sha256": "67bebc47ed33762c214a062dceba11daa66866c1b45c9bd692e1a4bd97844850",
+      "bytes": 3944
+    },
+    "postgres-proof.tap": {
+      "sha256": "5be95820aa0d5708a80b956a18b0e5a371b83e645004fe72bd0bb4ce2786ebc9",
+      "bytes": 1221
+    }
+  }
+}
