@@ -1246,9 +1246,7 @@ export function buildPaypalLedgerEventsFromDispute(dispute: any, args: {
       amount: fee.value,
       currency: fee.currency,
       status: feeLedgerType,
-      reason: feeLedgerType === "chargeback_fee_reversal"
-        ? "PayPal explicit dispute/chargeback fee recovery"
-        : "PayPal explicit dispute/chargeback fee",
+      reason: "PayPal explicit dispute/chargeback fee",
       occurredAt,
       orderId,
       connectorId: args.connectorId,

@@ -1,0 +1,54 @@
+{
+  "source_candidate": "58f208fd64a59cc1a6d73c0b5a01cb7b68e5d76b",
+  "continued_from": "bbb62543a69ccdb0f4ba31ad898f9879747efa38",
+  "original_intake_at": "2026-12-22T12:13:47.936000+00:00",
+  "intake_provenance": "Timestamp of the original P0 request in this task rollout; no other session content copied.",
+  "captured_at": "2026-12-22T14:52:13.155996+00:00",
+  "elapsed_from_original_intake_seconds": 9505,
+  "nmi_assessment_request_at": "2026-12-22T14:39:33.565000+00:00",
+  "nmi_initial_conclusion_at": "2026-12-22T14:47:33+00:00",
+  "nmi_initial_assessment_seconds": 479,
+  "external_waiting_time_claimed_seconds": 0,
+  "elapsed_note": "Wall clock including assessment, implementation, coordination and tests; active engineer-hours not separately timed. No unsupported external provider delay is claimed.",
+  "checks": {
+    "ui_service_database": {
+      "pass": 19,
+      "fail": 0
+    },
+    "independent_postgres_groups": {
+      "pass": 6,
+      "fail": 0
+    },
+    "application_typecheck": "PASS",
+    "focused_lint": "PASS",
+    "next_production_build": "PASS; preexisting unrelated warnings",
+    "diff_check": "PASS",
+    "inherited_api_regression": {
+      "source": "b66c7053a5bcf09217980b6b121fc8172ff20854",
+      "pass": 207,
+      "note": "API provider/runtime code unchanged in this follow-up; receipt reused, not claimed rerun."
+    }
+  },
+  "isolated_postgres_stopped": true,
+  "production_changes": false,
+  "live_provider_requests": false,
+  "release": {
+    "paypal": "conditional_source_go_connectivity_only",
+    "stripe": "conditional_source_go_connectivity_only",
+    "nmi": "hold_standard_classic_identity",
+    "dashboard_ready": false,
+    "canonical_reporting": "exact_existing_event_corroboration_only",
+    "unmatched_economic_event_origination": "held_missing_verified_authority_and_lineage"
+  },
+  "artifacts": {
+    "ui.tap": {
+      "sha256": "6ed8c024a4066d003fd9b6415c5a38f7cf5cd8e64d50ba51801c3f6da94c87e8",
+      "bytes": 4947
+    },
+    "postgres.tap": {
+      "sha256": "71a90935dcf41160394a5bebc4eb455e50a0a9487541711cff7c0b9710c96d40",
+      "bytes": 1749
+    }
+  },
+  "elapsed_from_original_intake_display": "2h 38m 25s"
+}

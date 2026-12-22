@@ -20,6 +20,16 @@
     {
       "path": "/api/cron/google-ads-scheduler",
       "schedule": "17 8 * * *"
+    },
+    {
+      "path": "/api/cron/payment-providers",
+      "schedule": "*/5 * * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/shared-payment-providers": false,
+      "assess/shared-payment-staging-20261222": false
+    }
+  }
 }

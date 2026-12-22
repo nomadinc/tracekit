@@ -5,6 +5,7 @@ import { commercePersistenceRequest } from "./supabase-control-repository";
 import { COMMAS_CAPABILITIES, EVERFLOW_CAPABILITIES, SHOPIFY_CAPABILITIES, NEXT29_CAPABILITIES, type ConnectionExperience, type SafeReadinessGate, type SafeSyncRun, type SyncFrequency } from "./integration-experience";
 import { canManageTkidOrigins } from "@/lib/tkid/origin-authorization";
 import { activeFailedCheckpointCount } from "./connection-health";
+import { applyPaymentExperience } from "./payment-experience";
 
 type Row = Record<string, unknown>;
 const text = (value: unknown) => value == null ? null : String(value);
@@ -50,11 +51,12 @@ async function loadConnectionExperienceRow(organizationName: string, row: Row, c
   const id = String(row.id);
   const organizationId = String(row.organization_id);
   const provider = String(row.provider);
-  const scheduleResourceFilter = provider === "shopify" ? "resource=in.(products,customers,orders)" : provider === "everflow" ? "resource=eq.everflow_conversions" : provider === "next29" ? "resource=in.(next29_orders,next29_subscriptions,next29_disputes)" : "resource=eq.transactions";
+  const payment = object(row.metadata).payment_onboarding_version === 1;
+  const scheduleResourceFilter = payment ? "resource=eq.payment_transactions" : provider === "shopify" ? "resource=in.(products,customers,orders)" : provider === "everflow" ? "resource=eq.everflow_conversions" : provider === "next29" ? "resource=in.(next29_orders,next29_subscriptions,next29_disputes)" : "resource=eq.transactions";
   const freshnessResource = provider === "everflow" ? "everflow_conversions" : provider === "next29" ? "next29_orders" : "transactions";
-  const [accounts, credentials, runs, activation, checkpoints, evidence, freshnessRows, schedules, controls, pauses, tkidSources] = await Promise.all([
+  const [accounts, credentials, runs, activation, checkpoints, evidence, freshnessRows, schedules, controls, pauses, tkidSources, bindings] = await Promise.all([
     commercePersistenceRequest(`commerce_provider_accounts?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.asc`),
-    commercePersistenceRequest(`commerce_provider_credentials?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&select=id,created_at,rotated_at,revoked_at,encryption_version&order=created_at.desc`),
+    commercePersistenceRequest(`commerce_provider_credentials?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&select=id,credential_type,created_at,rotated_at,revoked_at,encryption_version&order=created_at.desc`),
     commercePersistenceRequest(`commerce_sync_runs?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&order=created_at.desc&limit=50`),
     commercePersistenceRequest(`commerce_repository_activation?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}`),
     commercePersistenceRequest(`commerce_sync_checkpoints?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&select=state,resource,created_at`),
@@ -64,12 +66,13 @@ async function loadConnectionExperienceRow(organizationName: string, row: Row, c
     optionalRows(`tracekit_production_controls?organization_id=eq.${encodeURIComponent(organizationId)}&capability=eq.commerce_scheduler&limit=1`),
     optionalRows(`commerce_connection_pauses?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&limit=1`),
     canManageOrigins?optionalRows(`tkid_sources?organization_id=eq.${encodeURIComponent(organizationId)}&environment=eq.production&order=created_at.asc&limit=1`):Promise.resolve([] as Row[]),
+    payment ? optionalRows(`commerce_provider_account_bindings?connection_id=eq.${encodeURIComponent(id)}&organization_id=eq.${encodeURIComponent(organizationId)}&state=eq.active&select=id`) : Promise.resolve([] as Row[]),
   ]) as Row[][];
   const tkidSource=tkidSources[0];
   const originRows=tkidSource?await optionalRows(`tkid_source_origins?organization_id=eq.${encodeURIComponent(organizationId)}&source_id=eq.${encodeURIComponent(String(tkidSource.id))}&order=created_at.asc`):[];
   const tkidOrigins=originRows.map(origin=>({id:String(origin.id),sourceId:String(origin.source_id),origin:String(origin.canonical_origin),role:String(origin.role) as ConnectionExperience["tkidOrigins"]["origins"][number]["role"],status:String(origin.lifecycle_status) as ConnectionExperience["tkidOrigins"]["origins"][number]["status"],verificationState:String(origin.verification_state),verifiedAt:text(origin.verified_at),retiredAt:text(origin.retired_at),lastObservedAt:text(origin.last_observed_at),acceptedEvents:number(origin.accepted_event_count),rejectedEvents:number(origin.rejected_event_count)}));
   const originBlockers=tkidOrigins.some(origin=>origin.status==="active")?[]:tkidOrigins.some(origin=>origin.status==="verified")?["ORIGIN_PENDING_ACTIVATION"]:tkidOrigins.length?["ORIGIN_VERIFICATION_REQUIRED"]:["NO_ACTIVE_ORIGIN"];
-  const activeCredential = credentials.find((credential) => !credential.revoked_at);
+  const activeCredential = credentials.find((credential) => !credential.revoked_at && (!payment || credential.credential_type === "api_key"));
   const syncRuns = runs.map((run): SafeSyncRun => {
     const metadata = object(run.metadata);
     const everflow = object(metadata.everflow);
@@ -110,7 +113,7 @@ async function loadConnectionExperienceRow(organizationName: string, row: Row, c
     ? null
     : nextScheduleTimes[0]?.toISOString()
       || (lastEnqueuedAt ? new Date(new Date(lastEnqueuedAt).getTime() + frequencyMinutes(syncFrequency) * 60_000).toISOString() : new Date().toISOString());
-  return {
+  const experience: ConnectionExperience = {
     id, provider, displayName: String(row.display_name), environment: String(row.environment), status: String(row.status), organizationName, syncFrequency, nextSyncAt,
     providerAccountLabel: accounts[0] ? String(accounts[0].provider_account_label || accounts[0].provider_account_external_id) : null,
     lastVerifiedAt: text(row.last_success_at), lastSyncAt: latest?.completedAt || latest?.startedAt || null,
@@ -122,6 +125,7 @@ async function loadConnectionExperienceRow(organizationName: string, row: Row, c
     freshness:freshness?{status:String(freshness.status) as ConnectionExperience["freshness"]["status"],lastAttemptedAt:text(freshness.last_attempted_at),lastSuccessfulAt:text(freshness.last_successful_at),lastProviderObservationAt:text(freshness.last_provider_observation_at),lastNormalizedRecordAt:text(freshness.last_normalized_record_at),latestProviderTransactionAt:text(freshness.latest_provider_transaction_at),providerTotal:freshness.provider_total_observed==null?null:number(freshness.provider_total_observed),lastDeepReconciliationAt:text(freshness.last_deep_reconciliation_at),stoppingReason:text(freshness.last_stopping_reason),attributionSourceState:String(freshness.attribution_source_state) as ConnectionExperience["freshness"]["attributionSourceState"],deepReconciliationRequired:String(freshness.status)==="degraded"}:{status:"unknown",lastAttemptedAt:null,lastSuccessfulAt:null,lastProviderObservationAt:null,lastNormalizedRecordAt:null,latestProviderTransactionAt:null,providerTotal:null,lastDeepReconciliationAt:null,stoppingReason:null,attributionSourceState:"unavailable",deepReconciliationRequired:false},
     diagnostics: { latestRequestStatus: row.last_error_at && (!row.last_success_at || String(row.last_error_at) > String(row.last_success_at)) ? "failed" : row.last_success_at ? "succeeded" : null, latencyMs: null, providerRequestIdPresent: false, retryCount: 0, rateLimitRemaining: null, rateLimitReset: null, sanitizedError: text(row.last_error_code), activeRun: Boolean(latest && ["pending", "running", "paused"].includes(latest.status)), leaseOwnerPresent: Boolean(latest?.leaseActive), heartbeatAge: latest?.heartbeatAt || null, stalled: Boolean(latest?.status === "running" && !latest.leaseActive), pendingCheckpoints: checkpoints.filter((item) => item.state === "pending").length, failedCheckpoints: checkpoints.filter((item) => item.state === "failed").length, activeFailedCheckpoints: provider === "everflow" ? activeFailedCheckpointCount(checkpoints, freshness, syncRuns) : undefined, evidenceReferences: evidence.filter((item) => !item.deleted_at).length, missingEvidenceReferences: evidence.filter((item) => !item.storage_reference).length, hashState: evidence.length ? "pending" : "unavailable" },
   };
+  return payment ? applyPaymentExperience(experience, { connection: row, accounts, credentials, bindings, schedules, controls, pauses }) : experience;
 }
 
 export async function loadSyncRuns(): Promise<SafeSyncRun[]> {
