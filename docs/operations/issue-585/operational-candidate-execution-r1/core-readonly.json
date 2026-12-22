@@ -1,0 +1,27 @@
+{
+  "continuous_runtime_unchanged": true,
+  "immutable_versions": {
+    "1e7faf50-ae89-44c6-97b6-2496b7059d7d": {
+      "maintenance_gate": "false",
+      "metadata_sha256": "1785aeae61af0e0c5e0663ce811a87f6005643e0d71e334a53fbc87b9528f5bf"
+    },
+    "9d782887-c00a-4799-a772-b5f3ead0518f": {
+      "maintenance_gate": "false",
+      "metadata_sha256": "20690e638cf931fed585640d284d6e0b11845366b749763c92ce3e449bf9c4e2"
+    },
+    "f583da46-f31b-4099-b7ec-2cf180775b3b": {
+      "maintenance_gate": "true",
+      "metadata_sha256": "9c62a86938e49c3741c3487d01482a8533be8cb5501c2aa5cd542e8a3473c122"
+    }
+  },
+  "mutations": 0,
+  "serving_deployment": "3b45cb6d-b794-4c38-8bfd-81db074cbf2f",
+  "serving_versions": [
+    {
+      "percentage": 100,
+      "version_id": "9d782887-c00a-4799-a772-b5f3ead0518f"
+    }
+  ],
+  "status": "READ_ONLY_CORE_TARGETS_PASS",
+  "utc": "2026-12-22T00:43:28.326411+00:00"
+}

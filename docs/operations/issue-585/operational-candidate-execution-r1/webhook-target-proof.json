@@ -1,0 +1,12 @@
+{
+  "existing_signing_record_identical": true,
+  "new_connection_connected": true,
+  "new_connection_in_stem_tenant": true,
+  "new_url": "https://app.trace-kit.io/api/next29/webhook/4e644c93-7839-4a82-8470-1c6f25825f26",
+  "old_connection_disabled": true,
+  "old_connection_in_stem_tenant": false,
+  "old_url": "https://app.trace-kit.io/api/next29/webhook/48a40567-2308-495c-b982-18e00fc802c7",
+  "owner_attested_webhook_id": 102,
+  "provider_registration_changed": false,
+  "same_upstream_store_identity": true
+}

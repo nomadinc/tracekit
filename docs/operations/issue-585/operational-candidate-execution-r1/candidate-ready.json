@@ -1,0 +1,28 @@
+{
+  "all_aliases_and_five_crons_unchanged": true,
+  "attempts": 1,
+  "deployment_id": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "no_publication_or_signed_provider_event_executed": true,
+  "probes": {
+    "inactive_webhook": {
+      "code": "webhook_runtime_unavailable",
+      "status": 404
+    },
+    "signed_out_page": {
+      "status": 200
+    },
+    "unauthenticated_protection": {
+      "status": 302
+    }
+  },
+  "production_current_unchanged": true,
+  "project_protection_and_ignore_unchanged": true,
+  "ready_substate": "STAGED",
+  "retry": false,
+  "runtime_activation": false,
+  "source_commit": "c9b4af1381dfe743f506e16d0e2f52485040d29d",
+  "status": "PROTECTED_READY_STAGED_VERIFIED",
+  "target": "production",
+  "url": "tracekit-eb6wqn2vm-tracekit.vercel.app",
+  "utc": "2026-12-22T00:36:01.311422+00:00"
+}
