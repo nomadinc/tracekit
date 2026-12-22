@@ -20,11 +20,17 @@
     {
       "path": "/api/cron/google-ads-scheduler",
       "schedule": "17 8 * * *"
+    },
+    {
+      "path": "/api/cron/payment-providers",
+      "schedule": "*/5 * * * *"
     }
   ],
   "git": {
     "deploymentEnabled": {
-      "implement/585-stem-labs-beta": false
+      "implement/585-stem-labs-beta": false,
+      "prepare/585-payment-client-release-20261222": false,
+      "prepare/585-nmi-client-release-20261222": false
     }
   }
 }

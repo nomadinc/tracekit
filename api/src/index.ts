@@ -5,7 +5,7 @@ import { resolveExplorerCoreScope, assertExplorerCoreResult } from "./customer-e
 // Integrations: CheckoutChamp/Konnektive + WOWSuite (WowBoost + WowPay umbrella)
 
 import { createClient } from "@supabase/supabase-js";
-import { adminAuthError } from "./admin-auth";
+import { adminAuthError, legacyPaymentRequiresAdmin } from "./admin-auth";
 import { isProtectedCustomerReadPath } from "./customer-read-boundary";
 import { queryCheckoutChampTransactions } from "./connectors/checkoutchamp/client";
 import { createCheckoutChampTransactionEvidenceStore } from "./connectors/checkoutchamp/evidence-store";
@@ -22807,6 +22807,12 @@ async function runWowBoostImportPage(
     try {
       const url = new URL(req.url);
       const path = url.pathname;
+      // Legacy processor control is server-admin only. New customer onboarding
+      // uses the session-authorized commerce host, never this global namespace.
+      if (await legacyPaymentRequiresAdmin(req)) {
+        const auth = adminAuthError(req, env);
+        if (auth) return auth;
+      }
       const maintenanceClass = classifyHttpMaintenanceRequest(req.method, path);
       if (!maintenanceWriteAllowed(env, maintenanceClass)) {
         if (maintenanceRequiresAdminAuthorization(maintenanceClass)) {

@@ -9,6 +9,7 @@ export type GatewayClassicProxyDependencies = {
   apiBaseUrl: string;
   adminSecret: string;
   fetchImpl?: typeof fetch;
+  ownedPlatforms?: (organizationId: string) => Promise<string[]>;
 };
 
 const PLATFORM_PATTERN = /^(?:nmi:[a-z0-9][a-z0-9._-]{0,127}|paydiverse(?::[a-z0-9][a-z0-9._-]{0,127})?)$/;
@@ -119,6 +120,7 @@ export async function handleGatewayClassicProxy(
   if (!dependencies.apiBaseUrl || !dependencies.adminSecret) {
     return response({ ok: false, error: "gateway_proxy_unavailable" }, 503);
   }
+  const ownedPlatforms = new Set(await dependencies.ownedPlatforms?.(authorization.organizationId) || []);
 
   const requestUrl = new URL(request.url);
   let upstreamPath: string;
@@ -135,6 +137,7 @@ export async function handleGatewayClassicProxy(
     if (request.method !== "GET" || entries.length !== 1 || entries[0][0] !== "platform" || !requestedPlatform) {
       return response({ ok: false, error: "bad_request" }, request.method === "GET" ? 400 : 405);
     }
+    if (!ownedPlatforms.has(requestedPlatform)) return response({ ok: false, error: "resource_unavailable" }, 404);
     upstreamPath = `/v1/integrations/gateway-classic/status?platform=${encodeURIComponent(requestedPlatform)}`;
     init = { method: "GET" };
   } else {
@@ -153,6 +156,7 @@ export async function handleGatewayClassicProxy(
     if (!requestedPlatform || !from || !to || from > to || page === null || pageSize === null) {
       return response({ ok: false, error: "bad_request" }, 400);
     }
+    if (!ownedPlatforms.has(requestedPlatform)) return response({ ok: false, error: "resource_unavailable" }, 404);
     upstreamPath = "/v1/integrations/gateway-classic/import-one-page";
     init = {
       method: "POST",
@@ -178,5 +182,6 @@ export async function handleGatewayClassicProxy(
       message: "Gateway Classic request failed.",
     }, upstream.status);
   }
+  if (operation === "list") payload.accounts = (Array.isArray(payload.accounts) ? payload.accounts : []).filter(value => Boolean(value && typeof value === "object" && ownedPlatforms.has(String((value as Record<string, unknown>).platform))));
   return response(sanitizeSuccess(operation, payload), upstream.status);
 }

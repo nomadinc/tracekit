@@ -1,10 +1,5 @@
 type JsonObject = Record<string, unknown>;
 
-function workerApiBase() {
-  const raw = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8787";
-  return raw.replace(/\/+$/, "");
-}
-
 async function readJson<T>(response: Response, path: string) {
   const body = await response.text();
   if (!response.ok) {
@@ -51,13 +46,6 @@ export function importGatewayClassicPage<T>(body: JsonObject) {
   return postApplicationJson<T>("/api/gateway-classic/import-one-page", body);
 }
 
-export async function saveGatewayClassicCredentials<T>(body: JsonObject) {
-  const path = "/v1/integrations/save-credentials";
-  const response = await fetch(`${workerApiBase()}${path}`, {
-    method: "POST",
-    cache: "no-store",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  return readJson<T>(response, path);
+export async function saveGatewayClassicCredentials<T>(_body: JsonObject): Promise<T> {
+  throw new Error("Use Connections to securely connect a payment account. Existing gateway accounts remain unchanged.");
 }
