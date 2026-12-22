@@ -1,0 +1,35 @@
+{
+  "account_id": "d1517c73e346286969b2ca57d7af7abf",
+  "body": {
+    "destinations": [
+      {
+        "type": "preview_worker",
+        "worker_id": "31573ad90dc34277b780da162ce97a2c"
+      }
+    ],
+    "name": "issue585-record-staging-r1",
+    "policies": [
+      {
+        "decision": "non_identity",
+        "include": [
+          {
+            "service_token": {
+              "token_id": "BIND_ACTUAL_PRIVATE_TOKEN_ID"
+            }
+          }
+        ],
+        "name": "exact-staged-server-only"
+      }
+    ],
+    "type": "self_hosted"
+  },
+  "cleanup_order": [
+    "Disable Version URLs and verify first",
+    "Revoke exact staged-server token",
+    "Remove only created app if separately authorized; never expose URLs by deleting protection first"
+  ],
+  "method": "POST",
+  "must_precede": "Any Version URL enablement",
+  "path": "/accounts/d1517c73e346286969b2ca57d7af7abf/access/apps",
+  "status": "PROPOSED_NOT_EXECUTABLE_UNTIL_PRIVATE_TOKEN_ID_AND_OWNER_AUTHORITY_BOUND"
+}

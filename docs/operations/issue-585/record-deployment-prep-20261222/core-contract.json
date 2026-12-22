@@ -1,0 +1,28 @@
+{
+  "account": "d1517c73e346286969b2ca57d7af7abf",
+  "rules": [
+    "Upload config must derive from the actual serving version, never the latest uploaded settings.",
+    "settings endpoint currently carries held annotations; it is not the active 100% version.",
+    "Preserve all existing secrets inside provider custody; do not decrypt or export.",
+    "main is the sole source-archive path substitution; bind rendered config hash before execution.",
+    "No non-versioned routes, queues, cron or setting mutations are permitted by candidate upload.",
+    "Existing secret name/custody drift stops execution.",
+    "Version and binding readback after upload must match serving configuration except expected source/code annotations."
+  ],
+  "script_etag": "f36277c07a0ec2d24c189fa39557355bb20c8e5f7ed11bfeb7ed3d346f6eed4a",
+  "secret_names": [
+    "COMMAS_WEBHOOK_SECRET",
+    "CONTINUOUS_RUNTIME_SHARED_SECRET",
+    "EVERFLOW_FIREHOSE_SECRET",
+    "INTEGRATIONS_ENC_KEY_V2",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "TK_SECRET_KEY",
+    "TK_SECRET_KEY_STAGING",
+    "https://uoeosoiegatlqtzemsfv.supabase.co"
+  ],
+  "serving_metadata_sha256": "1785aeae61af0e0c5e0663ce811a87f6005643e0d71e334a53fbc87b9528f5bf",
+  "serving_version": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+  "source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "worker": "tracekit-api",
+  "worker_tag": "31573ad90dc34277b780da162ce97a2c"
+}

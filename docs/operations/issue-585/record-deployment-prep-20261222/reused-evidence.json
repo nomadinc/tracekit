@@ -1,0 +1,23 @@
+{
+  "package_predecessor": "6ec8f58a613a4d217166a0d19ee9f4e7b14562e0",
+  "evidence": {
+    "core-tests.tap": "95f979c28fa67b170a9b00113d0880151cc7835bbbe76e4f9b63f4a7707027f6",
+    "client-tests.tap": "5b2550f84a515925c84cbceb8194c69fafcd2b77dc2aa625cdb1a0ea0b93c4b1",
+    "scope-tests.tap": "8e83ee80bf203965ee8300c9024b7da54c2d3d7396920558bcf909f21249f13c",
+    "browser-receipt.json": "848418a1858c60d0d9bd0bcb656226dc1d43927ec6e6f2ba2533eeef87e80fd9",
+    "ui-production-build.log": "4447674a63cece6fafbf1244d95a2deb43db47a1169bf6c1b409850741e41f39",
+    "build-receipt.json": "7c8883aad659efcdd2831add6e1f3366f1cda0ba5226f8f10579367a5ed7ed2b",
+    "source-manifest.json": "63b21c82f1160b1a2ffc71c4dc63284cac51c4c42f07ceb7c71d1fed13849e01",
+    "local_core_compiled_bundle_sha256": "d922b8b9b834531cdb3efa159aa8fb678955dd32a82bb94ec26a8a92cfb18d87"
+  },
+  "unchanged_tests_repeated": false,
+  "new_probe_tests": 9,
+  "local_build_is_not_a_provider_deployment": true,
+  "original_unchanged_evidence_source": "c9c5d9355be69c388c0121bcc66b07b8c02bc64d",
+  "current_source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "correction_evidence": "../ar01-ag01-20261222/SHA256SUMS",
+  "correction_manifest_sha256": "6ceed7ac27ab82e31215ad1e29f5e45308fde4dddae9bccdff95c69981290993",
+  "focused_tests": 59,
+  "relevant_core_tests": 21,
+  "affected_builds": "Refreshed UI production build, typecheck and Core dry-run compile PASS"
+}

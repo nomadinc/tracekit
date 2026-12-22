@@ -1,0 +1,17 @@
+{
+  "project": "uoeosoiegatlqtzemsfv",
+  "contract": "tracekit-public-schema-and-migration-ledger-v1",
+  "readOnly": true,
+  "productionMutations": 0,
+  "observations": [
+    {
+      "observed_at": "2026-12-22 16:40:23.031398+00",
+      "current_user": "postgres",
+      "session_user": "postgres",
+      "server_version_num": "170006",
+      "schema_manifest_sha256": "d7ba829bb03e18a38a08a0ad13ce876c9779a4be63f3ce8f1495be7edb6b8622",
+      "catalog_objects": 10166,
+      "migration_rows": 228
+    }
+  ]
+}

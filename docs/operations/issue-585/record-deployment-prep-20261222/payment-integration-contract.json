@@ -1,0 +1,38 @@
+{
+  "required_ancestor": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "preserve_exact_files": {
+    "api/src/customer-explorer.ts": "974e44dd16a84b84d4d2c2d096f51ba9dbdc425e0d4261a20aba5b74d6afac00",
+    "api/src/order-commerce-projection.ts": "d1c85754e8e61a8d42fe85f85fa4e5330a20ab111a8785be12d607d5a7144863",
+    "ui/app/api/customer-orders/route.ts": "42bfd97f4f2909dae7d5c6479a474679eceb180cd1584ea192ca633d163e646e",
+    "ui/components/customers/customer-workspace.tsx": "79bdc63345be9d06a23edfa18ea91b0093967f3cc123e14c5c01359857b43725",
+    "ui/components/orders/order-workspace.tsx": "bf56b663fd695f4e07fdd34a064e8ed81658af0b51909a58bd3f51a9cce9ce84",
+    "ui/components/records/record-workspace.ts": "d54f223fb278e18e3c9a02c3dd4498ca0e9332d9ecc2128d2bea448c2a01b365",
+    "ui/components/records/commerce-evidence.ts": "48110e94cf592337d9aea9ad3a56b99e3b9999bda50d4964361dae26aef3f829",
+    "ui/lib/customers/production-repository.ts": "bd582701aa164080e7ba00301dab4254f04f3200991e45d40db457f97fb96d79",
+    "ui/lib/orders/production-repository.ts": "b7f4f58c8175e0212ef13518ccd8f131dff6dd856e09d053fee3d1c44ada7131",
+    "scripts/release/validate-acceptance.mjs": "8705c2e2a8c201cf9cb491e5175bf6a43e3c745bd1b5f180250ea89c2f747665",
+    ".github/workflows/mission-control-regression.yml": "dc944cd66507906fa14406183a47df01bf89dd031238178bf80d6be819b3a921",
+    ".github/workflows/release-acceptance.yml": "af837d58d690d3058439135fa6aef2969e2cdc7d3d3a9bfa91a69aad07f3e77b",
+    "ui/tests/exact-order-core-client.test.ts": "8dfbb8a3ae4ce37409d739f11f06524ce3cbbb201ec41aef6d8f7dce221c6845",
+    "ui/tests/release-acceptance-gate.test.ts": "0e46dcf99e216f4e57b4992f3116c23e5d5d46d90787551e2a59581a19f5fbf6",
+    ".github/workflows/deploy-tracekit-api.yml": "32fb1e919d48e0319697c52ecc567611666b9f4a8f1f95bd511687f69cf56a10",
+    "AGENTS.md": "367c279d31e2bfb6139d02f0432e7c214031af606a086cb46aa81152b38a37b4",
+    "docs/operations/MANDATORY_RELEASE_ACCEPTANCE.md": "070541a59e17679e253834bb722e141da635096aa9d547d42f3ce7a996f2a4f9"
+  },
+  "required_test_command_member": "exact-order-core-client.test.ts",
+  "provider_overlay": "88b6e35058adff9b9bbbb340ee45304212a780e1",
+  "overlay_base": "e5ae1536607c142a68ff5ffed54fc93273dc6d75",
+  "overlap": [
+    "ui/vercel.json"
+  ],
+  "apply_check_excluding": [
+    "ui/vercel.json",
+    "ui/next-env.d.ts"
+  ],
+  "apply_check": "PASS; no patch applied",
+  "provider_activation": "Separate explicit per-provider account/credential/sync/publication gates; deployment is not activation",
+  "new_provider_migrations": {
+    "20261222122632_shared_payment_provider_readiness.sql": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+    "20261222144054_payment_canonical_evidence_links.sql": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512"
+  }
+}

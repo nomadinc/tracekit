@@ -1,0 +1,7 @@
+{
+  "candidate": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "status": "REJECTED",
+  "actual_exit_nonzero": true,
+  "reason": "Required Customers/Orders successor ancestry missing",
+  "provider_mutations": 0
+}

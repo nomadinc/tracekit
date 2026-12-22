@@ -1,0 +1,40 @@
+{
+  "activation_order": [
+    "Revalidate exact source, immutable UI/Core/schema targets and full actual-client pre coverage",
+    "Promote same accepted corrected UI while Core remains1e7; preserve five cron definitions and verify safe intermediate state",
+    "Activate exact corrected Core100%; never richer Core behind old UI",
+    "Verify enriched exact-order facts, reporting, permissions and normal ingestion",
+    "Repeat identical full account/Business Context coverage post-promotion"
+  ],
+  "core_candidate": "BIND_ACTUAL_INACTIVE_CORE_VERSION_ID",
+  "forbidden": [
+    "Database/history/onboarding writes",
+    "Financial validation relaxation",
+    "Maintenance holds or schedule/lease/cursor changes",
+    "Webhook settings edits",
+    "Credential changes",
+    "STOP change",
+    "Merge"
+  ],
+  "id": "issue585-record-promotion-r1",
+  "private_pre_receipt_sha256": "BIND_ACTUAL_TWO_CLIENT_PASS_RECEIPT",
+  "recovery": [
+    "On demonstrated regression with corrected Core live, restore exact Core1e7 first; then UI9Ti if required.",
+    "UI-only rollback to9Ti is permitted only after verifying Core1e7 is already active.",
+    "External outage: BLOCKED, no unrelated rollback. Unknown provider result: reconcile exact poststate, no blind retry."
+  ],
+  "recovery_targets": {
+    "core": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+    "ui": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g"
+  },
+  "schema_note": "Fresh installed catalog/ledger identity for standalone release; reobserve before approval/pre/post. Combined provider migrations require a freshly bound installed manifest after separately authorized installation, not this prior digest.",
+  "source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "status": "PROCEDURE_TEMPLATE_NOT_AN_APPROVAL_REQUEST",
+  "targets": {
+    "core": "BIND_ACTUAL_INACTIVE_CORE_VERSION_UUID",
+    "schema": "sha256:d7ba829bb03e18a38a08a0ad13ce876c9779a4be63f3ce8f1495be7edb6b8622",
+    "ui": "BIND_ACTUAL_READY_IMMUTABLE_UI_ID"
+  },
+  "ui_candidate": "BIND_ACTUAL_READY_IMMUTABLE_UI_ID",
+  "validity_seconds_after_actual_approval": 7200
+}

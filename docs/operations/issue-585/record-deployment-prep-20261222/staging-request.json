@@ -1,0 +1,48 @@
+{
+  "allowed_after_approval": [
+    "At most one inactive Core version upload from exact source using freshly matching core-contract and rendered preserving template; production traffic remains100%1e7.",
+    "At most one protected production-target staged UI using vercel-command.json, no domain assignment; only after the exact protected Core transport is resolved for this source.",
+    "If absent, add only actual_staged_origin + /auth/callback to WorkOS redirect allowlist and actual_staged_origin + / to sign-out allowlist on client_01KZ1RW7ZH5X45Y1A8M3YAYDP5. Derive both from the actual READY deployment with exact source/team/project; preserve all existing entries/defaults/secrets/settings.",
+    "Authenticated read-only candidate acceptance with actual client memberships; no application setup/import/sync mutations."
+  ],
+  "id": "issue585-record-candidates-r3",
+  "independent_eligibility": "An inactive Core upload can be independently eligible after review/owner approval. Do not create an unnecessary UI build before resolving its transport blocker.",
+  "not_authorized": [
+    "Promotion/traffic cutover",
+    "Access app/service-token creation or preview enablement (separate explicit scope)",
+    "Transport source modification",
+    "Maintenance hold",
+    "Database mutation",
+    "Additional callback or wildcard",
+    "Merge"
+  ],
+  "operator_ids": {
+    "cloudflare": "05e462a110a96618baa70595fcc96562",
+    "vercel": "yYkJWuzoYO445j0SJQxGpEnT"
+  },
+  "owner": "Anthony / nomadinc",
+  "preconditions": [
+    "WS-022 bounded candidate acceptance",
+    "Fresh live identity/configuration matches serving-receipt and core-contract",
+    "Existing authorized identities verified; no new general permissions",
+    "No prior stage attempt or uncertain provider outcome for this request",
+    "Exact protected Core transport supported by source; currently NOT established for this successor"
+  ],
+  "predecessor_package_head": "6ec8f58a613a4d217166a0d19ee9f4e7b14562e0",
+  "recovery": "No live recovery should be needed for inactive creation. On drift/denial/uncertainty stop, read exact provider poststate, do not retry or upload a replacement.",
+  "source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "status": "PREPARED_NOT_AUTHORIZED; EXACT_COMBINED_STAGING_BLOCKED",
+  "unchanged": [
+    "all current traffic and production aliases/cron targets",
+    "five cron definitions",
+    "Core queues/routes/secrets/nonsecret configuration",
+    "schema/permissions/business records/historical publications",
+    "writer schedules/leases/cursors/control states",
+    "webhook102 settings",
+    "STOP"
+  ],
+  "validity": {
+    "duration_seconds": 7200,
+    "starts": "Recorded actual owner approval UTC"
+  }
+}

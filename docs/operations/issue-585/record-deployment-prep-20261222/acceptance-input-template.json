@@ -1,0 +1,14 @@
+{
+  "businessContextId": "PRIVATE_ACCESSIBLE_BUSINESS_CONTEXT",
+  "foreignOrganizationId": "OTHER_CONTROL_ORGANIZATION",
+  "organizationId": "PRIVATE_ACTUAL_CLIENT_ORGANIZATION",
+  "origin": "BIND_ACTUAL_READY_IMMUTABLE_UI_OR_LIVE_ORIGIN",
+  "selection": {
+    "currency": "USD",
+    "from": "2026-11-22T00:00:00Z",
+    "mode": "business_context",
+    "provider": "next29",
+    "to": "2026-12-22T00:00:00Z"
+  },
+  "status": "Use identical exact selections in both client controls and pre/post; change template before first capture if evidence requires another period/provider. No hardcoded organization behavior."
+}
