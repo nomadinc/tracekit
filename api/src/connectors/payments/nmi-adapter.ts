@@ -1,3 +1,4 @@
+import { SaxesParser } from "saxes";
 import { classifyNmiRefund, nmiXmlBlocks, nmiXmlValue, parseNmiRefundEvidence, parseNmiTimestamp } from "../../nmi-refunds.ts";
 import type { PaymentObservation, PaymentProviderAdapter, PaymentScope } from "./contracts.ts";
 import { validatePaymentCursor } from "./runtime.ts";
@@ -9,18 +10,17 @@ export function nmiCredential(secret: string, environment: PaymentScope["environ
   if (typeof parsed.securityKey !== "string" || !parsed.securityKey.trim() || parsed.securityKey.length > 4096 || !hosts.has(baseUrl) || (environment === "sandbox") !== (baseUrl === "https://sandbox.nmi.com")) throw new Error("nmi_credential_invalid");
   return { securityKey: parsed.securityKey.trim(), baseUrl };
 }
-/** Bounded XML envelope validation before the existing Classic field parser. */
+/** Validate one complete XML document before the existing Classic field parser.
+ * No fragment mode, external entities or DTD processing is permitted. */
 function validEnvelope(xml: string) {
-  if (/<!DOCTYPE|<!ENTITY/i.test(xml)) return false;
-  const text = xml.replace(/<\?xml[^?]*\?>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, "");
-  const stack: string[] = [];
-  for (const tag of text.match(/<[^>]*>/g) || []) {
-    const name = /^<\/?([A-Za-z_][\w:.-]*)(?:\s[^<>]*)?\/?>(?:)$/.exec(tag)?.[1];
-    if (!name) return false;
-    if (tag.startsWith("</")) { if (stack.pop() !== name) return false; }
-    else if (!tag.endsWith("/>")) stack.push(name);
-  }
-  return stack.length === 0;
+  let valid = true, root: string | null = null, depth = 0;
+  const parser = new SaxesParser({ xmlns: true });
+  parser.on("error", () => { valid = false; });
+  parser.on("doctype", () => { valid = false; });
+  parser.on("opentag", tag => { if (depth++ === 0) root = tag.name; });
+  parser.on("closetag", () => { depth--; });
+  try { parser.write(xml).close(); } catch { return false; }
+  return valid && depth === 0 && root === "nm_response";
 }
 /** Classic Query reads only. Existing certified refund classifier is reused unchanged. */
 export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProviderAdapter {
@@ -31,7 +31,7 @@ export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProvi
     if (response.redirected || (response.url && new URL(response.url).origin !== keys.baseUrl)) throw new Error("nmi_response_origin_invalid");
     if (!response.ok) throw new Error(response.status === 429 ? "nmi_rate_limited" : "nmi_query_failed");
     const xml = await response.text();
-    if (xml.length > 4000000 || !validEnvelope(xml) || !/^\s*(?:<\?xml[^?]*\?>\s*)?<nm_response(?:\s[^>]*)?>[\s\S]*<\/nm_response>\s*$/.test(xml) || nmiXmlBlocks(xml, "error_response").length || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("nmi_response_invalid");
+    if (xml.length > 4000000 || !validEnvelope(xml) || nmiXmlBlocks(xml, "error_response").length || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("nmi_response_invalid");
     return xml;
   }
   return {

@@ -17,10 +17,10 @@ export function paymentRuntimeHost(deps: { request: PaymentRequest; evidence: Co
       if (rows.length !== 1 || String(row.encryption_key_id) !== deps.key.id) throw new Error("payment_credential_unavailable");
       const bytes = (value: unknown) => Uint8Array.from(Buffer.from(String(value).replace(/^\\x/, ""), "hex"));
       const secret = await decryptCommerceCredential({ keyId: deps.key.id, encryptionVersion: Number(row.encryption_version), iv: bytes(row.secret_iv), ciphertext: bytes(row.secret_ciphertext) }, deps.key.bytes);
-      if (lease.scope.provider === "nmi" && lease.scope.externalAccountId.startsWith("provisional:nmi-access:")) {
+      if (lease.scope.provider === "nmi") {
         const accounts = await deps.request(`commerce_provider_accounts?id=eq.${encodeURIComponent(lease.scope.providerAccountId)}&organization_id=eq.${encodeURIComponent(lease.scope.organizationId)}&connection_id=eq.${encodeURIComponent(lease.scope.connectionId)}&select=metadata&limit=1`);
         const metadata = accounts[0]?.metadata as Record<string, unknown> | undefined;
-        if (metadata?.payment_fingerprint_key_id !== deps.key.id || metadata?.payment_key_fingerprint !== await nmiKeyFingerprint(secret, lease.scope.environment, deps.key.bytes)) throw new Error("nmi_credential_binding_changed");
+        if ((metadata?.payment_key_fingerprint || lease.scope.externalAccountId.startsWith("provisional:nmi-access:")) && (metadata?.payment_fingerprint_key_id !== deps.key.id || metadata?.payment_key_fingerprint !== await nmiKeyFingerprint(secret, lease.scope.environment, deps.key.bytes))) throw new Error("nmi_credential_binding_changed");
       }
       return secret;
     },

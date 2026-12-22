@@ -56,3 +56,15 @@ test("Classic refund observations retain exact negative amounts, parents, event 
   let retained=false; const page=await reader.readPage(scope,JSON.stringify({securityKey:"synthetic"}),{from:"2026-01-01T00:00:00Z",to:"2026-01-02T00:00:00Z",page:1,after:null},async()=>{retained=true;});
   assert.equal(retained,true);assert.equal(page.observations[0].amount,"-30.99");assert.equal(page.observations[0].parentTransactionId,"sale-partial-001");assert.equal(page.observations[0].sourceEventId,"nmi:refund-partial-001:refund");assert.equal(page.observations[0].salesRevenue,false);assert.deepEqual(page.evidence,{xml});
 });
+
+test("NMI-Q01: complete XML document rejects multiple roots, invalid end tags and undefined entities", async()=>{
+ const bad=["<nm_response><merchant><company>Valid</company></merchant></nm_response><nm_response></nm_response>","<nm_response><merchant><company>Valid</company invalid='x'></merchant></nm_response>","<nm_response><merchant><company>&undefined;</company></merchant></nm_response>"];
+ for(const xml of bad){const a=nmiPaymentAdapter(async(_url,init)=>new Response(new URLSearchParams(String(init?.body)).get("report_type")==="profile"?xml:"<nm_response></nm_response>"));const run=()=>a.verify(JSON.stringify({securityKey:"synthetic"}),"claim","live");if(process.env.PAYMENT_PREDECESSOR==="1")assert.equal((await run()).ownershipState,"credential_scoped");else await assert.rejects(run(),/nmi_response_invalid/);}
+});
+
+test("NMI-Q01: valid empty document and predefined entities preserve Query access and Classic parsing",async()=>{
+ const a=nmiPaymentAdapter(async(_url,init)=>new Response(new URLSearchParams(String(init?.body)).get("report_type")==="profile"?"<?xml version='1.0'?><nm_response><merchant><company>Merchant &amp; Co</company></merchant></nm_response>":"<?xml version='1.0'?><!-- empty --><nm_response/>"));
+ const scope={accountId:"a",organizationId:"o",connectionId:"c",providerAccountId:"p",businessContextId:"b",externalAccountId:"provisional:nmi-access:00000000-0000-4000-8000-000000000001",provider:"nmi" as const,environment:"live" as const};
+ assert.equal((await a.verify(JSON.stringify({securityKey:"synthetic"}),scope.externalAccountId,"live")).ownershipState,"credential_scoped");
+ assert.deepEqual((await a.readPage(scope,JSON.stringify({securityKey:"synthetic"}),{from:"2026-01-01T00:00:00Z",to:"2026-01-02T00:00:00Z",page:1,after:null})).observations,[]);
+});

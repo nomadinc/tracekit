@@ -66,6 +66,7 @@ async function database() {
   await db.exec(file("20261222144054_payment_canonical_evidence_links.sql"));
   await db.exec(file("20261222154713_nmi_merchant_key_access_binding.sql"));
   await db.exec(file("20261222163418_nmi_accepted_credential_scoped_contract.sql"));
+  if (process.env.PAYMENT_PREDECESSOR !== "1") await db.exec(file("20261222170849_nmi_cross_assurance_key_guard.sql"));
   return db;
 }
 async function tenant(db: Awaited<ReturnType<typeof database>>) {
@@ -83,7 +84,7 @@ async function tenant(db: Awaited<ReturnType<typeof database>>) {
 type Tenant = Awaited<ReturnType<typeof tenant>>;
 const encrypted = { keyId: "synthetic", version: 1, iv: "\\x" + "11".repeat(12), ciphertext: "\\x" + "22".repeat(32) };
 async function onboard(db: Awaited<ReturnType<typeof database>>, t: Tenant, provider: string, external: string, request = randomUUID()) {
-  const result = await db.query<{ value: any }>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,$7,'live','Synthetic merchant',$8,'2026-01-01T00:00:00Z',$9,$10) AS value", [t.actor, t.identity, t.membership, t.organization, t.context, request, provider, external, { supported: ["payments"], unavailable: ["fees", "chargebacks"], ...(provider === "nmi" ? { ownership_state: "merchant_verified", identity_method: "provider_profile" } : {}) }, encrypted]);
+  const result = await db.query<{ value: any }>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,$7,'live','Synthetic merchant',$8,'2026-01-01T00:00:00Z',$9,$10) AS value", [t.actor, t.identity, t.membership, t.organization, t.context, request, provider, external, { supported: ["payments"], unavailable: ["fees", "chargebacks"], ...(provider === "nmi" ? { ownership_state: "merchant_verified", identity_method: "provider_profile", credential_fingerprint: createHash("sha256").update(`synthetic:${external}`).digest("hex"), fingerprint_key_id: encrypted.keyId } : {}) }, encrypted]);
   return result.rows[0].value;
 }
 async function schedule(db: Awaited<ReturnType<typeof database>>, connection: string) {
@@ -110,7 +111,7 @@ test("atomic shared onboarding, tenant denial, multiple accounts, replay, leases
       connections.push(await onboard(db, a, provider, `${provider}-a-2`));
       connections.push(await onboard(db, b, provider, `${provider}-b-1`));
       connections.push(await onboard(db, b, provider, `${provider}-b-2`));
-      await assert.rejects(onboard(db, b, provider, `${provider}-a-1`), /payment_ownership_conflict/);
+      await assert.rejects(onboard(db, b, provider, `${provider}-a-1`), provider === "nmi" ? /nmi_duplicate_key_conflict/ : /payment_ownership_conflict/);
       const repeat = await onboard(db, a, provider, `${provider}-a-1`);
       assert.equal(repeat.reused, true);
     }
@@ -202,7 +203,7 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
         if (provider === "paypal") {
           if (url.includes("oauth2/token")) return Response.json({ access_token: "synthetic-access-token" });
           if (url.includes("customer/disputes")) return Response.json({ items: [] });
-          return Response.json({ total_pages: 1, transaction_details: [{ transaction_info: { paypal_account_id: external, transaction_id: transaction, transaction_event_code: "T0006", transaction_status: "S", transaction_initiation_date: eventDate.toISOString(), transaction_amount: { value: "25.00", currency_code: "USD" }, fee_amount: { value: "-1.00", currency_code: "USD" } } }] });
+          return Response.json({ account_number: external, total_pages: 1, transaction_details: [{ transaction_info: { paypal_account_id: "COUNTERPARTY", transaction_id: transaction, transaction_event_code: "T0006", transaction_status: "S", transaction_initiation_date: eventDate.toISOString(), transaction_amount: { value: "25.00", currency_code: "USD" }, fee_amount: { value: "-1.00", currency_code: "USD" } } }] });
         }
         if (provider === "nmi") return new Response(`<nm_response><merchant><gateway_id>${external}</gateway_id></merchant><transaction><transaction_id>${transaction}</transaction_id><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><date>${eventDate.toISOString().replace(/[-:T]/g, "").slice(0, 14)}</date><amount>25.00</amount><response_code>100</response_code></action></transaction></nm_response>`);
         if (url.includes("/account?")) return Response.json({ object: "account", id: external });
@@ -211,7 +212,7 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
         return Response.json({ object: "list", has_more: false, data: [] });
       };
       const adapter = provider === "paypal" ? paypalPaymentAdapter(transport) : provider === "nmi" ? nmiPaymentAdapter(transport) : new StripePaymentAdapter({ transport });
-      const secret = provider === "paypal" ? JSON.stringify({ clientId: "synthetic-client", clientSecret: "synthetic-secret" }) : provider === "nmi" ? JSON.stringify({ securityKey: "synthetic-security-key" }) : "rk_live_synthetic";
+      const secret = provider === "paypal" ? JSON.stringify({ clientId: "synthetic-client", clientSecret: "synthetic-secret" }) : provider === "nmi" ? JSON.stringify({ securityKey: `synthetic-security-key-${external}` }) : "rk_live_synthetic";
       const connection = await onboardPaymentProvider(session(t), { provider, environment: "live", displayName: "Synthetic", externalAccountId: external, businessContextId: t.context, importFrom: from.slice(0, 10), setupRequestId: randomUUID(), secret }, { request, adapters: { [provider]: adapter }, key });
       const id = await schedule(db, connection.connectionId);
       const host = paymentRuntimeHost({ request, evidence: store, key, workerId: "synthetic-worker" });
@@ -420,7 +421,7 @@ test("standard NMI private keys use isolated access bindings, automatic reads an
       async putImmutable(input) { const hash = createHash("sha256").update(input.payload).digest("hex"); return { storageBackend: "test_memory", storageReference: `commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/payment_page/${hash}`, contentType: input.contentType, payloadHash: hash, byteSize: input.payload.byteLength }; },
       async getAuthorized() { return null; }, async markErased() {}, async verifyHash() { return true; },
     };
-    const key = { id: "synthetic-key", bytes: new Uint8Array(32).fill(7) };
+    const key = { id: "synthetic", bytes: new Uint8Array(32).fill(7) };
     const session = (t: Tenant) => ({ user: { id: t.actor, status: "active" }, externalWorkosUserId: t.identity,
       activeAccount: { id: t.account }, activeOrganization: { id: t.organization, accountId: t.account },
       availableOrganizations: [{ id: t.organization, accountId: t.account }], membership: { id: t.membership, status: "active", organizationId: t.organization },
@@ -521,4 +522,55 @@ test("standard NMI private keys use isolated access bindings, automatic reads an
     await assert.rejects(db.query("SELECT payment_onboard_nmi_access_v1(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)"),/permission denied/);
     await db.exec("RESET ROLE;");
   } finally { await db.close(); }
+});
+
+test("NMI-K01: sequential and concurrent cross-assurance setup cannot bypass a keyed binding",async()=>{
+ const db=await database();try{
+ const a=await tenant(db),b=await tenant(db);const predecessor=process.env.PAYMENT_PREDECESSOR==="1";
+ const setup=async(t:Tenant,mode:string,key:string,external:string)=>{const caps={supported:["payments"],unavailable:["fees","chargebacks"],ownership_state:mode,identity_method:mode==="credential_scoped"?"merchant_query_access":"provider_profile",claimed_gateway_id:`claim-${key}`,merchant_confirmation:true,credential_fingerprint:createHash("sha256").update(key).digest("hex"),fingerprint_key_id:encrypted.keyId};return (await db.query<{value:any}>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,'nmi','live','Cross assurance',$7,'2026-01-01',$8,$9) value",[t.actor,t.identity,t.membership,t.organization,t.context,randomUUID(),external,caps,encrypted])).rows[0].value;};
+ const scope=()=>`provisional:nmi-access:${randomUUID()}`;
+ await setup(a,"credential_scoped","key-one",scope());
+ if(predecessor)await setup(b,"merchant_verified","key-one","verified-one");else await assert.rejects(setup(b,"merchant_verified","key-one","verified-one"),/nmi_duplicate_key_conflict/);
+ const verified=await setup(a,"merchant_verified","key-two","verified-two");
+ if(!predecessor){
+  await assert.rejects(setup(a,"merchant_verified","key-one","same-tenant-other-assurance"),/nmi_duplicate_key_conflict/);
+  await assert.rejects(db.query("UPDATE commerce_provider_credentials SET secret_ciphertext=decode('aabb','hex') WHERE connection_id=$1",[verified.connectionId]),/nmi_rotation_requires_new_access_binding/);
+  await assert.rejects(db.query("UPDATE commerce_provider_accounts SET metadata=metadata-'payment_key_fingerprint' WHERE connection_id=$1",[verified.connectionId]),/nmi_access_binding_immutable/);
+ }
+
+ if(predecessor)await setup(b,"credential_scoped","key-two",scope());else await assert.rejects(setup(b,"credential_scoped","key-two",scope()),/nmi_duplicate_key_conflict/);
+ const race=await Promise.allSettled([setup(a,"credential_scoped","race-key",scope()),setup(b,"merchant_verified","race-key","race-verified")]);assert.equal(race.filter(r=>r.status==="fulfilled").length,predecessor?2:1);
+ const count=(await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_connections")).rows[0].n;assert.equal(count,predecessor?6:3);
+ assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_credentials")).rows[0].n,count);assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_sync_schedules")).rows[0].n,count);
+ }finally{await db.close();}
+});
+
+test('P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence',async()=>{
+ const db=await database();try{
+  const t=await tenant(db),key={id:'review-key',bytes:new Uint8Array(32).fill(9)};
+  const request:PaymentRequest=async(path,init)=>{
+   if(path.startsWith('rpc/')){const name=path.slice(4),body=JSON.parse(String(init?.body));assert.match(name,/^payment_[a-z_]+$/);const keys=Object.keys(body);const r=await db.query<{value:any}>(`SELECT ${name}(${keys.map((k,i)=>`${k}=>$${i+1}`).join(',')}) AS value`,Object.values(body));return r.rows[0].value===null?[]:[r.rows[0].value]}
+   assert.ok(path.startsWith('commerce_provider_credentials?'));const p=new URLSearchParams(path.split('?')[1]);const r=await db.query<any>('SELECT encryption_key_id,encryption_version,secret_iv,secret_ciphertext FROM commerce_provider_credentials WHERE id=$1 AND organization_id=$2 AND connection_id=$3 AND revoked_at IS NULL',[p.get('id')!.slice(3),p.get('organization_id')!.slice(3),p.get('connection_id')!.slice(3)]);return r.rows.map(row=>({...row,secret_iv:typeof row.secret_iv==='string'?row.secret_iv:'\\x'+Buffer.from(row.secret_iv).toString('hex'),secret_ciphertext:typeof row.secret_ciphertext==='string'?row.secret_ciphertext:'\\x'+Buffer.from(row.secret_ciphertext).toString('hex')}));
+  };
+  let denied=true;const day=new Date();day.setUTCHours(0,0,0,0);const from=new Date(day.getTime()-86400000).toISOString(),to=day.toISOString(),created=(day.getTime()-43200000)/1000;
+  const adapter=new StripePaymentAdapter({transport:async input=>{const u=new URL(String(input));if(u.pathname==='/v1/account')return Response.json({object:'account',id:'acct_review'});if(u.pathname==='/v1/charges'||u.pathname==='/v1/charges/ch_review'){if(denied)return Response.json({error:{}},{status:403});if(u.pathname.endsWith('ch_review'))return Response.json({object:'charge',id:'ch_review',balance_transaction:'txn_review',customer:null})}if(u.pathname==='/v1/balance_transactions'&&u.searchParams.get('limit')!=='1')return Response.json({object:'list',has_more:false,data:[{object:'balance_transaction',id:'txn_review',created,amount:2500,fee:100,net:2400,currency:'usd',type:'charge',reporting_category:'charge',source:'ch_review'}]});return Response.json({object:'list',data:[],has_more:false})}});
+  const identity={user:{id:t.actor,status:'active'},externalWorkosUserId:t.identity,activeAccount:{id:t.account},activeOrganization:{id:t.organization,accountId:t.account},availableOrganizations:[{id:t.organization,accountId:t.account}],membership:{id:t.membership,status:'active',organizationId:t.organization},effectivePermissions:['connectors.manage','connectors.view','imports.manage','financials.reconcile'],accessibleBusinessContexts:[{id:t.context,organizationId:t.organization}],assurance:{impersonated:false}} as any;
+  const c=await onboardPaymentProvider(identity,{provider:'stripe',environment:'sandbox',displayName:'Review',externalAccountId:'acct_review',businessContextId:t.context,importFrom:from.slice(0,10),setupRequestId:randomUUID(),secret:'rk_test_review'},{request,key,adapters:{stripe:adapter}});
+  const evidence:CommerceEvidenceStore={async putImmutable(input){const hash=createHash('sha256').update(input.payload).digest('hex');return {storageBackend:'test_memory',storageReference:`commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/payment_page/${hash}`,payloadHash:hash,byteSize:input.payload.byteLength,contentType:input.contentType}},async getAuthorized(){return null},async markErased(){},async verifyHash(){return true}};
+  const host=paymentRuntimeHost({request,evidence,key,workerId:'review-native'}),id=await schedule(db,c.connectionId);
+  assert.equal((await runPaymentSchedule(id,{stripe:adapter},host)).state,'completed');
+  const before=await db.query<any>('SELECT id,source_event_id,raw_json,qualification FROM payment_transactions WHERE connection_id=$1 ORDER BY source_event_id',[c.connectionId]);assert.equal(before.rows.length,2);assert.ok(before.rows.every(x=>x.qualification==='review_required'));
+  denied=false;const replay=async()=>{await db.query('UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1',[id,JSON.stringify({from,to,page:1,after:null})]);return runPaymentSchedule(id,{stripe:adapter},host)};
+  const restored=await replay();assert.equal(restored.state,'completed',JSON.stringify(restored));
+  const after=await db.query<any>('SELECT id,source_event_id,raw_json,qualification FROM payment_transactions WHERE connection_id=$1 ORDER BY source_event_id',[c.connectionId]);assert.deepEqual(after.rows.map(x=>x.id),before.rows.map(x=>x.id));assert.ok(after.rows.every(x=>x.qualification==='processor_evidence'));assert.deepEqual(after.rows.map(x=>x.raw_json.provider_transaction_id),before.rows.map(x=>x.raw_json.provider_transaction_id));assert.equal((await replay()).state,'completed');assert.equal((await db.query<any>('SELECT count(*)::int n FROM payment_transactions WHERE connection_id=$1',[c.connectionId])).rows[0].n,2);assert.equal((await db.query<any>('SELECT count(*)::int n FROM conversions')).rows[0].n,0);
+ }finally{await db.close()}
+});
+
+test('P-A01 native persisted same-tenant contexts are filtered before summary disclosure',async()=>{
+ const db=await database();try{const t=await tenant(db),otherContext='context-'+randomUUID();await db.query("INSERT INTO tracekit_business_contexts VALUES($1,$2,$3,'active')",[otherContext,t.organization,t.account]);await db.query("INSERT INTO tracekit_business_context_access VALUES($1,$2,$3,'active')",[t.membership,t.organization,otherContext]);const visible:any[]=[],hidden:any[]=[];for(const provider of ['paypal','stripe','nmi']){visible.push(await onboard(db,t,provider,provider+'-visible'));hidden.push(await onboard(db,{...t,context:otherContext},provider,provider+'-hidden'));}
+ const rows=(await db.query<any>('SELECT * FROM commerce_provider_connections WHERE organization_id=$1',[t.organization])).rows;
+ const request:PaymentRequest=async path=>{const p=new URLSearchParams(path.split('?')[1]);return (await db.query<any>('SELECT id,organization_id,connection_id,metadata FROM commerce_provider_accounts WHERE organization_id=$1 AND connection_id=$2',[p.get('organization_id')!.slice(3),p.get('connection_id')!.slice(3)])).rows};
+ const identity:any={user:{status:'active'},activeAccount:{id:t.account},activeOrganization:{id:t.organization,accountId:t.account},availableOrganizations:[{id:t.organization,accountId:t.account}],membership:{status:'active'},effectivePermissions:['connectors.view'],accessibleBusinessContexts:[{id:t.context,organizationId:t.organization}],assurance:{impersonated:false}};
+ const {scopedPaymentConnections}=await import('../lib/commerce/payment-connection-scope');assert.deepEqual((await scopedPaymentConnections(identity,rows,request)).map(r=>r.id).sort(),visible.map(r=>r.connectionId).sort());assert.ok(hidden.every(h=>rows.some(r=>r.id===h.connectionId)));assert.deepEqual(await scopedPaymentConnections({...identity,accessibleBusinessContexts:[]},rows,request),[]);
+ }finally{await db.close()}
 });

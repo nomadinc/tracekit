@@ -36,14 +36,14 @@ export async function onboardPaymentProvider(session: TraceKitSessionContext, in
     if (verified.observedExternalAccountId && verified.observedExternalAccountId !== input.externalAccountId) throw new Error("nmi_merchant_identity_mismatch");
     if (input.merchantOwnershipConfirmed !== true || !accessMode || verified.externalAccountId !== namespace || !/^[A-Za-z0-9_-]{1,100}$/.test(input.externalAccountId)) throw new Error("nmi_merchant_confirmation_required");
   } else if (verified.externalAccountId !== input.externalAccountId) throw new Error("payment_identity_mismatch");
-  const fingerprint = accessOnly ? await nmiKeyFingerprint(input.secret, input.environment, deps.key.bytes) : null;
+  const fingerprint = input.provider === "nmi" ? await nmiKeyFingerprint(input.secret, input.environment, deps.key.bytes) : null;
   const encrypted = await encryptCommerceCredential(input.secret, deps.key.bytes, deps.key.id);
   const result = await deps.request(accessOnly ? "rpc/payment_onboard_nmi_access_v1" : "rpc/payment_onboard_connection", { method: "POST", body: JSON.stringify({
     p_actor: session.user.id, p_identity: session.externalWorkosUserId, p_membership: session.membership.id,
     p_org: scope.organizationId, p_context: input.businessContextId, p_request: input.setupRequestId,
     p_provider: input.provider, p_environment: input.environment, p_label: input.displayName.trim(), p_external: verified.externalAccountId,
     p_import_from: importFrom, p_capabilities: { supported: verified.capabilities, unavailable: verified.unavailable,
-      ...(accessOnly ? { ownership_state: "credential_scoped", identity_method: verified.identityMethod, claimed_gateway_id: input.externalAccountId, merchant_confirmation: true, credential_fingerprint: fingerprint, fingerprint_key_id: deps.key.id, namespace_version: 1 } : { ownership_state: "merchant_verified", ...(verified.identityMethod ? { identity_method: verified.identityMethod } : {}) }) },
+      ...(accessOnly ? { ownership_state: "credential_scoped", identity_method: verified.identityMethod, claimed_gateway_id: input.externalAccountId, merchant_confirmation: true, credential_fingerprint: fingerprint, fingerprint_key_id: deps.key.id, namespace_version: 1 } : { ownership_state: "merchant_verified", ...(verified.identityMethod ? { identity_method: verified.identityMethod } : {}), ...(input.provider === "nmi" ? { credential_fingerprint: fingerprint, fingerprint_key_id: deps.key.id } : {}) }) },
     p_encrypted: { keyId: encrypted.keyId, version: encrypted.encryptionVersion, iv: `\\x${Buffer.from(encrypted.iv).toString("hex")}`, ciphertext: `\\x${Buffer.from(encrypted.ciphertext).toString("hex")}` },
   }) });
   if (!result[0]?.connectionId) throw new Error("payment_setup_acknowledgement_missing");
