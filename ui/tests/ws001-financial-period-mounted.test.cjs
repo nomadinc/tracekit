@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),modules=process.env.TRACEKIT_TEST_NODE_MODULES||root+'/node_modules',React=require(modules+'/react'),Renderer=require(modules+'/react-test-renderer'),ts=require(modules+'/typescript');
-function setup({portfolio=false}={}){let session={authenticated:true,identity:{id:'actor',membership:{id:'member',accountId:'account',role:'organization-owner',grants:[],denials:[]}},activeOrganizationId:'stem',activeBusinessContextId:'context',accessibleBusinessContexts:[{id:'context',organizationId:'stem'},{id:'nonselected',organizationId:'stem'}]},seq=0,renderer;const requests=[];
+function setup({portfolio=false,organizationId='stem',businessContextId='context'}={}){let session={authenticated:true,identity:{id:'actor',membership:{id:'member',accountId:'account',role:'organization-owner',grants:[],denials:[]}},activeOrganizationId:organizationId,activeBusinessContextId:businessContextId,accessibleBusinessContexts:[{id:businessContextId,organizationId},{id:'nonselected',organizationId}]},seq=0,renderer;const requests=[];
  const timers=[];function load(file,mocks={}){const m={exports:{}},js=ts.transpileModule(fs.readFileSync(root+'/'+file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2020}}).outputText;vm.runInNewContext('(function(require,module,exports){'+js+'\n})',{console,AbortController,URLSearchParams,Date,setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{},crypto:{randomUUID:()=>`00000000-0000-4000-8000-${String(++seq).padStart(12,'0')}`},fetch:(url,init)=>new Promise((resolve,reject)=>{init.signal.addEventListener('abort',()=>reject(Object.assign(Error('aborted'),{name:'AbortError'})));requests.push({url,resolve,reject,ownerKey:owner.profitabilityOwnerKey(session),session});})})(id=>{if(id==='react')return React;if(id==='react/jsx-runtime')return require(modules+'/react/jsx-runtime');if(id in mocks)return mocks[id];throw Error(id)},m,m.exports);return m.exports;}
  const owner=load('lib/product-costs/profitability-owner.ts'),chart={};for(const n of ['Area','ComposedChart','CartesianGrid','Line','LineChart','ResponsiveContainer','Tooltip','XAxis','YAxis'])chart[n]=({children})=>React.createElement('div',null,children);
  const Component=load('components/mission-control/financial-period-dashboard.tsx',{'recharts':chart,'lucide-react':require(modules+'/lucide-react'),'./display-format':load('components/mission-control/display-format.ts'),'@/components/identity/identity-provider':{useIdentity:()=>({session})},'@/lib/product-costs/profitability-owner':owner,'@/lib/mission-control/reporting-window':load('lib/mission-control/reporting-window.ts',{'./aggregate-window':load('lib/mission-control/aggregate-window.ts')})}).FinancialPeriodDashboard;
@@ -166,3 +166,24 @@ test('Commerce Profit and margin preserve response qualifications across currenc
 });
 
 test('UTC reporting end replaces the prior selection without reusing stale financial values',async()=>{const h=setup({portfolio:true});await h.mount();await h.settle(h.requests[0]);await h.selectEnd('2026-11-29');assert.doesNotMatch(h.text,/987\.65/);const p=new URL(h.requests.at(-1).url,'https://example.invalid').searchParams;assert.equal(p.get('from'),'2026-10-30T00:00:00.000Z');assert.equal(p.get('to'),'2026-11-29T00:00:00.000Z');await h.dispose();});
+
+// Mandatory release regression: outage recovery is shared across accounts.
+for (const organizationId of ['existing-stem', 'existing-other', 'new-organization']) {
+ test(`Mission Control recovers after backend 521 for ${organizationId} without false zero totals`, async () => {
+  const h=setup({organizationId,businessContextId:organizationId+'-context'});
+  await h.mount();
+  await h.settle(h.requests[0],{},false,521);
+  assert.match(h.text,/financial request failed/);
+  assert.match(h.text,/No financial result was loaded/);
+  assert.match(h.text,/Operational sample/);
+  assert.doesNotMatch(h.text,/\$0\.00|987\.65/);
+  await h.toggle('Retry financial report');
+  assert.equal(h.requests.length,2);
+  const recovery=h.requests[1];
+  await h.settle(recovery,h.body(recovery));
+  assert.match(h.text,/987\.65/);
+  assert.doesNotMatch(h.text,/financial request failed|No financial result was loaded/);
+  assert.match(h.text,/Net Profit unavailable/);
+  await h.dispose();
+ });
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "docs/operations/issue-585/mission-control-incident-20261222/receipt.json": "86b09a0598ffbaded9cd0fbfbd4c2c9879e33b95944328125431974519b5f170",
+    "docs/operations/issue-585/mission-control-incident-20261222/README.md": "16f1a8f96f2de09db39efc8352fbec54711aaa9a815380a74339244f3201ff92",
+    "docs/operations/issue-585/mission-control-incident-20261222/focused-tests.tap": "071e8be76aa990c10b6bb82da646049ea18ab4049b6cf4ffc78664efb91c1969",
+    "ui/tests/ws001-financial-period-mounted.test.cjs": "dc5d5200d4567506d7f02b37bc1acff26f70c7c9004de09db625a440ef38cf7e",
+    "ui/package.json": "78a09457bbf973e1d26dceae18143fa5bc43abc1d7c717e27e56d9e52166f338",
+    ".github/workflows/mission-control-regression.yml": "11df2e108d48f90816d4e509bda11a3bf027265c603a4175c00e8c0c5a301694"
+  }
+}
