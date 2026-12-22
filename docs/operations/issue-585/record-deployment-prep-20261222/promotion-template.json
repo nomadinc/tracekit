@@ -1,10 +1,10 @@
 {
   "activation_order": [
     "Revalidate exact source, immutable UI/Core/schema targets and full actual-client pre coverage",
-    "Promote same accepted corrected UI while Core remains1e7; preserve five cron definitions and verify safe intermediate state",
-    "Activate exact corrected Core100%; never richer Core behind old UI",
-    "Verify enriched exact-order facts, reporting, permissions and normal ingestion",
-    "Repeat identical full account/Business Context coverage post-promotion"
+    "Activate exact corrected Core100%; old UIs retain non-negotiated summaries",
+    "Verify compatible intermediate state without changing ingestion",
+    "Promote same accepted corrected UI; it requests enriched exact facts with permission projection",
+    "Repeat identical full account/Business Context coverage post-promotion, exact financial reconciliation and natural ingestion"
   ],
   "core_candidate": "BIND_ACTUAL_INACTIVE_CORE_VERSION_ID",
   "forbidden": [
@@ -19,16 +19,16 @@
   "id": "issue585-record-promotion-r1",
   "private_pre_receipt_sha256": "BIND_ACTUAL_TWO_CLIENT_PASS_RECEIPT",
   "recovery": [
-    "On demonstrated regression with corrected Core live, restore exact Core1e7 first; then UI9Ti if required.",
-    "UI-only rollback to9Ti is permitted only after verifying Core1e7 is already active.",
-    "External outage: BLOCKED, no unrelated rollback. Unknown provider result: reconcile exact poststate, no blind retry."
+    "On demonstrated release regression, exact Core1e7 and/or UI9Ti recovery as authorized; response negotiation preserves old immutable UI shape.",
+    "No rollback of data/schema/permissions/STOP. External outage: BLOCKED rather than unrelated rollback. Unknown provider result: reconcile exact poststate, no blind retry.",
+    "If combined providers have subsequently been activated, require their separately scoped compatible recovery grant; do not remove a newly active provider cron by blind UI rollback."
   ],
   "recovery_targets": {
     "core": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
     "ui": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g"
   },
   "schema_note": "Fresh installed catalog/ledger identity for standalone release; reobserve before approval/pre/post. Combined provider migrations require a freshly bound installed manifest after separately authorized installation, not this prior digest.",
-  "source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "source": "7d8b1391bf928df07b802e547632343f9f1ab906",
   "status": "PROCEDURE_TEMPLATE_NOT_AN_APPROVAL_REQUEST",
   "targets": {
     "core": "BIND_ACTUAL_INACTIVE_CORE_VERSION_UUID",

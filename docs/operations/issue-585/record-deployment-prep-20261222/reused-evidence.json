@@ -14,10 +14,11 @@
   "new_probe_tests": 9,
   "local_build_is_not_a_provider_deployment": true,
   "original_unchanged_evidence_source": "c9c5d9355be69c388c0121bcc66b07b8c02bc64d",
-  "current_source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
-  "correction_evidence": "../ar01-ag01-20261222/SHA256SUMS",
-  "correction_manifest_sha256": "6ceed7ac27ab82e31215ad1e29f5e45308fde4dddae9bccdff95c69981290993",
-  "focused_tests": 59,
+  "current_source": "7d8b1391bf928df07b802e547632343f9f1ab906",
+  "correction_evidence": "../ar01-ag01-negotiated-20261222/SHA256SUMS",
+  "correction_manifest_sha256": "8b58f192e99f2b663c3c2978bb9c254aaaf81e66d629045404250e56cfae9a29",
+  "focused_tests": 62,
   "relevant_core_tests": 21,
-  "affected_builds": "Refreshed UI production build, typecheck and Core dry-run compile PASS"
+  "affected_builds": "Refreshed UI production build, typecheck and Core dry-run compile PASS",
+  "refreshed_core_summary_tests": 3
 }

@@ -5,7 +5,7 @@
     "If absent, add only actual_staged_origin + /auth/callback to WorkOS redirect allowlist and actual_staged_origin + / to sign-out allowlist on client_01KZ1RW7ZH5X45Y1A8M3YAYDP5. Derive both from the actual READY deployment with exact source/team/project; preserve all existing entries/defaults/secrets/settings.",
     "Authenticated read-only candidate acceptance with actual client memberships; no application setup/import/sync mutations."
   ],
-  "id": "issue585-record-candidates-r3",
+  "id": "issue585-record-candidates-r4",
   "independent_eligibility": "An inactive Core upload can be independently eligible after review/owner approval. Do not create an unnecessary UI build before resolving its transport blocker.",
   "not_authorized": [
     "Promotion/traffic cutover",
@@ -30,7 +30,7 @@
   ],
   "predecessor_package_head": "6ec8f58a613a4d217166a0d19ee9f4e7b14562e0",
   "recovery": "No live recovery should be needed for inactive creation. On drift/denial/uncertainty stop, read exact provider poststate, do not retry or upload a replacement.",
-  "source": "460a6030eb4cbd13ef1605b84db574bd96ddbc79",
+  "source": "7d8b1391bf928df07b802e547632343f9f1ab906",
   "status": "PREPARED_NOT_AUTHORIZED; EXACT_COMBINED_STAGING_BLOCKED",
   "unchanged": [
     "all current traffic and production aliases/cron targets",

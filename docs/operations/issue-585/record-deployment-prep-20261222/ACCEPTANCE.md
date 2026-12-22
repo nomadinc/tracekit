@@ -25,8 +25,8 @@ The owner/operator can inspect the generated function and run it in the actual s
 Final gate commands (existing tested source; reuse, do not rerun unchanged suites):
 
 ```
-node scripts/release/validate-acceptance.mjs --phase pre --source 460a6030eb4cbd13ef1605b84db574bd96ddbc79 --receipt PRIVATE_PRE.json
-node scripts/release/validate-acceptance.mjs --phase post --source 460a6030eb4cbd13ef1605b84db574bd96ddbc79 --receipt PRIVATE_POST.json --pre PRIVATE_PRE.json
+node scripts/release/validate-acceptance.mjs --phase pre --source 7d8b1391bf928df07b802e547632343f9f1ab906 --receipt PRIVATE_PRE.json
+node scripts/release/validate-acceptance.mjs --phase post --source 7d8b1391bf928df07b802e547632343f9f1ab906 --receipt PRIVATE_POST.json --pre PRIVATE_PRE.json
 ```
 
 If a transport-only successor is explicitly authorized, substitute its actual reviewed source consistently in all provider/receipt bindings; never relabel it as the reviewed source. Candidate deployment IDs/configuration/protected Core identity, client-session, financial-response, inventory, permission, independent-review and natural-ingestion receipts are mandatory. The structural validator does not authenticate claims. An outage, missing actual client, uncertain candidate routing or inability to observe natural new data is BLOCKED, never a shell/build/login PASS.

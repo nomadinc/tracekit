@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,sys,subprocess
 source=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]);here=Path(__file__).resolve().parent
-expected='460a6030eb4cbd13ef1605b84db574bd96ddbc79'
+expected='7d8b1391bf928df07b802e547632343f9f1ab906'
 assert (source/'api/src/index.ts').is_file()
 # Require a clean dedicated exact checkout: never bundle unrelated worktree edits.
 assert subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==expected
