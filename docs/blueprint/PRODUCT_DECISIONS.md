@@ -556,7 +556,7 @@ Approved by the TraceKit owner, 2026-12-22.
 
 ### Decision
 
-Plan [Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) with 29Next as the first provider. Client Mission Control must show each authorized campaign's sales revenue, refunds, chargebacks and actual affiliate payouts as comparable summaries and trend graphs; drill from an authorized entire business through connected account, store and commerce campaign.
+Plan [Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) with 29Next as the first provider. Client Mission Control must show each authorized campaign's sales revenue, refunds, chargebacks, actual affiliate payouts, COGS and net revenue, with order-incidence and amount-based refund/chargeback percentages and qualified contribution profit/margin comparisons as comparable summaries and trend graphs; drill from an authorized entire business through connected account, store and commerce campaign.
 
 ### Context and rationale
 
