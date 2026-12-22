@@ -29,7 +29,8 @@
   "git": {
     "deploymentEnabled": {
       "feature/shared-payment-providers": false,
-      "assess/shared-payment-staging-20261222": false
+      "assess/shared-payment-staging-20261222": false,
+      "assess/payment-context-release-20261222": false
     }
   }
 }

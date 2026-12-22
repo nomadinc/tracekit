@@ -8,7 +8,7 @@ export async function scopedPaymentConnections(session:TraceKitSessionContext,ro
  const result:Row[]=[];
  for(const row of rows){
   const metadata=row.metadata as Record<string,unknown>|undefined;
-  if(metadata?.payment_onboarding_version!==1){result.push(row);continue}
+  if(String(metadata?.payment_onboarding_version)!=="1"){result.push(row);continue}
   if(!session.activeOrganization||row.organization_id!==session.activeOrganization.id||row.account_id!==session.activeAccount.id)continue;
   const accounts=await request(`commerce_provider_accounts?organization_id=eq.${encodeURIComponent(session.activeOrganization.id)}&connection_id=eq.${encodeURIComponent(String(row.id))}&select=id,organization_id,connection_id,metadata&limit=2`);
   if(accounts.length!==1||accounts[0].organization_id!==row.organization_id||accounts[0].connection_id!==row.id)continue;
