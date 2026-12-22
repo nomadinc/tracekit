@@ -1,0 +1,16 @@
+{
+  "baseline": "c9c5d9355be69c388c0121bcc66b07b8c02bc64d",
+  "files": {
+    "api/src/customer-explorer.ts": "974e44dd16a84b84d4d2c2d096f51ba9dbdc425e0d4261a20aba5b74d6afac00",
+    "scripts/release/validate-acceptance.mjs": "8705c2e2a8c201cf9cb491e5175bf6a43e3c745bd1b5f180250ea89c2f747665",
+    "ui/lib/orders/production-repository.ts": "b7f4f58c8175e0212ef13518ccd8f131dff6dd856e09d053fee3d1c44ada7131",
+    "ui/tests/exact-order-core-client.test.ts": "8dfbb8a3ae4ce37409d739f11f06524ce3cbbb201ec41aef6d8f7dce221c6845",
+    "ui/tests/release-acceptance-gate.test.ts": "0e46dcf99e216f4e57b4992f3116c23e5d5d46d90787551e2a59581a19f5fbf6",
+    "ui/package.json": "c7c1fbc1671843df3d3aff4fb2744be2bd44f4501bd83716c91f92d7cbfa6284",
+    "docs/operations/MANDATORY_RELEASE_ACCEPTANCE.md": "070541a59e17679e253834bb722e141da635096aa9d547d42f3ce7a996f2a4f9"
+  },
+  "findings": [
+    "A-R01",
+    "A-G01"
+  ]
+}

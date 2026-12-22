@@ -1,0 +1,31 @@
+{
+  "status": "OFFLINE_CORRECTION_TESTED_REVIEW_PENDING",
+  "targeted_tests": {
+    "tests": 59,
+    "pass": 59,
+    "fail": 0,
+    "actual_core_client_path_cases": 14,
+    "release_gate_cases": 26
+  },
+  "core_regressions": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0
+  },
+  "ui_production_typecheck": "PASS",
+  "ui_production_build": "PASS",
+  "core_dry_run_compile": "PASS",
+  "core_build_log_sha256": "5e32a7238def8f3278d3040214969ecb2706b56cec4f04b9aa1eab449271694e",
+  "core_bundle_sha256": "5e9dcff4cbbaddb5c2ef903c53403399cad5be60cad0d8c37422fc5e9f1bb571",
+  "unchanged_evidence_reused": [
+    "50 Mission Control cases",
+    "independent-scroll/responsive browser receipt",
+    "customer navigation/lifecycle suites"
+  ],
+  "production_mutations": 0,
+  "layout_unchanged": true,
+  "schema_unchanged": true,
+  "payment_workstream_unchanged": true,
+  "activation_order": "UI_FIRST_THEN_CORE",
+  "rollback_order_if_both": "CORE_1e7_FIRST_THEN_UI_9Ti"
+}

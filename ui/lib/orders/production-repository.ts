@@ -171,7 +171,9 @@ export class ProductionOrderRepository {
     }
     if(!detail||!raw) return null;
     const compact = (Array.isArray(detail.orders) ? detail.orders : []).find((r: any) => String(r.platform_order_id || r.order_id) === String(raw.platform_order_id || raw.order_id));
-    if (compact) raw = { ...raw, ...compact };
+    // Older Core summaries may use customer history as a compatibility fallback.
+    // An exact-order commerce projection is authoritative even when empty.
+    if (!Array.isArray(raw.products) && compact) raw = { ...raw, ...compact };
     const o=summary(raw,detail.customer,scope);
     let enrichmentUnavailable = Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
     const journeys=Array.isArray(detail.journeys)?detail.journeys:[];

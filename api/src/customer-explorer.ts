@@ -1877,13 +1877,22 @@ export async function listCustomerOrders(supabase: any, args: { workspace_id: st
   requireExplorerArguments(args);
   const limit = Math.max(1, Math.min(100, Math.floor(args.limit || 50)));
   const offset = Math.max(0, Math.floor(args.offset || 0));
+  const summarySelect = "workspace_id,organization_id,business_context_id,person_id,resolved_person_id,identity_resolution,platform,platform_order_id,order_id,order_ts,status,status_norm,gross_amount,currency,evidence_id";
+  // Exact-order commerce is independent of optional customer history. The raw
+  // provider envelope is read only here and immediately reduced to an allowlist;
+  // list pages retain the existing bounded summary shape.
+  const select = args.order_id ? `${summarySelect},shipping_amount,tax_amount,product_subtotal,affiliate_id,everflow_offer_id,source_id,raw_json` : summarySelect;
   let query = supabase.from("tracekit_customer_order_read_model")
-    .select("workspace_id,organization_id,business_context_id,person_id,resolved_person_id,identity_resolution,platform,platform_order_id,order_id,order_ts,status,status_norm,gross_amount,currency,evidence_id")
+    .select(select)
     .eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id)[args.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", args.scope_mode === "legacy_organization" ? null : args.workspace_id);
   if (args.order_id) query = query.eq("platform_order_id", args.order_id);
   if (args.person_id) query = query.eq("resolved_person_id", args.person_id);
   const { data, error } = await query.order("order_ts", { ascending: false }).order("platform_order_id", { ascending: false }).range(offset, offset + limit);
   if (error) throw new Error("Customer order evidence is unavailable.");
   const rows = (data || []).slice(0, limit);
-  return { ok: true, organization_id: args.organization_id, business_context_id: args.scope_mode === "legacy_organization" ? null : args.workspace_id, scope_mode: args.scope_mode || "business_context", workspace_id: args.workspace_id, orders: rows.map((order: any) => ({ order, customer: order.resolved_person_id ? { id: order.resolved_person_id } : null, identity_state: order.identity_resolution || "unresolved" })), next_offset: (data || []).length > limit ? offset + limit : null };
+  return { ok: true, organization_id: args.organization_id, business_context_id: args.scope_mode === "legacy_organization" ? null : args.workspace_id, scope_mode: args.scope_mode || "business_context", workspace_id: args.workspace_id, orders: rows.map((row: any) => {
+    const { raw_json, ...summary } = row;
+    const order = args.order_id ? { ...summary, ...projectOrderCommerce(row) } : summary;
+    return { order, customer: row.resolved_person_id ? { id: row.resolved_person_id } : null, identity_state: row.identity_resolution || "unresolved" };
+  }), next_offset: (data || []).length > limit ? offset + limit : null };
 }
