@@ -27,6 +27,7 @@ Before architecture or product work, Codex must read the documents relevant to t
 - [Executive Dashboard Validation](../architecture/EXECUTIVE_DASHBOARD_VALIDATION.md)
 - [Connector Backlog](../architecture/CONNECTOR_BACKLOG.md)
 - Relevant storyboard documents, when they exist
+- [Universal Account Acceptance Standard (UAAS)](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) — mandatory for every workstream and handoff
 
 Product intent is governed by the Product Blueprint. Architecture documents govern how approved intent is implemented. Any conflict must be surfaced before implementation continues.
 
@@ -83,6 +84,8 @@ Prefer:
 Use “page” only when discussing routing or implementation.
 
 ## Core Engineering Rules
+
+Apply UAAS before implementation. Each assignment and review must record UAC-01–UAC-08 with evidence or justified non-applicability. Use shared account configuration and backend services, prove affected new and legacy account behavior across separate tenants, protect financial authority and automatic ingestion, and distinguish offline source acceptance from actual client readiness. Reuse previously valid evidence; do not expand unrelated review or production scope.
 
 - Preserve existing architecture unless a confirmed defect requires change.
 - Reuse existing importers, queues, helpers, and canonical models.

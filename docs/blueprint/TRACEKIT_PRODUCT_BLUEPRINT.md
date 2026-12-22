@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.2
+Version: 1.3
 Status: Living Document
 
 ## Purpose
@@ -14,6 +14,8 @@ Architecture documents define how the system works.
 The Product Blueprint defines what we are building and why.
 
 If implementation conflicts with an approved Product Blueprint decision, the conflict must be surfaced and resolved before further implementation.
+
+All TraceKit work is governed by the [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md). Every supported feature and correction must work across eligible existing and future accounts, with verified tenant separation, reusable configuration and evidence of the customer outcome.
 
 ## Product Pyramid
 
@@ -69,6 +71,10 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.3
+
+- Universal Account Acceptance Standard and scalable account lifecycle requirement
 
 ### 1.2
 
@@ -189,6 +195,7 @@ TraceKit must answer:
 8. Trust is earned through transparency.
 9. Users should never have to guess what needs attention.
 10. Product decisions should strengthen the story behind every dollar.
+11. Build once for all eligible accounts. Automate onboarding, continuous sync and recovery through shared services; do not require routine custom code or manual database repair for each customer.
 
 ## Success Definition
 
@@ -560,6 +567,8 @@ Connection is only the beginning. Connector onboarding ends when the lifecycle i
 Connected → Initial Import Complete → Automatic Sync Enabled → Dashboard Ready
 
 TraceKit should always show where a connector is in this lifecycle and what, if anything, the customer must do next.
+
+Onboarding must establish verified tenant/provider ownership and authorized Business Context bindings before publication, safely handle existing accounts and prove that eligible new records reach the actual client view automatically. A successful connection or administrator-only view is not sufficient to claim Dashboard Ready.
 
 ## Bringing the Business to Life
 

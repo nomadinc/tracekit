@@ -507,3 +507,25 @@ TraceKit should reflect how performance marketers and business owners operate: t
 ### Status
 
 Approved.
+
+## 2026-12-22 — Universal Account Acceptance Is Mandatory
+
+### Decision
+
+All current and future TraceKit workstreams must apply the [Universal Account Acceptance Standard (UAAS)](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md). Fix customer incidents at the shared platform root cause and verify supported new and existing account configurations rather than implementing account-specific fixes.
+
+### Context
+
+Successful connection, ingestion or offline source review alone does not establish usable client data, correct Business Context binding or reliable ongoing ingestion for every eligible account.
+
+### Rationale
+
+TraceKit is a multi-tenant product. Shared configuration, automated onboarding, tenant isolation, truthful financial reporting, scalable health checks and proportional multi-tenant regression evidence are necessary to deliver its connect-once/sync-continuously promise.
+
+### Impact
+
+The Blueprint, architecture, Codex Playbook, storyboard/review templates, Development Master, implementation, independent review and release handoffs must reference UAAS and record applicable gates. Previously accepted evidence may be reused; no production authority or unsupported capability is granted.
+
+### Status
+
+Approved by the TraceKit owner, 2026-12-22.

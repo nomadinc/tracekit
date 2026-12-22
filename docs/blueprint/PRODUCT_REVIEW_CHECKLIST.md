@@ -1,6 +1,6 @@
 # TraceKit Product Review Checklist
 
-Version: 1.0
+Version: 1.1
 Status: Living Document
 
 ## Purpose
@@ -173,6 +173,10 @@ Reviewers should evaluate the experience against approved product intent, the [O
 - [ ] Are mocked behavior and assumptions clearly disclosed?
 
 ## 22. Production Readiness
+
+- [ ] Has every applicable [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) gate been evidenced (or explicitly marked not applicable with rationale)?
+- [ ] Do new, legacy and already-correct eligible account experiences work through shared configuration, with multi-tenant separation and no customer-specific workaround?
+- [ ] Are actual client-session, automated ingestion and reporting checks complete for any claimed functional production readiness?
 
 - [ ] Has the storyboard been approved?
 - [ ] Has the interactive concept been reviewed against this checklist?

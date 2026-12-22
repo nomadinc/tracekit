@@ -28,6 +28,8 @@ to source records and immutable events.
 No dashboard metric, reconciliation decision, attribution result, profit value,
 or Journey conclusion should exist without evidence that can be inspected.
 
+The [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) governs every shared service and integration change. Resolve authorized tenant and Business Context consistently, configure supported source roles explicitly, support new and legacy accounts, and prove idempotent end-to-end ingestion, financial correctness, scale and isolation as applicable. Avoid customer-specific pipelines and routine manual repairs.
+
 ## Service Architecture
 
 TraceKit business behavior should live in shared services. The UI, REST API,
