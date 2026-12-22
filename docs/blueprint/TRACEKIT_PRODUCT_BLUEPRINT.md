@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.3
+Version: 1.4
 Status: Living Document
 
 ## Purpose
@@ -71,6 +71,10 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.4
+
+- Five-Day Connector Delivery Standard and measured integration readiness target
 
 ### 1.3
 
@@ -196,6 +200,7 @@ TraceKit must answer:
 9. Users should never have to guess what needs attention.
 10. Product decisions should strengthen the story behind every dollar.
 11. Build once for all eligible accounts. Automate onboarding, continuous sync and recovery through shared services; do not require routine custom code or manual database repair for each customer.
+12. Integrate suitable documented APIs rapidly. Target functional production readiness within five elapsed calendar days of qualified intake, using shared provider adapters and the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md).
 
 ## Success Definition
 

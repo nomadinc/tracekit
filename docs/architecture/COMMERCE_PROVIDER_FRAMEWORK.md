@@ -9,6 +9,8 @@ This document defines the reusable boundary through which commerce-platform data
 
 The framework is provider-neutral. Commas is the first implementation target and the first concrete mapping example. Shopify, Checkout Champ, Konnektive, WooCommerce, Next29, and Sticky.io must be able to implement the same contract without changing Workspace product types or UI behavior.
 
+New provider work should reuse this framework under the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md). Extend shared capabilities only where a demonstrated provider need cannot be met by the existing contract. Preserve UAAS, verified financial authority, immutable evidence and tenant isolation; record measurable readiness and genuine exceptions.
+
 The permanent flow is:
 
 ```text

@@ -529,3 +529,25 @@ The Blueprint, architecture, Codex Playbook, storyboard/review templates, Develo
 ### Status
 
 Approved by the TraceKit owner, 2026-12-22.
+
+## 2026-12-22 — Five-Day Connector Delivery Is a Product Standard
+
+### Decision
+
+Adopt the [Five-Day Connector Delivery Standard (FDCS)](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) for all eligible new API-based source integrations. Target functional production readiness within five elapsed calendar days of qualified intake; deliver sooner when ready. Use Stripe as the first measured benchmark.
+
+### Context
+
+Performance-marketing customers use diverse CRMs, payment gateways, networks, advertising platforms and fulfillment systems. New integrations cannot routinely require lengthy bespoke development.
+
+### Rationale
+
+A shared provider adapter contract, reusable services, tenant-scoped onboarding, measured milestones and focused acceptance make integrations repeatable and scalable without compromising financial trust.
+
+### Impact
+
+All relevant workstreams must include the pinned standard, milestones, reusable architecture, UAAS dispositions, internal delays vs genuine provider exceptions and actual readiness evidence in their assignments and handoffs. This is a target, not a guarantee or production authorization.
+
+### Status
+
+Approved by the TraceKit owner, 2026-12-22.

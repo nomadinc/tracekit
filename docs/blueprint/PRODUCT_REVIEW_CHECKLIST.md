@@ -1,6 +1,6 @@
 # TraceKit Product Review Checklist
 
-Version: 1.1
+Version: 1.2
 Status: Living Document
 
 ## Purpose
@@ -173,6 +173,8 @@ Reviewers should evaluate the experience against approved product intent, the [O
 - [ ] Are mocked behavior and assumptions clearly disclosed?
 
 ## 22. Production Readiness
+
+- [ ] For connector-related work, has the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) been applied, with recorded intake, milestone evidence, actual readiness, source-specific exceptions and next steps? A time target does not substitute for a passing acceptance gate.
 
 - [ ] Has every applicable [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) gate been evidenced (or explicitly marked not applicable with rationale)?
 - [ ] Do new, legacy and already-correct eligible account experiences work through shared configuration, with multi-tenant separation and no customer-specific workaround?

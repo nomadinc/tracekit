@@ -193,3 +193,5 @@ Record approved decisions and link to the [Product Decision Log](PRODUCT_DECISIO
 Define the conditions that must be true before the concept can be approved for production implementation. Criteria must cover product behavior, terminology, Evidence, accessibility, trust, and the Primary Question.
 
 Include the applicable [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) gates in the acceptance criteria. Describe supported account configurations, existing-account compatibility, ownership and permissions, empty/partial/unsupported states, automation and the observable client-facing outcome. Record justified non-applicability rather than silently omitting gates.
+
+For provider-integration experiences, incorporate the applicable [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) into planning and acceptance: reusable onboarding, supported capabilities, observable automated data readiness, milestone evidence, realistic limits and documented exceptions.

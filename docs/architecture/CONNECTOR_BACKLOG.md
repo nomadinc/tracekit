@@ -13,6 +13,8 @@ Connected
 
 See the [TraceKit Product Blueprint](../blueprint/TRACEKIT_PRODUCT_BLUEPRINT.md) for product intent and the [Product Decision Log](../blueprint/PRODUCT_DECISIONS.md) for approved connector decisions.
 
+Apply the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) to every qualified new API source and relevant onboarding extension. Record request/qualified intake, delivery milestones, reusable components, applicable UAAS evidence, actual readiness, internal delays and genuine provider exceptions.
+
 ## Tier 1 — Launch Critical
 
 ### Shopify
@@ -96,6 +98,7 @@ Tier 2 work strengthens authoritative financial-event coverage and the path from
 
 - PayPal
 - NMI Snapshot Mode
+- Stripe — planned first measured FDCS benchmark (read-only financial reconciliation connector; not yet production-ready)
 - NMI contract-calculated processing fees
 - Authoritative NMI financial-event mappings
 - Month-end reconciliation
