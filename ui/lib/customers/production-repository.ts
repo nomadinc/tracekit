@@ -1,3 +1,4 @@
+import { commerceRecord } from "../reporting/commerce-record";
 import { assertExplorerReadBody, explorerClientReadScope, explorerClientParams, withExplorerReadMode } from "../identity/explorer-read-scope";
 import { readJourneyPages } from "@/lib/reporting/journey-pages";
 import { observedAmount, formatObservedMoney } from "@/lib/reporting/observed-money";
@@ -42,7 +43,7 @@ const when = (value: unknown) => {
   const text = String(value || "").trim();
   if (!text) return "Not observed";
   const date = new Date(text);
-  return Number.isFinite(date.getTime()) ? date.toLocaleString() : text;
+  return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "long" }).format(date) : text;
 };
 const eventName = (value: unknown) => String(value || "event").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 const qs = (scope: ProductionCustomerScope, extra: Record<string, unknown> = {}) => {
@@ -140,7 +141,7 @@ function orderRow(row: any) {
   return {
     id,
     number: String(row?.order_id || row?.platform_order_id || "Order"),
-    date: when(row?.created_at),
+    date: when(row?.order_ts || row?.created_at),
     amount: n(row?.amount),
     amountAvailable: observedAmount(row?.amount) !== null,
     currency: row?.currency || null,
@@ -195,7 +196,11 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
     const journeys = Array.isArray(detail.journeys) ? detail.journeys : [];
     const selectedJourney = journeys[0] || null;
     let journeyDetail: any = null;
-    if (selectedJourney?.id) journeyDetail = await readJourneyPages((cursor) => get(`/api/customers/${encodeURIComponent(customerId)}/journeys/${encodeURIComponent(selectedJourney.id)}?${qs(scope, { limit: 100, cursor })}`,scope));
+    let journeyUnavailable = false;
+    if (selectedJourney?.id) {
+      try { journeyDetail = await readJourneyPages((cursor) => get(`/api/customers/${encodeURIComponent(customerId)}/journeys/${encodeURIComponent(selectedJourney.id)}?${qs(scope, { limit: 100, cursor })}`,scope)); }
+      catch { journeyUnavailable = true; }
+    }
     const listLike = {
       customer: detail.customer,
       enrichment: detail.enrichment,
@@ -207,13 +212,13 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
       source_systems: detail.summary?.source_systems || [],
     };
     const customer = summary(listLike, scope);
-    const unavailable = Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
+    const unavailable = journeyUnavailable || Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
     const activity = Array.isArray(journeyDetail?.activity) ? journeyDetail.activity : Array.isArray(journeyDetail?.events) ? journeyDetail.events : [];
     const timeline = Array.isArray(journeyDetail?.events) ? journeyDetail.events : [];
     const rawOrders = Array.isArray(detail.orders) ? detail.orders : [];
     const orders = rawOrders.map(orderRow);
     const acquisition = detail.customer_360?.acquisition || {};
-    const attribution = Array.isArray(journeyDetail?.attribution) ? journeyDetail.attribution : [];
+    const attribution = Array.isArray(journeyDetail?.attribution) ? journeyDetail.attribution : Array.isArray(detail.attribution) ? detail.attribution : [];
     const story = timeline.length ? timeline.map((row: any) => mapEvent(row, journeyDetail?.identity_context, attribution, rawOrders)) : activity.map((row: any) => mapEvent(row, journeyDetail?.identity_context, attribution, rawOrders));
     const firstCredit = attribution.find((credit: any) => credit?.status === "attributed" && credit?.model === "first_touch") || attribution.find((credit: any) => credit?.status === "attributed");
     const firstSource = acquisition?.first_attributed_source?.source || acquisition?.first_attributed_source?.affiliate_id || firstCredit?.source || firstCredit?.affiliate_id;
@@ -224,8 +229,10 @@ export class ProductionCustomerRepository implements CustomerRepository<Producti
     }));
     return {
       customer,
+      commerceRecords: rawOrders.map(commerceRecord),
+      purchaseHistoryComplete: detail.orders_has_more !== true,
       lifetimeRevenue: n(detail.summary?.lifetime_revenue),
-      lifetimeRevenueAvailable: observedAmount(detail.summary?.lifetime_revenue) !== null
+      lifetimeRevenueAvailable: detail.orders_has_more !== true && observedAmount(detail.summary?.lifetime_revenue) !== null
         && rawOrders.length > 0 && rawOrders.every((row: any) => row.currency && observedAmount(row.amount) !== null)
         && new Set(rawOrders.map((row: any) => row.currency)).size === 1,
       revenueCurrency: rawOrders[0]?.currency || null,

@@ -1,3 +1,4 @@
+import { commerceRecord } from "../reporting/commerce-record";
 import { assertExplorerReadBody, explorerClientReadScope, explorerClientParams, withExplorerReadMode } from "../identity/explorer-read-scope";
 import { readJourneyPages } from "@/lib/reporting/journey-pages";
 import { observedAmount } from "@/lib/reporting/observed-money";
@@ -37,7 +38,7 @@ const qs = (scope: ProductionScope, extra: Record<string, unknown> = {}) => {
 const num = (v: unknown) => Number.isFinite(Number(v)) ? Number(v) : 0;
 const when = (v: unknown) => {
   const s = String(v || "").trim(); if (!s) return "Not observed";
-  const d = new Date(s); return Number.isFinite(d.getTime()) ? d.toLocaleString() : s;
+  const d = new Date(s); return Number.isFinite(d.getTime()) ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "long" }).format(d) : s;
 };
 function status(v: unknown): OrderSummary["status"] {
   const s = String(v || "").toLowerCase();
@@ -60,12 +61,12 @@ function summary(row: any, customer: any, scope: ProductionScope): OrderSummary 
     offerId: String(row?.everflow_offer_id || row?.offer_id || ""),
     customerId: String(customer?.id || ""),
     number: String(row?.order_id || row?.platform_order_id || id),
-    customerName: String(customer?.display_name || customer?.primary_email || customer?.id || "Customer identity unresolved"),
+    customerName: String(customer?.display_name || customer?.primary_email || (customer?.id ? "Linked customer" : "Customer identity unresolved")),
     customerEmail: String(customer?.primary_email || ""),
     customerPhone: String(customer?.primary_phone || ""),
     sensitiveMasked: true,
     scenario: "Production order",
-    date: when(row?.created_at || row?.order_ts),
+    date: when(row?.order_ts || row?.created_at),
     status: status(row?.status_norm || row?.status),
     profitStatus: "Estimated",
     profit: null,
@@ -94,7 +95,7 @@ function event(row: any, order: OrderSummary, sourceOrder: any, credits: any[] =
   const sourceLabel = source ? (source === "commas" ? "Commas" : source === "everflow" ? "Everflow" : source) : "";
   const context = [sourceLabel || null, explicitOrder ? `Order ${order.number}` : null].filter(Boolean).join(" · ");
   const attributionContext = affiliateId || offerId
-    ? `${eventType === "click" && source === "everflow" ? "" : "Journey attributed · "}${affiliateId ? `Affiliate ${affiliateId}` : ""}${affiliateId && offerId ? " · " : ""}${offerId ? `Offer ${offerId}` : ""}`
+    ? `${attributed ? "Journey attributed · " : "Reported identifiers · "}${affiliateId ? `Affiliate ${affiliateId}` : ""}${affiliateId && offerId ? " · " : ""}${offerId ? `Offer ${offerId}` : ""}`
     : "";
   const identifiers = [
     row?.transaction_id ? { id: `${id}:transaction`, type: "Transaction ID", value: String(row.transaction_id), eventId: id } : null,
@@ -116,28 +117,41 @@ export class ProductionOrderRepository {
   async listOrders(scope: ProductionScope, filter: OrderListFilter = {}): Promise<OrderSummary[]> {
     if (!scope.authenticated) return [];
     if (!scope.workspaceId) throw new Error("Order workspace is unavailable.");
-    if (filter.customerId) {
-      const d = await customerDetail(scope, filter.customerId);
-      let rows = (Array.isArray(d.orders) ? d.orders : []).map((r:any)=>summary(r,d.customer,scope));
-      // A Customer → Order deep link may carry Journey-attributed Offer context even
-      // when the commerce Order did not supply an offer_id. Do not filter that
-      // canonical Order out by an attribution-only Offer.
-      if (filter.offerId) rows = rows.filter((r:OrderSummary)=>!r.offerId || r.offerId === filter.offerId);
-      if (filter.query) { const q=filter.query.toLowerCase(); rows=rows.filter((r:OrderSummary)=>`${r.number} ${r.customerName} ${r.customerEmail}`.toLowerCase().includes(q)); }
-      return rows;
-    }
     let offset: number | null = 0;
     let rows: OrderSummary[] = [];
+    const seen = new Set<string>();
     while (offset !== null) {
-      const page = await get(`/api/customer-orders?${qs(scope,{limit:100,offset})}`);
+      const page = await get(`/api/customer-orders?${qs(scope,{limit:100,offset,person_id:filter.customerId})}`);
       assertExplorerReadBody(page, explorerClientReadScope(scope));
       if (!Array.isArray(page.orders)) throw new Error("Order list is unavailable.");
-      rows.push(...page.orders.map((entry:any)=>summary(entry.order,entry.customer,scope)));
+      for (const entry of page.orders) {
+        const value = summary(entry.order,entry.customer,scope);
+        if (!seen.has(value.id)) { seen.add(value.id); rows.push(value); }
+      }
       if (page.next_offset !== null && (!Number.isInteger(page.next_offset) || page.next_offset <= offset)) throw new Error("Order pagination is unavailable.");
       offset = page.next_offset;
     }
-    if (filter.query) { const q=filter.query.toLowerCase(); rows=rows.filter(r=>`${r.number} ${r.customerName}`.toLowerCase().includes(q)); }
-    if (filter.offerId) rows = rows.filter((r:OrderSummary)=>r.offerId === filter.offerId);
+    if (filter.query) {
+      const q=filter.query.trim().toLowerCase();
+      const names = new Map<string,string>();
+      // Name search uses the existing permission-projected Customer API. The
+      // stable Orders API remains compatible with older serving UIs.
+      if (q.length >= 3 && !/^\d+$/.test(q)) {
+        let cursor: string | null = null; const cursors = new Set<string>();
+        do {
+          const page = await get(`/api/customers?${qs(scope,{search:filter.query,limit:50,cursor})}`);
+          assertExplorerReadBody(page,explorerClientReadScope(scope));
+          if (!Array.isArray(page.customers)) throw Error("Customer search unavailable");
+          for (const item of page.customers) if (item.customer?.id) names.set(item.customer.id,String(item.customer.display_name || "Linked customer"));
+          if (!page.has_more) break;
+          if (!page.next_cursor || cursors.has(page.next_cursor)) throw Error("Customer search pagination unavailable");
+          cursor=page.next_cursor; cursors.add(cursor!);
+        } while(cursor);
+      }
+      rows=rows.map(r=>names.has(r.customerId)?{...r,customerName:names.get(r.customerId)!}:r)
+        .filter(r=>`${r.number} ${r.customerName}`.toLowerCase().includes(q) || names.has(r.customerId));
+    }
+    if (filter.offerId) rows = rows.filter((r:OrderSummary)=>r.offerId === filter.offerId || Boolean(filter.customerId && !r.offerId));
     return rows;
   }
   async resolveOrder(scope: ProductionScope, id: string) {
@@ -149,17 +163,26 @@ export class ProductionOrderRepository {
     const result = await get(`/api/customer-orders?${qs(scope,{order_id:id,limit:1})}`);
     assertExplorerReadBody(result, explorerClientReadScope(scope));
     const entry = result.orders?.[0];
-    const raw:any=entry?.order;
+    let raw:any=entry?.order;
     let detail:any=raw ? {customer:entry.customer,orders:[raw],journeys:[]} : null;
-    if (entry?.customer?.id) detail=await customerDetail(scope,entry.customer.id);
+    if (entry?.customer?.id) {
+      try { detail=await customerDetail(scope,entry.customer.id); }
+      catch { detail={customer:entry.customer,orders:[raw],journeys:[],enrichment:{customer:{state:"unavailable"}}}; }
+    }
     if(!detail||!raw) return null;
+    const compact = (Array.isArray(detail.orders) ? detail.orders : []).find((r: any) => String(r.platform_order_id || r.order_id) === String(raw.platform_order_id || raw.order_id));
+    if (compact) raw = { ...raw, ...compact };
     const o=summary(raw,detail.customer,scope);
-    const enrichmentUnavailable = Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
+    let enrichmentUnavailable = Object.values(detail.enrichment || {}).some((value: any) => value.state === "unavailable");
     const journeys=Array.isArray(detail.journeys)?detail.journeys:[];
     let jd:any=null;
-    if(journeys[0]?.id) jd=await readJourneyPages((cursor) => get(`/api/customers/${encodeURIComponent(o.customerId)}/journeys/${encodeURIComponent(journeys[0].id)}?${qs(scope,{limit:100,cursor})}`));
+    if(journeys[0]?.id) {
+      try { jd=await readJourneyPages((cursor) => get(`/api/customers/${encodeURIComponent(o.customerId)}/journeys/${encodeURIComponent(journeys[0].id)}?${qs(scope,{limit:100,cursor})}`)); }
+      catch { enrichmentUnavailable=true; }
+    }
     const rows=Array.isArray(jd?.events)?jd.events:Array.isArray(jd?.activity)?jd.activity:[];
-    const credits=Array.isArray(jd?.attribution)?jd.attribution:[];
+    const purchaseIds = new Set(rows.filter((r:any) => exactRelatedOrder(r,[raw])).map((r:any) => String(r.id)));
+    const credits=(Array.isArray(jd?.attribution)?jd.attribution:[]).filter((c:any) => purchaseIds.has(String(c.conversion_event_id)));
     const timeline: OrderTimelineEvent[] = rows.map((r:any)=>event(r,o,raw,credits));
     const credit=credits.find((c:any)=>c?.status==="attributed")||{};
     const affiliate=credit?.affiliate_id ? `Affiliate ${credit.affiliate_id}` : "Not observed";
@@ -177,11 +200,12 @@ export class ProductionOrderRepository {
     const clickPurchaseDelta=deltaMs===null ? "Not calculated" : `${Math.floor(deltaMs/60000)}m ${Math.floor((deltaMs%60000)/1000)}s`;
     return {
       order:o,
+      commerceRecords:[commerceRecord(raw)],
       commercial:{mainProduct:"Not available from current Order read model",orderBumps:[],upsells:[],shippingCharged:0,taxCollected:0,discounts:0,quantity:0},
       ledger:[],
       shipping:{charged:0,actual:0,packaging:0,margin:0},
       processorFee:{processor:"Not available",pricingRule:"Not available",percentageRate:0,fixedFee:0,currency:"USD",captures:[],expectedFee:0,observedFee:0,variance:0,settlementStatus:"Not available"},
-      attribution:{trafficSource,affiliate,campaign:"Not observed",creative:"Not observed",offerUrl:offer,landingPage:"Not observed",clickPurchaseDelta},
+      attribution:{trafficSource,affiliate,campaign:String(credit?.campaign_id || "Not observed"),creative:"Not observed",offerUrl:offer,landingPage:"Not observed",clickPurchaseDelta},
       timeline, identifiers:timeline.flatMap(x=>x.identifiers),
       relatedCustomer:{id:o.customerId,name:o.customerName},
       relatedOffer:{id:String(credit?.offer_id||""),name:offer},

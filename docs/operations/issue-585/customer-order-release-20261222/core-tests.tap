@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: customer explorer routes are canonical and method-safe
+ok 1 - customer explorer routes are canonical and method-safe
+  ---
+  duration_ms: 0.886417
+  type: 'test'
+  ...
+# Subtest: customer list params are workspace scoped bounded and preserve real filters
+ok 2 - customer list params are workspace scoped bounded and preserve real filters
+  ---
+  duration_ms: 0.920417
+  type: 'test'
+  ...
+# Subtest: customer explorer cursors round-trip deterministically
+ok 3 - customer explorer cursors round-trip deterministically
+  ---
+  duration_ms: 0.202416
+  type: 'test'
+  ...
+# Subtest: customer journey detail params are bounded and reject missing IDs
+ok 4 - customer journey detail params are bounded and reject missing IDs
+  ---
+  duration_ms: 0.217584
+  type: 'test'
+  ...
+# Subtest: customer display prefers useful deterministic identifiers over generic unknowns
+ok 5 - customer display prefers useful deterministic identifiers over generic unknowns
+  ---
+  duration_ms: 0.100709
+  type: 'test'
+  ...
+# Subtest: customer explorer is wired through read-only authenticated backend routes
+ok 6 - customer explorer is wired through read-only authenticated backend routes
+  ---
+  duration_ms: 4.367167
+  type: 'test'
+  ...
+# Subtest: narrative activity feed composes mixed subsystem events in stable story order
+ok 7 - narrative activity feed composes mixed subsystem events in stable story order
+  ---
+  duration_ms: 28.182375
+  type: 'test'
+  ...
+# Subtest: journey activity summary uses stored metrics without inferring journey outcome
+ok 8 - journey activity summary uses stored metrics without inferring journey outcome
+  ---
+  duration_ms: 0.321791
+  type: 'test'
+  ...
+# Subtest: narrative labels and evidence redaction are deterministic and safe
+ok 9 - narrative labels and evidence redaction are deterministic and safe
+  ---
+  duration_ms: 0.24125
+  type: 'test'
+  ...
+# Subtest: customer 360 aggregates commercial value attribution commissions and risk without duplicate event counting
+ok 10 - customer 360 aggregates commercial value attribution commissions and risk without duplicate event counting
+  ---
+  duration_ms: 5.411
+  type: 'test'
+  ...
+# Subtest: customer 360 omits unsupported subscription and records limited-evidence explanations
+ok 11 - customer 360 omits unsupported subscription and records limited-evidence explanations
+  ---
+  duration_ms: 0.262333
+  type: 'test'
+  ...
+# Subtest: profile search uses the paginated people predicate, not a capped first-50 ID list
+ok 12 - profile search uses the paginated people predicate, not a capped first-50 ID list
+  ---
+  duration_ms: 0.861625
+  type: 'test'
+  ...
+# Subtest: search and cursor are one AND predicate; no launch priority can reorder the cursor page
+ok 13 - search and cursor are one AND predicate; no launch priority can reorder the cursor page
+  ---
+  duration_ms: 0.195916
+  type: 'test'
+  ...
+# Subtest: Next29 lines and provider observations retain exact allowed facts without leaking private fields
+ok 14 - Next29 lines and provider observations retain exact allowed facts without leaking private fields
+  ---
+  duration_ms: 0.703542
+  type: 'test'
+  ...
+# Subtest: missing, unsupported and nonmonetary values stay unavailable; bounds are explicit
+ok 15 - missing, unsupported and nonmonetary values stay unavailable; bounds are explicit
+  ---
+  duration_ms: 0.281917
+  type: 'test'
+  ...
+# Subtest: customer detail compact projection includes the supported lines and excludes raw payload
+ok 16 - customer detail compact projection includes the supported lines and excludes raw payload
+  ---
+  duration_ms: 0.124542
+  type: 'test'
+  ...
+# Subtest: reported provider affiliate survives missing canonical mapping without becoming attribution
+ok 17 - reported provider affiliate survives missing canonical mapping without becoming attribution
+  ---
+  duration_ms: 0.099792
+  type: 'test'
+  ...
+# Subtest: Shopify GraphQL product and payment observations use the same bounded projection without sales recognition
+ok 18 - Shopify GraphQL product and payment observations use the same bounded projection without sales recognition
+  ---
+  duration_ms: 0.1005
+  type: 'test'
+  ...
+# Subtest: canonical order read includes unresolved evidence and enforces both tenant columns
+ok 19 - canonical order read includes unresolved evidence and enforces both tenant columns
+  ---
+  duration_ms: 0.794042
+  type: 'test'
+  ...
+# Subtest: order pagination is independent of customers and retains deterministic next page
+ok 20 - order pagination is independent of customers and retains deterministic next page
+  ---
+  duration_ms: 0.180666
+  type: 'test'
+  ...
+# Subtest: order read failure is unavailable and route is GET-only
+ok 21 - order read failure is unavailable and route is GET-only
+  ---
+  duration_ms: 0.260041
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237.676334

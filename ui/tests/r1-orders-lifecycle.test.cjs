@@ -45,7 +45,7 @@ function setup(initialOrganization='stem', initialOrder='A', initialContext=null
  const Component=load(path.join(ui,'components/orders/order-workspace.tsx')).OrderWorkspace;
  let tree;
  async function flush(fn=noop){await act(async()=>{fn();await Promise.resolve();await Promise.resolve()})}
- return {fixture,repo,pending,pushes,requests,scopeWrites,remount:()=>flush(()=>{tree.unmount();tree=Renderer.create(React.createElement(Component))}),get open(){return open},get tree(){return tree},mount:()=>flush(()=>{tree=Renderer.create(React.createElement(Component))}),navigate:q=>flush(()=>{params=new URLSearchParams(q);tree.update(React.createElement(Component))}),scope:org=>flush(()=>{session={...session,activeOrganizationId:org};tree.update(React.createElement(Component))}),flush,dispose:()=>flush(()=>tree.unmount())};
+ return {fixture,repo,pending,pushes,requests,scopeWrites,remount:()=>flush(()=>{tree.unmount();tree=Renderer.create(React.createElement(Component))}),get open(){return open},get tree(){return tree},mount:()=>flush(()=>{tree=Renderer.create(React.createElement(Component))}),navigate:q=>flush(()=>{params=new URLSearchParams(q);tree.update(React.createElement(Component))}),scope:org=>flush(()=>{session={...session,activeOrganizationId:org};tree.update(React.createElement(Component))}),identity:value=>flush(()=>{session={...session,identity:value};tree.update(React.createElement(Component))}),flush,dispose:()=>flush(()=>tree.unmount())};
 }
 
 const selected = h => h.tree.root.findAllByType('h1').map(x=>x.children.join('')).join(' ');
@@ -96,4 +96,13 @@ test('direct inspector promise cannot reopen a drawer after changing the selecte
  const h=setup();h.repo.loadWorkspace=async(scope,id)=>({...fixture(id,scope.organizationId),timeline:[{id:'evt',label:'Event',timestamp:'',evidence:[],identifiers:[],relationships:[]}]});
  let finish;h.repo.loadDrawer=()=>new Promise(resolve=>finish=resolve);await h.mount();const button=h.tree.root.findAllByType('button').find(b=>b.children.includes('Inspect active'));
  await h.flush(()=>button.props.onClick());await h.navigate('order_id=B');await h.flush(()=>finish({title:'OLD ORDER A'}));assert.equal(h.open,null);await h.dispose();
+});
+
+test('a same-user permission change clears previously loaded commerce details before replacement arrives',async()=>{
+ const h=setup('stem','A','context');
+ h.repo.loadWorkspace=async()=>({...fixture('A'),commerceRecords:[{id:'order',number:'A',source:'next29',status:'Paid',timestamp:null,currency:'USD',amount:'12.50',shipping:null,tax:null,discount:null,products:[{name:'PRIVATE_COMMERCE_BEFORE_DENIAL',sku:null,quantity:1,price_incl_tax:null,currency:'USD'}],reported:{},payments:[]} ]});
+ await h.mount();assert.match(JSON.stringify(h.tree.toJSON()),/PRIVATE_COMMERCE_BEFORE_DENIAL/);
+ h.repo.loadWorkspace=()=>new Promise(()=>{});
+ await h.identity({id:'customer',membership:{role:'client-read-only',denials:['financials.view']}});
+ assert.doesNotMatch(JSON.stringify(h.tree.toJSON()),/PRIVATE_COMMERCE_BEFORE_DENIAL/);await h.dispose();
 });

@@ -116,11 +116,11 @@ export function ProductionHeader({
                 ? session.identity.membership.accountName
                 : activeOrganization?.name || "Organization unavailable"}
           </div>
-          <div className="mt-0.5 flex items-end gap-3">
-            <h1 className="truncate text-xl font-semibold tracking-tight">
+          <div className="mt-0.5 flex flex-wrap items-end gap-x-3 gap-y-1">
+            <h1 className="break-words text-xl font-semibold tracking-tight">
               {chrome.title}
             </h1>
-            <p className="hidden truncate pb-0.5 text-xs text-slate-500 xl:block">
+            <p className="hidden pb-0.5 text-xs text-slate-500 2xl:block">
               {chrome.description}
             </p>
           </div>

@@ -1,11 +1,9 @@
-name: Mission Control regression
+name: Client reporting release regression
 
 on:
   pull_request:
-    paths: ["ui/**", "api/src/**", "supabase/**", ".github/workflows/mission-control-regression.yml"]
   push:
     branches: [main, implement/585-stem-labs-beta]
-    paths: ["ui/**", "api/src/**", "supabase/**", ".github/workflows/mission-control-regression.yml"]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +11,7 @@ permissions:
 
 jobs:
   reporting:
+    name: mandatory-client-reporting
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,5 +23,17 @@ jobs:
       - run: npm ci
         working-directory: ui
       - name: Reporting, authorization, outage and recovery regressions
-        run: npm run test:mission-control
+        run: npm run test:release-client
         working-directory: ui
+      - name: Install Core read regression dependencies
+        working-directory: api
+        run: npm ci
+      - name: Core scoped commerce and inventory regression
+        working-directory: api
+        run: node --import tsx --test src/customer-explorer.test.ts src/customer-inventory-pagination.test.ts src/ws020-customer-orders.test.ts src/order-commerce-projection.test.ts
+      - name: Install isolated Chromium test runtime
+        working-directory: ui
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Customers and Orders browser usability
+        working-directory: ui
+        run: node scripts/test-record-browser.mjs

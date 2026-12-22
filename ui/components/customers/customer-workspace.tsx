@@ -1,6 +1,8 @@
 "use client";
+import { CommerceEvidence } from "@/components/records/commerce-evidence";
 import { withExplorerReadMode } from "@/lib/identity/explorer-read-scope";
 import * as React from "react";
+import { useRecordListDialog, scheduleVisibleRecordRefresh, RecordWorkspace, RecordListBody, RecordDetails, useRecordNavigation, type RecordNavigation } from "@/components/records/record-workspace";
 import { formatObservedMoney } from "@/lib/reporting/observed-money";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -42,16 +44,17 @@ const money = (v: number) =>
 export function CustomerWorkspace() {
   const { session } = useIdentity();
   const params = useSearchParams();
+  const navigation = useRecordNavigation(JSON.stringify([session.authenticated, session.identity, session.activeOrganizationId, session.activeBusinessContextId, params.get("scope_mode")]));
   const owner = JSON.stringify([session.authenticated, session.identity.id,
     session.activeOrganizationId, session.activeBusinessContextId,
     params.get("customer_id"), params.get("scope_mode")]);
   return (
     <AccessBoundary permission="customers.view" variants={["client", "agency"]}>
-      <CustomerWorkspaceContent key={owner} />
+      <CustomerWorkspaceContent key={owner} navigation={navigation} />
     </AccessBoundary>
   );
 }
-function CustomerWorkspaceContent() {
+function CustomerWorkspaceContent({ navigation }: { navigation: RecordNavigation }) {
   const router = useRouter(),
     params = useSearchParams(),
     drawer = useShellDrawer();
@@ -64,6 +67,8 @@ function CustomerWorkspaceContent() {
     authenticated, readMode, workspaceId: readMode === "legacy_organization" ? activeOrganizationId || "" : activeBusinessContextId || "",
     organizationId: activeOrganizationId, businessContextId: readMode === "legacy_organization" ? null : activeBusinessContextId, session,
   }), [session, authenticated, activeOrganizationId, activeBusinessContextId, readMode]);
+  const [listRevision, setListRevision] = React.useState(0);
+  const lastDetailRequest = React.useRef<{ scope: typeof scope; id: string } | null>(null);
   const mounted = React.useRef(true);
   const inspectionRequest = React.useRef(0);
   React.useEffect(() => {
@@ -78,7 +83,7 @@ function CustomerWorkspaceContent() {
     [snapshot, setSnapshot] = React.useState<CustomerWorkspaceSnapshot | null>(
       null,
     ),
-    [filter, setFilter] = React.useState<CustomerListFilter>({ state: "all" }),
+    [filter, setFilter] = React.useState<CustomerListFilter>(navigation.filter),
     [loading, setLoading] = React.useState(true),
     [error, setError] = React.useState<string | null>(null),
     [detailPending, setDetailPending] = React.useState(false),
@@ -121,20 +126,14 @@ function CustomerWorkspaceContent() {
   );
   React.useEffect(() => {
     let on = true;
-    setLoading(true);
-    setError(null);
-    customerRepository
-      .listCustomers(scope, { ...filter, offerId: requested.offerId })
-      .then((v) => on && setCustomers(v))
-      .catch(
-        (e) =>
-          on &&
-          setError(e instanceof Error ? e.message : "Repository unavailable"),
-      )
+    setLoading(true); setError(null);
+    const load = (refresh = false) => customerRepository.listCustomers(scope, { ...filter, offerId: requested.offerId })
+      .then(v => { if (on) { setCustomers(v); setError(null); if (refresh) setListRevision(n=>n+1); } })
+      .catch(e => { if (on) setError(e instanceof Error ? e.message : "Repository unavailable"); })
       .finally(() => on && setLoading(false));
-    return () => {
-      on = false;
-    };
+    void load();
+    const stop = scheduleVisibleRecordRefresh(() => load(true));
+    return () => { on = false; stop(); };
   }, [filter, requested.offerId, scope]);
   React.useEffect(() => {
     // R1: do not resolve a record URL into a persistent scope mutation.
@@ -174,7 +173,8 @@ function CustomerWorkspaceContent() {
     let on = true;
     setDetailPending(true);
     setDetailFailed(false);
-    setSnapshot(null);
+    if (lastDetailRequest.current?.scope !== scope || lastDetailRequest.current.id !== normalized.customerId) setSnapshot(null);
+    lastDetailRequest.current = { scope, id: normalized.customerId };
     customerRepository
       .loadWorkspace(scope, normalized.customerId)
       .then((v) => { if (on && ownerRef.current === snapshotOwner) { setSnapshot(v); setOwnedSnapshot({ owner: snapshotOwner, value: v }); } })
@@ -183,7 +183,7 @@ function CustomerWorkspaceContent() {
     return () => {
       on = false;
     };
-  }, [normalized.customerId, scope, snapshotOwner]);
+  }, [normalized.customerId, scope, snapshotOwner, listRevision]);
   React.useEffect(() => {
     setReplaying(false);
     setReplayIndex(0);
@@ -256,13 +256,14 @@ function CustomerWorkspaceContent() {
   if (!snapshot && customers.length) return <State title="Customer not found" />;
   const active = snapshot?.journey[replayIndex] || null;
   return (
-    <div className="flex min-h-[calc(100dvh-8rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e14] text-slate-100 shadow-sm">
+    <RecordWorkspace label="Customers workspace">
       <CustomerList
         customers={customers}
         selected={snapshot?.customer.id || ""}
         emptyQuery={String(filter.query || "").trim()}
         filter={filter}
-        setFilter={setFilter}
+        setFilter={(value) => { navigation.filter = value; navigation.scrollTop = 0; setFilter(value); }}
+        navigation={navigation}
         select={(id) => {
           go({
             customerId: id,
@@ -277,7 +278,7 @@ function CustomerWorkspaceContent() {
         mobile={listOpen}
         close={() => setListOpen(false)}
       />
-      <main className="min-w-0 flex-1 overflow-y-auto">
+      <RecordDetails label="Selected customer details" busy={detailPending}>
         {readMode === "legacy_organization" && <p role="status" className="border-b p-3 text-sm">Legacy organization records · Business Context unassigned</p>}
         {!snapshot ? (
           <div className="p-8 text-sm text-slate-500">No customer is selected. Refine or clear the search to continue.</div>
@@ -285,10 +286,11 @@ function CustomerWorkspaceContent() {
         <>
         <header className="border-b p-5 dark:border-white/10">
           <div className="flex items-start justify-between gap-4">
-            <div className="flex gap-3">
+            <div className="flex min-w-0 gap-3">
               <button
+                aria-label="Browse customers"
                 onClick={() => setListOpen(true)}
-                className="rounded-lg border p-2 lg:hidden"
+                className="flex h-9 w-9 shrink-0 items-center justify-center self-start rounded-lg border lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -299,7 +301,7 @@ function CustomerWorkspaceContent() {
                 <p className="text-[9px] uppercase tracking-[.14em] text-slate-400">
                   Customer · {activeOrganization?.name || "Active Client"}
                 </p>
-                <h1 className="text-2xl font-semibold">
+                <h1 className="break-words text-2xl font-semibold [overflow-wrap:anywhere]">
                   {snapshot.customer.name}
                 </h1>
                 <p className="text-xs text-slate-500">
@@ -334,6 +336,8 @@ function CustomerWorkspaceContent() {
             ))}
           </div>
         </header>
+        <CommerceEvidence records={snapshot.commerceRecords || []} title="Purchase history and commerce activity" />
+        {snapshot.purchaseHistoryComplete === false ? <p role="status" className="mx-5 text-sm text-slate-400">This bounded customer detail contains the first 500 related orders. Open Orders for the complete paginated purchase history. Lifetime totals remain unavailable for this partial read.</p> : null}
         <section className="border-b p-5 dark:border-white/10">
           <div className="flex flex-wrap justify-between gap-3">
             <div>
@@ -344,6 +348,7 @@ function CustomerWorkspaceContent() {
             </div>
             <div className="flex gap-2">
               <button
+                disabled={!snapshot.journey.length}
                 onClick={() => setReplaying((v) => !v)}
                 className="rounded-lg border p-2"
               >
@@ -487,7 +492,8 @@ function CustomerWorkspaceContent() {
         </div>
         <section className="mx-5 mb-5 rounded-xl border p-4 dark:border-white/10">
           <Title text="Related Offers" />
-          {snapshot.offers.map((o) => (
+          {!snapshot.offers.length ? <p className="px-5 py-4 text-sm text-slate-400">No established Offer relationship returned. Products and order-reported marketing fields remain separate.</p> : null}
+            {snapshot.offers.map((o) => (
             <button
               key={o.id}
               onClick={() =>
@@ -503,8 +509,8 @@ function CustomerWorkspaceContent() {
         </section>
         </>
         )}
-      </main>
-    </div>
+      </RecordDetails>
+    </RecordWorkspace>
   );
 }
 function CustomerList({
@@ -516,6 +522,7 @@ function CustomerList({
   select,
   mobile,
   close,
+  navigation,
 }: {
   customers: CustomerSummary[];
   selected: string;
@@ -525,12 +532,14 @@ function CustomerList({
   select: (id: string) => void;
   mobile: boolean;
   close: () => void;
+  navigation: RecordNavigation;
 }) {
+  const dialog = useRecordListDialog(mobile, close);
   return (
-    <aside
-      className={`${mobile ? "fixed inset-0 z-40 flex w-full" : "hidden w-[280px] lg:flex"} shrink-0 flex-col border-r border-white/10 bg-[#0b0e14] text-slate-100`}
+    <aside ref={dialog} aria-label="Customer navigation" role={mobile ? "dialog" : undefined} aria-modal={mobile || undefined} onKeyDown={(event) => { if (event.key === "Escape" && mobile) close(); }}
+      className={`${mobile ? "fixed inset-0 z-40 flex w-full" : "hidden w-[280px] lg:flex"} min-h-0 shrink-0 flex-col border-r border-white/10 bg-[#0b0e14] text-slate-100`}
     >
-      <div className="flex justify-between border-b p-4">
+      <div className="flex shrink-0 justify-between border-b p-4">
         <div>
           <h2 className="font-semibold">Customers</h2>
           <p className="text-[10px] text-slate-500">
@@ -538,17 +547,18 @@ function CustomerList({
           </p>
         </div>
         {mobile ? (
-          <button onClick={close}>
+          <button aria-label="Close customer list" onClick={close}>
             <X className="h-4 w-4" />
           </button>
         ) : null}
       </div>
-      <div className="border-b p-3">
+      <div className="shrink-0 border-b p-3">
         <label className="flex gap-2 rounded-lg border px-3 py-2">
           <Search className="h-3.5 w-3.5" />
           <input
             value={filter.query || ""}
             onChange={(e) => setFilter({ ...filter, query: e.target.value })}
+            aria-label="Search Customers"
             placeholder="Search Customers"
             className="min-w-0 flex-1 bg-transparent text-xs outline-none"
           />
@@ -573,7 +583,7 @@ function CustomerList({
           ))}
         </div>
       </div>
-      <div className="overflow-y-auto">
+      <RecordListBody navigation={navigation} label="Customers list">
         {!customers.length && emptyQuery ? (
           <div className="m-3 rounded-lg border border-dashed p-3 text-xs text-slate-500" role="status">
             <p className="font-medium text-slate-700 dark:text-slate-200">No customers found for {emptyQuery}</p>
@@ -591,7 +601,7 @@ function CustomerList({
               <strong className="text-xs">{c.name}</strong>
               <strong className="text-xs">{c.profitAvailable === false ? "—" : money(c.profit)}</strong>
             </span>
-            <p className="mt-1 text-[10px] text-slate-500">{c.lastActivity}</p>
+            <p className="mt-1 text-[10px] text-slate-500">Last activity · {c.lastActivity}</p>
             <p className="mt-1 text-[10px]">
               {c.status} · Evidence {c.trackingHealth}
             </p>
@@ -600,7 +610,7 @@ function CustomerList({
             </p>
           </button>
         ))}
-      </div>
+      </RecordListBody>
     </aside>
   );
 }

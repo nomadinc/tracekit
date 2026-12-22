@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "syntheticOnly": true,
+  "productionRequests": 0,
+  "results": [
+    {
+      "kind": "orders",
+      "automaticReadRefresh": true,
+      "detailsRemainDuringRefresh": true,
+      "independentScroll": true,
+      "selectionPreserved": true,
+      "backForwardRefresh": true,
+      "commerceWithoutJourney": true,
+      "tenantReset": true,
+      "searchPreserved": true,
+      "mobileDialogKeyboard": true,
+      "smallViewport": true,
+      "mobile": true,
+      "geometry": {
+        "height": 900,
+        "document": 900,
+        "list": 647,
+        "detail": 778
+      }
+    },
+    {
+      "kind": "customers",
+      "automaticReadRefresh": true,
+      "detailsRemainDuringRefresh": true,
+      "independentScroll": true,
+      "selectionPreserved": true,
+      "backForwardRefresh": true,
+      "commerceWithoutJourney": true,
+      "tenantReset": true,
+      "searchPreserved": true,
+      "mobileDialogKeyboard": true,
+      "smallViewport": true,
+      "mobile": true,
+      "geometry": {
+        "height": 900,
+        "document": 900,
+        "list": 616,
+        "detail": 778
+      }
+    }
+  ]
+}

@@ -52,7 +52,7 @@ function ShellFrame({ children, platformOrganizations }: { children: React.React
       ) : null}
 
       <div className="lg:pl-72">
-        <div className="sticky top-0 z-30">
+        <div data-app-header className="sticky top-0 z-30">
           <ProductionHeader onMenuClick={() => setMobileNavOpen(true)} platformOrganizations={platformOrganizations} />
           <AdminClientViewBanner />
         </div>

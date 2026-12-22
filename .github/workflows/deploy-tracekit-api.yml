@@ -3,6 +3,10 @@ name: Deploy TraceKit Commerce Workers
 on:
   workflow_dispatch:
     inputs:
+      acceptance_receipt:
+        description: Checksum-bound actual-client pre-promotion acceptance JSON
+        required: true
+        type: string
       ref:
         description: Git ref to deploy
         required: false
@@ -40,15 +44,18 @@ jobs:
       - name: Install API dependencies
         working-directory: api
         run: npm ci
-      - name: Deploy tracekit-continuous-runtime
-        working-directory: api/continuous-runtime
-        run: npx wrangler deploy
+      - name: Install UI regression dependencies
+        working-directory: ui
+        run: npm ci
+      - name: Mandatory client reporting and explorer regressions
+        working-directory: ui
+        run: npm run test:release-client
+      - name: Require exact actual-client pre-promotion acceptance
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - name: Deploy tracekit-api
-        working-directory: api
-        run: npx wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TRACEKIT_RELEASE_ACCEPTANCE: ${{ github.event.inputs.acceptance_receipt }}
+        run: node scripts/release/validate-acceptance.mjs --phase pre --source "$(git rev-parse HEAD)"
+      - name: Block legacy build-and-promote path
+        run: |
+          echo "BLOCKED: direct wrangler deploy cannot prove pre-promotion acceptance of the exact immutable version."
+          echo "Use the separately owner-authorized staged-version release procedure and validate post acceptance."
+          exit 1

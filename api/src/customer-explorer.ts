@@ -1,3 +1,4 @@
+import { projectOrderCommerce } from "./order-commerce-projection.ts";
 import type { ExplorerReadMode } from "../../shared/explorer-read-scope.ts";
 import { cleanText } from "./identity-normalization.ts";
 import { normalizeJourneyMetadata, normalizeJourneyTimestamp } from "./journey-events.ts";
@@ -573,15 +574,7 @@ function compactJourney(row: any) {
   };
 }
 
-function compactOrder(row: any) {
-  const raw = row.raw_json && typeof row.raw_json === "object" ? row.raw_json : {};
-  const products = Array.isArray(raw.line_items)
-    ? raw.line_items
-    : Array.isArray(raw.items)
-      ? raw.items
-      : Array.isArray(raw.products)
-        ? raw.products
-        : [];
+export function compactOrder(row: any) {
   return {
     organization_id: row.organization_id,
     business_context_id: row.business_context_id,
@@ -600,11 +593,7 @@ function compactOrder(row: any) {
     affiliate_id: row.affiliate_id || null,
     offer_id: row.everflow_offer_id || null,
     source_id: row.source_id || null,
-    products: products.slice(0, 8).map((item: any) => ({
-      name: nullableText(item?.name || item?.title || item?.product_name || item?.productName),
-      sku: nullableText(item?.sku || item?.SKU || item?.product_sku || item?.productSku),
-      quantity: item?.quantity ?? item?.qty ?? null,
-    })),
+    ...projectOrderCommerce(row),
   };
 }
 
@@ -1477,7 +1466,7 @@ function intersectionOrCandidate(searchIds: string[] | null, filterIds: string[]
   return null;
 }
 
-async function queryCustomerPeople(supabase: any, params: CustomerListParams, candidateIds: string[] | null, enrichment: EnrichmentCoverage) {
+export async function queryCustomerPeople(supabase: any, params: CustomerListParams, candidateIds: string[] | null, enrichment: EnrichmentCoverage, profileSearch?: { like: string; ids: string[] }) {
   let query = supabase.from("people").select(PEOPLE_SELECT).eq("organization_id", params.organization_id).eq("workspace_id", params.workspace_id);
   if (params.identity_status) {
     const status = params.identity_status === "unresolved" ? "review_required" : params.identity_status;
@@ -1485,43 +1474,20 @@ async function queryCustomerPeople(supabase: any, params: CustomerListParams, ca
   }
   if (candidateIds) {
     if (!candidateIds.length) return [];
-    query = query.in("id", candidateIds.slice(0, 500));
+    query = query.in("id", candidateIds);
   } else {
     if (params.from) query = query.gte("updated_at", params.from);
     if (params.to_exclusive) query = query.lt("updated_at", params.to_exclusive);
 
   }
-  query = cursorFilterPeople(query, params);
+  if (profileSearch) {
+    const search = `primary_email.ilike.${profileSearch.like},display_name.ilike.${profileSearch.like},primary_phone.ilike.${profileSearch.like}${profileSearch.ids.length ? `,id.in.(${profileSearch.ids.join(",")})` : ""}`;
+    const cursor = params.cursor ? `or(updated_at.lt.${params.cursor.updated_at},and(updated_at.eq.${params.cursor.updated_at},id.lt.${params.cursor.id}))` : null;
+    query = query.or(cursor ? `and(or(${search}),${cursor})` : search);
+  } else query = cursorFilterPeople(query, params);
   query = query.order("updated_at", { ascending: false }).order("id", { ascending: false }).limit(params.limit + 1);
   let rows = await supabaseRows(query, "Customer list lookup");
-  if (!candidateIds && !params.cursor && !params.from && !params.to_exclusive && rows.length <= params.limit) {
-    const launchIds = await optionalRows(
-      supabase.from("journey_attribution_credits").select("person_id,conversion_event_time").eq("workspace_id", params.workspace_id).eq("status", "attributed").order("conversion_event_time", { ascending: false }).limit(500),
-      "Customer launch evidence priority lookup", enrichment, "attribution",
-    );
-    const launchPriority = new Map<string, number>();
-    for (const row of launchIds) {
-      const id = cleanText(row.person_id);
-      if (id && !launchPriority.has(id)) launchPriority.set(id, launchPriority.size);
-    }
-    if (launchPriority.size) {
-      const visible = new Map(rows.map((row: any) => [cleanText(row.id), row]));
-      const missingIds = Array.from(launchPriority.keys()).filter((id) => !visible.has(id)).slice(0, params.limit);
-      if (missingIds.length) {
-        const launchPeople = await supabaseRows(
-          supabase.from("people").select(PEOPLE_SELECT).eq("organization_id", params.organization_id).eq("workspace_id", params.workspace_id).in("id", missingIds),
-          "Customer launch evidence people lookup",
-        );
-        for (const person of launchPeople) visible.set(cleanText(person.id), person);
-      }
-      rows = Array.from(visible.values()).sort((a: any, b: any) => {
-        const ap = launchPriority.get(cleanText(a.id));
-        const bp = launchPriority.get(cleanText(b.id));
-        if (ap !== undefined || bp !== undefined) return (ap ?? Number.MAX_SAFE_INTEGER) - (bp ?? Number.MAX_SAFE_INTEGER);
-        return Date.parse(String(b.updated_at || b.created_at || 0)) - Date.parse(String(a.updated_at || a.created_at || 0));
-      }).slice(0, params.limit + 1);
-    }
-  }
+
   return rows;
 }
 
@@ -1617,8 +1583,10 @@ export async function listCustomers(supabase: any, params: CustomerListParams) {
     findPersonIdsByFilters(supabase, params, enrichment),
   ]);
   const searchIds = searchResult?.person_ids || null;
-  const candidateIds = intersectionOrCandidate(searchIds, filterIds);
-  const rows = await queryCustomerPeople(supabase, params, candidateIds, enrichment);
+  const profileLike = params.search ? normalizeSearchCandidates(params.search).like : null;
+  const candidateIds = profileLike ? filterIds : intersectionOrCandidate(searchIds, filterIds);
+  const rows = await queryCustomerPeople(supabase, params, candidateIds, enrichment,
+    profileLike ? { like: profileLike, ids: searchIds || [] } : undefined);
   const page = rows.slice(0, params.limit);
   const ids = page.map((row: any) => cleanText(row.id));
   const summaryRows = await loadCustomerSummaryRows(supabase, params.workspace_id, ids, params.organization_id, enrichment, params.scope_mode);
@@ -1690,7 +1658,7 @@ export async function getCustomerDetail(supabase: any, args: { workspace_id: str
       "Customer journeys lookup", enrichment, "journeys",
     ),
     supabaseRows(
-      supabase.from("tracekit_customer_order_read_model").select(PLATFORM_ORDER_SELECT).eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id)[args.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", args.scope_mode === "legacy_organization" ? null : args.workspace_id).eq("resolved_person_id", args.person_id).order("order_ts", { ascending: false }).limit(500),
+      supabase.from("tracekit_customer_order_read_model").select(PLATFORM_ORDER_SELECT).eq("workspace_id", args.workspace_id).eq("organization_id", args.organization_id)[args.scope_mode === "legacy_organization" ? "is" : "eq"]("business_context_id", args.scope_mode === "legacy_organization" ? null : args.workspace_id).eq("resolved_person_id", args.person_id).order("order_ts", { ascending: false }).limit(501),
       "Customer orders lookup",
     ),
     optionalRows(
@@ -1710,7 +1678,7 @@ export async function getCustomerDetail(supabase: any, args: { workspace_id: str
   ]);
   const compactIdentifiers = identifiers.map(compactIdentifier);
   const compactJourneys = journeys.map(compactJourney);
-  const compactOrders = orders.map(compactOrder);
+  const compactOrders = orders.slice(0,500).map(compactOrder);
   const compactCredits = credits.map((credit: any) => compactAttributionCredit(credit));
   const compactCommissions = commissions.map(compactCommission);
   const sourceSystems = uniqueSourceSystems(identifiers, orders);
@@ -1726,6 +1694,7 @@ export async function getCustomerDetail(supabase: any, args: { workspace_id: str
     identity_events: identityEvents.map(compactIdentityEvent),
     journeys: compactJourneys,
     orders: compactOrders,
+    orders_has_more: orders.length > 500,
     attribution: compactCredits,
     commissions: compactCommissions,
     customer_360: Object.values(enrichment).some(value => value.state === "unavailable") ? null : {

@@ -1,0 +1,17 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "branch": "main",
+  "required_contexts": [
+    "mandatory-client-reporting"
+  ],
+  "require_up_to_date": true,
+  "pre_promotion": "client-acceptance-pre tied to exact immutable targets; independent private-evidence review and owner approval",
+  "post_promotion": "client-acceptance-post required before completion/subsequent release; cannot logically be a pre-merge required check",
+  "activation_prerequisites": [
+    "Authorize workflow availability on the default branch without an unintended deployment.",
+    "Authorize branch rules / required check and restrict bypass according to owner policy.",
+    "Inventory and separately gate GitHub/provider automatic production paths; do not rely on branch checks to gate unrelated provider APIs.",
+    "Restrict promotion to authorized exact-target procedure; verify a negative missing/failing receipt blocks it.",
+    "Independently verify before claiming enforcement active."
+  ]
+}

@@ -76,7 +76,7 @@ test("actual admin and connector mutation callers deny customer before RPC, repo
  let effects=0;
  const deny=()=>{effects++;throw Error("forbidden side effect")};
  const common={"next/server":json,"@/lib/identity/application-session":{resolveApplicationSession:async()=>({kind:"authenticated",session})}};
- const admin=load("../app/api/platform/admin/route.ts",{...common,"@/lib/platform/admin-policy":platformPolicy,"@/lib/platform/platform-access":{assertCanonicalPlatformMembership:deny},"@/lib/platform/admin-repository":{adminRpc:deny}});
+ const admin=load("../app/api/platform/admin/route.ts",{...common,"@/lib/platform/admin-policy":platformPolicy,"@/lib/platform/platform-access":{assertCanonicalPlatformMembership:deny},"@/lib/platform/admin-repository":{adminRpc:deny},"@/lib/platform/order-financial-reader":{manageOrderFinancialReader:deny}});
  const connector=load("../app/api/commerce/connections/[connectionId]/sync-now/route.ts",{...common,"node:crypto":{randomUUID},"@/lib/identity/authorization-gateway":{requirePermission},"@/lib/commerce/supabase-control-repository":{commercePersistenceRequest:deny},"@/lib/integrations/everflow-scheduled-worker":{runEverflowScheduledChunk:deny}});
  const request=()=>new Request("https://ui.example.test/api/test",{method:"POST",headers:{origin:"https://ui.example.test","content-type":"application/json"},body:JSON.stringify({action:"create",name:"must-not-create"})});
  assert.ok((await admin.POST(request())).status>=400);
