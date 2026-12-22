@@ -1,0 +1,13 @@
+{
+  "attempts": 1,
+  "deployment_id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "domains_assigned": false,
+  "production_target": true,
+  "retry": false,
+  "serving_aliases_and_cron_unchanged": true,
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "state": "INITIALIZING",
+  "status": "ONE_PROTECTED_STAGED_CANDIDATE_CREATED",
+  "url": "tracekit-fhx9yke3d-tracekit.vercel.app",
+  "utc": "2026-12-22T14:28:51.957802+00:00"
+}

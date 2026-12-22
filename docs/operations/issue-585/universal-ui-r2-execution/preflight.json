@@ -1,0 +1,18 @@
+{
+  "alias_404_reconciled": "Authoritative existing-deployment alias inventory matches connected readback; immutable candidate hostname is not an expected project alias. No provider setting changed.",
+  "aliases": {
+    "app.trace-kit.io": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+    "tracekit-eta.vercel.app": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+    "tracekit-tracekit.vercel.app": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L"
+  },
+  "cron_configuration_sha256": "be7f50a42c53bf954941ce8cc8d0d39814c24b1e550e0f1e7b21834f3bee15f1",
+  "node_version": "24.x",
+  "operations": 0,
+  "project_id": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+  "protection_sha256": "1c9040370b9410e88f22584eeebe8f15522118439b331092a177addb77dc8774",
+  "root_directory": "ui",
+  "serving": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "status": "MATCHING_SOURCE_OWNER_WS022_PROJECT_SERVING_PRECHECKS_PASS",
+  "team_id": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+  "utc": "2026-12-22T14:28:08.257404+00:00"
+}

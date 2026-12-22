@@ -1,0 +1,25 @@
+{
+  "STOP_changed": false,
+  "attempts": 1,
+  "callback_supplement_sha256": "1dc11eedad32194c45174e2c38e9913ec11ef5f7d24383ff9fa3eec820f0be3d",
+  "database_operations": 0,
+  "deployment_id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "environment_name_set_unchanged": true,
+  "five_cron_definitions_and_target_unchanged": true,
+  "promotion_attempts": 0,
+  "protected_negative_checks": {
+    "customers": 307,
+    "health": 404,
+    "health_expected_contract": "Accepted anonymous scoped proxy returns404 non-disclosure, not401",
+    "orders": 307,
+    "signed_out": 200
+  },
+  "protection_and_existing_bypass_unchanged": true,
+  "serving": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L",
+  "serving_aliases_unchanged": true,
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "status": "READY_STAGED_AUTHENTICATED_ACCEPTANCE_BLOCKED",
+  "url": "tracekit-fhx9yke3d-tracekit.vercel.app",
+  "utc": "2026-12-22T14:33:33.382904+00:00",
+  "workos_error": "invalid_redirect_uri"
+}

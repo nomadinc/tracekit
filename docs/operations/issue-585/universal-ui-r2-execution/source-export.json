@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "2251138c83908e17c9cc87196d53800a7cd00d14c6864882836377c1b564c099",
+  "cli_sha256": "6743fea5cd02b1c4a66eb30130c8b483aab9350ed7595f008a522cbd099ecf98",
+  "node_sha256": "83f766c7d54f39f0f8f99bf6ae4364c1db505399c2fb270155d3d975d2789c37",
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "tree": "1d84151745770573b327240c3845d91c42723930",
+  "untracked_files_included": false,
+  "upload_context": "exact repository archive root; existing provider RootDirectory=ui selects the UI and preserves outside-root imports"
+}

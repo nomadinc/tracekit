@@ -1,0 +1,16 @@
+{
+  "files": {
+    "docs/operations/issue-585/universal-ui-r2-execution/README.md": "1c70207bd295704e7c682948c8c9973bd033a6a5304ad1d795ce64f73182b549",
+    "docs/operations/issue-585/universal-ui-r2-execution/callback-supplement-request.json": "1dc11eedad32194c45174e2c38e9913ec11ef5f7d24383ff9fa3eec820f0be3d",
+    "docs/operations/issue-585/universal-ui-r2-execution/candidate-created.json": "5c1b0556b681ad198c7552fade0fb5745e317165bff94899942c1f9ce56030ed",
+    "docs/operations/issue-585/universal-ui-r2-execution/candidate-ready.json": "c6d27a4ad9ac27509b09090f24e00f444f1c23911b809113a4f29f3f996a6876",
+    "docs/operations/issue-585/universal-ui-r2-execution/owner-authorization.json": "edafdfe294f4581c263edee95459134aced565ca31bcd8163e4e67ca2953925a",
+    "docs/operations/issue-585/universal-ui-r2-execution/preflight.json": "645ead78d61851efb2a7692b35cdc00ada7b57a159184907f9c410cfd0abff69",
+    "docs/operations/issue-585/universal-ui-r2-execution/source-export.json": "a3b6ad36e485d7e762e33a1b66e46ef15f7f689ab305b1fca6eef9c64e849d13",
+    "docs/operations/issue-585/universal-ui-r2-execution/staged-blocked-receipt.json": "fc519c76b76a77fb47c4a767f279e4afed7d99429059e8ceaf08ed9ba32842b7",
+    "docs/operations/issue-585/universal-ui-r2-execution/unauthenticated-protection.json": "352a29dfeb43a579f12f6cd340c1e6267e96552934551c0e1cc98a5bc79a0c6a",
+    "docs/operations/issue-585/universal-ui-r2-execution/workos-auth-readiness.json": "d10b05d3335038fa63532759d3e088111ce23b980cbff859a39097f420f8f0c6"
+  },
+  "stage_attempts": 1,
+  "promotion_attempts": 0
+}

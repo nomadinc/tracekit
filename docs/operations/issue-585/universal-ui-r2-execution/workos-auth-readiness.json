@@ -1,0 +1,14 @@
+{
+  "body_sha256": "d97ad4405b3b7e34d9988d4839380f866ffdc46e0d1828ae2f718fd68596755a",
+  "callback": "https://tracekit-fhx9yke3d-tracekit.vercel.app/auth/callback",
+  "callback_modified": false,
+  "diagnostic_markers": [
+    "redirect_uri",
+    "invalid_redirect_uri"
+  ],
+  "location_origin": "https://venerable-dome-10-staging.authkit.app",
+  "login_or_callback_exchange_executed": false,
+  "method": "GET",
+  "status": 302,
+  "utc": "2026-12-22T14:32:53.902713+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "autoAssignCustomDomains": false,
+  "environment_name_set_unchanged": true,
+  "id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "production_target": "production",
+  "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "state": "READY",
+  "substate": "STAGED",
+  "url": "tracekit-fhx9yke3d-tracekit.vercel.app",
+  "utc": "2026-12-22T14:31:33.569082+00:00"
+}

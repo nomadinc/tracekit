@@ -1,0 +1,15 @@
+{
+  "authorized": false,
+  "callback_uri": "https://tracekit-fhx9yke3d-tracekit.vercel.app/auth/callback",
+  "deployment_id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+  "expires_utc": "2026-12-22T16:25:11+00:00",
+  "id": "issue585-ui-r2-workos-callback-supplement",
+  "max_mutations": 1,
+  "no_deployment_or_traffic_change_in_this_operation": true,
+  "no_secrets_or_other_settings_change": true,
+  "no_wildcards": true,
+  "operation": "Add exactly one callback URI if absent, preserving every existing callback and all other settings",
+  "source_package_sha256": "671d07e365bde57148ddce51ebba4ffb01b4121d0bf885609dd1ea2bf4cc49c3",
+  "source_request_sha256": "ebf82a5740e188e4c2fa86ba172f417762e3bcd6efe19fe53b94859050aacfe0",
+  "workos_client": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5"
+}
