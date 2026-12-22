@@ -11,9 +11,9 @@ Coordination receipt for the existing payment workstream; preparation only. No p
 
 ## Fastest compatible choice
 
-Prefer one combined **application** build/upload only if PayPal/Stripe's bounded acceptance and exact migration/configuration grant are ready before the first UI staging build. Integrate their frozen overlay on top of the accepted Customers/Orders successor (and separately accepted minimal protected-testing transport if required). Keep one authoritative release candidate; do not create a competing implementation or overwrite payment work.
+Prefer one combined **application** build/upload only if PayPal/Stripe's bounded acceptance and exact migration/configuration grant are ready before the first Core upload or UI staging build. Integrate their frozen overlay on top of the accepted Customers/Orders successor (and separately accepted minimal protected-testing transport if required). Keep one authoritative release candidate; do not create a competing implementation or overwrite payment work.
 
-If those gates are not ready, release Customers/Orders independently. Do not delay it for NMI, unmatched financial origination or unrelated automation. A later additive provider release must descend from the released Customers/Orders source and preserve its mandatory pre/post Mission Control and Customers/Orders gates. Provider-specific connection/import/synchronization/financial-publication activation decisions remain separate; deploying shared code is not activation approval.
+Freeze the standalone-versus-combined scope before either provider candidate is created. An already-created standalone Core must not silently trigger a second upload to add payments under the one-upload grant. If those gates are not ready, release Customers/Orders independently. Do not delay it for NMI, unmatched financial origination or unrelated automation. A later additive provider release must descend from the released Customers/Orders source and preserve its mandatory pre/post Mission Control and Customers/Orders gates. Provider-specific connection/import/synchronization/financial-publication activation decisions remain separate; deploying shared code is not activation approval.
 
 ## Exact integration conditions
 
