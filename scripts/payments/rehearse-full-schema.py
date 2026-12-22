@@ -5,8 +5,9 @@ Host Storage/cron contracts are explicit inert fixtures, not hosted Supabase pro
 import argparse, hashlib, json, os, re, subprocess, uuid
 from pathlib import Path
 from datetime import datetime, timezone
-p=argparse.ArgumentParser(); p.add_argument('--source',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--resume',type=Path);args=p.parse_args()
-socket='/private/tmp/tracekit-shared-payment-pg-20261222'
+p=argparse.ArgumentParser(); p.add_argument('--source',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--resume',type=Path);p.add_argument('--socket',default='/private/tmp/tracekit-shared-payment-pg-20261222');args=p.parse_args()
+socket=args.socket
+if not re.fullmatch(r'/private/tmp/tracekit-shared-payment-pg-[A-Za-z0-9_-]+',socket): raise SystemExit('isolated private test socket required')
 prior=json.loads(args.resume.read_text()) if args.resume else None
 database=prior['database'] if prior else 'payment_full_'+uuid.uuid4().hex
 if not re.fullmatch(r'payment_full_[a-f0-9]{32}',database): raise SystemExit('isolated rehearsal database required')
@@ -19,7 +20,7 @@ def sql(body,db=database):
 manifest={'started_at':datetime.now(timezone.utc).isoformat(),'database':database,'socket_only':True,'production_connections':False,'source':str(source),'host_fixtures':['inert Storage bucket/object catalog','inert cron schedule/job catalog','Supabase API roles/default privileges','pgcrypto extension namespace'],'migrations':[],'status':'RUNNING'}
 try:
  if not prior:
-  sql('CREATE DATABASE '+database,'postgres')
+  sql('CREATE DATABASE '+database+" ENCODING 'UTF8' TEMPLATE template0",'postgres')
   sql('''DO $$ BEGIN CREATE ROLE postgres SUPERUSER NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
   DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
   DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
@@ -67,6 +68,9 @@ try:
  proof=sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-payment-proof.sql').read_text())
  manifest['payment_proof']=json.loads(proof)
  (receipt/'payment-proof.json').write_text(json.dumps(manifest['payment_proof'],indent=2)+'\n')
+ if (source/'supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql').exists():
+  manifest['nmi_access_proof']=json.loads(sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-nmi-proof.sql').read_text()))
+  (receipt/'nmi-access-proof.json').write_text(json.dumps(manifest['nmi_access_proof'],indent=2)+'\n')
 except Exception as e:
  manifest['status']='FAIL';manifest['error']=str(e);print(str(e),flush=True)
 finally:

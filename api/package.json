@@ -20,7 +20,8 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.81.1",
     "exceljs": "^4.4.0",
-    "fast-csv": "^4.3.6"
+    "fast-csv": "^4.3.6",
+    "saxes": "5.0.1"
   },
   "overrides": {
     "exceljs": {

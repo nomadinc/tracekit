@@ -40,6 +40,6 @@ export async function paymentConnectionView(session: TraceKitSessionContext, con
       canonicalReportingStatus = "available";
     } catch { canonicalReportingStatus = "unavailable"; }
   }
-  return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations, canonicalFinancialEvents, canonicalReportingStatus,
+  return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations, canonicalFinancialEvents, canonicalReportingStatus, ownershipState: metadata.payment_ownership_state || (c.provider === "nmi" ? "unverified" : "merchant_verified"), claimedMerchantGatewayId: metadata.payment_claimed_external_id || null,
     providerReportingDelay: c.provider === "paypal" ? "up_to_3_hours" : "not_measured", financialAuthority: "reconciliation_only", salesRevenue: false, economicProjection: "unavailable", attempts: Number(s.payment_attempts || 0) };
 }

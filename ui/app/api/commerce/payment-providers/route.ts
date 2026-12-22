@@ -1,9 +1,9 @@
-import { scopedPaymentConnections } from "@/lib/commerce/payment-connection-scope";
+import { requirePermission } from "@/lib/identity/authorization-gateway";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
 import { onboardPaymentProvider, type PaymentSetup } from "@/lib/commerce/payment-service";
 import { paymentAdapters, paymentEncryptionKey } from "@/lib/commerce/payment-providers";
 import { commercePersistenceRequest } from "@/lib/commerce/supabase-control-repository";
-import { requirePermission } from "@/lib/identity/authorization-gateway";
+import { scopedPaymentConnections } from "@/lib/commerce/payment-connection-scope";
 export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin || (request.headers.get("sec-fetch-site") && request.headers.get("sec-fetch-site") !== "same-origin")) return Response.json({ ok: false }, { status: 403 });
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const resolution = await resolveApplicationSession();
     if (resolution.kind !== "authenticated") return Response.json({ ok: false }, { status: 404 });
     const body = await request.json() as PaymentSetup;
-    const allowed = ["provider", "environment", "displayName", "externalAccountId", "businessContextId", "importFrom", "setupRequestId", "secret"];
+    const allowed = ["provider", "environment", "displayName", "externalAccountId", "businessContextId", "importFrom", "setupRequestId", "secret", "merchantOwnershipConfirmed", "assuranceMode"];
     if (!body || Object.keys(body).some(key => !allowed.includes(key))) return Response.json({ ok: false }, { status: 400 });
     const result = await onboardPaymentProvider(resolution.session, body, { request: commercePersistenceRequest, adapters: paymentAdapters, key: paymentEncryptionKey() });
     return Response.json({ ok: true, ...result });

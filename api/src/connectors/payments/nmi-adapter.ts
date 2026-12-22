@@ -1,35 +1,58 @@
+import { SaxesParser } from "saxes";
 import { classifyNmiRefund, nmiXmlBlocks, nmiXmlValue, parseNmiRefundEvidence, parseNmiTimestamp } from "../../nmi-refunds.ts";
 import type { PaymentObservation, PaymentProviderAdapter, PaymentScope } from "./contracts.ts";
 import { validatePaymentCursor } from "./runtime.ts";
 
 const hosts = new Set(["https://secure.networkmerchants.com", "https://secure.nmi.com", "https://sandbox.nmi.com"]);
-function credential(secret: string, environment: PaymentScope["environment"]) {
+export function nmiCredential(secret: string, environment: PaymentScope["environment"]) {
   const parsed = JSON.parse(secret) as { securityKey?: string; baseUrl?: string };
   const baseUrl = parsed.baseUrl || (environment === "live" ? "https://secure.networkmerchants.com" : "https://sandbox.nmi.com");
-  if (!parsed.securityKey || parsed.securityKey.length > 4096 || !hosts.has(baseUrl) || (environment === "sandbox") !== (baseUrl === "https://sandbox.nmi.com")) throw new Error("nmi_credential_invalid");
-  return { securityKey: parsed.securityKey, baseUrl };
+  if (typeof parsed.securityKey !== "string" || !parsed.securityKey.trim() || parsed.securityKey.length > 4096 || !hosts.has(baseUrl) || (environment === "sandbox") !== (baseUrl === "https://sandbox.nmi.com")) throw new Error("nmi_credential_invalid");
+  return { securityKey: parsed.securityKey.trim(), baseUrl };
+}
+/** Validate one complete XML document before the existing Classic field parser.
+ * No fragment mode, external entities or DTD processing is permitted. */
+function validEnvelope(xml: string) {
+  let valid = true, root: string | null = null, depth = 0;
+  const parser = new SaxesParser({ xmlns: true });
+  parser.on("error", () => { valid = false; });
+  parser.on("doctype", () => { valid = false; });
+  parser.on("opentag", tag => { if (depth++ === 0) root = tag.name; });
+  parser.on("closetag", () => { depth--; });
+  try { parser.write(xml).close(); } catch { return false; }
+  return valid && depth === 0 && root === "nm_response";
 }
 /** Classic Query reads only. Existing certified refund classifier is reused unchanged. */
 export function nmiPaymentAdapter(transport: typeof fetch = fetch): PaymentProviderAdapter {
   async function query(secret: string, environment: PaymentScope["environment"], fields: Record<string, string>) {
-    const keys = credential(secret, environment);
+    const keys = nmiCredential(secret, environment);
     const response = await transport(`${keys.baseUrl}/api/query.php`, { method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
       headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ security_key: keys.securityKey, ...fields }).toString() });
+    if (response.redirected || (response.url && new URL(response.url).origin !== keys.baseUrl)) throw new Error("nmi_response_origin_invalid");
     if (!response.ok) throw new Error(response.status === 429 ? "nmi_rate_limited" : "nmi_query_failed");
     const xml = await response.text();
-    if (xml.length > 4000000 || !/<nm_response[>\s]/.test(xml) || nmiXmlBlocks(xml, "error_response").length) throw new Error("nmi_response_invalid");
+    if (xml.length > 4000000 || !validEnvelope(xml) || nmiXmlBlocks(xml, "error_response").length || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("nmi_response_invalid");
     return xml;
   }
   return {
     async verify(secret, expected, environment) {
       const profile = await query(secret, environment, { report_type: "profile" });
-      // Classic's documented profile does not guarantee an immutable merchant ID.
-      // Never equate company/email, caller label or key possession with gateway identity.
-      const merchant = nmiXmlBlocks(profile, "merchant")[0] || "";
-      const id = nmiXmlValue(merchant, "gateway_id");
-      if (!id) throw new Error("nmi_merchant_identity_unavailable");
-      if (id !== expected) throw new Error("nmi_merchant_identity_mismatch");
-      return { externalAccountId: id, capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
+      const merchants = nmiXmlBlocks(profile, "merchant");
+      if (merchants.length !== 1) throw new Error("nmi_profile_access_unavailable");
+      const id = nmiXmlValue(merchants[0], "gateway_id");
+      if (id && !expected.startsWith("provisional:nmi-access:") && id !== expected) throw new Error("nmi_merchant_identity_mismatch");
+      // Check bounded Query read access even for an empty merchant. This is not
+      // an import and never asserts that a caller-supplied gateway ID is true.
+      const now = new Date(); const from = new Date(now.getTime() - 86400000);
+      const stamp = (at: Date) => at.toISOString().replace(/[-:T]/g, "").slice(0, 14);
+      await query(secret, environment, { report_type: "transaction", result_limit: "1", page_number: "0", start_date: stamp(from), end_date: stamp(now) });
+
+      if (id && !expected.startsWith("provisional:nmi-access:")) return { externalAccountId: id, ownershipState: "merchant_verified", identityMethod: "provider_profile",
+        capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
+      return { externalAccountId: expected, ownershipState: "credential_scoped", identityMethod: "merchant_query_access",
+        ...(expected.startsWith("provisional:nmi-access:") ? {} : { claimedExternalAccountId: expected }), ...(id ? { observedExternalAccountId: id } : {}),
+        capabilities: ["payments", "refunds"], unavailable: ["fees", "chargebacks"] };
+
     },
     async readPage(scope, secret, cursor, retainEvidence) {
       validatePaymentCursor(cursor);
