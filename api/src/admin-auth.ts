@@ -1,5 +1,15 @@
 export type AdminAuthEnv = { TK_SECRET_KEY?: string; TK_SECRET_KEY_STAGING?: string };
 
+/** Legacy global processor namespaces are never a customer onboarding API. */
+export async function legacyPaymentRequiresAdmin(req: Request) {
+  if (req.method === "OPTIONS") return false;
+  const path = new URL(req.url).pathname;
+  if (/^\/v1\/integrations\/(?:paypal|nmi)(?:[\/-]|$)/.test(path)) return true;
+  if (req.method !== "POST" || !["/v1/integrations/save-credentials", "/v1/integrations/test-connect"].includes(path)) return false;
+  const body = await req.clone().json().catch(() => null) as { platform?: unknown } | null;
+  return /^(?:paypal|nmi)(?::|$)/.test(String(body?.platform || "").trim().toLowerCase());
+}
+
 function json(data: unknown, status: number) {
   return new Response(JSON.stringify(data), {
     status,

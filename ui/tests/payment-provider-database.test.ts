@@ -9,6 +9,7 @@ import { paypalPaymentAdapter } from "../../api/src/connectors/payments/paypal-a
 import { nmiPaymentAdapter } from "../../api/src/connectors/payments/nmi-adapter.ts";
 import { StripePaymentAdapter } from "../../api/src/connectors/stripe/payment-adapter.ts";
 import { runPaymentSchedule } from "../../api/src/connectors/payments/runtime.ts";
+import { paymentHealth } from "../lib/commerce/payment-health";
 import type { TraceKitSessionContext } from "../lib/identity/persistent-types";
 import type { PaymentRequest } from "../lib/commerce/payment-service";
 import type { CommerceEvidenceStore } from "../lib/commerce/evidence-store";
@@ -174,28 +175,47 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
       accessibleBusinessContexts: [{ id: t.context, organizationId: t.organization }], assurance: { impersonated: false } } as unknown as TraceKitSessionContext);
     for (const t of [a, b]) for (const provider of ["paypal", "nmi", "stripe"] as const) for (const n of [1, 2]) {
       const external = provider === "stripe" ? `acct_${t.organization.replaceAll("-", "")}${n}` : `${provider}-${t.organization}-${n}`;
+      const today = new Date(); today.setUTCHours(0, 0, 0, 0);
+      const from = new Date(today.getTime() - 86400000).toISOString(), to = today.toISOString();
+      const firstEvent = new Date(today.getTime() - 43200000);
+      const freshEvent = new Date(Math.floor((today.getTime() + Date.now()) / 2000) * 1000);
+      let incremental = false;
       const transport: typeof fetch = async (input) => {
         const url = String(input);
+        const transaction = incremental ? "overlapping-payment-new" : "overlapping-payment";
+        const stripeTransaction = incremental ? "txn_shared_new" : "txn_shared";
+        const eventDate = incremental ? freshEvent : firstEvent;
         if (provider === "paypal") {
           if (url.includes("oauth2/token")) return Response.json({ access_token: "synthetic-access-token" });
           if (url.includes("customer/disputes")) return Response.json({ items: [] });
-          return Response.json({ total_pages: 1, transaction_details: [{ transaction_info: { paypal_account_id: external, transaction_id: "overlapping-payment", transaction_event_code: "T0006", transaction_status: "S", transaction_initiation_date: "2026-01-01T12:00:00Z", transaction_amount: { value: "25.00", currency_code: "USD" }, fee_amount: { value: "-1.00", currency_code: "USD" } } }] });
+          return Response.json({ total_pages: 1, transaction_details: [{ transaction_info: { paypal_account_id: external, transaction_id: transaction, transaction_event_code: "T0006", transaction_status: "S", transaction_initiation_date: eventDate.toISOString(), transaction_amount: { value: "25.00", currency_code: "USD" }, fee_amount: { value: "-1.00", currency_code: "USD" } } }] });
         }
-        if (provider === "nmi") return new Response(`<nm_response><merchant><gateway_id>${external}</gateway_id></merchant><transaction><transaction_id>overlapping-payment</transaction_id><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><date>20260101120000</date><amount>25.00</amount><response_code>100</response_code></action></transaction></nm_response>`);
+        if (provider === "nmi") return new Response(`<nm_response><merchant><gateway_id>${external}</gateway_id></merchant><transaction><transaction_id>${transaction}</transaction_id><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><date>${eventDate.toISOString().replace(/[-:T]/g, "").slice(0, 14)}</date><amount>25.00</amount><response_code>100</response_code></action></transaction></nm_response>`);
         if (url.includes("/account?")) return Response.json({ object: "account", id: external });
-        if (url.includes("balance_transactions")) return Response.json({ object: "list", has_more: false, data: [{ id: "txn_shared", object: "balance_transaction", created: 1767268800, amount: 2500, fee: 100, net: 2400, currency: "usd", type: "charge", reporting_category: "charge", source: { id: "ch_shared", object: "charge", balance_transaction: "txn_shared", customer: null } }] });
-        if (url.includes("/charges/ch_shared?")) return Response.json({ id: "ch_shared", object: "charge", balance_transaction: "txn_shared", customer: null });
+        if (url.includes("balance_transactions")) return Response.json({ object: "list", has_more: false, data: [{ id: stripeTransaction, object: "balance_transaction", created: eventDate.getTime() / 1000, amount: 2500, fee: 100, net: 2400, currency: "usd", type: "charge", reporting_category: "charge", source: { id: "ch_shared", object: "charge", balance_transaction: stripeTransaction, customer: null } }] });
+        if (url.includes("/charges/ch_shared?")) return Response.json({ id: "ch_shared", object: "charge", balance_transaction: stripeTransaction, customer: null });
         return Response.json({ object: "list", has_more: false, data: [] });
       };
       const adapter = provider === "paypal" ? paypalPaymentAdapter(transport) : provider === "nmi" ? nmiPaymentAdapter(transport) : new StripePaymentAdapter({ transport });
       const secret = provider === "paypal" ? JSON.stringify({ clientId: "synthetic-client", clientSecret: "synthetic-secret" }) : provider === "nmi" ? JSON.stringify({ securityKey: "synthetic-security-key" }) : "rk_live_synthetic";
-      const connection = await onboardPaymentProvider(session(t), { provider, environment: "live", displayName: "Synthetic", externalAccountId: external, businessContextId: t.context, importFrom: "2026-01-01", setupRequestId: randomUUID(), secret }, { request, adapters: { [provider]: adapter }, key });
+      const connection = await onboardPaymentProvider(session(t), { provider, environment: "live", displayName: "Synthetic", externalAccountId: external, businessContextId: t.context, importFrom: from.slice(0, 10), setupRequestId: randomUUID(), secret }, { request, adapters: { [provider]: adapter }, key });
       const id = await schedule(db, connection.connectionId);
       const host = paymentRuntimeHost({ request, evidence: store, key, workerId: "synthetic-worker" });
       const outcome = await runPaymentSchedule(id, { [provider]: adapter }, host);
       assert.equal(outcome.state, "completed", `${provider}: ${JSON.stringify(outcome)}`);
       const facts = (await db.query<{ qualification: string }>("SELECT qualification FROM payment_transactions WHERE connection_id=$1", [connection.connectionId])).rows;
       assert.ok(facts.length > 0); assert.ok(facts.every(row => row.qualification === "processor_evidence"));
+      const replayCursor = { from, to, page: 1, after: null };
+      await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1", [id, JSON.stringify(replayCursor)]);
+      assert.equal((await runPaymentSchedule(id, { [provider]: adapter }, host)).state, "completed");
+      assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE connection_id=$1", [connection.connectionId])).rows[0].n, facts.length);
+      incremental = true;
+      await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1", [id, JSON.stringify({ ...replayCursor, from: to, to: new Date().toISOString() })]);
+      assert.equal((await runPaymentSchedule(id, { [provider]: adapter }, host)).state, "completed");
+      assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE connection_id=$1", [connection.connectionId])).rows[0].n, facts.length * 2);
+      const state = (await db.query<{ successful_through_at: string; payment_initial_through: string; last_completed_at: string }>("SELECT successful_through_at,payment_initial_through,last_completed_at FROM commerce_sync_schedules WHERE id=$1", [id])).rows[0];
+      const lifecycle = paymentHealth({ connected: true, credentialActive: true, scopeBound: true, enabled: true, permitted: true, watermark: String(state.successful_through_at), initialTarget: String(state.payment_initial_through), lastSuccessAt: String(state.last_completed_at), errorCode: null, unavailable: [] });
+      assert.equal(lifecycle.connected, true); assert.equal(lifecycle.initialImportComplete, true); assert.equal(lifecycle.automaticSyncEnabled, true); assert.equal(lifecycle.dashboardReady, false);
       const evidence = (await db.query<{ n: number }>("SELECT count(*)::int AS n FROM commerce_evidence_records WHERE connection_id=$1", [connection.connectionId])).rows[0].n;
       assert.ok(evidence > 0);
     }
@@ -250,5 +270,26 @@ test("twelve legacy connections remain unchanged; browser RLS, controls and revo
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 1);
     await db.exec("RESET ROLE;");
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 2);
+  } finally { await db.close(); }
+});
+
+test("parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts", async () => {
+  const db = await database();
+  try {
+    const a = await tenant(db), b = await tenant(db);
+    const connections = await Promise.all([onboard(db, a, "stripe", "acct_parallel_a"), onboard(db, b, "stripe", "acct_parallel_b")]);
+    const ids = await Promise.all(connections.map(connection => schedule(db, connection.connectionId)));
+    const leases = await Promise.all(ids.map((id, index) => claim(db, id, `parallel-${index}`)));
+    const held = { ...row(), kind: "unavailable", qualification: "review_required", fingerprint: "b".repeat(64) };
+    await Promise.all([commit(db, leases[0], [held]), commit(db, leases[1], [row("overlap-1", "30.00")])]);
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 2);
+    await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1", [ids[0], JSON.stringify(leases[0].cursor)]);
+    const enriched = await claim(db, ids[0]); await commit(db, enriched, [row()]);
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE qualification='processor_evidence'")).rows[0].n, 2);
+    await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1", [ids[0], JSON.stringify(leases[0].cursor)]);
+    const bad = await claim(db, ids[0]);
+    await assert.rejects(commit(db, bad, [row("new-event"), { ...row("invalid-event"), amount: "not-money" }]), /payment_observation_invalid/);
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 2);
+    assert.equal((await db.query<{ state: string }>("SELECT resume_cursor::jsonb->>'page' AS state FROM commerce_sync_schedules WHERE id=$1", [ids[0]])).rows[0].state, "1");
   } finally { await db.close(); }
 });

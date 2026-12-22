@@ -4,8 +4,9 @@ export function paymentHealth(input: { connected: boolean; credentialActive: boo
   const connected = input.connected && input.credentialActive && input.scopeBound;
   const initialImportComplete = connected && input.watermark !== null && Boolean(input.initialTarget) && Date.parse(input.watermark) >= Date.parse(input.initialTarget!);
   const automaticSyncEnabled = connected && input.enabled && input.permitted;
+  const errorCode = input.errorCode || (automaticSyncEnabled && input.lastSuccessAt && Date.parse(input.lastSuccessAt) < now - 30 * 60000 ? "payment_sync_stale" : null);
   return { connected, initialImportComplete, automaticSyncEnabled,
     // Financial dashboard coverage is distinct from connection/snapshot readiness.
     dashboardReady: false, // Economic dashboard projection is unavailable for this evidence-only slice.
-    lastSuccessAt: input.lastSuccessAt, errorCode: input.errorCode, unavailable: input.unavailable };
+    lastSuccessAt: input.lastSuccessAt, errorCode, unavailable: input.unavailable };
 }

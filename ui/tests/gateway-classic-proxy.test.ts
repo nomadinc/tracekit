@@ -13,6 +13,7 @@ function dependencies(overrides: Partial<GatewayClassicProxyDependencies> = {}):
     apiBaseUrl: "https://api.trace-kit.io",
     adminSecret: "server-secret-value",
     fetchImpl: async () => Response.json({ ok: true, accounts: [] }),
+    ownedPlatforms: async () => ["nmi:test"],
     ...overrides,
   };
 }
@@ -137,4 +138,17 @@ test("Gateway Wizard uses only the narrow application proxy and its client bound
   assert.match(route, /activeOrganization/);
   assert.match(route, /requirePermission\(resolution\.session, "organizations\.manage"\)/);
   assert.match(route, /process\.env\.TK_SECRET_KEY/);
+});
+
+test("two tenant organizations see only owned legacy accounts and foreign direct imports are denied", async () => {
+  let imports = 0;
+  for (const [org, own, foreign] of [["org-a", "nmi:account-a", "nmi:account-b"], ["org-b", "nmi:account-b", "nmi:account-a"]]) {
+    const deps = dependencies({ authorize: async () => ({ kind: "authorized", organizationId: org }), ownedPlatforms: async organization => organization === org ? [own] : [],
+      fetchImpl: async (_url, init) => { if (init?.method === "POST") imports++; return Response.json({ ok: true, accounts: [{ platform: own }, { platform: foreign }] }); } });
+    const listed = await handleGatewayClassicProxy(request("list"), "list", deps);
+    assert.deepEqual((await listed.json()).accounts.map((row: { platform: string }) => row.platform), [own]);
+    const denied = await handleGatewayClassicProxy(request("import-one-page", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ platform: foreign, from: "2026-01-01", to: "2026-01-01" }) }), "import-one-page", deps);
+    assert.equal(denied.status, 404);
+  }
+  assert.equal(imports, 0);
 });
