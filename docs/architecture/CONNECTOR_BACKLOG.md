@@ -92,6 +92,10 @@ Expected validation areas:
 - Processor relationship
 - Fee source or configured fee model
 
+## Next planned reporting initiative — deferred
+
+- [#588: Universal Commerce Hierarchy and Campaign Performance (29Next first)](https://github.com/nomadinc/tracekit/issues/588). [Canonical specification](COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md). Discover account/store/campaign dimensions automatically where supported, retain provenance and authorized mappings, deliver client Mission Control graphs of sales revenue, refunds, chargebacks and affiliate payouts per campaign, and reconcile scoped totals to entire business without duplication. Planned WS-001 lead with WS-024/Development Master coordination, WS-023 UI regression and WS-022 review. Start only after current Customers/Orders/Mission Control and PayPal/NMI/Stripe work is complete or explicitly reprioritized. No new executable assignment; no per-campaign connection or separate ingestion pipeline unless source requirements prove it necessary.
+
 ## Tier 2 — Financial Truth
 
 Tier 2 work strengthens authoritative financial-event coverage and the path from Operational Profit to Reconciled Profit:

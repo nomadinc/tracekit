@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.4
+Version: 1.5
 Status: Living Document
 
 ## Purpose
@@ -71,6 +71,10 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.5
+
+- Planned universal commerce hierarchy and client Mission Control campaign performance reporting (29Next first)
 
 ### 1.4
 
@@ -1007,3 +1011,7 @@ Status: Planned.
 # Chapter 10 — Product Roadmap
 
 Status: Planned.
+
+## Next planned commerce reporting initiative
+
+[Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) — [backlog issue #588](https://github.com/nomadinc/tracekit/issues/588). 29Next first: authorized account/store/campaign drill-down, automatic discovery, and direct client Mission Control campaign comparison and time-series views for sales revenue, refunds, chargebacks and actual affiliate payouts. Reuse canonical reporting, separate payout from accrued commission, distinguish commerce from acquisition campaigns, and reconcile without duplication. Missing evidence remains explicitly unavailable/unassigned. Start only after current Customers/Orders/Mission Control and payment-provider tasks are completed or the owner explicitly reprioritizes. This is planned product intent, not implemented functionality or release authority.

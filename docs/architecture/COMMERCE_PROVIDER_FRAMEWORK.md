@@ -446,3 +446,7 @@ The following require provider documentation, safe sample responses, or implemen
 - Read-model freshness objectives and high-volume backfill thresholds.
 
 Until resolved, adapters report unsupported or review-required states. They do not infer production truth from naming, row order, or display metadata alone.
+
+## 48. Planned Commerce Hierarchy and Campaign Reporting
+
+The [Commerce Hierarchy and Campaign Performance specification](COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) defines the next provider-neutral reporting refinement, beginning with verified 29Next account/store/commerce-campaign dimensions. Reuse the provider account, source mapping, evidence, financial ledger, authorization and Mission Control read models; do not assume a strict hierarchy without provider proof, confuse acquisition campaign with commerce campaign, or treat a store as a permission grant. Preserve unknown mappings, original financial event authority and reconciliation to whole-business totals without duplication. Required client-level campaign graph series: sales revenue, refunds, chargebacks and actual affiliate payouts (not inferred from commissions). It is deferred in [#588](https://github.com/nomadinc/tracekit/issues/588) until existing release work is complete; not an implemented capability.

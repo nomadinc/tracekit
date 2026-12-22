@@ -551,3 +551,17 @@ All relevant workstreams must include the pinned standard, milestones, reusable 
 ### Status
 
 Approved by the TraceKit owner, 2026-12-22.
+
+## 2026-12-22 — Commerce Hierarchy and Campaign-Level Mission Control
+
+### Decision
+
+Plan [Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) with 29Next as the first provider. Client Mission Control must show each authorized campaign's sales revenue, refunds, chargebacks and actual affiliate payouts as comparable summaries and trend graphs; drill from an authorized entire business through connected account, store and commerce campaign.
+
+### Context and rationale
+
+One account can cover several stores/campaigns. Discover and retain verified dimensions using shared ingestion, distinguish commerce from acquisition campaigns, map to business/Offer scope separately, and reconcile canonical financial totals without duplicates. Never infer payouts from commission accrual or unknown mappings. Equivalent provider capabilities should use the same reusable reporting dimensions.
+
+### Impact and status
+
+Owner-directed **planned / deferred** initiative, tracked in [TraceKit #588](https://github.com/nomadinc/tracekit/issues/588). No implementation, deployment or historical replay authorization. Begin only after the current Customers/Orders/Mission Control and PayPal/NMI/Stripe tasks are complete or explicitly reprioritized. Preserve UAAS, FDCS and mandatory applicable release acceptance.
