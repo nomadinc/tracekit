@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: P-P01 reporting owner connects despite different counterparty and payer
+not ok 1 - P-P01 reporting owner connects despite different counterparty and payer
+  ---
+  duration_ms: 10.422584
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:7:1'
+  failureType: 'testCodeFailure'
+  error: 'paypal_merchant_identity_mismatch'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.identity (/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/connectors/payments/paypal-adapter.ts:25:53)
+    async TestContext.<anonymous> (/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:7:104)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: P-P01 counterparty/payer may never establish reporting ownership
+not ok 2 - P-P01 counterparty/payer may never establish reporting ownership
+  ---
+  duration_ms: 0.977375
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:8:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:8:124)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P-P01 page ownership uses reporting envelope, not transaction counterparty
+not ok 3 - P-P01 page ownership uses reporting envelope, not transaction counterparty
+  ---
+  duration_ms: 0.555583
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:9:1'
+  failureType: 'testCodeFailure'
+  error: 'paypal_merchant_identity_mismatch'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.readPage (/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/connectors/payments/paypal-adapter.ts:43:67)
+    async TestContext.<anonymous> (/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:9:104)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P-P01 empty reporting account uses supported balance identity and retains connectivity
+ok 4 - P-P01 empty reporting account uses supported balance identity and retains connectivity
+  ---
+  duration_ms: 1.208541
+  type: 'test'
+  ...
+# Subtest: P-P01 foreign or malformed reporting owner never falls back to a matching payer
+not ok 5 - P-P01 foreign or malformed reporting owner never falls back to a matching payer
+  ---
+  duration_ms: 0.354417
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:11:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/private/tmp/tracekit-payment-findings-predecessor-20261222/api/src/payment-review-regressions.test.ts:11:407)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 177.397166

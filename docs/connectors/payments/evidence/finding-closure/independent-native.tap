@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+ok 1 - atomic shared onboarding, tenant denial, multiple accounts, replay, leases and financial facts
+  ---
+  duration_ms: 3331.257625
+  type: 'test'
+  ...
+# Subtest: all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+ok 2 - all three adapters use the same encrypted onboarding, scheduled host and atomic PostgreSQL commit
+  ---
+  duration_ms: 5084.048208
+  type: 'test'
+  ...
+# Subtest: twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+ok 3 - twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed
+  ---
+  duration_ms: 2118.627375
+  type: 'test'
+  ...
+# Subtest: parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+ok 4 - parallel tenants commit overlapping IDs independently and review evidence can only gain unchanged verified facts
+  ---
+  duration_ms: 870.10075
+  type: 'test'
+  ...
+# Subtest: canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay
+ok 5 - canonical evidence reuses one monetary event with exact lineage, isolated tenants and concurrent replay
+  ---
+  duration_ms: 5370.965375
+  type: 'test'
+  ...
+# Subtest: provider visibility delay is covered by replay without changing Stripe or NMI windows
+ok 6 - provider visibility delay is covered by replay without changing Stripe or NMI windows
+  ---
+  duration_ms: 762.391542
+  type: 'test'
+  ...
+# Subtest: P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence
+ok 7 - P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence
+  ---
+  duration_ms: 934.196625
+  type: 'test'
+  ...
+# Subtest: P-A01 native persisted same-tenant contexts are filtered before summary disclosure
+ok 8 - P-A01 native persisted same-tenant contexts are filtered before summary disclosure
+  ---
+  duration_ms: 913.26875
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19608.365834

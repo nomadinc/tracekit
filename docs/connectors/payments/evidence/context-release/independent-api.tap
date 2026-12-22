@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: P-P01 reporting owner connects despite different counterparty and payer
+ok 1 - P-P01 reporting owner connects despite different counterparty and payer
+  ---
+  duration_ms: 16.530542
+  type: 'test'
+  ...
+# Subtest: P-P01 counterparty/payer may never establish reporting ownership
+ok 2 - P-P01 counterparty/payer may never establish reporting ownership
+  ---
+  duration_ms: 1.825458
+  type: 'test'
+  ...
+# Subtest: P-P01 page ownership uses reporting envelope, not transaction counterparty
+ok 3 - P-P01 page ownership uses reporting envelope, not transaction counterparty
+  ---
+  duration_ms: 1.84025
+  type: 'test'
+  ...
+# Subtest: P-P01 empty reporting account uses supported balance identity and retains connectivity
+ok 4 - P-P01 empty reporting account uses supported balance identity and retains connectivity
+  ---
+  duration_ms: 2.710333
+  type: 'test'
+  ...
+# Subtest: P-P01 foreign or malformed reporting owner never falls back to a matching payer
+ok 5 - P-P01 foreign or malformed reporting owner never falls back to a matching payer
+  ---
+  duration_ms: 2.063042
+  type: 'test'
+  ...
+# Subtest: shared adapter verifies identity and actual read permissions for empty eligible accounts
+ok 6 - shared adapter verifies identity and actual read permissions for empty eligible accounts
+  ---
+  duration_ms: 21.649958
+  type: 'test'
+  ...
+# Subtest: two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+ok 7 - two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+  ---
+  duration_ms: 6.981833
+  type: 'test'
+  ...
+# Subtest: partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+ok 8 - partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+  ---
+  duration_ms: 3.890333
+  type: 'test'
+  ...
+# Subtest: currency decimal formatting is exact; unknown denominations never become assumed monetary values
+ok 9 - currency decimal formatting is exact; unknown denominations never become assumed monetary values
+  ---
+  duration_ms: 0.912292
+  type: 'test'
+  ...
+# Subtest: missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+ok 10 - missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+  ---
+  duration_ms: 0.575791
+  type: 'test'
+  ...
+# Subtest: permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+ok 11 - permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+  ---
+  duration_ms: 1.800584
+  type: 'test'
+  ...
+# Subtest: foreign identity, wrong provider, missing scope and environment mismatch deny reads
+ok 12 - foreign identity, wrong provider, missing scope and environment mismatch deny reads
+  ---
+  duration_ms: 0.45125
+  type: 'test'
+  ...
+# Subtest: shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+ok 13 - shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+  ---
+  duration_ms: 0.815583
+  type: 'test'
+  ...
+# Subtest: shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+ok 14 - shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+  ---
+  duration_ms: 1.871459
+  type: 'test'
+  ...
+# Subtest: failed shared evidence retention prevents source enrichment and checkpoint result
+ok 15 - failed shared evidence retention prevents source enrichment and checkpoint result
+  ---
+  duration_ms: 1.617791
+  type: 'test'
+  ...
+# Subtest: malformed financial page is retained by the shared host before rejection
+ok 16 - malformed financial page is retained by the shared host before rejection
+  ---
+  duration_ms: 1.127167
+  type: 'test'
+  ...
+# Subtest: fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+ok 17 - fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+  ---
+  duration_ms: 0.803791
+  type: 'test'
+  ...
+# Subtest: a valid fractional window with no integer second completes without a fabricated provider page
+ok 18 - a valid fractional window with no integer second completes without a fabricated provider page
+  ---
+  duration_ms: 0.2805
+  type: 'test'
+  ...
+# Subtest: actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+ok 19 - actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+  ---
+  duration_ms: 34.415083
+  type: 'test'
+  ...
+# Subtest: shared runtime leaves failed page uncommitted and recovers with identical financial identities
+ok 20 - shared runtime leaves failed page uncommitted and recovers with identical financial identities
+  ---
+  duration_ms: 3.98725
+  type: 'test'
+  ...
+# Subtest: shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+ok 21 - shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+  ---
+  duration_ms: 3.239833
+  type: 'test'
+  ...
+# Subtest: unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+ok 22 - unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+  ---
+  duration_ms: 0.516041
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 391.440333

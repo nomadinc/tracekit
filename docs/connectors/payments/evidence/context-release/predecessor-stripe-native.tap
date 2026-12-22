@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence
+not ok 1 - P-S01 denied then restored Stripe source access upgrades through actual adapter, encrypted host and native persistence
+  ---
+  duration_ms: 879.076167
+  type: 'test'
+  location: '/private/tmp/tracekit-payment-findings-predecessor-20261222/ui/tests/payment-provider-database.test.ts:24:10713'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"state":"failed","code":"payment_sync_failed"}
+    + actual - expected
+    
+    + 'failed'
+    - 'completed'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'completed'
+  actual: 'failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/tracekit-payment-findings-predecessor-20261222/ui/tests/payment-provider-database.test.ts:404:40)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1139.490375

@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: NMI-K01: sequential and concurrent cross-assurance setup cannot bypass a keyed binding
+ok 1 - NMI-K01: sequential and concurrent cross-assurance setup cannot bypass a keyed binding
+  ---
+  duration_ms: 867.664
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1111.485625
