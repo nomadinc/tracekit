@@ -1,0 +1,13 @@
+{
+  "actual_new_order_visibility_verified": false,
+  "canonical_orders": 249,
+  "completed_webhook_receipts": 1,
+  "enabled_schedules": 3,
+  "financial_missing_lineage": 16,
+  "forward_published": 0,
+  "historical_retry": false,
+  "production_mutations": 0,
+  "published": 158,
+  "utc": "2026-12-22T02:38:39.767855+00:00",
+  "webhook_delivery_count": 1
+}

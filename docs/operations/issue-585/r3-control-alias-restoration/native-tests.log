@@ -1,0 +1,4 @@
+PASS original alias collision rejected; actual4row poststate unchanged
+PASS corrupted postimage rejected; actual4row poststate unchanged
+PASS alias-only correction: exact4restored,versions7to8,cursors/config unchanged,ordinaryrole,10sstatement limit
+RESULT3/3PASS; no production connection or mutation
