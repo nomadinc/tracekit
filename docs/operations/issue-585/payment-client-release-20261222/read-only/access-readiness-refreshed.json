@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-22T17:35:16.108340+00:00",
+  "mutations": 0,
+  "existing_session_refreshed_by_wrangler_whoami": true,
+  "apps": {
+    "status": "PASS",
+    "count": 0
+  },
+  "organization": {
+    "status": "READ_DENIED",
+    "http_status": 403
+  }
+}

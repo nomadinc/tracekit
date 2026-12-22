@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-22T17:24:11.679282+00:00",
+  "deployment": {
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "author_email": "anthony@nomadinc.net",
+    "created_on": "2026-12-22T02:31:35.579526Z",
+    "id": "71386d78-3e6a-4005-af09-48f5259b910c",
+    "source": "api",
+    "strategy": "percentage",
+    "versions": [
+      {
+        "percentage": 100,
+        "version_id": "1e7faf50-ae89-44c6-97b6-2496b7059d7d"
+      }
+    ]
+  },
+  "serving_metadata_sha256": "1785aeae61af0e0c5e0663ce811a87f6005643e0d71e334a53fbc87b9528f5bf",
+  "binding_names": [
+    "COMMAS_WEBHOOK_SECRET",
+    "continuous_commerce",
+    "CONTINUOUS_COMMERCE_RUNTIME",
+    "CONTINUOUS_RUNTIME_SHARED_SECRET",
+    "everflow_firehose",
+    "EVERFLOW_FIREHOSE_SECRET",
+    "https://uoeosoiegatlqtzemsfv.supabase.co",
+    "INTEGRATIONS_ENC_KEY_V2",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TK_SECRET_KEY",
+    "TK_SECRET_KEY_STAGING",
+    "TRACEKIT_AUTO_LINK_OUTBOUND",
+    "TRACEKIT_COMMERCE_KILL_SWITCH",
+    "TRACEKIT_COMMERCE_SCHEDULER_ENABLED",
+    "TRACEKIT_MAINTENANCE_WRITE_GATE_ENABLED",
+    "TRACEKIT_ROOT_DOMAIN",
+    "TRACEKIT_TKID_ERASURE_EXECUTOR_ENABLED",
+    "TRACEKIT_TKID_RELAY_ENABLED",
+    "TRACEKIT_TKID_RELAY_ORIGIN",
+    "wowboost_imports"
+  ],
+  "schedules": {
+    "schedules": [
+      {
+        "created_on": "2026-08-22T17:14:46.830367Z",
+        "cron": "*/5 * * * *",
+        "modified_on": "2026-10-13T18:50:31.512642Z"
+      }
+    ]
+  },
+  "subdomain": {
+    "enabled": false,
+    "previews_enabled": false
+  },
+  "production_mutations": 0
+}

@@ -1,0 +1,100 @@
+{
+  "project": "uoeosoiegatlqtzemsfv",
+  "transport": {
+    "host": "db.uoeosoiegatlqtzemsfv.supabase.co",
+    "port": 5432,
+    "database": "postgres",
+    "role": "postgres",
+    "sslmode": "verify-full",
+    "existing_service": "issue585-admin",
+    "credential_custody": "existing owner-private passfile; no credentials in package/arguments/GitHub"
+  },
+  "operator": "Anthony / existing postgres administrator",
+  "baseline_schema_sha256": "d7ba829bb03e18a38a08a0ad13ce876c9779a4be63f3ce8f1495be7edb6b8622",
+  "baseline_ledger_rows": 228,
+  "A": [
+    {
+      "version": "20261222122632",
+      "name": "shared_payment_provider_readiness",
+      "path": "supabase/migrations/20261222122632_shared_payment_provider_readiness.sql",
+      "sha256": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+      "bytes": 30824
+    },
+    {
+      "version": "20261222144054",
+      "name": "payment_canonical_evidence_links",
+      "path": "supabase/migrations/20261222144054_payment_canonical_evidence_links.sql",
+      "sha256": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512",
+      "bytes": 13702
+    }
+  ],
+  "B_incremental": [
+    {
+      "version": "20261222154713",
+      "name": "nmi_merchant_key_access_binding",
+      "path": "supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql",
+      "sha256": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771",
+      "bytes": 31233
+    },
+    {
+      "version": "20261222163418",
+      "name": "nmi_accepted_credential_scoped_contract",
+      "path": "supabase/migrations/20261222163418_nmi_accepted_credential_scoped_contract.sql",
+      "sha256": "a5f6a826dd815b3323ba2f5720872d6302d2c1342c6a9a0464a9fd9ed22535c8",
+      "bytes": 15476
+    },
+    {
+      "version": "20261222170849",
+      "name": "nmi_cross_assurance_key_guard",
+      "path": "supabase/migrations/20261222170849_nmi_cross_assurance_key_guard.sql",
+      "sha256": "0253116d80ed19f7b362619c94231603fc2c6d79e0b671b2de08e5a92e40bc15",
+      "bytes": 14344
+    }
+  ],
+  "B_from_current": [
+    {
+      "version": "20261222122632",
+      "name": "shared_payment_provider_readiness",
+      "path": "supabase/migrations/20261222122632_shared_payment_provider_readiness.sql",
+      "sha256": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+      "bytes": 30824
+    },
+    {
+      "version": "20261222144054",
+      "name": "payment_canonical_evidence_links",
+      "path": "supabase/migrations/20261222144054_payment_canonical_evidence_links.sql",
+      "sha256": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512",
+      "bytes": 13702
+    },
+    {
+      "version": "20261222154713",
+      "name": "nmi_merchant_key_access_binding",
+      "path": "supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql",
+      "sha256": "d0276c83e4ed8dad59df9ed2479d9629c7b74c5a47f33db6a059db846aa1c771",
+      "bytes": 31233
+    },
+    {
+      "version": "20261222163418",
+      "name": "nmi_accepted_credential_scoped_contract",
+      "path": "supabase/migrations/20261222163418_nmi_accepted_credential_scoped_contract.sql",
+      "sha256": "a5f6a826dd815b3323ba2f5720872d6302d2c1342c6a9a0464a9fd9ed22535c8",
+      "bytes": 15476
+    },
+    {
+      "version": "20261222170849",
+      "name": "nmi_cross_assurance_key_guard",
+      "path": "supabase/migrations/20261222170849_nmi_cross_assurance_key_guard.sql",
+      "sha256": "0253116d80ed19f7b362619c94231603fc2c6d79e0b671b2de08e5a92e40bc15",
+      "bytes": 14344
+    }
+  ],
+  "business_row_dml_expected": 0,
+  "ledger_rows": {
+    "A": 2,
+    "B_after_A": 3,
+    "B_from_current": 5
+  },
+  "unrelated_ledger_name_differences": "Do NOT supabase db push or run every unrecorded repository file. Existing publication/onboarding/ACL records use separately accepted installation identities; unrelated historical absent filenames are not new payment dependencies. Exact whitelist only.",
+  "maintenance": "No global writer hold. Accepted nonconcurrent index/ALTERs require brief table locks on payment_transactions and commerce_sync_schedules; payment table currently about32.5MB. lock_timeout2s, statement_timeout30s; one attempt, abort on contention. No assertion of zero lock impact.",
+  "rollback": "Retain additive schema and ledger. No down migration, data deletion, credential rewrite or legacy control restoration through stale snapshots."
+}

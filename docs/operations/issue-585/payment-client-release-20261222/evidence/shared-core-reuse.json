@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "release_a": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+  "release_b": "8120c658c47fb880cb7f365670be65ab78126424",
+  "shared_core_artifact": true,
+  "reachable_repository_sources": [
+    {
+      "file": "api/src/context-publication.ts",
+      "sha256": "4563ad29bf0e9e600a5db4816479dc5e6632602dde0a0f788dd62266c2d6ff9e"
+    },
+    {
+      "file": "shared/explorer-read-scope.ts",
+      "sha256": "d5b862ed97061b295166c3e78143db152eace68ce6258e54fb2b9b851f387f34"
+    },
+    {
+      "file": "ui/lib/identity/permissions.ts",
+      "sha256": "22930fb4081be2164b22d5f7ca041a5984fba8d39a5e666a159c4187c764d61d"
+    },
+    {
+      "file": "ui/lib/identity/persistent-authorization.ts",
+      "sha256": "120687f67ecb7fb98bc7b7464483d5b4d10ab659e0446370879c47a24ffd64e6"
+    },
+    {
+      "file": "api/src/customer-explorer-scope.ts",
+      "sha256": "bfa3a456d649b2b6d3d86c97d94a0aa847577b2b305460c0bb397b493cb3194d"
+    },
+    {
+      "file": "api/src/admin-auth.ts",
+      "sha256": "ca004b0bc8644f2a05a29a0fb6f9e1db6479127230d376ef6f52ad0724a2e98e"
+    },
+    {
+      "file": "api/src/customer-read-boundary.ts",
+      "sha256": "484a948de12ddac66eb3ae13d13186e048cb8b05e41d1c16aef095751ee73df7"
+    },
+    {
+      "file": "api/src/connectors/checkoutchamp/transaction-evidence.ts",
+      "sha256": "9a84fe68891e86709a71fbd2f2a6792e881e3cce2614e258fd655caf4f79e127"
+    },
+    {
+      "file": "api/src/connectors/checkoutchamp/client.ts",
+      "sha256": "55141b848aef450a36ea20fa54c890bfd6ce8b39fbdafee6dbaf910746af799f"
+    },
+    {
+      "file": "api/src/connectors/checkoutchamp/evidence-store.ts",
+      "sha256": "44add003b8677baa094ecc4b6f3505b974e63fe1e6b9689df8ba6de4e0904ae1"
+    },
+    {
+      "file": "api/src/integration-credential-crypto.ts",
+      "sha256": "a58442f16dc382bc820871f7fb1bb7208c106e81269617f970d0cf1f5d258b69"
+    },
+    {
+      "file": "api/src/maintenance-write-gate.ts",
+      "sha256": "b5ced7a19181c7fe9e5e18038928353f92de3b9e8fbb28ccff5e94cbf50cbcfa"
+    },
+    {
+      "file": "ui/lib/commerce/scheduled-deep-contract.ts",
+      "sha256": "faa7e9f02ccba3c29a2ec33ba8a55942d120ff64138ac68f37c873bd85ec422e"
+    },
+    {
+      "file": "api/src/continuous-commerce-cloudflare.ts",
+      "sha256": "1359e3128501b11081017dbbe59c3d993ba0034905cc773e09c1aa442e1d96cb"
+    },
+    {
+      "file": "api/src/quota-bootstrap-gate.ts",
+      "sha256": "924cca66f27fad2bb8e75b2ab41d0e55828381730b50fdefdf4dd7c5714bf408"
+    },
+    {
+      "file": "api/src/identity-normalization.ts",
+      "sha256": "e655bfa4f33c66f8730756f9387d27f42fcaa6d7370cb6707e9aeae970e46d42"
+    },
+    {
+      "file": "api/src/health.ts",
+      "sha256": "c1ee6cd11af3b6c3d891d18bfeafa4b7c8c590d698e4b7a054d61b4527d93b86"
+    },
+    {
+      "file": "api/src/work-items.ts",
+      "sha256": "11999d3b0b65a712a06f132892bcedeafb3bc0b61f0ded0b477ae76968a550a0"
+    },
+    {
+      "file": "api/src/commerce-operational-alerts.ts",
+      "sha256": "6ee11aad90db16f89db682615f8f2380dccd29660e40fb9820ad42779a60ab95"
+    },
+    {
+      "file": "api/src/supabase-server-fetch.ts",
+      "sha256": "76e19e4790118272916b3f9e26bf00d1185194ad578f68481689afda6cee271c"
+    },
+    {
+      "file": "api/src/commas-dispute-webhook.ts",
+      "sha256": "d87ab695f1b050cd2ca7bddcc71169bb85dae246e198a283ca46b012215d3363"
+    },
+    {
+      "file": "api/src/commas-refund-created.ts",
+      "sha256": "86b458a27f508553dfb57da57bec62fe3cb5b26e8d7943dccb413cdbdafe3175"
+    },
+    {
+      "file": "api/src/everflow-firehose.ts",
+      "sha256": "78707009d856bf9ca044641fa22eddf2d47d50c096d1bd3c72497b381a666e9e"
+    },
+    {
+      "file": "api/src/commas-provider-attribution.ts",
+      "sha256": "bd198a5fb82994cf05d197892c9100916ad4514363510bb9222ce2c9c3cd5b44"
+    },
+    {
+      "file": "api/src/tkid-distributed-abuse.ts",
+      "sha256": "7c90ae8e4f4a4c45437ff4ecc70c160c3f6bfaaac52b5e38a606945435823eac"
+    },
+    {
+      "file": "api/src/shopify.ts",
+      "sha256": "7f1ebc67b9546dddfb90aa16d2cc3816768e28ebcceb0719fc6efb2c5ce1c08e"
+    },
+    {
+      "file": "api/src/profit.ts",
+      "sha256": "1b7ba7a8652dafe7dec68f7a89e805929a665a366f666b24830149d7670c8609"
+    },
+    {
+      "file": "api/src/connector-runtime.ts",
+      "sha256": "d38549306d6faec89846b2f540f84e4c350496ebbf111fc04005367ee0315949"
+    },
+    {
+      "file": "api/src/import-progress.ts",
+      "sha256": "cdb6224d518d2bb9f330a7d7a0d0d0ee030a652afb3266da3caee8c0c69a3778"
+    },
+    {
+      "file": "api/src/import-jobs.ts",
+      "sha256": "91eb673fe66861c748c1f02bc8ae4e3295a7566582b0ecdf03c79596d330e481"
+    },
+    {
+      "file": "api/src/integration-settings.ts",
+      "sha256": "b02886c035a928f58da802a1793e5b19067c580da07042f02f478232a0691e67"
+    },
+    {
+      "file": "api/src/identity-service.ts",
+      "sha256": "e7531312360106c86c3b99b9d2c06b78f057014727badddf2579bd5dc634e861"
+    },
+    {
+      "file": "api/src/identity-backfill-runtime.ts",
+      "sha256": "f7b553fc28748606ecd0d5723cf37c820e1f4cbc311b5544035d1677f23ba2c0"
+    },
+    {
+      "file": "api/src/identity-routes.ts",
+      "sha256": "1a42654ee8e47e0010dbed07fd4bcf4b9aa12a2920cf3ea90d6408da73a4e275"
+    },
+    {
+      "file": "api/src/journey-events.ts",
+      "sha256": "792cbd3c6656ef67033df46e66e2af87e7596c182973422c2b78d32888d36d31"
+    },
+    {
+      "file": "api/src/journey-attribution-evidence.ts",
+      "sha256": "5e7bbfc0318d9549d01a321b5639a7d5a306994dea95b98accdce81b1a72f7e4"
+    },
+    {
+      "file": "api/src/risk-signals.ts",
+      "sha256": "3fdc2f064be9e10f1c33595409187d8f709e14539353f86137e9bd6c2223b9a6"
+    },
+    {
+      "file": "api/src/journeys.ts",
+      "sha256": "139f114b1a77c8a747240f071b07400b8e23cbbca8e394cff5eb85594a83eac0"
+    },
+    {
+      "file": "api/src/domain-events.ts",
+      "sha256": "75bf438339331b98110e316d3a0d076ef86c8e3c3a10620c009e0943572c46ca"
+    },
+    {
+      "file": "api/src/attribution.ts",
+      "sha256": "f67be11d169cfdf3667d0ca2257068d65fdbc53c0ac81bce0f937db417654a5d"
+    },
+    {
+      "file": "api/src/payouts.ts",
+      "sha256": "e61d3138a75ae5e5f0ce86415665b84c68d1dfbad1e385984976a63127613e00"
+    },
+    {
+      "file": "api/src/setup-wizard.ts",
+      "sha256": "564f8e3a4e1152e03e5bfe94bfeede30d2874c6ddd3e329775bab50e795ba601"
+    },
+    {
+      "file": "api/src/event-explorer.ts",
+      "sha256": "18b4458b47558babbf27c44bb52b74ad080a00503a3f1305b937512bf19ed555"
+    },
+    {
+      "file": "api/src/order-commerce-projection.ts",
+      "sha256": "d1c85754e8e61a8d42fe85f85fa4e5330a20ab111a8785be12d607d5a7144863"
+    },
+    {
+      "file": "api/src/explanations.ts",
+      "sha256": "bd9494244c5525e046c7de232f9d6dea3ede962022f436baf8449f82d3883277"
+    },
+    {
+      "file": "api/src/customer-explorer.ts",
+      "sha256": "ddef706c17e78bbf6d81ea2cc5d0d6df246c70f78f2f2a908d7d62eaff6fb0d5"
+    },
+    {
+      "file": "api/src/home.ts",
+      "sha256": "18afebcc9e71a2afdb8414e8c27039700782e1658ff172d360e21596f134b2ea"
+    },
+    {
+      "file": "api/src/financial-import-monitor.ts",
+      "sha256": "9468d9b1f822e443efc633c7779d5c03d58aa016479c00bbe20a3af1fa35e4ac"
+    },
+    {
+      "file": "api/src/financial-reconciliation.ts",
+      "sha256": "97ffa6d67f6f54ae731b805393e367c187dcf394fe5fa98394fa0daa274b7684"
+    },
+    {
+      "file": "api/src/search.ts",
+      "sha256": "34af49b63d4bcda372b5bc1200681cad31b32294c3a816a68549feadb1813f6d"
+    },
+    {
+      "file": "api/src/entities.ts",
+      "sha256": "897105369ab89b8f982bc88d90c395a0600ce21bc245e4c395b67b316eea14c3"
+    },
+    {
+      "file": "api/src/notifications.ts",
+      "sha256": "f7c15605f4ca89f72285feb918aefe7675f6e58687283e62481ae37ed934ff3b"
+    },
+    {
+      "file": "api/src/browser-events.ts",
+      "sha256": "39944926339f29337ea5f33bbab74b9ed8f7640d46ac25f132f3b451678e6c9e"
+    },
+    {
+      "file": "api/src/tkid.ts",
+      "sha256": "eefc8611a72d165df9438cadf7bd2ed7ae02d07a7b68ba7ddf68224447a698f0"
+    },
+    {
+      "file": "api/src/tkid-relay.ts",
+      "sha256": "1e437c0ea4a53e0fa2bce71cb601bea527225f670304e92ef296b09af8d664a2"
+    },
+    {
+      "file": "api/src/tkid-origins.ts",
+      "sha256": "444fb8e3c57f714721da288d56c10451f43fa423c70215ffea4ba7b0c10bee69"
+    },
+    {
+      "file": "api/src/tkid-browser-cors.ts",
+      "sha256": "10194be198795fb69e7a5ac57674b4c6d0ea4dd64e27573a2e1bcae265c31d37"
+    },
+    {
+      "file": "api/src/tkid-browser-instrumentation.ts",
+      "sha256": "1a91572fd15d1e13f1228d74570d22046c0b34499fd7a7cc232f1de1305f8870"
+    },
+    {
+      "file": "api/src/tkid-event-persistence.ts",
+      "sha256": "4db0eb3dec917429749d22bb1b5a4e1af56aa85427d545aeb5e161e0774c12d0"
+    },
+    {
+      "file": "api/src/paypal.ts",
+      "sha256": "1881f4a28df21c36d782486c1d74b83eff277419c5208f67a08d009f271b5459"
+    },
+    {
+      "file": "api/src/nmi-refunds.ts",
+      "sha256": "1cfd75b9ea8a234780d907834b682d32f49ea20f09c1169c70deb53383da162d"
+    },
+    {
+      "file": "api/src/chargebacks.ts",
+      "sha256": "dae3428f2d1d60aa0072650399e5f84210d65e7a82620aaa922338dfb40fbd70"
+    },
+    {
+      "file": "api/src/wowboost.ts",
+      "sha256": "91518faa8c943d32658ad63712568c8f5abab76ff7acbee8c3e994d832531c25"
+    },
+    {
+      "file": "api/src/index.ts",
+      "sha256": "8c29cbc44dfb6d86f70c82931342b90001be482322c5899f2a7af2bc67500820"
+    }
+  ],
+  "dependency_lock_delta": "saxes5.0.1 promoted from existing transitive dependency; no reachable Core package version changes",
+  "artifact_sha256": "db1561fccef3de833ead30fd04f2de6c2b1e748ccfc0ca89d025280e2370cc25",
+  "original_proof": {
+    "A": "793cf8dd46c079ca4220576cdc8566b5fa36951e",
+    "B": "29e3197d8e48aa626a732cb42903e061fe711f44"
+  }
+}

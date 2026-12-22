@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: Core -> projected route -> client: unresolved, financial=denied
+ok 1 - Core -> projected route -> client: unresolved, financial=denied
+  ---
+  duration_ms: 75.919584
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=financials.view
+ok 2 - Core -> projected route -> client: unresolved, financial=financials.view
+  ---
+  duration_ms: 9.547167
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=orders.view_financials
+ok 3 - Core -> projected route -> client: unresolved, financial=orders.view_financials
+  ---
+  duration_ms: 8.116292
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=financials.view+orders.view_financials
+ok 4 - Core -> projected route -> client: unresolved, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 6.941541
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=denied
+ok 5 - Core -> projected route -> client: customer-denied, financial=denied
+  ---
+  duration_ms: 10.602375
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=financials.view
+ok 6 - Core -> projected route -> client: customer-denied, financial=financials.view
+  ---
+  duration_ms: 7.007
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=orders.view_financials
+ok 7 - Core -> projected route -> client: customer-denied, financial=orders.view_financials
+  ---
+  duration_ms: 4.498291
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=financials.view+orders.view_financials
+ok 8 - Core -> projected route -> client: customer-denied, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 4.431292
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=denied
+ok 9 - Core -> projected route -> client: outside-history, financial=denied
+  ---
+  duration_ms: 75.832709
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=financials.view
+ok 10 - Core -> projected route -> client: outside-history, financial=financials.view
+  ---
+  duration_ms: 62.638625
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=orders.view_financials
+ok 11 - Core -> projected route -> client: outside-history, financial=orders.view_financials
+  ---
+  duration_ms: 61.11
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=financials.view+orders.view_financials
+ok 12 - Core -> projected route -> client: outside-history, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 58.184167
+  type: 'test'
+  ...
+# Subtest: foreign tenant hints deny before Core; list reads do not request raw commerce
+ok 13 - foreign tenant hints deny before Core; list reads do not request raw commerce
+  ---
+  duration_ms: 4.898667
+  type: 'test'
+  ...
+# Subtest: older immutable UI keeps summary shape and cannot forward browser projection hints
+ok 14 - older immutable UI keeps summary shape and cannot forward browser projection hints
+  ---
+  duration_ms: 40.588375
+  type: 'test'
+  ...
+# Subtest: corrected UI remains usable with the old Core summary contract during rollout or recovery
+ok 15 - corrected UI remains usable with the old Core summary contract during rollout or recovery
+  ---
+  duration_ms: 3.641875
+  type: 'test'
+  ...
+# Subtest: Core response negotiation is exact and never inferred from query flags
+ok 16 - Core response negotiation is exact and never inferred from query flags
+  ---
+  duration_ms: 0.133708
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 861.273834

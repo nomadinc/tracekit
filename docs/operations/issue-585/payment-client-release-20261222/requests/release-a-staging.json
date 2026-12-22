@@ -1,0 +1,124 @@
+{
+  "id": "issue585-payment-a-staging-r1",
+  "authorized": false,
+  "window": {
+    "starts": "actual recorded explicit owner approval UTC",
+    "duration_seconds": 7200,
+    "future_start": false
+  },
+  "source": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+  "tree": "cb7102322e6ece0f6f3288905bb4fa371e705b41",
+  "independent_payment_acceptance": "7960793212",
+  "mandatory_prerequisites": [
+    "Bounded independent transport/integration disposition",
+    "Owner Access administration identity established",
+    "Fresh exact serving/schema/legacy/config readbacks match",
+    "Owner approval of this exact request and package"
+  ],
+  "operations": [
+    {
+      "type": "install_exact_additive_schema_once",
+      "project": "uoeosoiegatlqtzemsfv",
+      "operator": "Anthony/existing postgres over existing verify-full TLS",
+      "artifact": "install-a.sql",
+      "artifact_sha256": "20579c3ba9641d28b2b2c3d3e4b97a3ba70386985a080a872d38d31045e70812",
+      "migrations": [
+        {
+          "version": "20261222122632",
+          "name": "shared_payment_provider_readiness",
+          "path": "supabase/migrations/20261222122632_shared_payment_provider_readiness.sql",
+          "sha256": "8da516d1c71e61bdacdc076cccd7a2cd9f7fbbbbe89453771cd602553ba67e9d",
+          "bytes": 30824
+        },
+        {
+          "version": "20261222144054",
+          "name": "payment_canonical_evidence_links",
+          "path": "supabase/migrations/20261222144054_payment_canonical_evidence_links.sql",
+          "sha256": "de95b516b22376c7afd303af09ca0dcadf1c69a41731dae32708222235818512",
+          "bytes": 13702
+        }
+      ],
+      "business_rows": 0,
+      "ledger_rows": 2,
+      "table_lock_impact_acknowledged": true
+    },
+    {
+      "type": "protected_preview_only_Core_setup",
+      "scope": "protected-Core.json",
+      "production_workers_dev": false,
+      "production_routes_or_traffic_changed": false
+    },
+    {
+      "type": "inactive_Core_upload",
+      "worker": "tracekit-api",
+      "count": 1,
+      "bundle_sha256": "db1561fccef3de833ead30fd04f2de6c2b1e748ccfc0ca89d025280e2370cc25",
+      "preserve_live_config": true
+    },
+    {
+      "type": "protected_production_target_UI",
+      "count": 1,
+      "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+      "skip_domain": true,
+      "source": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+      "preserve_project_config": true,
+      "per_deployment_overrides": "configuration.json"
+    },
+    {
+      "type": "exact_WorkOS_entries_if_absent",
+      "scope": {
+        "client": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+        "actual_new_origin": "Derive only from the one actual READY production-target staged deployment",
+        "allowed_if_absent": [
+          "EXACT_ORIGIN/auth/callback",
+          "EXACT_ORIGIN/"
+        ],
+        "max_additions": 2,
+        "preserve_all_existing_entries_defaults_settings_secrets": true,
+        "wildcards": false,
+        "snapshot_before_and_after": true,
+        "no_entries_registered": true
+      }
+    },
+    {
+      "type": "actual_client_read_only_pre_acceptance",
+      "coverage": [
+        {
+          "organizationId": "8f6bb14b-2126-49b8-bfdb-c60edbc3549b",
+          "businessContextId": "stem-labs-8f6bb14b",
+          "label": "Stem Labs"
+        },
+        {
+          "organizationId": "ab757103-4ad9-4fd8-a3f1-3f5adaee9b03",
+          "businessContextId": "client-ab757103-4ad9-4fd8-a3f1-3f5adaee9b03",
+          "label": "NH Discounts"
+        }
+      ],
+      "receipt_contract": "scripts/release/validate-acceptance.mjs"
+    }
+  ],
+  "excluded": [
+    "Traffic promotion",
+    "Provider credential activation or live imports",
+    "Existing schedule/control/permission changes",
+    "Financial origination or hold release",
+    "Historical republication or rollback",
+    "Merge",
+    "STOP changes"
+  ],
+  "rollback_scope": "Before any new shared connection exists, separately approved UI/Core rollback to captured identities; retain additive schema. No destructive DB rollback.",
+  "prepared_only": true,
+  "critical_artifacts_sha256": {
+    "configuration.json": "373bf18668662f32a6d3b4c15ad475bd16cd44a4c7e88fbc1a750aa60f37876b",
+    "protected-Core.json": "f14a67a0818e5dbbd0ad6924649b67f4f50d3de4a9c22ac0bfea1128e1839759",
+    "workos-callback-supplement.json": "64c2dfbc8a14c111583967800bf749dcef96d2355e40d3a75e7cf0ab0a5fb165",
+    "commands.json": "dfaf718f95a6dacf8cc4f399497730ab4d7720a1ffb97c674d8e67f79a505192",
+    "render-core-config.py": "4daa21ce5d93e37768a39222e02b336aec76da394ababef724715be061f68ba9",
+    "run-private-vercel.mjs": "e937b4dbab98679c0a7712702c4d0c41de1bab8738ca6cb06a3209b0fa552ce0",
+    "render-promotion.py": "8fe286596d0e872d1fde855fa42887430a83e9f971b2317a131e33efcfd2ad10",
+    "client-acceptance.md": "320313b1099032d13285e7e6632413ec9dfd5799bfc16e399f42c3f808c3a710",
+    "sequence-and-recovery.md": "c5c9add2e784016f8e8933233074e744384a8739ec27b3a378ec0a575ab6d30f",
+    "reconcile-installation-readonly.sql": "c2c45598c5458ae0664369b4de5c5ab85632003cfb7fd0ab8de2c7a748ec3b1f"
+  },
+  "transport_gate_source": "6416668b4b43392fdddabdcdf5b3e26d09a209d3"
+}

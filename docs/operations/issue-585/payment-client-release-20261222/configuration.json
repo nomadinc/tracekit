@@ -1,0 +1,78 @@
+{
+  "existing_production_environment_names_verified": [
+    "CRON_SECRET",
+    "COMMERCE_CREDENTIALS_ENC_KEY",
+    "COMMERCE_CREDENTIALS_KEY_ID",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "NEXT_PUBLIC_SUPABASE_URL",
+    "WORKOS_API_KEY",
+    "WORKOS_CLIENT_ID",
+    "WORKOS_COOKIE_PASSWORD",
+    "TRACEKIT_API_BASE_URL",
+    "TK_SECRET_KEY"
+  ],
+  "values_exported": false,
+  "environment_inventory_truncated": true,
+  "required_names_all_present": true,
+  "Core_config_template": "../record-deployment-prep-20261222/core-preserving-template.json",
+  "Core_settings_source": "actual100percent1e7 version, not latest uploaded held settings",
+  "new_project_env_or_secret_rotation": false,
+  "per_deployment_preserved_overrides": {
+    "COMMERCE_PUBLICATION_ONBOARDING_ENABLED": "true",
+    "COMMERCE_PUBLICATION_RUNTIME_REVISION": "ee97c6671d81413626fa38d1e22a539326d0f916",
+    "TRACEKIT_NEXT29_WEBHOOK_RUNTIME_ENV": "production"
+  },
+  "staging_only_names": [
+    "TRACEKIT_CORE_STAGING_MODE",
+    "TRACEKIT_CORE_STAGING_LIVE_ORIGINS",
+    "TRACEKIT_CORE_STAGING_VERSION_ID",
+    "TRACEKIT_CORE_STAGING_WORKER_HOST",
+    "TRACEKIT_CORE_STAGING_ORIGIN",
+    "TRACEKIT_CORE_STAGING_EXPIRES_AT",
+    "CF_ACCESS_CLIENT_ID",
+    "CF_ACCESS_CLIENT_SECRET"
+  ],
+  "system_binding": "VERCEL_ENV=production and actual VERCEL_URL supplied by provider; verify readback",
+  "staging_origin": "exact returned Core version URL, whose first8 prefix matches version ID; never aliased staging URL",
+  "live_origins": [
+    "https://app.trace-kit.io",
+    "https://tracekit-eta.vercel.app"
+  ],
+  "secret_handling": "Private per-deployment environment only; never shell argv, public NEXT_PUBLIC vars, committed JSON or logs. Vercel connector cannot supply per-deployment env, so use existing CLI through private in-process argv injection, not shell-visible values. Bind private envelope digest before execution.",
+  "cron_changes": {
+    "preserve": [
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/commas-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/everflow-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/google-ads-scheduler",
+        "schedule": "17 8 * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/next29-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/shopify-scheduler",
+        "schedule": "*/5 * * * *"
+      }
+    ],
+    "add_only": {
+      "path": "/api/cron/payment-providers",
+      "schedule": "*/5 * * * *"
+    },
+    "no_existing_schedule_lease_cursor_control_write": true
+  },
+  "ignore_build_command": "if [ \"$VERCEL_ENV\" = \"production\" ]; then exit 1; else exit 0; fi",
+  "skip_domain_required": true
+}

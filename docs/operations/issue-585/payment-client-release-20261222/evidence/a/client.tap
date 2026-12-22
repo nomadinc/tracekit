@@ -1,0 +1,924 @@
+
+> tracekit-ui@0.1.0 test:release-client
+> npm run test:mission-control && node scripts/run-tests.mjs commerce-record.test.ts exact-order-core-client.test.ts commerce-workspace-retrieval.test.ts visible-record-refresh.test.ts release-acceptance-gate.test.ts customer-repository.test.ts order-repository.test.ts ws020-order-read-model.test.ts ws020-cross-connection-order.test.ts && node --test tests/r1-customer-lifecycle.test.cjs tests/r1-orders-lifecycle.test.cjs
+
+
+> tracekit-ui@0.1.0 test:mission-control
+> node scripts/run-tests.mjs mission-control-repository.test.ts ws021-mission-control-financial-qualification.test.ts mission-control-portfolio.test.ts auth-return-url.test.ts && node --test tests/ws001-financial-period-mounted.test.cjs
+
+TAP version 13
+# Subtest: production logout supplies an absolute same-origin signed-out destination
+ok 1 - production logout supplies an absolute same-origin signed-out destination
+  ---
+  duration_ms: 0.924167
+  type: 'test'
+  ...
+# Subtest: preview authentication keeps its explicitly configured deployment origin
+ok 2 - preview authentication keeps its explicitly configured deployment origin
+  ---
+  duration_ms: 0.271542
+  type: 'test'
+  ...
+# Subtest: untrusted origins, credentials and protocol downgrade cannot become return destinations
+ok 3 - untrusted origins, credentials and protocol downgrade cannot become return destinations
+  ---
+  duration_ms: 0.423792
+  type: 'test'
+  ...
+# Subtest: local development remains available without authorizing production localhost
+ok 4 - local development remains available without authorizing production localhost
+  ---
+  duration_ms: 0.093667
+  type: 'test'
+  ...
+# Subtest: a stale preview callback configuration cannot redirect a production logout
+ok 5 - a stale preview callback configuration cannot redirect a production logout
+  ---
+  duration_ms: 0.115958
+  type: 'test'
+  ...
+# Subtest: portfolio financial totals preserve signed ledger math before display normalization
+ok 6 - portfolio financial totals preserve signed ledger math before display normalization
+  ---
+  duration_ms: 0.990792
+  type: 'test'
+  ...
+# Subtest: portfolio aggregation treats missing and non-numeric amounts as zero
+ok 7 - portfolio aggregation treats missing and non-numeric amounts as zero
+  ---
+  duration_ms: 0.172083
+  type: 'test'
+  ...
+# Subtest: portfolio aggregation does not infer values from unrelated fields
+ok 8 - portfolio aggregation does not infer values from unrelated fields
+  ---
+  duration_ms: 0.141875
+  type: 'test'
+  ...
+# Subtest: unobserved Mission Control has no fabricated health, financial totals or trends
+ok 9 - unobserved Mission Control has no fabricated health, financial totals or trends
+  ---
+  duration_ms: 0.61275
+  type: 'test'
+  ...
+# Subtest: Mission Control scope still rejects unauthenticated input before exposing a snapshot
+ok 10 - Mission Control scope still rejects unauthenticated input before exposing a snapshot
+  ---
+  duration_ms: 0.117125
+  type: 'test'
+  ...
+# Subtest: Mission Control renders explicit unavailable state and preserves the persistent real-data path
+ok 11 - Mission Control renders explicit unavailable state and preserves the persistent real-data path
+  ---
+  duration_ms: 0.781541
+  type: 'test'
+  ...
+# Subtest: refund: absent and partial coverage never certifies zero or a total
+ok 12 - refund: absent and partial coverage never certifies zero or a total
+  ---
+  duration_ms: 0.730708
+  type: 'test'
+  ...
+# Subtest: refund: certified zero and verified nonzero preserve aggregation
+ok 13 - refund: certified zero and verified nonzero preserve aggregation
+  ---
+  duration_ms: 0.329292
+  type: 'test'
+  ...
+# Subtest: refund: missing or malformed financial fields never coerce to zero
+ok 14 - refund: missing or malformed financial fields never coerce to zero
+  ---
+  duration_ms: 0.136333
+  type: 'test'
+  ...
+# Subtest: chargeback: absent and partial coverage never certifies zero or a total
+ok 15 - chargeback: absent and partial coverage never certifies zero or a total
+  ---
+  duration_ms: 0.039709
+  type: 'test'
+  ...
+# Subtest: chargeback: certified zero and verified nonzero preserve aggregation
+ok 16 - chargeback: certified zero and verified nonzero preserve aggregation
+  ---
+  duration_ms: 0.04525
+  type: 'test'
+  ...
+# Subtest: chargeback: missing or malformed financial fields never coerce to zero
+ok 17 - chargeback: missing or malformed financial fields never coerce to zero
+  ---
+  duration_ms: 0.078541
+  type: 'test'
+  ...
+# Subtest: actual Stem reader and cards remove false verification while preserving revenue and count
+ok 18 - actual Stem reader and cards remove false verification while preserving revenue and count
+  ---
+  duration_ms: 6.251167
+  type: 'test'
+  ...
+# Subtest: restricted and foreign organization reads reject before persistence
+ok 19 - restricted and foreign organization reads reject before persistence
+  ---
+  duration_ms: 0.246208
+  type: 'test'
+  ...
+# Subtest: actual cards preserve certified zero and nonzero
+ok 20 - actual cards preserve certified zero and nonzero
+  ---
+  duration_ms: 0.715666
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.381125
+TAP version 13
+# Subtest: approved portfolio defaults to Entire Business and stale approval cannot follow an organization switch
+ok 1 - approved portfolio defaults to Entire Business and stale approval cannot follow an organization switch
+  ---
+  duration_ms: 154.931875
+  type: 'test'
+  ...
+# Subtest: no approved portfolio retains restricted workspace default and hides portfolio option
+ok 2 - no approved portfolio retains restricted workspace default and hides portfolio option
+  ---
+  duration_ms: 63.651542
+  type: 'test'
+  ...
+# Subtest: successful empty workspace has guidance, never loading or invented zero money
+ok 3 - successful empty workspace has guidance, never loading or invented zero money
+  ---
+  duration_ms: 37.817666
+  type: 'test'
+  ...
+# Subtest: failed request presents retry and a fresh request can recover
+ok 4 - failed request presents retry and a fresh request can recover
+  ---
+  duration_ms: 45.724208
+  type: 'test'
+  ...
+# Subtest: timeout is a canceled state with manual retry, not indefinite loading
+ok 5 - timeout is a canceled state with manual retry, not indefinite loading
+  ---
+  duration_ms: 32.64575
+  type: 'test'
+  ...
+# Subtest: period financial ownership organization hides old amounts immediately
+ok 6 - period financial ownership organization hides old amounts immediately
+  ---
+  duration_ms: 37.718041
+  type: 'test'
+  ...
+# Subtest: period financial ownership context hides old amounts immediately
+ok 7 - period financial ownership context hides old amounts immediately
+  ---
+  duration_ms: 37.41325
+  type: 'test'
+  ...
+# Subtest: period financial ownership session hides old amounts immediately
+ok 8 - period financial ownership session hides old amounts immediately
+  ---
+  duration_ms: 30.019875
+  type: 'test'
+  ...
+# Subtest: period financial ownership logout hides old amounts immediately
+ok 9 - period financial ownership logout hides old amounts immediately
+  ---
+  duration_ms: 32.542083
+  type: 'test'
+  ...
+# Subtest: A -> B -> A rejects late results then automatically recovers with fresh authorized response
+ok 10 - A -> B -> A rejects late results then automatically recovers with fresh authorized response
+  ---
+  duration_ms: 28.162208
+  type: 'test'
+  ...
+# Subtest: denied replacement never restores previous A amounts
+ok 11 - denied replacement never restores previous A amounts
+  ---
+  duration_ms: 27.218458
+  type: 'test'
+  ...
+# Subtest: reject reused ownerKey envelope
+ok 12 - reject reused ownerKey envelope
+  ---
+  duration_ms: 24.420333
+  type: 'test'
+  ...
+# Subtest: reject reused requestId envelope
+ok 13 - reject reused requestId envelope
+  ---
+  duration_ms: 23.278292
+  type: 'test'
+  ...
+# Subtest: reject reused scope envelope
+ok 14 - reject reused scope envelope
+  ---
+  duration_ms: 21.107709
+  type: 'test'
+  ...
+# Subtest: qualified trends and previous-period values use the authorized currency
+ok 15 - qualified trends and previous-period values use the authorized currency
+  ---
+  duration_ms: 26.617458
+  type: 'test'
+  ...
+# Subtest: premium layout uses a single period response in visual order and offers combined reporting
+ok 16 - premium layout uses a single period response in visual order and offers combined reporting
+  ---
+  duration_ms: 26.663125
+  type: 'test'
+  ...
+# Subtest: qualified default series are selected and can be toggled without refetching
+ok 17 - qualified default series are selected and can be toggled without refetching
+  ---
+  duration_ms: 22.400709
+  type: 'test'
+  ...
+# Subtest: All Platforms replaces source-specific values and displays accepted reporting fields
+ok 18 - All Platforms replaces source-specific values and displays accepted reporting fields
+  ---
+  duration_ms: 27.087459
+  type: 'test'
+  ...
+# Subtest: nonselected context loss with unchanged owner key revokes portfolio, recovers workspace and rejects late portfolio response
+ok 19 - nonselected context loss with unchanged owner key revokes portfolio, recovers workspace and rejects late portfolio response
+  ---
+  duration_ms: 31.9575
+  type: 'test'
+  ...
+# Subtest: explicit denial of portfolio and workspace stops reporting and shows access denied without retry
+ok 20 - explicit denial of portfolio and workspace stops reporting and shows access denied without retry
+  ---
+  duration_ms: 23.271375
+  type: 'test'
+  ...
+# Subtest: transient or unclassified 503 preserves portfolio approval and manual retry
+ok 21 - transient or unclassified 503 preserves portfolio approval and manual retry
+  ---
+  duration_ms: 25.174709
+  type: 'test'
+  ...
+# Subtest: transient or unclassified 404 preserves portfolio approval and manual retry
+ok 22 - transient or unclassified 404 preserves portfolio approval and manual retry
+  ---
+  duration_ms: 28.771291
+  type: 'test'
+  ...
+# Subtest: uncorrelated scope denial ownerKey cannot revoke current approval
+ok 23 - uncorrelated scope denial ownerKey cannot revoke current approval
+  ---
+  duration_ms: 24.415
+  type: 'test'
+  ...
+# Subtest: uncorrelated scope denial requestId cannot revoke current approval
+ok 24 - uncorrelated scope denial requestId cannot revoke current approval
+  ---
+  duration_ms: 21.758
+  type: 'test'
+  ...
+# Subtest: Commerce Profit and Profit Margin render qualified and prior values independently of Net Profit
+ok 25 - Commerce Profit and Profit Margin render qualified and prior values independently of Net Profit
+  ---
+  duration_ms: 26.58625
+  type: 'test'
+  ...
+# Subtest: Commerce Profit and margin preserve response qualifications across currencies
+ok 26 - Commerce Profit and margin preserve response qualifications across currencies
+  ---
+  duration_ms: 22.358417
+  type: 'test'
+  ...
+# Subtest: UTC reporting end replaces the prior selection without reusing stale financial values
+ok 27 - UTC reporting end replaces the prior selection without reusing stale financial values
+  ---
+  duration_ms: 26.764166
+  type: 'test'
+  ...
+# Subtest: Mission Control recovers after backend 521 for existing-stem without false zero totals
+ok 28 - Mission Control recovers after backend 521 for existing-stem without false zero totals
+  ---
+  duration_ms: 25.479875
+  type: 'test'
+  ...
+# Subtest: Mission Control recovers after backend 521 for existing-other without false zero totals
+ok 29 - Mission Control recovers after backend 521 for existing-other without false zero totals
+  ---
+  duration_ms: 30.571
+  type: 'test'
+  ...
+# Subtest: Mission Control recovers after backend 521 for new-organization without false zero totals
+ok 30 - Mission Control recovers after backend 521 for new-organization without false zero totals
+  ---
+  duration_ms: 34.2505
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1189.686084
+TAP version 13
+# Subtest: authorized commerce details survive absent Journey/profit and financial denials remove every amount
+ok 1 - authorized commerce details survive absent Journey/profit and financial denials remove every amount
+  ---
+  duration_ms: 2.158042
+  type: 'test'
+  ...
+# Subtest: timestamps retain the actual order instant, with an explicit display timezone
+ok 2 - timestamps retain the actual order instant, with an explicit display timezone
+  ---
+  duration_ms: 17.063708
+  type: 'test'
+  ...
+# Subtest: eligible newly ingested orders appear on refresh for existing-tenant
+ok 3 - eligible newly ingested orders appear on refresh for existing-tenant
+  ---
+  duration_ms: 41.138
+  type: 'test'
+  ...
+# Subtest: eligible newly ingested orders appear on refresh for new-tenant
+ok 4 - eligible newly ingested orders appear on refresh for new-tenant
+  ---
+  duration_ms: 0.808542
+  type: 'test'
+  ...
+# Subtest: customer-filtered Orders traverses every canonical page and deduplicates overlaps
+ok 5 - customer-filtered Orders traverses every canonical page and deduplicates overlaps
+  ---
+  duration_ms: 1.094084
+  type: 'test'
+  ...
+# Subtest: authorized order facts remain visible when customer enrichment is denied
+ok 6 - authorized order facts remain visible when customer enrichment is denied
+  ---
+  duration_ms: 0.902375
+  type: 'test'
+  ...
+# Subtest: Customer snapshots are scoped, serializable, and cloned
+ok 7 - Customer snapshots are scoped, serializable, and cloned
+  ---
+  duration_ms: 2.637167
+  type: 'test'
+  ...
+# Subtest: sensitive fields and financials follow capabilities
+ok 8 - sensitive fields and financials follow capabilities
+  ---
+  duration_ms: 0.5315
+  type: 'test'
+  ...
+# Subtest: inaccessible and platform Customer scopes are denied
+ok 9 - inaccessible and platform Customer scopes are denied
+  ---
+  duration_ms: 0.638041
+  type: 'test'
+  ...
+# Subtest: deep links normalize invalid event, identifier, Order, and Drawer state
+ok 10 - deep links normalize invalid event, identifier, Order, and Drawer state
+  ---
+  duration_ms: 0.562709
+  type: 'test'
+  ...
+# Subtest: identifier search focuses the matching event and production Drawer
+ok 11 - identifier search focuses the matching event and production Drawer
+  ---
+  duration_ms: 2.738166
+  type: 'test'
+  ...
+# Subtest: Customer changes clear incompatible temporary and Replay state
+ok 12 - Customer changes clear incompatible temporary and Replay state
+  ---
+  duration_ms: 0.721
+  type: 'test'
+  ...
+# Subtest: Mission Control, Offer, and Order contracts use production routes
+ok 13 - Mission Control, Offer, and Order contracts use production routes
+  ---
+  duration_ms: 0.418917
+  type: 'test'
+  ...
+# Subtest: privacy conclusions retain uncertainty
+ok 14 - privacy conclusions retain uncertainty
+  ---
+  duration_ms: 0.853875
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=denied
+ok 15 - Core -> projected route -> client: unresolved, financial=denied
+  ---
+  duration_ms: 69.026875
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=financials.view
+ok 16 - Core -> projected route -> client: unresolved, financial=financials.view
+  ---
+  duration_ms: 12.781291
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=orders.view_financials
+ok 17 - Core -> projected route -> client: unresolved, financial=orders.view_financials
+  ---
+  duration_ms: 12.301667
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: unresolved, financial=financials.view+orders.view_financials
+ok 18 - Core -> projected route -> client: unresolved, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 9.713375
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=denied
+ok 19 - Core -> projected route -> client: customer-denied, financial=denied
+  ---
+  duration_ms: 16.301625
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=financials.view
+ok 20 - Core -> projected route -> client: customer-denied, financial=financials.view
+  ---
+  duration_ms: 15.28775
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=orders.view_financials
+ok 21 - Core -> projected route -> client: customer-denied, financial=orders.view_financials
+  ---
+  duration_ms: 7.256708
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: customer-denied, financial=financials.view+orders.view_financials
+ok 22 - Core -> projected route -> client: customer-denied, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 7.461375
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=denied
+ok 23 - Core -> projected route -> client: outside-history, financial=denied
+  ---
+  duration_ms: 92.906042
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=financials.view
+ok 24 - Core -> projected route -> client: outside-history, financial=financials.view
+  ---
+  duration_ms: 69.135333
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=orders.view_financials
+ok 25 - Core -> projected route -> client: outside-history, financial=orders.view_financials
+  ---
+  duration_ms: 65.135708
+  type: 'test'
+  ...
+# Subtest: Core -> projected route -> client: outside-history, financial=financials.view+orders.view_financials
+ok 26 - Core -> projected route -> client: outside-history, financial=financials.view+orders.view_financials
+  ---
+  duration_ms: 65.934041
+  type: 'test'
+  ...
+# Subtest: foreign tenant hints deny before Core; list reads do not request raw commerce
+ok 27 - foreign tenant hints deny before Core; list reads do not request raw commerce
+  ---
+  duration_ms: 5.138625
+  type: 'test'
+  ...
+# Subtest: older immutable UI keeps summary shape and cannot forward browser projection hints
+ok 28 - older immutable UI keeps summary shape and cannot forward browser projection hints
+  ---
+  duration_ms: 41.5465
+  type: 'test'
+  ...
+# Subtest: corrected UI remains usable with the old Core summary contract during rollout or recovery
+ok 29 - corrected UI remains usable with the old Core summary contract during rollout or recovery
+  ---
+  duration_ms: 5.336583
+  type: 'test'
+  ...
+# Subtest: Core response negotiation is exact and never inferred from query flags
+ok 30 - Core response negotiation is exact and never inferred from query flags
+  ---
+  duration_ms: 0.172125
+  type: 'test'
+  ...
+# Subtest: unobserved Orders never produce identities, captures, financial drawers or search records
+ok 31 - unobserved Orders never produce identities, captures, financial drawers or search records
+  ---
+  duration_ms: 2.713584
+  type: 'test'
+  ...
+# Subtest: processor expected fee applies fixed fee to every capture
+ok 32 - processor expected fee applies fixed fee to every capture
+  ---
+  duration_ms: 0.215709
+  type: 'test'
+  ...
+# Subtest: Order route contracts preserve production destinations
+ok 33 - Order route contracts preserve production destinations
+  ---
+  duration_ms: 0.184959
+  type: 'test'
+  ...
+# Subtest: release acceptance accepts two scoped client controls and exact targets
+ok 34 - release acceptance accepts two scoped client controls and exact targets
+  ---
+  duration_ms: 2.004
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects outage
+ok 35 - release acceptance rejects outage
+  ---
+  duration_ms: 0.525458
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects shell
+ok 36 - release acceptance rejects shell
+  ---
+  duration_ms: 0.548167
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects admin
+ok 37 - release acceptance rejects admin
+  ---
+  duration_ms: 0.41625
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects stale
+ok 38 - release acceptance rejects stale
+  ---
+  duration_ms: 0.085417
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects tenant
+ok 39 - release acceptance rejects tenant
+  ---
+  duration_ms: 0.056042
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects denial
+ok 40 - release acceptance rejects denial
+  ---
+  duration_ms: 0.304958
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects filter
+ok 41 - release acceptance rejects filter
+  ---
+  duration_ms: 0.191041
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects source
+ok 42 - release acceptance rejects source
+  ---
+  duration_ms: 0.37825
+  type: 'test'
+  ...
+# Subtest: release acceptance rejects evidence
+ok 43 - release acceptance rejects evidence
+  ---
+  duration_ms: 1.74925
+  type: 'test'
+  ...
+# Subtest: post-promotion requires exact candidate, matching account selection, reconciliation and natural ingestion
+ok 44 - post-promotion requires exact candidate, matching account selection, reconciliation and natural ingestion
+  ---
+  duration_ms: 14.385791
+  type: 'test'
+  ...
+# Subtest: release receipt CLI exits nonzero on missing evidence and zero on a valid synthetic receipt
+ok 45 - release receipt CLI exits nonzero on missing evidence and zero on a valid synthetic receipt
+  ---
+  duration_ms: 98.597334
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: UI only
+ok 46 - release rejects incomplete or mutable identity: UI only
+  ---
+  duration_ms: 1.32525
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: missing schema
+ok 47 - release rejects incomplete or mutable identity: missing schema
+  ---
+  duration_ms: 0.22675
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: UI mutable alias
+ok 48 - release rejects incomplete or mutable identity: UI mutable alias
+  ---
+  duration_ms: 0.095625
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: UI version URL instead of ID
+ok 49 - release rejects incomplete or mutable identity: UI version URL instead of ID
+  ---
+  duration_ms: 0.054291
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: Core mutable name
+ok 50 - release rejects incomplete or mutable identity: Core mutable name
+  ---
+  duration_ms: 0.063084
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: schema mutable label
+ok 51 - release rejects incomplete or mutable identity: schema mutable label
+  ---
+  duration_ms: 0.189375
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: schema file path
+ok 52 - release rejects incomplete or mutable identity: schema file path
+  ---
+  duration_ms: 0.23675
+  type: 'test'
+  ...
+# Subtest: release rejects incomplete or mutable identity: unvalidated extra target
+ok 53 - release rejects incomplete or mutable identity: unvalidated extra target
+  ---
+  duration_ms: 0.114667
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: omit-organization
+ok 54 - post rejects changed complete coverage: omit-organization
+  ---
+  duration_ms: 0.879334
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: omit-context
+ok 55 - post rejects changed complete coverage: omit-context
+  ---
+  duration_ms: 0.356292
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: add-context
+ok 56 - post rejects changed complete coverage: add-context
+  ---
+  duration_ms: 0.279167
+  type: 'test'
+  ...
+# Subtest: post rejects changed complete coverage: duplicate-context
+ok 57 - post rejects changed complete coverage: duplicate-context
+  ---
+  duration_ms: 0.183625
+  type: 'test'
+  ...
+# Subtest: identical full account/context coverage may be reordered
+ok 58 - identical full account/context coverage may be reordered
+  ---
+  duration_ms: 0.236833
+  type: 'test'
+  ...
+# Subtest: CLI blocks partial target evidence and omitted post context with nonzero exit
+ok 59 - CLI blocks partial target evidence and omitted post context with nonzero exit
+  ---
+  duration_ms: 93.478125
+  type: 'test'
+  ...
+# Subtest: visible refresh is serial, pauses when hidden and stops before owner disposal
+ok 60 - visible refresh is serial, pauses when hidden and stops before owner disposal
+  ---
+  duration_ms: 4.159833
+  type: 'test'
+  ...
+# Subtest: production caller rejects a foreign canonical Order despite overlapping provider number
+ok 61 - production caller rejects a foreign canonical Order despite overlapping provider number
+  ---
+  duration_ms: 40.86825
+  type: 'test'
+  ...
+# {"selectedOrder":"shopify:connection-a:account-a:101","eventOrder":"shopify:connection-b:account-b:101","relationships":[],"clickPurchaseDelta":"Not calculated"}
+# Subtest: production caller preserves the legitimate canonical Order association and navigation
+ok 62 - production caller preserves the legitimate canonical Order association and navigation
+  ---
+  duration_ms: 7.240875
+  type: 'test'
+  ...
+# Subtest: production caller rejects canonical conflicts in secondary technical evidence
+ok 63 - production caller rejects canonical conflicts in secondary technical evidence
+  ---
+  duration_ms: 1.049875
+  type: 'test'
+  ...
+# Subtest: production caller respects connection and provider account even when the canonical key matches
+ok 64 - production caller respects connection and provider account even when the canonical key matches
+  ---
+  duration_ms: 0.961416
+  type: 'test'
+  ...
+# Subtest: production caller allows number fallback only with matching connection and provider-account evidence
+ok 65 - production caller allows number fallback only with matching connection and provider-account evidence
+  ---
+  duration_ms: 0.89625
+  type: 'test'
+  ...
+# Subtest: production caller never links overlapping numbers from another or an unidentified connection
+ok 66 - production caller never links overlapping numbers from another or an unidentified connection
+  ---
+  duration_ms: 1.404125
+  type: 'test'
+  ...
+# Subtest: production caller requires all canonical identifier kinds to agree
+ok 67 - production caller requires all canonical identifier kinds to agree
+  ---
+  duration_ms: 1.833167
+  type: 'test'
+  ...
+# Subtest: production caller cannot fall back across provider accounts within one connection
+ok 68 - production caller cannot fall back across provider accounts within one connection
+  ---
+  duration_ms: 0.430667
+  type: 'test'
+  ...
+# Subtest: production caller retains connection and account encoded by the canonical provider key
+ok 69 - production caller retains connection and account encoded by the canonical provider key
+  ---
+  duration_ms: 0.866541
+  type: 'test'
+  ...
+# Subtest: production caller preserves retained scope for legitimate legacy keys that do not encode it
+ok 70 - production caller preserves retained scope for legitimate legacy keys that do not encode it
+  ---
+  duration_ms: 1.989333
+  type: 'test'
+  ...
+# Subtest: Orders consume every canonical page including exact provider identities without inventing contacts
+ok 71 - Orders consume every canonical page including exact provider identities without inventing contacts
+  ---
+  duration_ms: 15.388625
+  type: 'test'
+  ...
+1..71
+# tests 71
+# suites 0
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1434.509084
+TAP version 13
+# Subtest: Customer inspector rejects a late response after customer or workspace changes
+ok 1 - Customer inspector rejects a late response after customer or workspace changes
+  ---
+  duration_ms: 212.18675
+  type: 'test'
+  ...
+# Subtest: a foreign Customer snapshot cannot render or open an inspector
+ok 2 - a foreign Customer snapshot cannot render or open an inspector
+  ---
+  duration_ms: 91.2425
+  type: 'test'
+  ...
+# COMMIT_BOUNDARY {"organization":"stem","context":"context-b","customer":"A","renderedEvidenceMarkers":[],"observedRevenueVisible":false}
+# Subtest: first Business Context commit hides all previous-context Customer evidence before passive effects
+ok 3 - first Business Context commit hides all previous-context Customer evidence before passive effects
+  ---
+  duration_ms: 91.82825
+  type: 'test'
+  ...
+# Subtest: a delayed context-a workspace response cannot enter context-b
+ok 4 - a delayed context-a workspace response cannot enter context-b
+  ---
+  duration_ms: 69.868083
+  type: 'test'
+  ...
+# COMMIT_BOUNDARY {"organization":"stem","context":"context-a","customer":"A","renderedEvidenceMarkers":[],"observedRevenueVisible":false}
+# Subtest: A to B to A uses a new request generation even when the context string matches again
+ok 5 - A to B to A uses a new request generation even when the context string matches again
+  ---
+  duration_ms: 83.404167
+  type: 'test'
+  ...
+# COMMIT_BOUNDARY {"organization":"nh","context":"context-a","customer":"A","renderedEvidenceMarkers":[],"observedRevenueVisible":false}
+# Subtest: organization switching fences the first commit even with the same customer and context IDs
+ok 6 - organization switching fences the first commit even with the same customer and context IDs
+  ---
+  duration_ms: 66.541208
+  type: 'test'
+  ...
+# Subtest: invalid and unavailable customer identifiers cannot commit the previous customer or fall back to the first row
+ok 7 - invalid and unavailable customer identifiers cannot commit the previous customer or fall back to the first row
+  ---
+  duration_ms: 68.320333
+  type: 'test'
+  ...
+# Subtest: a current snapshot cannot expose an old-context list while the new list response is pending
+ok 8 - a current snapshot cannot expose an old-context list while the new list response is pending
+  ---
+  duration_ms: 63.91625
+  type: 'test'
+  ...
+# COMMIT_BOUNDARY {"organization":"stem","context":null,"customer":"A","renderedEvidenceMarkers":[],"observedRevenueVisible":false}
+# Subtest: null Business Context is a distinct canonical origin
+ok 9 - null Business Context is a distinct canonical origin
+  ---
+  duration_ms: 64.780709
+  type: 'test'
+  ...
+# COMMIT_BOUNDARY {"organization":"stem","context":"context-b","customer":"A","renderedEvidenceMarkers":[],"observedRevenueVisible":false}
+# Subtest: canonical context identity invalidates state even if the session object reference is reused
+ok 10 - canonical context identity invalidates state even if the session object reference is reused
+  ---
+  duration_ms: 62.35625
+  type: 'test'
+  ...
+# Subtest: NH nonexistent UUID remains selected and never substitutes a real customer
+ok 11 - NH nonexistent UUID remains selected and never substitutes a real customer
+  ---
+  duration_ms: 62.845459
+  type: 'test'
+  ...
+# Subtest: NH related Order 103533 keeps the existing context and exact scoped locator
+ok 12 - NH related Order 103533 keeps the existing context and exact scoped locator
+  ---
+  duration_ms: 77.455584
+  type: 'test'
+  ...
+# Subtest: foreign Customer snapshot cannot trigger even a URL-driven drawer read
+ok 13 - foreign Customer snapshot cannot trigger even a URL-driven drawer read
+  ---
+  duration_ms: 53.786625
+  type: 'test'
+  ...
+# Subtest: empty timeline has no fabricated drawer and attribution/active-event clicks fail closed
+ok 14 - empty timeline has no fabricated drawer and attribution/active-event clicks fail closed
+  ---
+  duration_ms: 203.420667
+  type: 'test'
+  ...
+# Subtest: Back/Forward preserves explicit order selection without opening an implicit drawer
+ok 15 - Back/Forward preserves explicit order selection without opening an implicit drawer
+  ---
+  duration_ms: 117.915167
+  type: 'test'
+  ...
+# Subtest: late explicit event drawer cannot reopen an earlier selection or tenant
+ok 16 - late explicit event drawer cannot reopen an earlier selection or tenant
+  ---
+  duration_ms: 94.701125
+  type: 'test'
+  ...
+# Subtest: foreign workspace snapshot is rejected, with a distinct marker from authorized list rows
+ok 17 - foreign workspace snapshot is rejected, with a distinct marker from authorized list rows
+  ---
+  duration_ms: 76.715
+  type: 'test'
+  ...
+# Subtest: late workspace response cannot replace a newer explicit order
+ok 18 - late workspace response cannot replace a newer explicit order
+  ---
+  duration_ms: 69.645958
+  type: 'test'
+  ...
+# Subtest: missing or malformed explicit order never falls back to a list row
+ok 19 - missing or malformed explicit order never falls back to a list row
+  ---
+  duration_ms: 66.67575
+  type: 'test'
+  ...
+# Subtest: NH direct Order link and refresh preserve existing context without selection writes
+ok 20 - NH direct Order link and refresh preserve existing context without selection writes
+  ---
+  duration_ms: 64.415708
+  type: 'test'
+  ...
+# Subtest: Purchased Products stays excluded even when an unaccepted fixture supplies product lines
+ok 21 - Purchased Products stays excluded even when an unaccepted fixture supplies product lines
+  ---
+  duration_ms: 64.270125
+  type: 'test'
+  ...
+# Subtest: overlapping direct inspector requests accept only the latest response
+ok 22 - overlapping direct inspector requests accept only the latest response
+  ---
+  duration_ms: 58.520291
+  type: 'test'
+  ...
+# Subtest: direct inspector promise cannot reopen a drawer after changing the selected order
+ok 23 - direct inspector promise cannot reopen a drawer after changing the selected order
+  ---
+  duration_ms: 67.051042
+  type: 'test'
+  ...
+# Subtest: a same-user permission change clears previously loaded commerce details before replacement arrives
+ok 24 - a same-user permission change clears previously loaded commerce details before replacement arrives
+  ---
+  duration_ms: 71.875375
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1224.48575

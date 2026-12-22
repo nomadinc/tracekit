@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "tests": 6,
+  "postgres": "17",
+  "transport": "dedicated local Unix socket; no TCP",
+  "installer": "postgres ordinary NOSUPERUSER NOBYPASSRLS NOREPLICATION, OID16384",
+  "fixture": "existing minimal payment fixture; no full-schema replay",
+  "production_connections": 0,
+  "results": [
+    {
+      "case": "A_then_B_ordinary_postgres",
+      "PASS": true,
+      "ledger": 5,
+      "legacy_financial_rows_unchanged": 12,
+      "function_digest": "cd2f2ea647fa2688f505b06ae1ba7625"
+    },
+    {
+      "case": "replay_rejected_no_state_change",
+      "PASS": true,
+      "sqlstate": "P0001"
+    },
+    {
+      "case": "combined_atomic_matches_incremental",
+      "PASS": true,
+      "ledger": 5,
+      "legacy_financial_rows_unchanged": 12
+    },
+    {
+      "case": "late_failure_atomic_rollback",
+      "PASS": true,
+      "sqlstate": "22012",
+      "poststate": {
+        "ledger": 0,
+        "scoped_column": 0,
+        "payment_functions": 0,
+        "function_digest": null
+      }
+    },
+    {
+      "case": "wrong_installer_identity",
+      "PASS": true,
+      "sqlstate": "P0001",
+      "poststate_unchanged": true
+    },
+    {
+      "case": "DDL_contention_times_out_without_partial_install",
+      "PASS": true,
+      "sqlstate": "55P03",
+      "elapsed_seconds": 2.015,
+      "poststate_unchanged": true
+    }
+  ]
+}

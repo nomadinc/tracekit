@@ -1,0 +1,54 @@
+{
+  "new_integration_checks": {
+    "A": {
+      "payment_api": 23,
+      "client_release": 182,
+      "context_health_proxy": 18,
+      "production_types": "PASS",
+      "node24_ui_build": "PASS",
+      "Core_dry_run": "PASS"
+    },
+    "B": {
+      "payment_api": 31,
+      "client_release": 182,
+      "context_health_key": 12,
+      "production_types": "PASS",
+      "node24_ui_build": "PASS"
+    },
+    "transport_and_scope": 42,
+    "exact_order_core_client": 16
+  },
+  "reused_accepted_native": {
+    "A": 8,
+    "B_acceptance_context_health": 19,
+    "B_native_groups": 10,
+    "B_schema_rehearsal_migrations": 234,
+    "artifact_manifest_sha256": "cb1a4c9c7d65dbe6e2eab0e325fd4419af19d42e76401c5f703ebcceb067c774",
+    "all20_hashes_checked": true,
+    "rerun_here": false
+  },
+  "retained_harness_failures": {
+    "Google_fonts_network_failure": "resolved with authorized network-enabled build; source unchanged",
+    "B_mounted_tests_missing_renderer": "resolved through existing isolated React18 tooling; source unchanged",
+    "direct_root_tsx_alias_resolution": "resolved with existing ui scripts/run-tests.mjs; no source assertion failure"
+  },
+  "known_exceptions": [
+    "Existing Commas Core queue discrepancy remains separately classified; no new waiver.",
+    "Existing serving financial assertion and independent default ES5 diagnostics remain scoped historical evidence; integrated production tsconfig and both UI builds pass."
+  ],
+  "actual_client_or_live_provider_proof": false,
+  "new_installation_envelopes": {
+    "native_tests": 6,
+    "role": "ordinary postgres, OID16384",
+    "full_schema_replayed": false,
+    "preserved_synthetic_payment_rows": 12,
+    "results": [
+      "A then B",
+      "combined equal incremental",
+      "replay rejection",
+      "wrong identity rejection",
+      "late failure atomic rollback",
+      "2s lock contention abort"
+    ]
+  }
+}

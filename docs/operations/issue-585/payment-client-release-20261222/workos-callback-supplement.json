@@ -1,0 +1,13 @@
+{
+  "client": "client_01KZ1RW7ZH5X45Y1A8M3YAYDP5",
+  "actual_new_origin": "Derive only from the one actual READY production-target staged deployment",
+  "allowed_if_absent": [
+    "EXACT_ORIGIN/auth/callback",
+    "EXACT_ORIGIN/"
+  ],
+  "max_additions": 2,
+  "preserve_all_existing_entries_defaults_settings_secrets": true,
+  "wildcards": false,
+  "snapshot_before_and_after": true,
+  "no_entries_registered": true
+}

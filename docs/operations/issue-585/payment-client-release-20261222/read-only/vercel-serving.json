@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-22T17:32:46.909266+00:00",
+  "read_only": true,
+  "operator": "anthony-6363",
+  "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+  "team": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+  "root": "ui",
+  "node": "24.x",
+  "protection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "ui": {
+    "id": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+    "url": "tracekit-fhx9yke3d-tracekit.vercel.app",
+    "source": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+    "state": "READY"
+  },
+  "cron": {
+    "enabledAt": 1785132913838,
+    "disabledAt": null,
+    "updatedAt": 1797950868532,
+    "deploymentId": "dpl_9Ti7Vf12pUfWJgU37eYcETEQYg7g",
+    "definitions": [
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/commas-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/everflow-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/google-ads-scheduler",
+        "schedule": "17 8 * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/next29-scheduler",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "host": "tracekit-fhx9yke3d-tracekit.vercel.app",
+        "path": "/api/cron/shopify-scheduler",
+        "schedule": "*/5 * * * *"
+      }
+    ]
+  },
+  "private_project_sha256": "db12fa23cb60c702b5908198c36dec95b9d9be25345f7ac7cc8dcb9931c0c978",
+  "build_command": null,
+  "ignore_command": "if [ \"$VERCEL_ENV\" = \"production\" ]; then exit 1; else exit 0; fi"
+}

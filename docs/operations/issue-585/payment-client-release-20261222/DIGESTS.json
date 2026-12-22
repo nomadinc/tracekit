@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "f114895c98f3e3e72b874975571520db4a8027e18eec86d26aa6ee537b5cdd5d",
+  "requests": {
+    "release-a-staging.json": "a5bc4554ff335accac6bea5845ba6c099d3f0787f7e7d1decb668d920c456d83",
+    "release-b-after-a.json": "c4581ae38ef993fb34af4b32ad2126e0d5a4dd3426672f35d7118b1e4bd72237",
+    "release-b-staging.json": "bf57e8e8866ab77746735546b6e77daeedd1d8107f089ad99ae3b9bcf8da44ef"
+  },
+  "source": {
+    "A": {
+      "commit": "6416668b4b43392fdddabdcdf5b3e26d09a209d3",
+      "tree": "cb7102322e6ece0f6f3288905bb4fa371e705b41"
+    },
+    "B": {
+      "commit": "8120c658c47fb880cb7f365670be65ab78126424",
+      "tree": "6d7f38abd7d9afaf22914b7fcecbe06febca71b4"
+    }
+  }
+}

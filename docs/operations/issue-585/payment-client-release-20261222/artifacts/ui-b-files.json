@@ -1,0 +1,4586 @@
+[
+  {
+    "path": "BUILD_ID",
+    "sha256": "835609b245ca25846e3b5fe6b99b610802bd1edbc2798b10ce6fcb51298d683c"
+  },
+  {
+    "path": "app-build-manifest.json",
+    "sha256": "f3eb5cf291ebfbb98d7b79333603f2e5fd0b42fe33a3a3f723058388e98f6d0f"
+  },
+  {
+    "path": "app-path-routes-manifest.json",
+    "sha256": "45f122b7be9a39f679e601f6ed5fee3aa47ea05978bd77a157b829f3444c3ee8"
+  },
+  {
+    "path": "build-manifest.json",
+    "sha256": "389177ae37220f53f8135f6172c407ee047145def637886aaaf8d85be6d6c8e7"
+  },
+  {
+    "path": "diagnostics/build-diagnostics.json",
+    "sha256": "e4932338188cf0fbd08fb45f8b04421b523d0b2d9b90f197b5ad2e24fec94306"
+  },
+  {
+    "path": "diagnostics/framework.json",
+    "sha256": "cb1158fb9e0967390fab67ff99c60e5f5ecd73f7e2f77a510c02e4912ab33780"
+  },
+  {
+    "path": "export-marker.json",
+    "sha256": "82356527db218adb95bd1eca0ede6f3391165b38b22d667d064e62e6b539d974"
+  },
+  {
+    "path": "images-manifest.json",
+    "sha256": "aa214cfadf69e21be1f4300f1c33b0266167f3eb9108825ac6238b295ac510ad"
+  },
+  {
+    "path": "next-minimal-server.js.nft.json",
+    "sha256": "b7b8da2e8a4a86912b32d3270b4979b4034c54f9d12ae4f3e0d51bf8fb82ac0a"
+  },
+  {
+    "path": "next-server.js.nft.json",
+    "sha256": "29eb55d288708b016d2e592b5ad4a2a50e47bbcb4a20985e2c9a6e9322e21a77"
+  },
+  {
+    "path": "package.json",
+    "sha256": "091a04fa67c7907b98e106fcff8b964e13129754fce72d24f3025b97c4887fa3"
+  },
+  {
+    "path": "prerender-manifest.json",
+    "sha256": "c64e1355e572ea756d6a9044508a978dac2584c3f19f9afcc5eae7a9f920db71"
+  },
+  {
+    "path": "react-loadable-manifest.json",
+    "sha256": "2a08dfc2a29213e8dea9b9c1d2da5b564dbb03ea735a965211ef40e272f2612f"
+  },
+  {
+    "path": "required-server-files.json",
+    "sha256": "a5601a0841c186c5bcab550a677ff32e0375d4f6bc5bd0439c4e05d219496df4"
+  },
+  {
+    "path": "routes-manifest.json",
+    "sha256": "a3a55c0b3787b66ca7b1ecab1c3777d50e7ebf30357c1a183433921d52d4805a"
+  },
+  {
+    "path": "server/app/(app)/activity/page.js",
+    "sha256": "5de09760a5a637bf0babdfa44f5fba99e6a9debf8d700a51d9427e382a36ef49"
+  },
+  {
+    "path": "server/app/(app)/activity/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/activity/page_client-reference-manifest.js",
+    "sha256": "06b11d57118b115f2810cbaba8a32e23d9d2ac47f8160629cae11e66e61b1daa"
+  },
+  {
+    "path": "server/app/(app)/branding/page.js",
+    "sha256": "d6fefdcc4316ed2145488d533f9f91f50ca0d8741a2e606a960a98899b1a107c"
+  },
+  {
+    "path": "server/app/(app)/branding/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/branding/page_client-reference-manifest.js",
+    "sha256": "ef436cd669885f3b5f435d9698c468ec0e8dd93be0d4bee97d10fcf028d22e00"
+  },
+  {
+    "path": "server/app/(app)/clients/page.js",
+    "sha256": "3cec3559b94681d5017889a97ca0f338bb011baf5d179926bc8f9f872f2aebee"
+  },
+  {
+    "path": "server/app/(app)/clients/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/clients/page_client-reference-manifest.js",
+    "sha256": "7ed5fb2cbc9e46d7ca9fef48f789d823639bf6526edab6ea09042b1fd3bea902"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/diagnostics/page.js",
+    "sha256": "cea4278db08987c6b3ae95896da8695c170bc59861976df8d8f580b45a3f698b"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/diagnostics/page.js.nft.json",
+    "sha256": "f7096b664d4f1e2458e45b55865da45521b3ee075966aa66928dbb526afbabc5"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/diagnostics/page_client-reference-manifest.js",
+    "sha256": "79acbfd0e76c60493125b1f5a0bdc9f4433c788ae1e722c9f3c908d15b08274f"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/page.js",
+    "sha256": "415e506b5e9f2b3163c5d824cf0edb74bbb1ee834995b61448cf81ca815076c3"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/page_client-reference-manifest.js",
+    "sha256": "a670f7cd6738ea962b8403b5b71e15f9c0ae250acc99452e77d77fee732baf3b"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/readiness/page.js",
+    "sha256": "000f37820d6451d1493dc6b2a2bad45cfe8b165c02b30471e3ac128a5caf4381"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/readiness/page.js.nft.json",
+    "sha256": "f7096b664d4f1e2458e45b55865da45521b3ee075966aa66928dbb526afbabc5"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/[connectionId]/readiness/page_client-reference-manifest.js",
+    "sha256": "63caa281cdd315c3f3b2dbf4af470c7ae3ae1ddcec25a2308afeb7efe0b465d6"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/page.js",
+    "sha256": "ea964c72b053d056b45c092733ce8120182cec92a997a481fb4e1a1ef276a8e9"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/connections/commerce/page_client-reference-manifest.js",
+    "sha256": "326378387b3d29a292a6c99883133dc9a8f44a5b508dba01b075148d69ddbd10"
+  },
+  {
+    "path": "server/app/(app)/connections/marketing/[connectionId]/page.js",
+    "sha256": "13685b186cfefc040d6934e2af56684a26a9b1a31c329974bedbd7855fed3a6c"
+  },
+  {
+    "path": "server/app/(app)/connections/marketing/[connectionId]/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/connections/marketing/[connectionId]/page_client-reference-manifest.js",
+    "sha256": "4126c00011dcecd7b0a62aa4f7ee61513aa2f1dd3098dbfdc2b6420c9020567e"
+  },
+  {
+    "path": "server/app/(app)/connections/page.js",
+    "sha256": "1a852eac99818974a36e7e0e3e73a08dd181da8be45e9ca7096429931613d520"
+  },
+  {
+    "path": "server/app/(app)/connections/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/connections/page_client-reference-manifest.js",
+    "sha256": "636e43d375e3f672fb6155f198008d684efe5746dd2e5592144f08830532a45c"
+  },
+  {
+    "path": "server/app/(app)/connections/readiness/page.js",
+    "sha256": "49f096f0753c637eb9d29775525a38951493ed33380d0dc124bfad556e5c3f74"
+  },
+  {
+    "path": "server/app/(app)/connections/readiness/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/connections/readiness/page_client-reference-manifest.js",
+    "sha256": "096617820a4736a7e3569b0e3896102914ff65b941433dcf1861a1ed7df37534"
+  },
+  {
+    "path": "server/app/(app)/connections/sync-runs/page.js",
+    "sha256": "0359157653b5722a63edd27959e96c303f18d3851e4da498faaefe941740b050"
+  },
+  {
+    "path": "server/app/(app)/connections/sync-runs/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/connections/sync-runs/page_client-reference-manifest.js",
+    "sha256": "2044ff79b75940406baab1c3921a8f6ef4e8a0758c4668f41cc314441930cd41"
+  },
+  {
+    "path": "server/app/(app)/customers/[person_id]/page.js",
+    "sha256": "bd3b1029d5984a6da2c4ffa37e1678ca2417773a81857ff031baf4a2cc82c9d9"
+  },
+  {
+    "path": "server/app/(app)/customers/[person_id]/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/customers/[person_id]/page_client-reference-manifest.js",
+    "sha256": "ec469c6dc3b67b1831489d07885fd01f609769275290df8f4d04b1229b784f32"
+  },
+  {
+    "path": "server/app/(app)/customers/page.js",
+    "sha256": "ff54b5e03a96323c9c97c99381d906744ff0049af9ff03a31149c8606304c57d"
+  },
+  {
+    "path": "server/app/(app)/customers/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/customers/page_client-reference-manifest.js",
+    "sha256": "936c53eee398e2a6b7846e253d4c13ccb2140f9fcd2d75e5be7f5cc125ab5ca0"
+  },
+  {
+    "path": "server/app/(app)/dashboard/chargebacks/exposure/page.js",
+    "sha256": "215302faec9d05ba06f519159eadf9e6bfb456ce2d07bb2c51904944feb9949b"
+  },
+  {
+    "path": "server/app/(app)/dashboard/chargebacks/exposure/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/dashboard/chargebacks/exposure/page_client-reference-manifest.js",
+    "sha256": "814182744500d81b7316aec2b6e8cab806802c55f0747e7df19f6f7d2154cda5"
+  },
+  {
+    "path": "server/app/(app)/dashboard/chargebacks/page.js",
+    "sha256": "a3128bd510cf66bfadcf776ac2b1ebb88878e1065353adb244093b4a5b48e549"
+  },
+  {
+    "path": "server/app/(app)/dashboard/chargebacks/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/dashboard/chargebacks/page_client-reference-manifest.js",
+    "sha256": "a579b05ea899fb0b1056a8e8d683f3b351d1d6f7d88e81e22508c1f0181f0dc0"
+  },
+  {
+    "path": "server/app/(app)/dashboard/financial-import-monitor/page.js",
+    "sha256": "b6a8f751bb9add3801bf285dac2bad3611c6f180b1ef945d1a48089c6bd49fec"
+  },
+  {
+    "path": "server/app/(app)/dashboard/financial-import-monitor/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/dashboard/financial-import-monitor/page_client-reference-manifest.js",
+    "sha256": "a2276a23c5c9d0b1fc7472bf5a9def2b5a2ef700f8145161e946639986d03d9b"
+  },
+  {
+    "path": "server/app/(app)/dashboard/financial-reconciliation/page.js",
+    "sha256": "8f4927fc92bb708c7b311a135a019a0824d49f4f47e6671efa7467f2832c9fc7"
+  },
+  {
+    "path": "server/app/(app)/dashboard/financial-reconciliation/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/dashboard/financial-reconciliation/page_client-reference-manifest.js",
+    "sha256": "a57719457c8b740bd6c905b362b08c25733e98441777db590d43f3be4b6145bc"
+  },
+  {
+    "path": "server/app/(app)/dashboard/page.js",
+    "sha256": "dc77b6508775ac329a99903cde207d2ed2c34e5ac98d6595853322b6cd90f4bd"
+  },
+  {
+    "path": "server/app/(app)/dashboard/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/dashboard/page_client-reference-manifest.js",
+    "sha256": "8f6d9c9858b35dae7acc8d5fee0bd160f2a0471f11aba766a65506517b26052b"
+  },
+  {
+    "path": "server/app/(app)/dashboard/refunds/page.js",
+    "sha256": "39a94e838914b0e6e0181990268ea48a8db80389cb681b7545dc8f048eb13bd1"
+  },
+  {
+    "path": "server/app/(app)/dashboard/refunds/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/dashboard/refunds/page_client-reference-manifest.js",
+    "sha256": "73ebb45d2259de56269a4729e36c0ee78ee1ff13646f8e46f2e9eeea467eea7b"
+  },
+  {
+    "path": "server/app/(app)/events/page.js",
+    "sha256": "da8e3f4c17d3d2dff918e24625444530bf3f8d649467ce5c0eb05fcf5e4cdeb5"
+  },
+  {
+    "path": "server/app/(app)/events/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/events/page_client-reference-manifest.js",
+    "sha256": "1eefa5299c3786aa07190e7ff716192e330484fbf1b956d52e2898568d9aceba"
+  },
+  {
+    "path": "server/app/(app)/integrations/page.js",
+    "sha256": "4e04d8e369f16ae7565c47d9497453cac3dbc9de4c67d9009ac74256ba70242d"
+  },
+  {
+    "path": "server/app/(app)/integrations/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/integrations/page_client-reference-manifest.js",
+    "sha256": "7cf14faa01744d29527662df88f7b95a307ce0b9e747e8bc54185fe72238b30d"
+  },
+  {
+    "path": "server/app/(app)/investigations/[investigationId]/page.js",
+    "sha256": "c54990f7325984a31b272d6f5ef762ebb6e1f0c7bcd59694b3826399eb475e45"
+  },
+  {
+    "path": "server/app/(app)/investigations/[investigationId]/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/investigations/[investigationId]/page_client-reference-manifest.js",
+    "sha256": "f5705a5377f05ee480ef5e820f663eabe20e7f539cd6ed433ee4d55639e0d923"
+  },
+  {
+    "path": "server/app/(app)/investigations/page.js",
+    "sha256": "f971d8d0cdaf9a3f48e743a0e8f0493f97e08adadd473f138a6febd490fb9d64"
+  },
+  {
+    "path": "server/app/(app)/investigations/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/investigations/page_client-reference-manifest.js",
+    "sha256": "1a23f8bdcbd5f8540cb7f9cbaa15df7dbd7603dddd9a5d7ce14c6db23f1a6244"
+  },
+  {
+    "path": "server/app/(app)/journeys/[tkid]/page.js",
+    "sha256": "bc188e0563e9b0d0975f2efe2a198813b978260b7ca43baee7204f83403857bc"
+  },
+  {
+    "path": "server/app/(app)/journeys/[tkid]/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/journeys/[tkid]/page_client-reference-manifest.js",
+    "sha256": "1aa0ecdc171e65dd4fecb417ceb23db8d7c98ed752a02059fba5cb6e22d4ca54"
+  },
+  {
+    "path": "server/app/(app)/journeys/page.js",
+    "sha256": "d0bd3fc1ff0d57b467ee19ff95b95a47a6d54c7a4e1332c593a27fab1bd56323"
+  },
+  {
+    "path": "server/app/(app)/journeys/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/journeys/page_client-reference-manifest.js",
+    "sha256": "b2d01f96a6d53b4e7572f05aa88482d4465a24b5bf952f7d6d9113c759f98702"
+  },
+  {
+    "path": "server/app/(app)/money/page.js",
+    "sha256": "24b5191fb071ce55bb4466d72a199ac778aa199c3652f81bf77357468814a313"
+  },
+  {
+    "path": "server/app/(app)/money/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/money/page_client-reference-manifest.js",
+    "sha256": "6c3382014927c45d1f20f323f8beef8bad03f8fc1e496a6dd59a0f19da4f0856"
+  },
+  {
+    "path": "server/app/(app)/notifications/page.js",
+    "sha256": "4ac4c5313445f72c314812ee148b78296e5c89152ba699b72fdcbf8728df3d9a"
+  },
+  {
+    "path": "server/app/(app)/notifications/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/notifications/page_client-reference-manifest.js",
+    "sha256": "8433a76da8d9dc7facab353c4a8943e830b8bd51fb7442a376fd1217801fdc2e"
+  },
+  {
+    "path": "server/app/(app)/offers/page.js",
+    "sha256": "0fda9d4e3dfc3cdf22ea5ab104d0d33779acf39da48e9bedfb1d30b42a276120"
+  },
+  {
+    "path": "server/app/(app)/offers/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/offers/page_client-reference-manifest.js",
+    "sha256": "553e405c31076303af876e33accbbb4f0e84dda24a12a779d8063446e1eda970"
+  },
+  {
+    "path": "server/app/(app)/operations/page.js",
+    "sha256": "05c03a262945dbb6d59ee2a59c9825391d896931c6c557a2ca96dabbe8286c49"
+  },
+  {
+    "path": "server/app/(app)/operations/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/operations/page_client-reference-manifest.js",
+    "sha256": "aee85c9d21b31dcee71deec6d1358bb90f525c5bac4d4c6c68e0f124bbdf2bd3"
+  },
+  {
+    "path": "server/app/(app)/orders/[platform_order_id]/page.js",
+    "sha256": "a3258e4dfa6e03a66a5014edd73efe9b03505372a98743574c6b1c9fc0142137"
+  },
+  {
+    "path": "server/app/(app)/orders/[platform_order_id]/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/orders/[platform_order_id]/page_client-reference-manifest.js",
+    "sha256": "40c52de4a796cefe300cf081583e13abf2d69348b6763cda92cb03b942ef0b13"
+  },
+  {
+    "path": "server/app/(app)/orders/page.js",
+    "sha256": "1fd1470dac14a1e18528f7df43aaa7d8a76d0f8c027edd4d32789f805f44cf49"
+  },
+  {
+    "path": "server/app/(app)/orders/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/orders/page_client-reference-manifest.js",
+    "sha256": "c44acb67bc72f7fdd6ce6575a0fcb1783ea2f28116671e5184424eb3efd2bb83"
+  },
+  {
+    "path": "server/app/(app)/overview/page.js",
+    "sha256": "6517db474e0e7e2291d84d4507d05eaa584c1f290d1f7593dec549ef7e2025e3"
+  },
+  {
+    "path": "server/app/(app)/overview/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/overview/page_client-reference-manifest.js",
+    "sha256": "57a242d9f98638f9c068020932b8ee2491219bf1bda7b71edef1351ab8858347"
+  },
+  {
+    "path": "server/app/(app)/platform/[section]/page.js",
+    "sha256": "7935e89bd12fd73c2b40f61f998648c79acaa216db9d96e51a21b385008f228d"
+  },
+  {
+    "path": "server/app/(app)/platform/[section]/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/platform/[section]/page_client-reference-manifest.js",
+    "sha256": "779943f9b347e671c99ab9e15490c5c9d051f9b95a1de19bfc50c8389d3b9344"
+  },
+  {
+    "path": "server/app/(app)/platform/clients/[accountId]/page.js",
+    "sha256": "f417b30d1ae6042d9153d321602de67fcb622e2c956acc6aa0d703396d459a3d"
+  },
+  {
+    "path": "server/app/(app)/platform/clients/[accountId]/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/platform/clients/[accountId]/page_client-reference-manifest.js",
+    "sha256": "c172be11ed502e6bfecb2f1e84bb9ad4d82039eedcd3afa3a4446001513c7a01"
+  },
+  {
+    "path": "server/app/(app)/platform/clients/page.js",
+    "sha256": "c28f9ae2d7cc73efc56e34a464859b821fb9cd2a6a0487d4cbe2b1c470b18d3a"
+  },
+  {
+    "path": "server/app/(app)/platform/clients/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/platform/clients/page_client-reference-manifest.js",
+    "sha256": "45e4d44574380789543f7ef8cad634e23f4f15ad98b30c62ecd0a5a47b3021f2"
+  },
+  {
+    "path": "server/app/(app)/platform/connectors/page.js",
+    "sha256": "8b5ccec491bf0ca7df27876026895a85fa645b12e1e9763c5cfb14b094b76d6b"
+  },
+  {
+    "path": "server/app/(app)/platform/connectors/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/platform/connectors/page_client-reference-manifest.js",
+    "sha256": "4ea47365472725da59e794a7c0729cd37bc29d1d092c5d6ccf78f59358af9aa4"
+  },
+  {
+    "path": "server/app/(app)/platform/page.js",
+    "sha256": "75b10b6b77aa4fc78f87b02597b2f09a404a7ee701be916a05053b351df87ea7"
+  },
+  {
+    "path": "server/app/(app)/platform/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/platform/page_client-reference-manifest.js",
+    "sha256": "726e80796026b26744dd6123198a6ff23ab35d31815406efeee5b4eca4e0e168"
+  },
+  {
+    "path": "server/app/(app)/platform/users/page.js",
+    "sha256": "be90cc71adaa0f39fa70d4736f6c35d8b87e596d3962b46517dbe08e24ff778d"
+  },
+  {
+    "path": "server/app/(app)/platform/users/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/platform/users/page_client-reference-manifest.js",
+    "sha256": "677193abf01b5bc1ca0f6082bc24fcb81129c5de47242d562d1e0f9cb2c8c30c"
+  },
+  {
+    "path": "server/app/(app)/platforms/page.js",
+    "sha256": "cb3b680c07547f26c88646f95098e1a3dc5dc9636f1902118c813bfe00836760"
+  },
+  {
+    "path": "server/app/(app)/platforms/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/platforms/page_client-reference-manifest.js",
+    "sha256": "fa58fe6fb8459d6852ba1cc2f916dfb3f46e068bd45d2d68d191718ae1a424da"
+  },
+  {
+    "path": "server/app/(app)/reports/commas-attribution/page.js",
+    "sha256": "ed767f1b859948b4c5b2f32b6b0464adfa7ddcbc00a82b381fe9387365669324"
+  },
+  {
+    "path": "server/app/(app)/reports/commas-attribution/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/reports/commas-attribution/page_client-reference-manifest.js",
+    "sha256": "dbfb0fef91f7a9aad845c477d8776be50c36f7bbd25c32ea09886b6bfbd31063"
+  },
+  {
+    "path": "server/app/(app)/reports/page.js",
+    "sha256": "5b3159897fd527049eda91c7db3b6f485b89cc600bcf8cb2e42149f7b45d6df7"
+  },
+  {
+    "path": "server/app/(app)/reports/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/reports/page_client-reference-manifest.js",
+    "sha256": "60daa493b84617ddc27feb841939b2172de4bb75143f62e23b653cafcea11582"
+  },
+  {
+    "path": "server/app/(app)/scrubber/page.js",
+    "sha256": "0975db9d3cd2f12cd7949cbb4485a2b75b02f607ba0210d598198559bd99323c"
+  },
+  {
+    "path": "server/app/(app)/scrubber/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/scrubber/page_client-reference-manifest.js",
+    "sha256": "ce90c5e9998e8ac92269598b82106c4f59e2f429dc962431ab212d7c5bfe21a9"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/[integration]/page.js",
+    "sha256": "bc3f3e1f1e01a0a18eddd775ace2b895077027b73f7d532dfad7de274943ad0c"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/[integration]/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/[integration]/page_client-reference-manifest.js",
+    "sha256": "51eeafea04e440c2ac356d38ecebe4b8b53ef8c66b67954ff1f5d6348589702d"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/everflow/page.js",
+    "sha256": "ab3ed7c2bc0db8338a9d388f57e7c5effaab6dc10e1764f48e606f702f222be3"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/everflow/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/everflow/page_client-reference-manifest.js",
+    "sha256": "46650c3c6f02b2549e6f1f4b95d237cc3b5b7187bcd65a2176f9405765d466e9"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/gateway-wizard/page.js",
+    "sha256": "5f0084fdba8b1920933486d028fbca6ddcfb041d24143ad089c40e7f47eff27b"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/gateway-wizard/page.js.nft.json",
+    "sha256": "50870705d6a587a4a0195796ae69078eebd0cd099d2c5234f6e33c915d9be398"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/gateway-wizard/page_client-reference-manifest.js",
+    "sha256": "3538d6f98ca7d691fbb4cde43e62df54c3dae79abfc352ab399da2c7239b38b8"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/konnektive/page.js",
+    "sha256": "3065a87c1957a949c31e55bbd074fc882c3e45bc4bb5c645ac349a352abed56d"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/konnektive/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/konnektive/page_client-reference-manifest.js",
+    "sha256": "5222d5ab1a4ac5f7b96f03b136e02a8d0ee2bef46f9692789ba864d4ebdb5f8f"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/manual-postback/page.js",
+    "sha256": "b4e25507b0b04df3ec582e661c02b94cf0f390adcc67f82b9d19fecd65cd84c2"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/manual-postback/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/manual-postback/page_client-reference-manifest.js",
+    "sha256": "637a38c0f9119886f678d8c0a1b7b49bd2a44f23a59845c19880ef4a07b82ba7"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/page.js",
+    "sha256": "a127dd4b9673a757e4538b12cdb27bf7a7fa539eb9040ee61fa2fb8d44aa8fb3"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/page.js.nft.json",
+    "sha256": "c43aafcb00a33edbfe2e7d12b05c6b792b9d91e82311ad4af9f59fe92d28fb9f"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/page_client-reference-manifest.js",
+    "sha256": "deede77d67f750eca9e509b4e3309fb5ed14d3563ca07e1ca7279752da3c6157"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/shopify/page.js",
+    "sha256": "0c253e191fdab9b8619176db856225395b6ece94dc0c2db43b41c74b07c66727"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/shopify/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/shopify/page_client-reference-manifest.js",
+    "sha256": "ce7d873f2c0782504aeda967d1b61644c9bf6791f0db8772ce70dd4883fc4503"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowboost/page.js",
+    "sha256": "425fb321c3d5406775d4b3f0ecfc29f67caa1b67e42c4d434e81bdd84ffec7f6"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowboost/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowboost/page_client-reference-manifest.js",
+    "sha256": "d3dc5d700cf250e87bac2de82f8c3a5ce3ac8a832aa177c0c3840cc463d2f86e"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowpay/page.js",
+    "sha256": "807acbdd7cfca9b7b9e223a8e0d31875841831324a88f4e59101ba048a673043"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowpay/page.js.nft.json",
+    "sha256": "7685dd7db5682df55a6323e5ce4e252702f9835cf10e8150f70134b71d00cb34"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowpay/page_client-reference-manifest.js",
+    "sha256": "02280ae3e205950993ebcd906a363ce48afa86950ad6c7315d2d2b5215afa931"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowsuite/page.js",
+    "sha256": "220a9f94b8f8cc58c2c3afa66476b7a703993bd0cdb29705372a36553205cd46"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowsuite/page.js.nft.json",
+    "sha256": "50870705d6a587a4a0195796ae69078eebd0cd099d2c5234f6e33c915d9be398"
+  },
+  {
+    "path": "server/app/(app)/settings/integrations/wowsuite/page_client-reference-manifest.js",
+    "sha256": "765dc5eb77d67c24003f342cb80c7717e53c7bf8afdd382d5ed61c1da6a24b01"
+  },
+  {
+    "path": "server/app/(app)/settings/merchant-fees/page.js",
+    "sha256": "9126967804e0493e62c40a9d27fb94a2da57ec6a78e79f3949360669e90b6e81"
+  },
+  {
+    "path": "server/app/(app)/settings/merchant-fees/page.js.nft.json",
+    "sha256": "98b0404f7ce58a3d5277c31f76dc0b63e400a4a2b5ce342f69b9cb464b2e8010"
+  },
+  {
+    "path": "server/app/(app)/settings/merchant-fees/page_client-reference-manifest.js",
+    "sha256": "3a75cd44a7c2128914e36ddffcdfa70112dc44c8f3b383cc62d7002b6b5e6391"
+  },
+  {
+    "path": "server/app/(app)/settings/page.js",
+    "sha256": "7e5d407c718971c8c4ccc0555a7583008ea8a2f30e510acfcda9e5c2f25131a2"
+  },
+  {
+    "path": "server/app/(app)/settings/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/settings/page_client-reference-manifest.js",
+    "sha256": "c8c670fe6cc3a9f2ab8e50396e810daaf9efcdcf992af026c3656354fd6f6f11"
+  },
+  {
+    "path": "server/app/(app)/settings/product-costs/page.js",
+    "sha256": "87540373a53c53cdcfe8dff7ac7d32b3c3478bb240300bbe46a7db672654088b"
+  },
+  {
+    "path": "server/app/(app)/settings/product-costs/page.js.nft.json",
+    "sha256": "98b0404f7ce58a3d5277c31f76dc0b63e400a4a2b5ce342f69b9cb464b2e8010"
+  },
+  {
+    "path": "server/app/(app)/settings/product-costs/page_client-reference-manifest.js",
+    "sha256": "533d948bd00a2940c37b5906160b88226e75b04521ed9e672fb4b02e204553aa"
+  },
+  {
+    "path": "server/app/(app)/setup/page.js",
+    "sha256": "cd94e3d41e1e04e5a4707f8550a5dcdf355f922bff394c6f33dfdb171132812e"
+  },
+  {
+    "path": "server/app/(app)/setup/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/setup/page_client-reference-manifest.js",
+    "sha256": "12dd5f3de27bf5a075a95daa1d85ed613169bc5c4d80ad3b684ee690ae250088"
+  },
+  {
+    "path": "server/app/(app)/team/page.js",
+    "sha256": "18ac198d065c8d3120ad36dd550e442dcb40c7a1ce794cbc5c90e8da6cfb22f6"
+  },
+  {
+    "path": "server/app/(app)/team/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/(app)/team/page_client-reference-manifest.js",
+    "sha256": "43cadf09ee7a4c7fbde967693ae1e54ff094f7aaa7e67c0563c0d97908215504"
+  },
+  {
+    "path": "server/app/.well-known/oauth-protected-resource/route.js",
+    "sha256": "aee17cd89c4f4d1570da08fcd08511b6d15b64953a55b1467a7e95a89a35557c"
+  },
+  {
+    "path": "server/app/.well-known/oauth-protected-resource/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/.well-known/oauth-protected-resource/route_client-reference-manifest.js",
+    "sha256": "d282b5bb6f18dd072af2098e4e8bf8a57e483d10237c460f9830c85ecb60720d"
+  },
+  {
+    "path": "server/app/_not-found/page.js",
+    "sha256": "8f07e887763506ddbd8537c110ceedc858a4a8b2b2b2018d1dd97256265102a7"
+  },
+  {
+    "path": "server/app/_not-found/page.js.nft.json",
+    "sha256": "c0e92d58957cf7c2442d9d5946f5ec0be0dbd236f27bfee19abac381d5dcd0d8"
+  },
+  {
+    "path": "server/app/_not-found/page_client-reference-manifest.js",
+    "sha256": "101527aabb24ecdf9ac83d5a42d824cf11b573b94ab46b687410c71a67c2fb7c"
+  },
+  {
+    "path": "server/app/_not-found.html",
+    "sha256": "152d1df82e7dc19cd48ecc2692da5ba99b92927af5567f21a78fa3f12bf262aa"
+  },
+  {
+    "path": "server/app/_not-found.meta",
+    "sha256": "d2b0809d85d7e8932a2288cdcddbf8886f4c8c5a1a5c0a2414e63c3f5f5ef600"
+  },
+  {
+    "path": "server/app/_not-found.rsc",
+    "sha256": "b4e0b3410ba25ca5e37d81ea2f76c7d34add9cca29505b3eb4a8089eb963364f"
+  },
+  {
+    "path": "server/app/api/action-notifications/[...actionNotificationPath]/route.js",
+    "sha256": "d03f0263769ea876739e00089dfcc37bd0c1fb813aa38fb67aab209242a70c3d"
+  },
+  {
+    "path": "server/app/api/action-notifications/[...actionNotificationPath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/action-notifications/[...actionNotificationPath]/route_client-reference-manifest.js",
+    "sha256": "e9965fe6224f9e807c37d253527fcc7311db9479e2ce0d8599934bb0bb30046b"
+  },
+  {
+    "path": "server/app/api/action-notifications/acceptance-fixtures/ws019-m4-4/[operation]/route.js",
+    "sha256": "20520f639a2e5b66828be13eaa5c9cac651db954323a4174a764124f755b3c09"
+  },
+  {
+    "path": "server/app/api/action-notifications/acceptance-fixtures/ws019-m4-4/[operation]/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/action-notifications/acceptance-fixtures/ws019-m4-4/[operation]/route_client-reference-manifest.js",
+    "sha256": "e7955aec3ee6f13afd74b630183bc120e49048b0f5319278b0d91ce48c31724c"
+  },
+  {
+    "path": "server/app/api/action-notifications/route.js",
+    "sha256": "96466532c2269ac412243b44b1ea0bd53c3356de26a3b17cf4bd403cb9036e0d"
+  },
+  {
+    "path": "server/app/api/action-notifications/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/action-notifications/route_client-reference-manifest.js",
+    "sha256": "33e7bf547ea82b67b53d4062ab1b2c5a502e95ec66d4dda173c940ca8d8e415b"
+  },
+  {
+    "path": "server/app/api/actions/commas/m15-stranded-deep-recovery/route.js",
+    "sha256": "14b3681f5bdc6386504df9dd8a8c76034d3e056fda71300e346d43a1ca4ebf59"
+  },
+  {
+    "path": "server/app/api/actions/commas/m15-stranded-deep-recovery/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/actions/commas/m15-stranded-deep-recovery/route_client-reference-manifest.js",
+    "sha256": "80c5c3645d1d36b19079c84722665d81a3a1b0cf8b124b75a6502f85cb91115a"
+  },
+  {
+    "path": "server/app/api/actions/commas/webhook-test-delivery/route.js",
+    "sha256": "c8a1010bba4416c12180ccc1184de743de1f56f1f67bde704422db0e7eded614"
+  },
+  {
+    "path": "server/app/api/actions/commas/webhook-test-delivery/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/actions/commas/webhook-test-delivery/route_client-reference-manifest.js",
+    "sha256": "4817060b47bb6c2a96734a62cbccef51fd279b465f3c420cd5bdcd423bc8ea91"
+  },
+  {
+    "path": "server/app/api/actions/provider-confirm/route.js",
+    "sha256": "befc9e9955354877402d654c51c5222d8485c00ab1a43e44a7aec95a53dce365"
+  },
+  {
+    "path": "server/app/api/actions/provider-confirm/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/actions/provider-confirm/route_client-reference-manifest.js",
+    "sha256": "931f333ee7b54675b54c4803caed5a7d6fce22780423ac2e88751257ce6338ea"
+  },
+  {
+    "path": "server/app/api/actions/provider-discovery/route.js",
+    "sha256": "6189e9752c4d80c4e884f238f31708d80435657db43d4b2147b64d1debd912f9"
+  },
+  {
+    "path": "server/app/api/actions/provider-discovery/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/actions/provider-discovery/route_client-reference-manifest.js",
+    "sha256": "fdb9defabd14869ccbad5e5c5a345d23c29ca3c8c3660aad8a6bbc4caa3552a4"
+  },
+  {
+    "path": "server/app/api/actions/provider-prepare/route.js",
+    "sha256": "ed1f7acadc2332fb2cb2fd370b4a291fa6a74f5407ffde7f98b1f0f8f3162179"
+  },
+  {
+    "path": "server/app/api/actions/provider-prepare/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/actions/provider-prepare/route_client-reference-manifest.js",
+    "sha256": "7f38adedaac4dc4b46c4f005b8967d93e5ac56593e1667395e403acec1e0c038"
+  },
+  {
+    "path": "server/app/api/actions/shopify/controlled-webhook-proof/route.js",
+    "sha256": "e6f9d3bb86018d088f8ac673359f4403ccc2e9543e754f79bdd76abdca89a477"
+  },
+  {
+    "path": "server/app/api/actions/shopify/controlled-webhook-proof/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/actions/shopify/controlled-webhook-proof/route_client-reference-manifest.js",
+    "sha256": "a3a338b7b4a3a9b76b0a29cec817d33c96064f09929870ef1a7761e0ddcca5c7"
+  },
+  {
+    "path": "server/app/api/actions/shopify/webhook-remediation-readiness/route.js",
+    "sha256": "7f855e1c0f0c89fe8b4748e2919977d584f8557d9ecfd80111004bfb304446e3"
+  },
+  {
+    "path": "server/app/api/actions/shopify/webhook-remediation-readiness/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/actions/shopify/webhook-remediation-readiness/route_client-reference-manifest.js",
+    "sha256": "53377200da64e3e4ffc1d7ea0e65cde470efa1f3f080bba341b42f459b9a8e74"
+  },
+  {
+    "path": "server/app/api/admin/edge-tenant-bindings/route.js",
+    "sha256": "782cc28135c17feed029f42a214775e05a6dd4b912c57a4198394cc1ad5a908b"
+  },
+  {
+    "path": "server/app/api/admin/edge-tenant-bindings/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/admin/edge-tenant-bindings/route_client-reference-manifest.js",
+    "sha256": "31507f8594c1ded1191e95a7c8c6b90a835ace45f83f9161eb3d2544169a4ee4"
+  },
+  {
+    "path": "server/app/api/audit-events/route.js",
+    "sha256": "a0d55645adfa7f6822700de9d64bce530568858777ae2f1e660aec9a491409ee"
+  },
+  {
+    "path": "server/app/api/audit-events/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/audit-events/route_client-reference-manifest.js",
+    "sha256": "8346cc99d7ae482ee76732182b3ed32aa628a6fe7fbb5cd9d59b3b9a04d7ad01"
+  },
+  {
+    "path": "server/app/api/chargebacks/[id]/route.js",
+    "sha256": "c16a2d7e44cb8f64c7864689b9daed78d4c1c45b3f6775bc8dd06d06e310e162"
+  },
+  {
+    "path": "server/app/api/chargebacks/[id]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/chargebacks/[id]/route_client-reference-manifest.js",
+    "sha256": "a67aec06a445561ef3fc5f61912a27dd50cc26c52204be226ae9022971f6014d"
+  },
+  {
+    "path": "server/app/api/chargebacks/exposure/route.js",
+    "sha256": "91a5f5fdd5e071783e0e64488f5655d04192f6b6aedfcc498dd2344c2be7aa33"
+  },
+  {
+    "path": "server/app/api/chargebacks/exposure/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/chargebacks/exposure/route_client-reference-manifest.js",
+    "sha256": "8aa69beeb349bd13e452c0d96f6700b2132f7378357583717cdbe9ff76757642"
+  },
+  {
+    "path": "server/app/api/chargebacks/portfolio/route.js",
+    "sha256": "3c8c827853bb24ecb3e02c0e0c0e5143301a0061a80578c18629606918b76ecb"
+  },
+  {
+    "path": "server/app/api/chargebacks/portfolio/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/chargebacks/portfolio/route_client-reference-manifest.js",
+    "sha256": "2f6e0a684b5c04704016d79e18c5afe0db459ca82ef531d40c4f983cfd1a39fd"
+  },
+  {
+    "path": "server/app/api/chargebacks/route.js",
+    "sha256": "e331748cb790c49e9f70591f0b72623c9dbb0965f0a7373b8820e5b2957b4c2f"
+  },
+  {
+    "path": "server/app/api/chargebacks/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/chargebacks/route_client-reference-manifest.js",
+    "sha256": "8e57092f58626ea0b69418a24e647310324d192ca7207922aa5131336122915b"
+  },
+  {
+    "path": "server/app/api/commerce/[...commercePath]/route.js",
+    "sha256": "69c59cc43e7b88fa68e88f014dd4162117548a3f9f93bd09c7447c5128ece860"
+  },
+  {
+    "path": "server/app/api/commerce/[...commercePath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/[...commercePath]/route_client-reference-manifest.js",
+    "sha256": "c12b0b1659a9ba1f1c5e7634dbe764042101eb412905e6989224e7adcc210365"
+  },
+  {
+    "path": "server/app/api/commerce/attribution-quality/route.js",
+    "sha256": "6a61cca51a5c178cfc7d8e214bb53ec02147c1dcbe74c335f07af83f20547afd"
+  },
+  {
+    "path": "server/app/api/commerce/attribution-quality/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/attribution-quality/route_client-reference-manifest.js",
+    "sha256": "d98f7cd2c4eb03949da535a3cf5924d828ae316b26f0a7adb76a902da264d93a"
+  },
+  {
+    "path": "server/app/api/commerce/commas/raw-evidence-audit/route.js",
+    "sha256": "8d4e855fed67f8bcbf3a5687a6db548a5263a63fb6be20fd39ddad55dfe1561e"
+  },
+  {
+    "path": "server/app/api/commerce/commas/raw-evidence-audit/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/commerce/commas/raw-evidence-audit/route_client-reference-manifest.js",
+    "sha256": "a63b0da8907f02c89ec9a516d174c9305def1653d7c84a15f3f8a22b2915d656"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/customer-source-audit/route.js",
+    "sha256": "3ed02fd3dd98e967eb8308ae242ca3b815170d92d55a36db956985327ac9b46b"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/customer-source-audit/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/customer-source-audit/route_client-reference-manifest.js",
+    "sha256": "40a96d4434649cafa38616d1d0389777c7ca14d903516a1aad89a1c9777842a4"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-import/route.js",
+    "sha256": "9673a212a98e08190216742d7d593c817e26f9a99d0c65f2d36b326b12c85aaa"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-import/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-import/route_client-reference-manifest.js",
+    "sha256": "772d184aa62aa25948333787ea7e59461bacb139297674903cfb856cbe861316"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-source-certification/route.js",
+    "sha256": "74de52b00e1dfedb4d5e6a48f3c76a3ffe424b38770ab6de3f8f6d1092f47e82"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-source-certification/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-source-certification/route_client-reference-manifest.js",
+    "sha256": "34969e34171110668bf053757495435f5829cbaccd012e2b4b1810a0c51419e6"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-source-inventory/route.js",
+    "sha256": "b673c9c30b6bff87dc10bd78b7e25c6cfafa5731b2f15ce5ffa9a528b19b1a0d"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-source-inventory/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/historical-source-inventory/route_client-reference-manifest.js",
+    "sha256": "a3af3422f8cf70b19410c8e99bfc25904d0f88bcb4ab3bc41e322ab586343522"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/publication/route.js",
+    "sha256": "f4675e95793c5cfb9376ca1501456c4a29c0822b5bd52f4ce8b57ce9d4e9e1f3"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/publication/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/publication/route_client-reference-manifest.js",
+    "sha256": "a3c974f39cd71697f48fd3b928497aeb87a4d6e0b9dd4235db73e9171269f7c1"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/sync-now/route.js",
+    "sha256": "747c857be047d846defe923617ddf9f5285345db95a364d18ce25f9e6957a918"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/sync-now/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/commerce/connections/[connectionId]/sync-now/route_client-reference-manifest.js",
+    "sha256": "6a886f8536229dd0b38c887acf2c07efbcf422b3b4a0d5c245c8f4ce613d6671"
+  },
+  {
+    "path": "server/app/api/commerce/create-push-button-system-catalog/route.js",
+    "sha256": "14f08f2f173b6f82dc7a3701aafd3ab30f8871791c44b811558314252d024664"
+  },
+  {
+    "path": "server/app/api/commerce/create-push-button-system-catalog/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/create-push-button-system-catalog/route_client-reference-manifest.js",
+    "sha256": "98bb2ce8fde6648a01d29c845de06a1b71576f3c447072a11f62ed6d9606a8dd"
+  },
+  {
+    "path": "server/app/api/commerce/diagnostics-build/route.js",
+    "sha256": "03dcc456c2b8ea8bb41830187cea4c7a490aee8cfad4a57bf7da0a4289dd521a"
+  },
+  {
+    "path": "server/app/api/commerce/diagnostics-build/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/diagnostics-build/route_client-reference-manifest.js",
+    "sha256": "775e1eb21b4dbe34520a3f97209e0fe0aff434a6181d091b8ccd2d4823461a4a"
+  },
+  {
+    "path": "server/app/api/commerce/normal-continuous-acceptance/route.js",
+    "sha256": "f4f9288b0e8be7857d22a2b55bac5963e7f671957d968202172b47fbd0505a02"
+  },
+  {
+    "path": "server/app/api/commerce/normal-continuous-acceptance/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/normal-continuous-acceptance/route_client-reference-manifest.js",
+    "sha256": "4913d343659d4562d62ac0e301343c6a783e0d55ba81caa77fa79923fb3c8dd5"
+  },
+  {
+    "path": "server/app/api/commerce/one-shot-shadow/route.js",
+    "sha256": "e1e51f4ab4cf8edd7348ade2c9af61ae60e1d944a7a15ec132bfe61c34e6be96"
+  },
+  {
+    "path": "server/app/api/commerce/one-shot-shadow/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/one-shot-shadow/route_client-reference-manifest.js",
+    "sha256": "1a346b3ba3c071c509e3cdb9ac4e49a9db95f48462531bfd9ed3eee9c5a209dc"
+  },
+  {
+    "path": "server/app/api/commerce/ordering-verification/route.js",
+    "sha256": "3ba5b061ede5efcf9452a05a006fd51157284c759fe626bb1d13c90cc6cf6202"
+  },
+  {
+    "path": "server/app/api/commerce/ordering-verification/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/ordering-verification/route_client-reference-manifest.js",
+    "sha256": "550150b93870548fc6723dee85c4d258a5ae682d7b111091217f576787098710"
+  },
+  {
+    "path": "server/app/api/commerce/payment-providers/[connectionId]/route.js",
+    "sha256": "3583842d67c8a58004964eddef7e7a33b84a467159b6194f8a6ddffcff0417c5"
+  },
+  {
+    "path": "server/app/api/commerce/payment-providers/[connectionId]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/commerce/payment-providers/[connectionId]/route_client-reference-manifest.js",
+    "sha256": "4878ab2a99f93e363d9617f4fa3bcf3cb1e045e23b2f2b78f720b220cf68b84f"
+  },
+  {
+    "path": "server/app/api/commerce/payment-providers/route.js",
+    "sha256": "6a85f1e5cb4616d60b15c432564d017d5ec59c0c0a979f2d5aa293ccea42adb8"
+  },
+  {
+    "path": "server/app/api/commerce/payment-providers/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/payment-providers/route_client-reference-manifest.js",
+    "sha256": "f8e7b6eb419b63cb6831760adac2d6c95d238c4b960968bc3e873734fb1f6309"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/approved-stem-offer/route.js",
+    "sha256": "4825667cd427088751b3a84bcfad00776a1f51a36344d3d31f257ca78e6a7c46"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/approved-stem-offer/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/approved-stem-offer/route_client-reference-manifest.js",
+    "sha256": "775a7f84050c92bbf7a540bacb691af039f2dfc216495376738f5dc9f9eb1ad2"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/bulk/route.js",
+    "sha256": "2e2b34d391a1234a5df1f2a2ce66b662e9f946dcb0449e2279c7675ab367ee9f"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/bulk/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/bulk/route_client-reference-manifest.js",
+    "sha256": "fe8ff118196fe907cc3e250e08b489c5dd6a4664b08675a7a8bb6d1a1dd732ee"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/route.js",
+    "sha256": "65f3b6d60c7ed6bc69ab2a5166d76e6c2fb7fbc34899c3dc77cacebd39ec3629"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/product-mappings/route_client-reference-manifest.js",
+    "sha256": "2c755a40b378a6591699e725d03a56d0fc86906fc5cc41c7f9d779beff108cbd"
+  },
+  {
+    "path": "server/app/api/commerce/recover-ordering-evidence-only/route.js",
+    "sha256": "56ebae3be5cdc43aecdfa921317d512cba0072db64b2b6e358b7c07a99bbeab1"
+  },
+  {
+    "path": "server/app/api/commerce/recover-ordering-evidence-only/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/recover-ordering-evidence-only/route_client-reference-manifest.js",
+    "sha256": "e1be5cb4427ebf659a6505f8ec67d5748fe0c8ec4666d0266e31ff8b8b274349"
+  },
+  {
+    "path": "server/app/api/commerce/recover-stranded-one-shot/route.js",
+    "sha256": "931fe3e28faf7a19abf97d12eb06d191a142ba9cc31090264808ec737fa45519"
+  },
+  {
+    "path": "server/app/api/commerce/recover-stranded-one-shot/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/recover-stranded-one-shot/route_client-reference-manifest.js",
+    "sha256": "e564ff44efbce0411933f38dd525fbac417296be356f8c9c02f8420621bceda8"
+  },
+  {
+    "path": "server/app/api/commerce/redeliver-normal-continuous-acceptance/route.js",
+    "sha256": "2b58ec1047c43a7f6dce5dfeb4ef97f8f4ee2331fef2783c192b0d0622877c81"
+  },
+  {
+    "path": "server/app/api/commerce/redeliver-normal-continuous-acceptance/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/redeliver-normal-continuous-acceptance/route_client-reference-manifest.js",
+    "sha256": "b1988569b44b6552938ebda7e0a1fc57ff5a225aa8ca620e3ecf2d0edc9fbbaf"
+  },
+  {
+    "path": "server/app/api/commerce/resume-ordering-evidence-only/route.js",
+    "sha256": "b6348dff0eeeb2fd3a71b5b731085dda78d67854253accafe2b4e2e416140853"
+  },
+  {
+    "path": "server/app/api/commerce/resume-ordering-evidence-only/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/commerce/resume-ordering-evidence-only/route_client-reference-manifest.js",
+    "sha256": "f25ac0f525e821f2004616671f5b257b5f365c7c592eb7d3d6dc5146a3e526c7"
+  },
+  {
+    "path": "server/app/api/cron/commas-scheduler/route.js",
+    "sha256": "7cf6c792d6c951cf707c14e062a858a98d4c33425bfca8a1a472f5d8f146a6fa"
+  },
+  {
+    "path": "server/app/api/cron/commas-scheduler/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/cron/commas-scheduler/route_client-reference-manifest.js",
+    "sha256": "112851a92759b017315f8e76747c36f8bf1e4b26f7f5fbe058d411ff7740e6c3"
+  },
+  {
+    "path": "server/app/api/cron/everflow-scheduler/route.js",
+    "sha256": "31ac88cae76af5493a453bc40f692b647d2e2fd9d21fb6dc624789ccbb5200b9"
+  },
+  {
+    "path": "server/app/api/cron/everflow-scheduler/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/cron/everflow-scheduler/route_client-reference-manifest.js",
+    "sha256": "a2aa8a3909336ccc0efd5411e3fe394886cf38285ce96ec448e3e72e7e833705"
+  },
+  {
+    "path": "server/app/api/cron/google-ads-scheduler/route.js",
+    "sha256": "11243a5c203f9a706b0341a96df0435b4a17426696e0927fa4e570f997e7ed52"
+  },
+  {
+    "path": "server/app/api/cron/google-ads-scheduler/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/cron/google-ads-scheduler/route_client-reference-manifest.js",
+    "sha256": "87e4dd83a53b548dd7290f1ebbfdab79942f5645daf88fc1439762bc591f72db"
+  },
+  {
+    "path": "server/app/api/cron/next29-scheduler/route.js",
+    "sha256": "9ac718b9254b499fcef06f9d656991b251dbef451922037265df5e42804ec91a"
+  },
+  {
+    "path": "server/app/api/cron/next29-scheduler/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/cron/next29-scheduler/route_client-reference-manifest.js",
+    "sha256": "1763445a5f7a717087ecc2fe5a9172283d083928ad220747a010684f17fb419e"
+  },
+  {
+    "path": "server/app/api/cron/payment-providers/route.js",
+    "sha256": "56b1c15b726c5635fa3015710a10743d7a22f8323058c00412d3aa8b97417a53"
+  },
+  {
+    "path": "server/app/api/cron/payment-providers/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/cron/payment-providers/route_client-reference-manifest.js",
+    "sha256": "314d65731162c1febf3dc1e908474c3b8259f72033c318361ff9ab6f7fa496a0"
+  },
+  {
+    "path": "server/app/api/cron/shopify-scheduler/route.js",
+    "sha256": "2001617a8976ce41eb22026c6a3caf7ab124b74150cd25a3ab4eeb3aea73b22f"
+  },
+  {
+    "path": "server/app/api/cron/shopify-scheduler/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/cron/shopify-scheduler/route_client-reference-manifest.js",
+    "sha256": "980f33e684b194d17177b07c53f94aa126dcd483bc8d793cf59f933e8d57a355"
+  },
+  {
+    "path": "server/app/api/customer-orders/route.js",
+    "sha256": "2d9e34b7377ef6052b1a1b0320a7c4c7fc2138bb920938ce58c4d123031e4e60"
+  },
+  {
+    "path": "server/app/api/customer-orders/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/customer-orders/route_client-reference-manifest.js",
+    "sha256": "5dc572f552e5d952edb618875091fda0b022fabab29b25b5c11afd24caf291c2"
+  },
+  {
+    "path": "server/app/api/customers/[...customerPath]/route.js",
+    "sha256": "55fc831135779e4643763c4f36623b7c5f9601b8da4cbeec2ae597cde1442aca"
+  },
+  {
+    "path": "server/app/api/customers/[...customerPath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/customers/[...customerPath]/route_client-reference-manifest.js",
+    "sha256": "defbab65019b75ff6dc08b0ee457c27c707b01b3128b2b0dcb30b98aac4c4b55"
+  },
+  {
+    "path": "server/app/api/customers/[customerId]/journeys/[journeyId]/route.js",
+    "sha256": "fa59edea892b5b3b50d76554db612fe2cef0a1606eef1221973338c419d6e304"
+  },
+  {
+    "path": "server/app/api/customers/[customerId]/journeys/[journeyId]/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/api/customers/[customerId]/journeys/[journeyId]/route_client-reference-manifest.js",
+    "sha256": "80a89e4a5682fbd18172a1901d96967decca8d4020f2f15fdfda90da448203f0"
+  },
+  {
+    "path": "server/app/api/customers/[customerId]/route.js",
+    "sha256": "12c9e3e63d4cf41149169077af89337ab669a5448095d1e2522f6da82281af2a"
+  },
+  {
+    "path": "server/app/api/customers/[customerId]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/customers/[customerId]/route_client-reference-manifest.js",
+    "sha256": "bceb8626b852cf9eb53e6890ca0555a00988d98aab069a83efd852e289d90449"
+  },
+  {
+    "path": "server/app/api/customers/route.js",
+    "sha256": "3175d76e019fff25de167d9aea80a102104b58f83cedfd66ee4d49d7e95912f7"
+  },
+  {
+    "path": "server/app/api/customers/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/customers/route_client-reference-manifest.js",
+    "sha256": "182812a4a4588621bb159199d8fb74e84dbc5c2d3a7afac95dd8b774b5edf5e9"
+  },
+  {
+    "path": "server/app/api/edge/intelligence-v1/route.js",
+    "sha256": "e1f062c332368a90b97818cfa7831e479e60558e7ac3c84fd79db63c91ffdbf0"
+  },
+  {
+    "path": "server/app/api/edge/intelligence-v1/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/edge/intelligence-v1/route_client-reference-manifest.js",
+    "sha256": "4a066e94de6b6249b782c2d954bc8533fed9485e0966837a66a346914ef858ef"
+  },
+  {
+    "path": "server/app/api/entities/[...entityPath]/route.js",
+    "sha256": "d41baebffb90c4d34dad7a43ff2e6a47fdce67e7f48470cb7ebb25480ba779d5"
+  },
+  {
+    "path": "server/app/api/entities/[...entityPath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/entities/[...entityPath]/route_client-reference-manifest.js",
+    "sha256": "3e9b834d71d0bb452f9580ada7217536e63f679394bd86ea844eee3ff247a78d"
+  },
+  {
+    "path": "server/app/api/events/[...eventKey]/route.js",
+    "sha256": "b2862a94d1274d91a8c65b0c44b131cb36a905c32f2bd520ed2c2db7975644f1"
+  },
+  {
+    "path": "server/app/api/events/[...eventKey]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/events/[...eventKey]/route_client-reference-manifest.js",
+    "sha256": "594b403ba8888462412cec5fc32af44cc0eeb6b1732065b20bd9a62679905e8a"
+  },
+  {
+    "path": "server/app/api/events/route.js",
+    "sha256": "d8131b6bd902221b1190cb1a434f0092092dfeeabba81432e445fc588b5c4dfa"
+  },
+  {
+    "path": "server/app/api/events/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/events/route_client-reference-manifest.js",
+    "sha256": "bd79dc330f120496d7d421af82919fe731109269d09a0e6f3f1709a24b51c49a"
+  },
+  {
+    "path": "server/app/api/events/stream/route.js",
+    "sha256": "2869186eb7475c89d126088147d29327863538cdef2d56732b358613c620fd2b"
+  },
+  {
+    "path": "server/app/api/events/stream/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/events/stream/route_client-reference-manifest.js",
+    "sha256": "5459b872a1c6618c9c9d38ebea429e0824c7608f611d7eff1ef916889c0cad86"
+  },
+  {
+    "path": "server/app/api/executive-dashboard/route.js",
+    "sha256": "7158446e97c1af48f8a6d15ff34141ac5bf4dce3b99b909a7eaaed16dde4f9ec"
+  },
+  {
+    "path": "server/app/api/executive-dashboard/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/executive-dashboard/route_client-reference-manifest.js",
+    "sha256": "92c4bcb013e8879ed9527605bc48f03aeab8f65d6e57a26749b6298a372e4992"
+  },
+  {
+    "path": "server/app/api/financial-import-monitor/route.js",
+    "sha256": "43046d66459004089c614356c22884ff3ef0bbe5b1a52adc5827f2b39223c856"
+  },
+  {
+    "path": "server/app/api/financial-import-monitor/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/financial-import-monitor/route_client-reference-manifest.js",
+    "sha256": "568e1401b0edf03f4893c53a9f28a5c0d3e0620257292a1b1e3ea4df51b277b2"
+  },
+  {
+    "path": "server/app/api/financial-reconciliation/matches/route.js",
+    "sha256": "0c2cbfb383b824c8071ec52dc81e79a2298ab2e0def3eec65c235ad782c54f44"
+  },
+  {
+    "path": "server/app/api/financial-reconciliation/matches/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/financial-reconciliation/matches/route_client-reference-manifest.js",
+    "sha256": "9f62e6a897076ee4bacc5dd9eab0d8ce50c555e3700d35c2d87dbc7c51f56937"
+  },
+  {
+    "path": "server/app/api/financial-reconciliation/route.js",
+    "sha256": "9210e3770a1c306bc5e5bc65c1a774b8339213e4f8670e1bc290157d40aa4ba1"
+  },
+  {
+    "path": "server/app/api/financial-reconciliation/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/financial-reconciliation/route_client-reference-manifest.js",
+    "sha256": "48d5224d80724ace7e1332adecd493a6ea926f2153384eaf6ed89be28eb4bbe8"
+  },
+  {
+    "path": "server/app/api/gateway-classic/[operation]/route.js",
+    "sha256": "dd5f479016ac99175946595808c8dc22711aaf87060f95680db50d2c22c83e4f"
+  },
+  {
+    "path": "server/app/api/gateway-classic/[operation]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/gateway-classic/[operation]/route_client-reference-manifest.js",
+    "sha256": "f60979cd0ac47f2b89b6cd755703decac227262426e9c9bff6a90c75d16ba081"
+  },
+  {
+    "path": "server/app/api/health/route.js",
+    "sha256": "eabab818487e6abff12f69c59d255070f43cf67a1124f45af3e5cccf48390efb"
+  },
+  {
+    "path": "server/app/api/health/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/health/route_client-reference-manifest.js",
+    "sha256": "b2946f98d48c85abe96624a9a514f63b6cbda88abad823ea158e4bb6e01b97dc"
+  },
+  {
+    "path": "server/app/api/home/route.js",
+    "sha256": "54ff913f00ec675572eec647900d6f3857856a59bbd22410b97eba33142d0e71"
+  },
+  {
+    "path": "server/app/api/home/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/home/route_client-reference-manifest.js",
+    "sha256": "a5a327974718f58e323a5ce752e6a6f9b3ad97bc44a57d6413c731a574769590"
+  },
+  {
+    "path": "server/app/api/identity/bootstrap/route.js",
+    "sha256": "116164f4d0dd5e064ef8c275665f9b479db42bff70788c6dd1dd4763622e87fe"
+  },
+  {
+    "path": "server/app/api/identity/bootstrap/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/identity/bootstrap/route_client-reference-manifest.js",
+    "sha256": "13044987f0bd27d0aa0b51f6db2c0fb9f23a0209ca74df256e7bbe3e604e3d18"
+  },
+  {
+    "path": "server/app/api/intelligence/action-history/[intentId]/route.js",
+    "sha256": "84814d0264d707359e883320a110f9864304e9f46ce2ce657826d821568e4905"
+  },
+  {
+    "path": "server/app/api/intelligence/action-history/[intentId]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/intelligence/action-history/[intentId]/route_client-reference-manifest.js",
+    "sha256": "f6aaf842093824c212827f0948463190f67eebd2ea0615a0357b54fa2c00d7c3"
+  },
+  {
+    "path": "server/app/api/internal/edge-intelligence-v1-staging-proof/route.js",
+    "sha256": "a1a7d93fdd4db1b66c84c655684c9bfdd9f1ab3336c347a27870cec8e134dc22"
+  },
+  {
+    "path": "server/app/api/internal/edge-intelligence-v1-staging-proof/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/internal/edge-intelligence-v1-staging-proof/route_client-reference-manifest.js",
+    "sha256": "f8f07bcbb7f7ddc649d47c7757dc49dbd9a1b813702d0d1a37c40cecbb34aeae"
+  },
+  {
+    "path": "server/app/api/investigations/[...investigationPath]/route.js",
+    "sha256": "137d02a78f8d18f444a3b66c2f88285a9353c392c038b96c1f114e9d85a45fe7"
+  },
+  {
+    "path": "server/app/api/investigations/[...investigationPath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/investigations/[...investigationPath]/route_client-reference-manifest.js",
+    "sha256": "602f2c70a05b246856c0fda4ffd7dabe3d50565317401ec102a940ff7b165711"
+  },
+  {
+    "path": "server/app/api/invitations/route.js",
+    "sha256": "eacc5e26ab83c1493823a6d93f62a5a5107b7ea6d194d5df7859cca17e9ff13e"
+  },
+  {
+    "path": "server/app/api/invitations/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/invitations/route_client-reference-manifest.js",
+    "sha256": "8764b3098d9271b719a46bd92217eb05843b06cd697caeba944ddd052cf17eb1"
+  },
+  {
+    "path": "server/app/api/mcp/route.js",
+    "sha256": "8811e48ca3fc6d863b33e35dc596e1e381c886fe61c08b6b75bc8ca6f1b687a8"
+  },
+  {
+    "path": "server/app/api/mcp/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/mcp/route_client-reference-manifest.js",
+    "sha256": "48ad89ed9539171056034e2b707ceb71b69d53c888ab4bea710ee33d2d37d37f"
+  },
+  {
+    "path": "server/app/api/mission-control/financial-series/route.js",
+    "sha256": "a9d7157da2949ecfe4c0a53f0f8c192a80ebaf146ecbe1ede523c9a9f59df9a5"
+  },
+  {
+    "path": "server/app/api/mission-control/financial-series/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/mission-control/financial-series/route_client-reference-manifest.js",
+    "sha256": "b4d7d8a31e6e4f98b5fb779bf270ca6849e9630dd805621a9e4631849ff2a478"
+  },
+  {
+    "path": "server/app/api/mission-control/order-value/route.js",
+    "sha256": "72cfa3757c3106b3b41fb55fd2a76dc44b9ab9fe703ff367e889b4d5cd41360a"
+  },
+  {
+    "path": "server/app/api/mission-control/order-value/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/mission-control/order-value/route_client-reference-manifest.js",
+    "sha256": "4b313d4b46e07b6b32c18eb016384e9a1043e7811162e4ad6f967d714911ec24"
+  },
+  {
+    "path": "server/app/api/mission-control/profitability/route.js",
+    "sha256": "047a108af5b7e4e755fcfed1e10ea2a9f7b823cd3aec0b1538c347e18bd72104"
+  },
+  {
+    "path": "server/app/api/mission-control/profitability/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/mission-control/profitability/route_client-reference-manifest.js",
+    "sha256": "5420ea52d830271f1159887806c927032c884468d4f6761f23f13e306e32ae28"
+  },
+  {
+    "path": "server/app/api/next29/connect/route.js",
+    "sha256": "e353a524fc4e945ef1b0394cc315b569e46f8f0e6773c386105bb8caee2fa147"
+  },
+  {
+    "path": "server/app/api/next29/connect/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/next29/connect/route_client-reference-manifest.js",
+    "sha256": "b627ba98fc500e9918ea3a04424e9b3bc66d6d60858adda1d1b077baacc4526a"
+  },
+  {
+    "path": "server/app/api/next29/live-validation/route.js",
+    "sha256": "dce5577779221968650bee8bec848bf64460cf089c49b9dfe156c2445caf7870"
+  },
+  {
+    "path": "server/app/api/next29/live-validation/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/next29/live-validation/route_client-reference-manifest.js",
+    "sha256": "dd8c45d6556ce4b1082ebc1ef6bd7d0ec54732d7f06270f9c51256666501ae65"
+  },
+  {
+    "path": "server/app/api/next29/webhook/[connectionId]/route.js",
+    "sha256": "97b22bbef963c2894079b01d1137d0d2e4c05c2425c75912ac05bfc3999ee7a7"
+  },
+  {
+    "path": "server/app/api/next29/webhook/[connectionId]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/next29/webhook/[connectionId]/route_client-reference-manifest.js",
+    "sha256": "552c193f9c2512db99435f42e4489e83726780baf0e08e92c1ab0dfb545e9308"
+  },
+  {
+    "path": "server/app/api/next29/webhook-canary/[connectionId]/route.js",
+    "sha256": "9e8194f1021989968572a833eada68d5a8a89861e5e61a1d6deca3d434186eca"
+  },
+  {
+    "path": "server/app/api/next29/webhook-canary/[connectionId]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/next29/webhook-canary/[connectionId]/route_client-reference-manifest.js",
+    "sha256": "5bad65443bd5cddb5af524602e7b68c304a7c4fd1ee2dbf2633020b1784d0cbb"
+  },
+  {
+    "path": "server/app/api/next29/webhook-characterize/[connectionId]/route.js",
+    "sha256": "d3575148b0b73bc00b25293b719046e88b247196f6e0163d4f74c56ba1428dd1"
+  },
+  {
+    "path": "server/app/api/next29/webhook-characterize/[connectionId]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/next29/webhook-characterize/[connectionId]/route_client-reference-manifest.js",
+    "sha256": "331558d9208ae5a500a5acb5081727e3e768e238acec2cccf0803f7a42ed67ec"
+  },
+  {
+    "path": "server/app/api/notifications/[...notificationPath]/route.js",
+    "sha256": "a4f96c8c97a5c60266ad7d97b49d330248ed8ef5bef1923eee81007dfac8fda3"
+  },
+  {
+    "path": "server/app/api/notifications/[...notificationPath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/notifications/[...notificationPath]/route_client-reference-manifest.js",
+    "sha256": "d32963395f9a06af22989564746332ac1123f9cbcf43f7688cc0add0f54d6695"
+  },
+  {
+    "path": "server/app/api/notifications/route.js",
+    "sha256": "8d3750721c213f37eead544d4c53baae0b65e376e4faa3633f96e71059541f96"
+  },
+  {
+    "path": "server/app/api/notifications/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/notifications/route_client-reference-manifest.js",
+    "sha256": "ee4f75a96fbf86b7bfb41e80aeb47be22c569324034284baafa0a71ba140b6b6"
+  },
+  {
+    "path": "server/app/api/offers/route.js",
+    "sha256": "6a682bd9f556fc7c8d855dacf83c0ccf5400bc2fd495f29ccc456251dcea2bb3"
+  },
+  {
+    "path": "server/app/api/offers/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/offers/route_client-reference-manifest.js",
+    "sha256": "e1ca42419a3d12e00ddcbb571ee7d90dc28aa932fa5a445f772eb197db5eb128"
+  },
+  {
+    "path": "server/app/api/operations/summary/route.js",
+    "sha256": "be96845e17667be3c49ea8ce92e883c3419e642bc2cf1512b0ae08dd5e0a30c2"
+  },
+  {
+    "path": "server/app/api/operations/summary/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/operations/summary/route_client-reference-manifest.js",
+    "sha256": "4651be56042faac943042b9d02ad61e4f775a825853616f279d89b18a543a631"
+  },
+  {
+    "path": "server/app/api/orders/[id]/profitability/route.js",
+    "sha256": "f8e04d17f353ddebfdfd2f2c00836ea9eff4903c5f6571c639007e9ab65b5eef"
+  },
+  {
+    "path": "server/app/api/orders/[id]/profitability/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/orders/[id]/profitability/route_client-reference-manifest.js",
+    "sha256": "3fee8d8c1f4ae634222db2d242be5755d8234a1f54acc53b8428098854e36a7d"
+  },
+  {
+    "path": "server/app/api/platform/admin/route.js",
+    "sha256": "e25380f2f37114072e3b126923178d4f60427e045fbbbb40ed321017230ddea1"
+  },
+  {
+    "path": "server/app/api/platform/admin/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/platform/admin/route_client-reference-manifest.js",
+    "sha256": "2588cc822f57bf97c1dc827e8729de2a518921d3c3fa952bed6c75aa4c7e313c"
+  },
+  {
+    "path": "server/app/api/platform/bootstrap-owner/route.js",
+    "sha256": "a257362220d047b8cf03e1a8f1cbcb731169a07b6c5d712c2d9a1149592739a8"
+  },
+  {
+    "path": "server/app/api/platform/bootstrap-owner/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/platform/bootstrap-owner/route_client-reference-manifest.js",
+    "sha256": "5c32947a87ce61a7f6647de95342bf7a5fad299aec50bbf61f3fba31f294bc56"
+  },
+  {
+    "path": "server/app/api/product-costs/[...path]/route.js",
+    "sha256": "700c6237a6ce0c68916c97e43e59b9a255f6d6f47ba9004dba0b8ea02cfe8f8b"
+  },
+  {
+    "path": "server/app/api/product-costs/[...path]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/product-costs/[...path]/route_client-reference-manifest.js",
+    "sha256": "992c8daddef048717fa08d8e2e208f6babc79bf0615322d3c56cd555867da919"
+  },
+  {
+    "path": "server/app/api/product-costs/profitability/route.js",
+    "sha256": "13adfafd0a420b8467513778d5f022dd9b887d272d4413a13ce1a32b82a25091"
+  },
+  {
+    "path": "server/app/api/product-costs/profitability/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/product-costs/profitability/route_client-reference-manifest.js",
+    "sha256": "95cf5f13d543cf18dea4bbf8ad695770e3bea55adb6484e09dbae474ca06777c"
+  },
+  {
+    "path": "server/app/api/search/route.js",
+    "sha256": "1b67a407a0db35f41e4b33685a05668996a1f189aa8bfdec183f40660880b89e"
+  },
+  {
+    "path": "server/app/api/search/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/search/route_client-reference-manifest.js",
+    "sha256": "5c54920760ced1611104fe77b99459ce77405843516777391837ed5093fcc243"
+  },
+  {
+    "path": "server/app/api/session/admin-view/route.js",
+    "sha256": "d4730bf8934b81efc0abcab802be988187be0f3997ac246a0e794f2035954871"
+  },
+  {
+    "path": "server/app/api/session/admin-view/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/session/admin-view/route_client-reference-manifest.js",
+    "sha256": "6529b3f79f15fb270118b802a4d529a415ffaaffddb01add9f8f8438f798ab6c"
+  },
+  {
+    "path": "server/app/api/session/business-context/route.js",
+    "sha256": "5f559d7c17608c6695ca138b1ae84d8abca9c796c4a63c267cd1943ba2edb46e"
+  },
+  {
+    "path": "server/app/api/session/business-context/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/session/business-context/route_client-reference-manifest.js",
+    "sha256": "35322a594605ad0893d102e7c6d95ce5c10d90062b36ec873682615837d4cb71"
+  },
+  {
+    "path": "server/app/api/session/organization/route.js",
+    "sha256": "a18d8baa0b5da68020f2183de210a51a382b2a9236a8f866085ce5e4a623365b"
+  },
+  {
+    "path": "server/app/api/session/organization/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/session/organization/route_client-reference-manifest.js",
+    "sha256": "a3d1705285ac3595d0a1476e74f3efce438f60e1c045fe0dd5cf856b37854ca2"
+  },
+  {
+    "path": "server/app/api/setup-wizard/route.js",
+    "sha256": "9ffc902c732e878e319f7d5687ddafea0d4ce56840465e83ea27ce75f937f589"
+  },
+  {
+    "path": "server/app/api/setup-wizard/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/setup-wizard/route_client-reference-manifest.js",
+    "sha256": "ba52b4337034763bc41a2d734fb0955b4c8df65b7be162eb908b5927589f8487"
+  },
+  {
+    "path": "server/app/api/shopify/backfill/route.js",
+    "sha256": "55abdcd0210bb0b4756e3a8e0ed79f2a894f562e3cc04656016de590280c7b5b"
+  },
+  {
+    "path": "server/app/api/shopify/backfill/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/shopify/backfill/route_client-reference-manifest.js",
+    "sha256": "396747a0d1752157679a2e45d7be00390bb2f47e0e7c6c31b9f003447841c7a7"
+  },
+  {
+    "path": "server/app/api/shopify/incremental/route.js",
+    "sha256": "42379c49b341ab89f9bd77b4aef1d95088b78a8b9d3ace6c8af27fc96c8246f5"
+  },
+  {
+    "path": "server/app/api/shopify/incremental/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/shopify/incremental/route_client-reference-manifest.js",
+    "sha256": "2a6a80c710b82d212dbece9ddc1f4f8c1ae2d1fabd053b6ff37daf56dc729b30"
+  },
+  {
+    "path": "server/app/api/shopify/ingest/route.js",
+    "sha256": "300414e915b57b861a015f5e06b9554f1bd82b11e55f26c8afea7eee1474a72e"
+  },
+  {
+    "path": "server/app/api/shopify/ingest/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/shopify/ingest/route_client-reference-manifest.js",
+    "sha256": "3b381b50a3e8b817ad425ced10c6bf4b7c79b9064b508061b4b99eedb115db9d"
+  },
+  {
+    "path": "server/app/api/shopify/oauth/callback/route.js",
+    "sha256": "48234bf19689658257d41c62673b85a95ebeebd3a0e097eab2a6b2548e930cc5"
+  },
+  {
+    "path": "server/app/api/shopify/oauth/callback/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/shopify/oauth/callback/route_client-reference-manifest.js",
+    "sha256": "92259d5740388cfe98c90e37ba2070aeea47c2efa239093fab2a68e8109fb5cc"
+  },
+  {
+    "path": "server/app/api/shopify/oauth/start/route.js",
+    "sha256": "3f917e1c0a1865aecf44b604faca11e09ab668ad245f1f67365d18916c8ebaea"
+  },
+  {
+    "path": "server/app/api/shopify/oauth/start/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/shopify/oauth/start/route_client-reference-manifest.js",
+    "sha256": "76a0b63c4e661a49c2f82a140f33f91bf5649f723253a7691f45d14392147357"
+  },
+  {
+    "path": "server/app/api/shopify/smoke/route.js",
+    "sha256": "50c5df47f4be1b53cd9ebc95ea2d090502bcd24431b5accbeba9b09f6845d299"
+  },
+  {
+    "path": "server/app/api/shopify/smoke/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/shopify/smoke/route_client-reference-manifest.js",
+    "sha256": "8e63501f1d0143bb5ca5e7444638697eb1dec8239806c707244f1f52387677fd"
+  },
+  {
+    "path": "server/app/api/shopify/webhook-secret/route.js",
+    "sha256": "077c44ceaa3cc45c0202b97450384921ffdde178d8aa5fbefd23593b217e9c06"
+  },
+  {
+    "path": "server/app/api/shopify/webhook-secret/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/shopify/webhook-secret/route_client-reference-manifest.js",
+    "sha256": "61e211108e771c010af24f41ee7e5efd48685d89069038e6e6773257e3f9ed9c"
+  },
+  {
+    "path": "server/app/api/shopify/webhook-subscriptions/route.js",
+    "sha256": "7fe4370c839d222907be3810b20fd8b5012e61e6e4d559c8b0dabf053572f166"
+  },
+  {
+    "path": "server/app/api/shopify/webhook-subscriptions/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/shopify/webhook-subscriptions/route_client-reference-manifest.js",
+    "sha256": "05e3b1f8b4acc487c4dc31fb21d574ffa3a02107fc2886bf3b1f2899cf170527"
+  },
+  {
+    "path": "server/app/api/staging/schema-readiness/route.js",
+    "sha256": "d5f38c0dc881a2727922f3782c3d78874dee7ce52b738b1b507a15431829fb4c"
+  },
+  {
+    "path": "server/app/api/staging/schema-readiness/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/staging/schema-readiness/route_client-reference-manifest.js",
+    "sha256": "d29841c2d6eda178d05813dedcca96b7b218ef375df233a8562e346d678687aa"
+  },
+  {
+    "path": "server/app/api/tkid/origins/[...originPath]/route.js",
+    "sha256": "c3d5aa7bec0362f41b39fc995b083d4b160717121c0afe98901c71457f3c5316"
+  },
+  {
+    "path": "server/app/api/tkid/origins/[...originPath]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/tkid/origins/[...originPath]/route_client-reference-manifest.js",
+    "sha256": "50d1ca594741ed315e48fabf9b5c6b748bed1fad696ccac0700cea2a57cf8383"
+  },
+  {
+    "path": "server/app/api/tkid/sources/[...sourcePath]/route.js",
+    "sha256": "ffa6cfdf6c993353d738b6af606bbbc312992f2028783cb4a110b96061b021ce"
+  },
+  {
+    "path": "server/app/api/tkid/sources/[...sourcePath]/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/tkid/sources/[...sourcePath]/route_client-reference-manifest.js",
+    "sha256": "5750f170e6fa946d3a019b3ce9cf443eb85899cdcc884843578893745b7d3a47"
+  },
+  {
+    "path": "server/app/api/webhooks/shopify/route.js",
+    "sha256": "41e6d7e4c1de7466bc5168f1e324da284afb996585c68f98a574cc499b6636cb"
+  },
+  {
+    "path": "server/app/api/webhooks/shopify/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/webhooks/shopify/route_client-reference-manifest.js",
+    "sha256": "704c18efea91a055893bbe90bc6a9f46b816be561f6caa5a4fe509bb119dfef6"
+  },
+  {
+    "path": "server/app/api/work-items/[...workItemPath]/route.js",
+    "sha256": "8bdd68294820d12a378aa29659a92ecf9f1ae886010a48eb82e0f91569e3e5b5"
+  },
+  {
+    "path": "server/app/api/work-items/[...workItemPath]/route.js.nft.json",
+    "sha256": "a70239adf49cc8eca413ddf0ef6e424d3e6226a9a0009039e3a3a9f166bd9f6c"
+  },
+  {
+    "path": "server/app/api/work-items/[...workItemPath]/route_client-reference-manifest.js",
+    "sha256": "34ec774924294a7984c2dff61b539422393dab5b0d1ba562056ef799bdffb723"
+  },
+  {
+    "path": "server/app/api/work-items/acceptance-fixtures/ws019-m4-2/route.js",
+    "sha256": "980ccb0b02dcbb0e0a14a2c2f4fc7aee9b6b5de5b60e084c31c640a962598410"
+  },
+  {
+    "path": "server/app/api/work-items/acceptance-fixtures/ws019-m4-2/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/api/work-items/acceptance-fixtures/ws019-m4-2/route_client-reference-manifest.js",
+    "sha256": "e703bbe0cb0c3caa2b66650cebb635c9caacc74e0964a447a5a00952f2f97f8d"
+  },
+  {
+    "path": "server/app/api/work-items/route.js",
+    "sha256": "8dc2ef532d43e1c3c00a2ab33f5106b0ffd164050394a80bfeab4df3e3f26878"
+  },
+  {
+    "path": "server/app/api/work-items/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/api/work-items/route_client-reference-manifest.js",
+    "sha256": "630f94f8fb6c64b324deb9e0b9872c7cfa8870df2b3aa11d01702cafc32892ef"
+  },
+  {
+    "path": "server/app/auth/callback/route.js",
+    "sha256": "78e563b45dc0e2d426834b47f3241a12a85887864caa98685fcd3258848a3790"
+  },
+  {
+    "path": "server/app/auth/callback/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/auth/callback/route_client-reference-manifest.js",
+    "sha256": "0e02638b26afcca7c727a6ce989e96177416c0d022be0a2aee70f526f96d87d4"
+  },
+  {
+    "path": "server/app/auth/invitation-sign-in/route.js",
+    "sha256": "d6c478d18da8c4ca3c3fdc56711f39a29e34faefe1028679a72fd82de75d268c"
+  },
+  {
+    "path": "server/app/auth/invitation-sign-in/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/auth/invitation-sign-in/route_client-reference-manifest.js",
+    "sha256": "4865d37c4c1ad86a1ea898dd97e2b38ae6ea981c276159fb61ebef9632183421"
+  },
+  {
+    "path": "server/app/auth/invitation-switch-account/route.js",
+    "sha256": "2b61e2bf0ccb18b657c291bc1a58bde7d85370a042f5e7cd2caf2ef38972a427"
+  },
+  {
+    "path": "server/app/auth/invitation-switch-account/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/auth/invitation-switch-account/route_client-reference-manifest.js",
+    "sha256": "36401685330d6f84e19a980bbbc6f3b1b142c662ed4944fa5685025c7a67756e"
+  },
+  {
+    "path": "server/app/auth/sign-in/route.js",
+    "sha256": "6865deb44175db9759a7014d7a93693c7e2b8948ac82a73e013187ca6f335d4e"
+  },
+  {
+    "path": "server/app/auth/sign-in/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/auth/sign-in/route_client-reference-manifest.js",
+    "sha256": "de22da189de76a305a35cf457213cbe5b985bbb24b48c4edec8a14191f64c240"
+  },
+  {
+    "path": "server/app/auth/sign-out/route.js",
+    "sha256": "913417de04c12332226f9e06e1b59fbd44d36bb35d124e67b955fa3bd13af8ab"
+  },
+  {
+    "path": "server/app/auth/sign-out/route.js.nft.json",
+    "sha256": "828aca5fa92430de8d6929f7265df04829984e2e791428ca492264fe94c757f5"
+  },
+  {
+    "path": "server/app/auth/sign-out/route_client-reference-manifest.js",
+    "sha256": "ab4dc01da0914577c3b3dbb262a0edc1c44d574864a0bd0b5e39d765360a4885"
+  },
+  {
+    "path": "server/app/auth/signed-out/page.js",
+    "sha256": "118983ea63526f282a298f93a4f980783b308520c3dbf53ba9998c8d47ecc143"
+  },
+  {
+    "path": "server/app/auth/signed-out/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/auth/signed-out/page_client-reference-manifest.js",
+    "sha256": "fa867828946b4773633cd5274a02a97012024504fc5f5d977d0c2a821c4fd738"
+  },
+  {
+    "path": "server/app/auth/signed-out.html",
+    "sha256": "1f335e3e0fd4d83a9f84f6ef0930a0fd834f8e20d83480515a9d02ba68256ca4"
+  },
+  {
+    "path": "server/app/auth/signed-out.meta",
+    "sha256": "534b3025a76b5c03ece64e8282e30d0b7571c098307f6556a6d50a26366d9c75"
+  },
+  {
+    "path": "server/app/auth/signed-out.rsc",
+    "sha256": "d45ce4c81284fd213953c621b294241143a7c43c823f564792dd8e7b7c719295"
+  },
+  {
+    "path": "server/app/concepts/customer-workspace/page.js",
+    "sha256": "6bd300f9bdfa3da670d59412bc8bf25586e991f98d49c16271e3dbb4e2a90ed5"
+  },
+  {
+    "path": "server/app/concepts/customer-workspace/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/concepts/customer-workspace/page_client-reference-manifest.js",
+    "sha256": "529c9e0c4368c7fd93fec87aa5322e9b9844fc793243e8cecd4c4737fc919374"
+  },
+  {
+    "path": "server/app/concepts/customer-workspace.html",
+    "sha256": "90debf6133b861ec38cd7c4b8f88d2868f7c64f4e177ec6d5036dfa6534dfd82"
+  },
+  {
+    "path": "server/app/concepts/customer-workspace.meta",
+    "sha256": "5916031df194e656f2bf142140759a77fc8980502bc79fbb307de517f4c168ca"
+  },
+  {
+    "path": "server/app/concepts/customer-workspace.rsc",
+    "sha256": "8235b0aabf5ce053e6d5f5000cf57b7e8d59856c8d67b67ad5edbd47b02d6f6b"
+  },
+  {
+    "path": "server/app/concepts/mission-control/page.js",
+    "sha256": "439397cdf88447073c334d3966e61adc4145ac546d78b5a9ce6f1b3b96b44764"
+  },
+  {
+    "path": "server/app/concepts/mission-control/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/concepts/mission-control/page_client-reference-manifest.js",
+    "sha256": "79eca15af3091645440eee59b218054cb8fd8d9e6ebe9279fb6ea7edd7de3b1c"
+  },
+  {
+    "path": "server/app/concepts/mission-control.html",
+    "sha256": "4011ac869c228fd693fd71a0f059d1018efd484c776528b8589797c392bdbfab"
+  },
+  {
+    "path": "server/app/concepts/mission-control.meta",
+    "sha256": "cfbf3e0790c2eff2f6ccb0e4926141efafdd68bc49ff2158991e0fc9952744ce"
+  },
+  {
+    "path": "server/app/concepts/mission-control.rsc",
+    "sha256": "cdf240ae54a3e59dfafcaa0a26b59d253471d6d592e5e540a3ce0590074b40af"
+  },
+  {
+    "path": "server/app/concepts/offer-workspace/page.js",
+    "sha256": "e112c0881871ad5c1e31a548406a7742af3cfe2cff9969200aa691c40c1c374d"
+  },
+  {
+    "path": "server/app/concepts/offer-workspace/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/concepts/offer-workspace/page_client-reference-manifest.js",
+    "sha256": "bceab32373a5230108347c78a6e69137701dd42db8cfe7bd42ab61a8a86bb2d1"
+  },
+  {
+    "path": "server/app/concepts/offer-workspace.html",
+    "sha256": "343514716daec2971178db65a0a96e6bc5f1694368ca6ee668491a92f4c4cd1d"
+  },
+  {
+    "path": "server/app/concepts/offer-workspace.meta",
+    "sha256": "c0f9214622e1945078cdc2a212593f34bf46a41b95d480b90fd635df179f5f44"
+  },
+  {
+    "path": "server/app/concepts/offer-workspace.rsc",
+    "sha256": "a97b62282ece961d112ec56e97b97346886380ab367c344aebf55b17e410d509"
+  },
+  {
+    "path": "server/app/concepts/order-workspace/page.js",
+    "sha256": "43a18c03b155a797955b0a904e35e6deb3172cd68eaf10dded7e559778fce459"
+  },
+  {
+    "path": "server/app/concepts/order-workspace/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/concepts/order-workspace/page_client-reference-manifest.js",
+    "sha256": "2c160fb1c99102d809b98f2a4ae6691bb2804dc28b831c3a3e47f8e2499824da"
+  },
+  {
+    "path": "server/app/concepts/order-workspace.html",
+    "sha256": "085d77a9c81b53d5dce3a082967e68ead417fd8ef8de14659b49f5005020af51"
+  },
+  {
+    "path": "server/app/concepts/order-workspace.meta",
+    "sha256": "ef38cdd9171972f7a2008f4c6f3e312a90f96cd95fa9830ed94b8df0a57ec638"
+  },
+  {
+    "path": "server/app/concepts/order-workspace.rsc",
+    "sha256": "ead53f95df766c62129fe174b5d56cdc7e9bf7ae9f57437dfef371734f238569"
+  },
+  {
+    "path": "server/app/invitations/[id]/page.js",
+    "sha256": "96b9e576509acd031d973a2640bc336fd65fe113555955cd27a88fb7e2491483"
+  },
+  {
+    "path": "server/app/invitations/[id]/page.js.nft.json",
+    "sha256": "6bbcaa91610c740e2946786e2dc3e11024f41041ade7a01b89790d83d38aea32"
+  },
+  {
+    "path": "server/app/invitations/[id]/page_client-reference-manifest.js",
+    "sha256": "6a84020ea74eb94b2ceefcbdcd7cb0a35f014d6c4562b144b71f891ba54ab0a5"
+  },
+  {
+    "path": "server/app/invitations/page.js",
+    "sha256": "67a5ff679ec3e010fdc83dec1086467354402ac5fb210062a4fa0f282c604258"
+  },
+  {
+    "path": "server/app/invitations/page.js.nft.json",
+    "sha256": "d2f63db379a59618ceb43cce20610a4fe1c3024e3ac6f734f4b2fbd7e6faeb8a"
+  },
+  {
+    "path": "server/app/invitations/page_client-reference-manifest.js",
+    "sha256": "3122ce0e0493cb3ac97ee56ac53c1c62e94bcc4f59cbb27d2951dd889f4f5a16"
+  },
+  {
+    "path": "server/app/page.js",
+    "sha256": "d67dcd625b426e82b6b839e8644ed42a303fd78687fe640a9f33c758babba587"
+  },
+  {
+    "path": "server/app/page.js.nft.json",
+    "sha256": "3ed390eab7c94284e23ba6690eabb19e6c5681de1ca2483bf173c412bc84f0c0"
+  },
+  {
+    "path": "server/app/page_client-reference-manifest.js",
+    "sha256": "a3037428b88c2ef84a5d06e7d7f4d5013cd2313fdf64487ec0697326041989ac"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/advertisers/route.js",
+    "sha256": "b305eb17f5a8366318257f9a62006a11e2cc2746c2440f963e19795d275f2b28"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/advertisers/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/advertisers/route_client-reference-manifest.js",
+    "sha256": "c8e04489eabb4e85206b1da4cb8a8c548634378ee81413489bfaae63de32b421"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/advertisers/sync/route.js",
+    "sha256": "c280b37419216c0880824eb6f6b77bbda0ed49d744894d3b0255bf59a612c133"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/advertisers/sync/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/advertisers/sync/route_client-reference-manifest.js",
+    "sha256": "1aedc0041c343b6f180eb29dd7afc0e306b65b59e9d23a2324964704436515ed"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/affiliates/route.js",
+    "sha256": "b0d8b5c1cede00f64b9acffcb3050f7001b895dc5877b1951e03fc2aa8e2aa99"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/affiliates/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/affiliates/route_client-reference-manifest.js",
+    "sha256": "93f9fc462566db7e916506fda342f8bd0a0b740d3eda7046e513e2172c8bfced"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/affiliates/sync/route.js",
+    "sha256": "c76ed6591f636fbd186de4deb2bd09d074d73d11943c2640055f1da471d6a08c"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/affiliates/sync/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/affiliates/sync/route_client-reference-manifest.js",
+    "sha256": "f289d6b51a6d45967808e78ffc5fba86cfdd2062655a8df645a95f064e59fd42"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/connect/route.js",
+    "sha256": "26475d435a2957801ae3a7d9c2631a846a1f0c2e6e977534c6dd3206e90d17bf"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/connect/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/connect/route_client-reference-manifest.js",
+    "sha256": "634204847aab30769daa9fac7d0e50b503ed9c882b53fb9a92975b4c868cffe3"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/conversions/incremental/route.js",
+    "sha256": "9c5239ecff2dbd34aedd9e9be9087c620de9fcf5eff70c443d3eb8924ebc1df9"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/conversions/incremental/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/conversions/incremental/route_client-reference-manifest.js",
+    "sha256": "e3772b8aa198f5cc155168cef6b1a048f9b726a7f79759c20c1fc9c57e52ad33"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/conversions/sync/route.js",
+    "sha256": "470c42ccbf5f6ba128768398062961bb6a78f48d5c31eae5010123525ca39505"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/conversions/sync/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/conversions/sync/route_client-reference-manifest.js",
+    "sha256": "fd2fbf7e96c3c220f8a69e7260932b8a9609767ec88d209395e9593a96ba6303"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/offers/route.js",
+    "sha256": "f05210573b03eb4f96de92a832cf8b807298170da63ce7ebb17ba0a9e24aa945"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/offers/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/offers/route_client-reference-manifest.js",
+    "sha256": "2641618520585e8960f9749de207c50f5c83b83e222d765ace400c5e87e47dbc"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/offers/sync/route.js",
+    "sha256": "767ffd0c3449fd7ccaefadf49dd957862dbdb52fcf8e78fe39c79d759a643937"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/offers/sync/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/offers/sync/route_client-reference-manifest.js",
+    "sha256": "0ad2d4eeec9708e7fb570cda1f61dd69f2feca96eb617b4d88e37037dea4a89c"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/order-linkage/resolve/route.js",
+    "sha256": "5f3e634d644133ff8153709845e0261a7f433a45d37391ffa85a988fc44b02b9"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/order-linkage/resolve/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/order-linkage/resolve/route_client-reference-manifest.js",
+    "sha256": "a4cab866f4cdce391ece64e6d0e968de76757492dbc2a10738c47ed81af25f7e"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/scheduler/run/route.js",
+    "sha256": "68e1114d305420536730876b90243a76a809e5b3b3e18237acd07153df55d134"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/scheduler/run/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/scheduler/run/route_client-reference-manifest.js",
+    "sha256": "abdf4f3a5f8935b00d096db75f8d73e7ce05d04ba8ba48997f7a114afa8a66ef"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/status/route.js",
+    "sha256": "69ac95ae20ce9f292480de4db5c969a8122f8d4e7df362614a2837cc2ede46dd"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/status/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/everflow/status/route_client-reference-manifest.js",
+    "sha256": "f1d6190c7a8e02c9408915e8f19e0c6adeadc4374c0763d354952c322d07b3ac"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/accounts/route.js",
+    "sha256": "95219d21ece340882100a9d1ea7786aee9358fe36aa1654725efb19e3e73b99e"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/accounts/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/accounts/route_client-reference-manifest.js",
+    "sha256": "b9d874e4c62946a831f1e006d66933c501b770679a18f4401d28d02dcf459ab6"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/oauth/callback/route.js",
+    "sha256": "86b4c21714df8d87b79574f8a2ce3f7a92f22d8e8d4d112e48efb661986a6419"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/oauth/callback/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/oauth/callback/route_client-reference-manifest.js",
+    "sha256": "6be06ed46d17bd3a41f9790e4842f21424248339dc0fe7e05b88f5f83be48a36"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/oauth/start/route.js",
+    "sha256": "878e5cb6ad708687eca95e09c684982b4e65fe4318c2ab48cfd7d74123b5097f"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/oauth/start/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/oauth/start/route_client-reference-manifest.js",
+    "sha256": "7dec2a4da294c858eac412b9b60ee28b05e1aa007e737753c148b9aae2e07b5e"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/reporting-ingest/route.js",
+    "sha256": "fd0ac0b56807064c4a03e232346821ec0a7b6f925eb901353d4d9e7cac38c34a"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/reporting-ingest/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/reporting-ingest/route_client-reference-manifest.js",
+    "sha256": "ec306f18ccd2901634b299f70c869203d63688132b0709f3bd0d8c8fbc1e4fbd"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/reporting-proof/route.js",
+    "sha256": "e05504232cccff268a1c47f86901c7840b5d9cf9a93310175ed69ed31c796dec"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/reporting-proof/route.js.nft.json",
+    "sha256": "d65bb18e236e8cc474bd093d02c958b676a98c045fe182c4c4885b50d3d53f00"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/reporting-proof/route_client-reference-manifest.js",
+    "sha256": "920ac43922fb0ea0bfdb67f63ce4b53f78f28cccba0b02552c8d0144e176c82b"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/scheduler/one-shot/route.js",
+    "sha256": "bfc3528c9ca31877a6e4180f061f75d277339cfa4eaccba0eed74963ddce3183"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/scheduler/one-shot/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/scheduler/one-shot/route_client-reference-manifest.js",
+    "sha256": "046add9efe7938278c7b215bfeb4b1ef0c92c57bfbd0e63c364959bea5bd9ae1"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/scheduler/run/route.js",
+    "sha256": "06343cda508858dc29f41a273ef61c010645ccff5378a9409ac4f42931c2364f"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/scheduler/run/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/google-ads/scheduler/run/route_client-reference-manifest.js",
+    "sha256": "c6f10bb7eb9212370322e9798111d7c4e3ee992e0b071147ad1645f043082993"
+  },
+  {
+    "path": "server/app/v1/integrations/meta/oauth/callback/route.js",
+    "sha256": "1c947a83e1b8a2f2972544a20139ad2110ab2e826a8f3c82e9590771e376ab19"
+  },
+  {
+    "path": "server/app/v1/integrations/meta/oauth/callback/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/meta/oauth/callback/route_client-reference-manifest.js",
+    "sha256": "68719a9c8a7cbaa837b542ec685a20fc898a07baec5c585a5ff5d307d39f23f5"
+  },
+  {
+    "path": "server/app/v1/integrations/meta/oauth/start/route.js",
+    "sha256": "5c6b3b20aa1dc4a8319b01ece713ad635426fa65744413f79c967e7ed54bdb8a"
+  },
+  {
+    "path": "server/app/v1/integrations/meta/oauth/start/route.js.nft.json",
+    "sha256": "c471234664ea3f1e07e29213c5364ac165ec194a42c76a9b2b7ba02c9869cc39"
+  },
+  {
+    "path": "server/app/v1/integrations/meta/oauth/start/route_client-reference-manifest.js",
+    "sha256": "ba7a1f2f31fe5b6395587f9f426da2676d50073ce1b5d466013079387e6b3943"
+  },
+  {
+    "path": "server/app-paths-manifest.json",
+    "sha256": "da208551913c61e0a7bbd9c888e34f182cfbf718cd799dd33b9b9c06107dedb2"
+  },
+  {
+    "path": "server/chunks/1272.js",
+    "sha256": "eec94931f633a459435f9a56c361d7460d58b537fe3319b5cffb00f758d62606"
+  },
+  {
+    "path": "server/chunks/1368.js",
+    "sha256": "3fc682f8c333d3a9812fe7bd48e027605ae52666c1399af4fbeaac068b7668d6"
+  },
+  {
+    "path": "server/chunks/1507.js",
+    "sha256": "e66289944175b596ad0a3fe2a75ac7e0ba1e03b88c781fae300e4b7cc7773a4d"
+  },
+  {
+    "path": "server/chunks/1627.js",
+    "sha256": "5249d1fa9ccb4800d76c50899cf8f845f6d1557defd386b6d40a3aec730bf0bd"
+  },
+  {
+    "path": "server/chunks/1713.js",
+    "sha256": "a4e9c1e5837654244d55d9dfa9b0aaea5821f683ecb88722de4e1a3360bd4ac4"
+  },
+  {
+    "path": "server/chunks/1766.js",
+    "sha256": "a7abe83feb3365c8722f48a0e556c6fbba0e0fdbefd58d19a65667c03dd4ea9f"
+  },
+  {
+    "path": "server/chunks/181.js",
+    "sha256": "49ea6d9320be5389f5bde725cda93a65d369957fb9b6ccf41ee94b32c6e0af6f"
+  },
+  {
+    "path": "server/chunks/1950.js",
+    "sha256": "31ccdddbeed187a933273c3ad0e45f6f8d9547752609dfe99048bcb7c9b50459"
+  },
+  {
+    "path": "server/chunks/2215.js",
+    "sha256": "e7b336246a53c966ad024e6b03d9182dadbcc15b849c5c03b370540c0d9a0d6d"
+  },
+  {
+    "path": "server/chunks/2219.js",
+    "sha256": "ce1e66abdee30896667ce01f7fd2cd2e54abf81816de68fe686c3ffdb08fc44d"
+  },
+  {
+    "path": "server/chunks/2886.js",
+    "sha256": "a249d933f0c54f050b16f12380269a426a60c3356cf4c5fb94290506d15f72eb"
+  },
+  {
+    "path": "server/chunks/292.js",
+    "sha256": "ef324198e4f8dea0aa7b56aef1be8a01c5526fb53d954aa584d7461d4489f16c"
+  },
+  {
+    "path": "server/chunks/3729.js",
+    "sha256": "8fc7358f229fd5f3828cabf0e19737c3b6b476d3d4d38030ac7d99d217a822d0"
+  },
+  {
+    "path": "server/chunks/3839.js",
+    "sha256": "01d06d5c85717f2ac373591636ae10c2975652aed0631ae002fdf7550d849dd8"
+  },
+  {
+    "path": "server/chunks/3965.js",
+    "sha256": "694d7e77ae499c5e09d08ac25f5eac9fc90a2134a9103650d78049130fc0a355"
+  },
+  {
+    "path": "server/chunks/40.js",
+    "sha256": "fc295d8d15bbbe0e87750e18a9c04aaa3bf5a9d4a3d6e07b1776432f5d9577b1"
+  },
+  {
+    "path": "server/chunks/4364.js",
+    "sha256": "58f4fa6c2086e800aaa109e66c30bb9cd19abcc5baae9c5c1374bfbae1e687ea"
+  },
+  {
+    "path": "server/chunks/451.js",
+    "sha256": "7cd1904b29763b178272b693a844204b60ee6a45e6401aeea317715551517ec7"
+  },
+  {
+    "path": "server/chunks/4707.js",
+    "sha256": "30b77a86dab94086c13b0701c3111e941729c73a4b86626469ab44f0c3ab3445"
+  },
+  {
+    "path": "server/chunks/481.js",
+    "sha256": "7dfdea734573bdf157d5a0749e11b5d9a8fd5a66356575c5585b4ace15b6993b"
+  },
+  {
+    "path": "server/chunks/4873.js",
+    "sha256": "7587217b81c41d0265e04e70bf17091b18281a85bc2121b059e3e6c959b01136"
+  },
+  {
+    "path": "server/chunks/4892.js",
+    "sha256": "450b495f0627b35aeed662b6312eeee1b8eab6d4108935011f823ec94bfe65cd"
+  },
+  {
+    "path": "server/chunks/5464.js",
+    "sha256": "d411d4e3929e18dc8d690ef4ab090bc25f01a0a7dcc36783223facc7aa7ca1d1"
+  },
+  {
+    "path": "server/chunks/5633.js",
+    "sha256": "6cd05b5a022e559891b722fd1109c8216a60dae8c0113ecda8f390e3562dbd2c"
+  },
+  {
+    "path": "server/chunks/5807.js",
+    "sha256": "6e3e0747144cf1071c1ac320eb3144a84507bc260394ff60355d9027e9e4e121"
+  },
+  {
+    "path": "server/chunks/5951.js",
+    "sha256": "675f05995b13af59a296973bba0f1267844055ebb75d18dae00c38d26f23d3c3"
+  },
+  {
+    "path": "server/chunks/6014.js",
+    "sha256": "b0dcde32732dd04ac7af1ac77a0f5755bf94ee6935dcc943fc100564299406cf"
+  },
+  {
+    "path": "server/chunks/6096.js",
+    "sha256": "2d5dfa6245812d5bc082b43dca37ff46d07e85e5343b8655dda1eb8b63e322ac"
+  },
+  {
+    "path": "server/chunks/6514.js",
+    "sha256": "c485ce6fdae3b7b24a6342ccb9e0c0c7b2b3634bf4a4f9ffca2303ceb397263d"
+  },
+  {
+    "path": "server/chunks/6601.js",
+    "sha256": "7714eb963c0a7778697e28e73b54b272e592399d37edf85da0825cf6612b0ac2"
+  },
+  {
+    "path": "server/chunks/6602.js",
+    "sha256": "2b7aaf5724435d0a5700c662d6dd05fb15388fc499a240dcf92f6859a0628469"
+  },
+  {
+    "path": "server/chunks/662.js",
+    "sha256": "7b868cfb44afba0783e3d9ae44a7732b6d96f4dcbe8424aaf9fbe52e24449cc8"
+  },
+  {
+    "path": "server/chunks/6685.js",
+    "sha256": "0dd2e67354a979983bf5d504d175226e8d093c50f02c044df5333f4b21d65347"
+  },
+  {
+    "path": "server/chunks/6840.js",
+    "sha256": "3b22ee3328bf98fdd3bdc9d1f1a3eb82b62071aa3b9d4882f2a8f676df145180"
+  },
+  {
+    "path": "server/chunks/7203.js",
+    "sha256": "29f65b0d58ca773c403e4710a26db57e34a60755713d24bc8048f719b02f6576"
+  },
+  {
+    "path": "server/chunks/7410.js",
+    "sha256": "7c79c7aa9fe2affd119b84c31219a4bc8237554661acb575ed5c9002953e6354"
+  },
+  {
+    "path": "server/chunks/7569.js",
+    "sha256": "8b7f406a44fc9df9ccf86d27abcc613a8ca6960a3bc5349d422fc99d7c4e48d0"
+  },
+  {
+    "path": "server/chunks/7578.js",
+    "sha256": "753e2da98e7c61e83e115cf16a9a65f93d5ea29daa56a437338e7fe0957d879f"
+  },
+  {
+    "path": "server/chunks/7995.js",
+    "sha256": "5a0eaae584a588fbb511759bcfc4b6b57c4f53e84ad911d6a13ef2ff144e6d2e"
+  },
+  {
+    "path": "server/chunks/8221.js",
+    "sha256": "fe98bb85161f233b501d1280f1cb05a1fe225dc694b33282a9eece28b603cfe1"
+  },
+  {
+    "path": "server/chunks/8351.js",
+    "sha256": "2d6452a747f9854c10d14a2d73352aa9bf481dd3c6c7311a5e3707fb70a10c97"
+  },
+  {
+    "path": "server/chunks/858.js",
+    "sha256": "0ca5f6a03fd655d215a86046a49b163193ad1048ffa6140fb03a2a2c667b5eeb"
+  },
+  {
+    "path": "server/chunks/8724.js",
+    "sha256": "2a0d5c765292da3e9b2d5de8b2c34e26ef20d9020c5ae01c095fdb46c342d9c6"
+  },
+  {
+    "path": "server/chunks/8800.js",
+    "sha256": "e5746542497c995e83ad5150fe031b449c99c1cc72a5d37206c04ff8a80c8ef8"
+  },
+  {
+    "path": "server/chunks/9543.js",
+    "sha256": "cf4c0f0025e0be0056f4ca882d3a55f715f36fcfd9f7df10298ea6ab6d9c8102"
+  },
+  {
+    "path": "server/chunks/9814.js",
+    "sha256": "c05186eb72722430911f88c727c0aa1f5ba7845e08d613893fd5acf68c00235e"
+  },
+  {
+    "path": "server/chunks/9832.js",
+    "sha256": "ec05432c16c51ac3aac7ce34b7da9a6499570ba1574e6b1fdee80d907067add5"
+  },
+  {
+    "path": "server/edge-runtime-webpack.js",
+    "sha256": "1d4d9adefed01f14d2dd914ce5cb743cde6990ace1cd5e3a447a3aae554655ff"
+  },
+  {
+    "path": "server/edge-runtime-webpack.js.map",
+    "sha256": "bbba737112b423640d261b07e5bdf5037351728039ba5ef81cdf07e124db9fb0"
+  },
+  {
+    "path": "server/functions-config-manifest.json",
+    "sha256": "534028d7b971289da17a7fb7ade85e23cd096742e06fa5d7752eb63873d7cc45"
+  },
+  {
+    "path": "server/interception-route-rewrite-manifest.js",
+    "sha256": "fc5133e40acf09e6517b073ddd7b5c0c218d09938848902210f2cc13f08e1c81"
+  },
+  {
+    "path": "server/middleware-build-manifest.js",
+    "sha256": "5ef2899a842bc472a1ce09ec0941a6330c6fe69faed5369f49f0f4fdc81dfad3"
+  },
+  {
+    "path": "server/middleware-manifest.json",
+    "sha256": "93b0c5a77fd2a7a09cd2a17af60667e46a4c2ed7a696a7a23db5715a0fb08f65"
+  },
+  {
+    "path": "server/middleware-react-loadable-manifest.js",
+    "sha256": "2d3bc46565a496a0cc8297fc27956acf5699b0e7fcb19339554ac7ad7d830673"
+  },
+  {
+    "path": "server/middleware.js",
+    "sha256": "d1fb325eee568159850864ad94e6b0b51b134888afd409ac6cf564dc15204095"
+  },
+  {
+    "path": "server/middleware.js.map",
+    "sha256": "5bb7b2b43ffa97a9c7ed1d6488e81524e5e9d441a7efb95401cad7cf31310d1c"
+  },
+  {
+    "path": "server/next-font-manifest.js",
+    "sha256": "23d2940722ec004f484fdc51490925a62e7dbd72d58fecd4511ec449df72892c"
+  },
+  {
+    "path": "server/next-font-manifest.json",
+    "sha256": "4da47081905158917e642b08c6e7e62cb38483cf6ee49adc1f2aff75a38ca343"
+  },
+  {
+    "path": "server/pages/404.html",
+    "sha256": "152d1df82e7dc19cd48ecc2692da5ba99b92927af5567f21a78fa3f12bf262aa"
+  },
+  {
+    "path": "server/pages/500.html",
+    "sha256": "4d625cab28825c9153b31c29745e42c59a26de8f9321b4db5a829c155b27cab9"
+  },
+  {
+    "path": "server/pages/_app.js",
+    "sha256": "37959b788c74e6db6cb6e8ccbf550f191d3c537feb7e8cf098cada32a98a509a"
+  },
+  {
+    "path": "server/pages/_app.js.nft.json",
+    "sha256": "afa1d6ddb55eebd3765b92ff6eef1408d5c1457c756b224394cdfb5d54d87167"
+  },
+  {
+    "path": "server/pages/_document.js",
+    "sha256": "97bd92d5434df5756ebb9fb282bf1db6bb51b47ec5b6bb607d18f2153291fc9b"
+  },
+  {
+    "path": "server/pages/_document.js.nft.json",
+    "sha256": "f7b0ca40936828c228caee326d50a7bee4acf272d8aec17e98a28cafb5f8ecd9"
+  },
+  {
+    "path": "server/pages/_error.js",
+    "sha256": "c9b6b4d12b9b2a7f05cb1ab7b5d6417a405445f3544b6b1ef0ded3d6ba42599b"
+  },
+  {
+    "path": "server/pages/_error.js.nft.json",
+    "sha256": "36717e435e2769244be483e2932e0ad943d19661a69663084fafd971517567e3"
+  },
+  {
+    "path": "server/pages-manifest.json",
+    "sha256": "fd8230c49dec37f22f8280013828df11bb3ec8946f4fe562e6369dd1741ee1ea"
+  },
+  {
+    "path": "server/server-reference-manifest.js",
+    "sha256": "ce01006c00e1f63bcbfe41b3f7edd260d969b41d0a323b705c44e1ef9df13d8c"
+  },
+  {
+    "path": "server/server-reference-manifest.json",
+    "sha256": "4928f6c563d7a83476644ad46e41771d83c671220979ea021226e74a3fd36ee7"
+  },
+  {
+    "path": "server/webpack-runtime.js",
+    "sha256": "f21657d7dcf2867f1570cdbc5cfa215583f91e923e3485049665cefa83315827"
+  },
+  {
+    "path": "static/IrYtv65dtSYpcew9X3df5/_buildManifest.js",
+    "sha256": "ae7c4a1659901da00793b2b653d0128ff68811e3f2d3b02e0d9a05d30d56839e"
+  },
+  {
+    "path": "static/IrYtv65dtSYpcew9X3df5/_ssgManifest.js",
+    "sha256": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00"
+  },
+  {
+    "path": "static/chunks/1486-759ffe5b8b06d98f.js",
+    "sha256": "1720202c2c50a245c260c67414988aefb9c95770bdb9ac5b0ec010d45927e579"
+  },
+  {
+    "path": "static/chunks/2753-436627cef70fc993.js",
+    "sha256": "10004bd720af4d97e2d9a407619f27caabba0abb4a867470e427e4965f47ff0b"
+  },
+  {
+    "path": "static/chunks/4153-9d617a80554ef512.js",
+    "sha256": "40a959b0f35b0cec826579e8b6c441fef8275f3a240e3737a162a89c30ddd550"
+  },
+  {
+    "path": "static/chunks/502-13fbd58e661ba7d4.js",
+    "sha256": "b356a3e0e23b01188503b5e2ad43a4a361f49d1a930d034021112ad2cb970aa9"
+  },
+  {
+    "path": "static/chunks/5623-9c6327351fd05f50.js",
+    "sha256": "152f6888f10c5abb0356d453d8320fe9634ac650bbb4095f6eebf6812ee6822e"
+  },
+  {
+    "path": "static/chunks/5865-fdba47ad086d1785.js",
+    "sha256": "13a72f0eb21da49833801d8bfdc821c31c597ba57d009b47a104861729f44bc8"
+  },
+  {
+    "path": "static/chunks/5c26220e-8d893857e512bd72.js",
+    "sha256": "f1e7a83e98349f67eb7af4db75aad8111ef1a5bc129c44ac4cc278aff90c0cbb"
+  },
+  {
+    "path": "static/chunks/6347-7beb5dde4b1b5b4a.js",
+    "sha256": "e847013bab1546655426d9a1e2fb57cd66aa368db85c27cd4db1a4b44708c0bf"
+  },
+  {
+    "path": "static/chunks/6371-da63430545776ef1.js",
+    "sha256": "a3f773dfb3878ba80581322ea52fe5147c1477907277fd78285ec9551b9c2e2e"
+  },
+  {
+    "path": "static/chunks/6635-d221a0e57ffc1671.js",
+    "sha256": "19ad1fabb3a95cdc8e58b7f3d8250399304627b2370f7c90a859728990667f6a"
+  },
+  {
+    "path": "static/chunks/680-de525ccf36c59c81.js",
+    "sha256": "ee09e750b0f609a02d2aba822dd46ee449c6aa5a58f490d5febc30cb7c257220"
+  },
+  {
+    "path": "static/chunks/7482-0785635232806fe9.js",
+    "sha256": "efcc419d551f409bff55b1b6a4de5967238a1b888ba26f6fe088472f97de7a9c"
+  },
+  {
+    "path": "static/chunks/753-a3322c65827ea16e.js",
+    "sha256": "cca46316c48e3db042d4b2049faa50e535138ca8e7b749791180b4e3c893b123"
+  },
+  {
+    "path": "static/chunks/7542-a59e82d18e9ceb4d.js",
+    "sha256": "08b5000280b87fe51400eda42a5be31878fe61aa05844f154dc593d4107a3a07"
+  },
+  {
+    "path": "static/chunks/7809.87c831aab4cde79d.js",
+    "sha256": "88f9cf9ce19a05f2bc29c4fa588a7bc3fd04f6fec8498886092765559ebbc459"
+  },
+  {
+    "path": "static/chunks/781.efb245c118b9d5cc.js",
+    "sha256": "ab1efe45de5bb19e7fa7af9f01ffc22ed5af24e454fdd0d58dda371350842a12"
+  },
+  {
+    "path": "static/chunks/7953-64383e89c14354be.js",
+    "sha256": "d2f05386f6f5475cbf5feb0b28f020dc1766bf81cf043bad8c936d6c2cfac113"
+  },
+  {
+    "path": "static/chunks/8049-692b58eec44495e0.js",
+    "sha256": "91ef8a45834b616e2af6999dfb48665862606b0fa392825ead26e6cbdaf0e834"
+  },
+  {
+    "path": "static/chunks/8121-081901bca5bba868.js",
+    "sha256": "509ff91f67e6fe226ec605286ab9d0f91d662944581471e80ab2b14fe609a7f5"
+  },
+  {
+    "path": "static/chunks/8509-48d4c353637783d9.js",
+    "sha256": "9383e2f358f84aaa615d84a5eed0e60dc548d1544b507a33aa0d1a8e18f7ee9f"
+  },
+  {
+    "path": "static/chunks/8608-42f916ed6ebcd2d6.js",
+    "sha256": "445a0ffbed8ab36675431e65ad78cbe2df6d3f2b4288598459c83e8ec3bcec8c"
+  },
+  {
+    "path": "static/chunks/8873-d4a63c501fccb772.js",
+    "sha256": "a4a93c8f1c76d07948c1c75b07704c35ad0c825cb80f165b8041f215f58ebb23"
+  },
+  {
+    "path": "static/chunks/9449-7836e32f81003dfa.js",
+    "sha256": "1cfcefa3a10531270d4dbaab3f389d658673cdbe5c21186af796037217449171"
+  },
+  {
+    "path": "static/chunks/9780-be2174426f20912b.js",
+    "sha256": "15e89874371b5f0c041b8424fa1ccc1eebb77cb27c404a9594da99098f08fa9f"
+  },
+  {
+    "path": "static/chunks/app/(app)/activity/page-8a034e8e6b9a95ec.js",
+    "sha256": "8797ccd2c199f76cc7d8299de5925a03d7a13951f015f5c54f92fa043a2cfeb7"
+  },
+  {
+    "path": "static/chunks/app/(app)/branding/page-9b6f51a8dd42fc83.js",
+    "sha256": "e4664b540f9343f5267708fcfa75bcd1f1fb1764c4c5f71a40bde21a14d2a7bc"
+  },
+  {
+    "path": "static/chunks/app/(app)/clients/page-9b6f51a8dd42fc83.js",
+    "sha256": "e4664b540f9343f5267708fcfa75bcd1f1fb1764c4c5f71a40bde21a14d2a7bc"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/commerce/[connectionId]/diagnostics/page-c358029b3a71180a.js",
+    "sha256": "b325f60dab8ccb5c2b3dd3a5d25183dc858070980f9a65c5e991dc3014393093"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/commerce/[connectionId]/page-df89cedb65ec0ea4.js",
+    "sha256": "e2723690d0e1df8fa99219cec56a78185de986c49275a8a032f6e653b3249c64"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/commerce/[connectionId]/readiness/page-c358029b3a71180a.js",
+    "sha256": "b325f60dab8ccb5c2b3dd3a5d25183dc858070980f9a65c5e991dc3014393093"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/commerce/page-1256d56b66a28be6.js",
+    "sha256": "34345434c1c4f3d76b3b8bb248346feb11455fdbbba20060a126f70d6d1b2c61"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/marketing/[connectionId]/page-5f7198e0240ea917.js",
+    "sha256": "cc6ea8d0ce1bce0b4d0d52866aef036eb4beb7cfa4e612066710af83ddd3340d"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/page-5ed322d2a4b45257.js",
+    "sha256": "f838cdabfa2f4fdd5f96529a962bbe876b1f8757ed7b1ef84e58de1aceefcc87"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/readiness/page-aebc3a4555f8dbed.js",
+    "sha256": "4c217a43fb71e0570e43aa5f8678c7d954b0defc38e2723a32b53c2ba8ae5732"
+  },
+  {
+    "path": "static/chunks/app/(app)/connections/sync-runs/page-19466ff9ed38d912.js",
+    "sha256": "7b0952d77514cf554d4f5c8e02933b7e6ec08cca670bfa120973e0ec1a440c8a"
+  },
+  {
+    "path": "static/chunks/app/(app)/customers/[person_id]/page-a8b810613877d307.js",
+    "sha256": "a01b9adaf2216605e8c640dcaaae9d92c0ea8239b46de83f270e59798f4dc60c"
+  },
+  {
+    "path": "static/chunks/app/(app)/customers/page-1ec975807f05ba8f.js",
+    "sha256": "3034dd2f47cd8479a787a9d07c522d401256a64295a7bb1a816a7de3fc2faecd"
+  },
+  {
+    "path": "static/chunks/app/(app)/dashboard/chargebacks/exposure/page-592b8a72f92e848d.js",
+    "sha256": "f3c359f562bf0944496ac36f4e7f53cab287bb3bf86770f321e47be6a5af4281"
+  },
+  {
+    "path": "static/chunks/app/(app)/dashboard/chargebacks/page-8ab78d054e4569e9.js",
+    "sha256": "9db22edd532fe718b8bf4c3534ff57be1185cd88e89230ae1ec0738980c98f41"
+  },
+  {
+    "path": "static/chunks/app/(app)/dashboard/financial-import-monitor/page-33697d108165def8.js",
+    "sha256": "5c9f553aea7b598e2fe53cf846b94231f4f116907720e6967cab34e4112b71d9"
+  },
+  {
+    "path": "static/chunks/app/(app)/dashboard/financial-reconciliation/page-e67566cc7666efd8.js",
+    "sha256": "14cdc4c457e31e688b23a061c09083b388d9fe67949e417cce1c441058868c36"
+  },
+  {
+    "path": "static/chunks/app/(app)/dashboard/page-e2dd1333c7c2c895.js",
+    "sha256": "a0cf7037986a6b869c7c078f2d56aaa451f147afce608a579c81041ec76323b6"
+  },
+  {
+    "path": "static/chunks/app/(app)/dashboard/refunds/page-ae50f52b02802d1e.js",
+    "sha256": "a3a9e90cc2e89c654a91c90afca23886ed2423dfa92284899d822777f02386a8"
+  },
+  {
+    "path": "static/chunks/app/(app)/events/page-271966443abb8794.js",
+    "sha256": "33daab216a5a1017e7c302646ade594935d0a5daaed66e589d467df9a6c51f4c"
+  },
+  {
+    "path": "static/chunks/app/(app)/integrations/page-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/(app)/investigations/[investigationId]/page-1713e80759f280d0.js",
+    "sha256": "013a7d19f72c5a8331eda1a8ea2835cdc32d6b4c447d73717e6687910c8f18ce"
+  },
+  {
+    "path": "static/chunks/app/(app)/investigations/page-23af9df03880a991.js",
+    "sha256": "87167a4a0fd78d8d994374903333c58142ba659f6d2da09da4f49ce366da0a47"
+  },
+  {
+    "path": "static/chunks/app/(app)/journeys/[tkid]/page-143ca5bebddd5fe5.js",
+    "sha256": "a518ac9bad23c131f5f500b1b71b0a7c8d7d809730228edf6a10333c31141a85"
+  },
+  {
+    "path": "static/chunks/app/(app)/journeys/page-d2081e6961283251.js",
+    "sha256": "c4dc570c4d4ca8dd28f3d75b52254500afdbba8783e24e2bcbbefccb6cfeaa1e"
+  },
+  {
+    "path": "static/chunks/app/(app)/layout-993a274bb055e1b0.js",
+    "sha256": "21bea59ca2c5c60c6a617f8b855968f4be963cdebe29c09ecec7429d25872229"
+  },
+  {
+    "path": "static/chunks/app/(app)/money/page-e64b972a10e6bde4.js",
+    "sha256": "d3d1609b9555c1c311653a642a0efd32b05b9f682f5519d5b93a4f65584bda25"
+  },
+  {
+    "path": "static/chunks/app/(app)/notifications/page-ae1458e0139fae3f.js",
+    "sha256": "24d06df8dfe8dc53ebaaec2b88fc7ffda00b00464a5b6739cc0ff96d1ae9f703"
+  },
+  {
+    "path": "static/chunks/app/(app)/offers/page-4e9e00242ffdf694.js",
+    "sha256": "5ba473f5d8fcd6a348cd8c48d9f3713b05e53cf591c51f0e164451f0a09595da"
+  },
+  {
+    "path": "static/chunks/app/(app)/operations/page-615ed8d0e51fe793.js",
+    "sha256": "976d9b0e5197d1906457fe25b826391ac06a56e39d15653eecf98211e99099e1"
+  },
+  {
+    "path": "static/chunks/app/(app)/orders/[platform_order_id]/page-95dc39b272ed18eb.js",
+    "sha256": "8eee707b3ccedad8f1aa7640692a35f102fa8de97492fd897ebce69766c06a00"
+  },
+  {
+    "path": "static/chunks/app/(app)/orders/page-42747c354272b8fd.js",
+    "sha256": "e347633643db9a8dbbd5b870bb941a04bc8b912a747bebf21cb88fa33cb9a225"
+  },
+  {
+    "path": "static/chunks/app/(app)/overview/page-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/(app)/platform/[section]/page-4059718d6c9502fb.js",
+    "sha256": "2d15c3d3211c59dca8d5b32d3de677f8ca64a0ab348ea6dbead9c118a6ab1d61"
+  },
+  {
+    "path": "static/chunks/app/(app)/platform/clients/[accountId]/page-b3ca860d22b872b2.js",
+    "sha256": "68ab1b11ad49753c09bb3173e171808d3498282631ede4aab1413786af04bcf2"
+  },
+  {
+    "path": "static/chunks/app/(app)/platform/clients/page-942fb6ff34cc7f78.js",
+    "sha256": "429b22f9f0e60f51d3cf48db86e3fc2d8a9a1226f1d192668f6e372172bb5df2"
+  },
+  {
+    "path": "static/chunks/app/(app)/platform/connectors/page-00147913b138a3fb.js",
+    "sha256": "9b51295e4e1247f37e86f463fd43cd0a072368882825f40fcaf81937bcce0ca0"
+  },
+  {
+    "path": "static/chunks/app/(app)/platform/page-4f5524d7b84c3ec9.js",
+    "sha256": "e3b00df6800ea5cde9016705045625bf074c3b89514ec15960315f7a51cd3b2b"
+  },
+  {
+    "path": "static/chunks/app/(app)/platform/users/page-c809ed25e89a7b52.js",
+    "sha256": "bd66e625f48035badd2af25372e071d0d36a66c377bca432222f5f959d2f5b77"
+  },
+  {
+    "path": "static/chunks/app/(app)/platforms/page-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/(app)/reports/commas-attribution/page-698bce1e140b5f68.js",
+    "sha256": "233a14e907f96e629a76de85ac3d35abee7c87e1792600d0af80fbfbe18b8db3"
+  },
+  {
+    "path": "static/chunks/app/(app)/reports/page-9bebc503658bd73b.js",
+    "sha256": "a7e7f3dd66031a61bec9a5506ac535ff40563b75460ffd23a9bfe5b317f2593d"
+  },
+  {
+    "path": "static/chunks/app/(app)/scrubber/page-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/[integration]/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/everflow/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/gateway-wizard/page-09779e6af74ca34d.js",
+    "sha256": "e9b6fcfd31f09b667f6c9e0108a58bdd5b32f80752ad7edf4595ca06cf49ac49"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/konnektive/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/manual-postback/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/page-95dc39b272ed18eb.js",
+    "sha256": "8eee707b3ccedad8f1aa7640692a35f102fa8de97492fd897ebce69766c06a00"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/shopify/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/wowboost/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/wowpay/page-9206c7a6c021cc00.js",
+    "sha256": "4d65b17f844823a6776bb66577c036b2dc77b685780e0e020216deb9350f3925"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/integrations/wowsuite/page-38b128383ab388b8.js",
+    "sha256": "1b7d9173f955ac57d405b298037b2c42cf0dba28891afbef90145f8f82d69a2f"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/layout-ee3d1092c31678cc.js",
+    "sha256": "eae3cee94cbae2fcbe390b9b8ce2b6ea1311da54c7ad66860bd434632ab4b97d"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/merchant-fees/page-1951e18f6e77ab4e.js",
+    "sha256": "89d045098c409595a0c78b1de9730bad466d623f92b0f7d4d2ffb89d155fc949"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/page-9b6f51a8dd42fc83.js",
+    "sha256": "e4664b540f9343f5267708fcfa75bcd1f1fb1764c4c5f71a40bde21a14d2a7bc"
+  },
+  {
+    "path": "static/chunks/app/(app)/settings/product-costs/page-056c98f58d49f7b4.js",
+    "sha256": "c2ca147e9c09f296669f6d70c82065cca9eaf2de751b988d0d5f672a60163a6b"
+  },
+  {
+    "path": "static/chunks/app/(app)/setup/page-235eb17da66a6375.js",
+    "sha256": "491ec12da76cdf41fc924c86b3f6148c21c525fb1d56d0878fa0916fad1e6cd1"
+  },
+  {
+    "path": "static/chunks/app/(app)/team/page-9b6f51a8dd42fc83.js",
+    "sha256": "e4664b540f9343f5267708fcfa75bcd1f1fb1764c4c5f71a40bde21a14d2a7bc"
+  },
+  {
+    "path": "static/chunks/app/.well-known/oauth-protected-resource/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/_not-found/page-7335762d261be56d.js",
+    "sha256": "7c416ddf39d83b90f292790307f1bd3987e162ea8f73cfe7c4e22df4d4239574"
+  },
+  {
+    "path": "static/chunks/app/api/action-notifications/[...actionNotificationPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/action-notifications/acceptance-fixtures/ws019-m4-4/[operation]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/action-notifications/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/commas/m15-stranded-deep-recovery/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/commas/webhook-test-delivery/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/provider-confirm/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/provider-discovery/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/provider-prepare/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/shopify/controlled-webhook-proof/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/actions/shopify/webhook-remediation-readiness/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/admin/edge-tenant-bindings/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/audit-events/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/chargebacks/[id]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/chargebacks/exposure/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/chargebacks/portfolio/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/chargebacks/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/[...commercePath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/attribution-quality/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/commas/raw-evidence-audit/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/connections/[connectionId]/customer-source-audit/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/connections/[connectionId]/historical-import/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/connections/[connectionId]/historical-source-certification/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/connections/[connectionId]/historical-source-inventory/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/connections/[connectionId]/publication/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/connections/[connectionId]/sync-now/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/create-push-button-system-catalog/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/diagnostics-build/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/normal-continuous-acceptance/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/one-shot-shadow/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/ordering-verification/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/payment-providers/[connectionId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/payment-providers/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/product-mappings/approved-stem-offer/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/product-mappings/bulk/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/product-mappings/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/recover-ordering-evidence-only/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/recover-stranded-one-shot/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/redeliver-normal-continuous-acceptance/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/commerce/resume-ordering-evidence-only/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/cron/commas-scheduler/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/cron/everflow-scheduler/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/cron/google-ads-scheduler/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/cron/next29-scheduler/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/cron/payment-providers/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/cron/shopify-scheduler/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/customer-orders/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/customers/[...customerPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/customers/[customerId]/journeys/[journeyId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/customers/[customerId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/customers/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/edge/intelligence-v1/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/entities/[...entityPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/events/[...eventKey]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/events/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/events/stream/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/executive-dashboard/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/financial-import-monitor/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/financial-reconciliation/matches/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/financial-reconciliation/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/gateway-classic/[operation]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/health/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/home/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/identity/bootstrap/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/intelligence/action-history/[intentId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/internal/edge-intelligence-v1-staging-proof/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/investigations/[...investigationPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/invitations/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/mcp/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/mission-control/financial-series/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/mission-control/order-value/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/mission-control/profitability/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/next29/connect/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/next29/live-validation/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/next29/webhook/[connectionId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/next29/webhook-canary/[connectionId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/next29/webhook-characterize/[connectionId]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/notifications/[...notificationPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/notifications/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/offers/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/operations/summary/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/orders/[id]/profitability/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/platform/admin/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/platform/bootstrap-owner/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/product-costs/[...path]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/product-costs/profitability/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/search/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/session/admin-view/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/session/business-context/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/session/organization/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/setup-wizard/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/backfill/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/incremental/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/ingest/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/oauth/callback/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/oauth/start/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/smoke/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/webhook-secret/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/shopify/webhook-subscriptions/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/staging/schema-readiness/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/tkid/origins/[...originPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/tkid/sources/[...sourcePath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/webhooks/shopify/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/work-items/[...workItemPath]/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/work-items/acceptance-fixtures/ws019-m4-2/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/api/work-items/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/auth/callback/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/auth/invitation-sign-in/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/auth/invitation-switch-account/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/auth/sign-in/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/auth/sign-out/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/auth/signed-out/page-95dc39b272ed18eb.js",
+    "sha256": "8eee707b3ccedad8f1aa7640692a35f102fa8de97492fd897ebce69766c06a00"
+  },
+  {
+    "path": "static/chunks/app/concepts/customer-workspace/page-13f24afc3d4102f7.js",
+    "sha256": "aaba716c5e7cddf6e4cd6e97c138872a4ba321c4a8cbaa676ab7ea2e267d3500"
+  },
+  {
+    "path": "static/chunks/app/concepts/mission-control/page-e3a965e326bd3417.js",
+    "sha256": "e67b3b74b39eda8cede077ea883b4c2632e0fb8d6edc2c0e0ed9a459e07b4926"
+  },
+  {
+    "path": "static/chunks/app/concepts/offer-workspace/page-38e8f61ca36524a2.js",
+    "sha256": "d879436c430e95fac3a24ac36980d5963ec8589608746f4f5f7f213026ec07c5"
+  },
+  {
+    "path": "static/chunks/app/concepts/order-workspace/page-6a18c0e23b1e94ad.js",
+    "sha256": "cd9226236c3af34a05976c5786c337f8fb627bfccd25b70ff13553e3b23b8b5d"
+  },
+  {
+    "path": "static/chunks/app/invitations/[id]/page-8be067fd5aad53d0.js",
+    "sha256": "d9a1b2bb6bb7f3d07432b555eae94d73e482a4cfdc967d02f65f4755bbc1a836"
+  },
+  {
+    "path": "static/chunks/app/invitations/page-95dc39b272ed18eb.js",
+    "sha256": "8eee707b3ccedad8f1aa7640692a35f102fa8de97492fd897ebce69766c06a00"
+  },
+  {
+    "path": "static/chunks/app/layout-4894839e07440525.js",
+    "sha256": "5262244188da8d2be0272c061875c21abab2d3e6fa3af186c23f9b853178f916"
+  },
+  {
+    "path": "static/chunks/app/page-a773f053a3dcdbf2.js",
+    "sha256": "23a44139619a879f312172a2b4fe337d881f31265a3062418024d5ff338bfaa2"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/advertisers/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/advertisers/sync/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/affiliates/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/affiliates/sync/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/connect/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/conversions/incremental/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/conversions/sync/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/offers/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/offers/sync/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/order-linkage/resolve/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/scheduler/run/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/everflow/status/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/accounts/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/oauth/callback/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/oauth/start/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/reporting-ingest/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/reporting-proof/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/scheduler/one-shot/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/google-ads/scheduler/run/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/meta/oauth/callback/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/app/v1/integrations/meta/oauth/start/route-b6b5c512cd36e8cf.js",
+    "sha256": "ba25344b910a9daae686b1a4ed831d46b3ee5d12258a3238325bcd283eac37c9"
+  },
+  {
+    "path": "static/chunks/framework-669574de32e97bb5.js",
+    "sha256": "de4302eceac8da76e011915123275151261b5b282ca552686557ed0385615923"
+  },
+  {
+    "path": "static/chunks/main-aca21c2200129d42.js",
+    "sha256": "3556532b54ac91228b16714a08bbf3801ef4e73e93651a5c22474fa3a51a08f5"
+  },
+  {
+    "path": "static/chunks/main-app-f8e9ff56d2e594b5.js",
+    "sha256": "f7d16dc18114a3cb66e3b1ee07a8168dd3bedd99f2f21bca169d8bc93fb2a91d"
+  },
+  {
+    "path": "static/chunks/pages/_app-948845819143bee4.js",
+    "sha256": "7e76f2d3157d850e64659da01c547a76722dae4f8da287f1734be7e23e789ad2"
+  },
+  {
+    "path": "static/chunks/pages/_error-baa0474ccf107f46.js",
+    "sha256": "a23fc21c036af1db766f97ee72b32dfd9d477e28fa0bc7e89e467484bf3ff20e"
+  },
+  {
+    "path": "static/chunks/polyfills-42372ed130431b0a.js",
+    "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+  },
+  {
+    "path": "static/chunks/webpack-4a882bb25920a992.js",
+    "sha256": "b580a0b3f29ea6af323524e0ca4e7376b0fe874a80a9f3873993247766a7a2bd"
+  },
+  {
+    "path": "static/css/e4891055ffb18972.css",
+    "sha256": "07306d796e6723aefbd20677ce091db0fa0d5670603b3b9dbfa3be94da4251b7"
+  },
+  {
+    "path": "static/css/feb645c7e9147314.css",
+    "sha256": "e066f4a15ab818a513dd1b2fe81891fe58ccb0090eb12fc3a8416eadadc207d8"
+  },
+  {
+    "path": "static/media/247f518b374dfebf-s.woff2",
+    "sha256": "5f0b6a188c6e7e0be0dae66440ebf35e9d2bb44975c087ca94031d43a97dbdbc"
+  },
+  {
+    "path": "static/media/586e57b3d60ee73a-s.p.woff2",
+    "sha256": "b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38"
+  },
+  {
+    "path": "static/media/5d8150c9c1980af3-s.woff2",
+    "sha256": "67278d9f80ca49fbd23c1be15a0e541eb8fd4480ef4b48a4594ee48cf181039b"
+  },
+  {
+    "path": "static/media/67d05234e2c78330-s.woff2",
+    "sha256": "aa031584c23259a29684cd3a10827d44864fbcf3e1d60752e967ae296752a0dc"
+  },
+  {
+    "path": "static/media/ab9845246b4c52db-s.woff2",
+    "sha256": "5c1368cd7e58bef125af1148b03939442a276e2d030c1482bd4515bd85f09e00"
+  },
+  {
+    "path": "static/media/cf0b9ca3797ca3ed-s.woff2",
+    "sha256": "b79dfca183e19e3577c90b4add05baa6a75716d5e58bf61af6630a7412f57602"
+  },
+  {
+    "path": "static/media/df744196b66eb53f-s.woff2",
+    "sha256": "1932849ebef7791733ea0d5c776682404405972ca981bb307652585224b8d3c0"
+  },
+  {
+    "path": "trace",
+    "sha256": "0844ad1c7048e7ae7e923eed61552493148be1c9a3fc72469cadca4abe141adf"
+  },
+  {
+    "path": "types/app/(app)/activity/page.ts",
+    "sha256": "6a9c85f1744110e8a7835d853902c5ed6d20812327f964b50b99784f18817db2"
+  },
+  {
+    "path": "types/app/(app)/branding/page.ts",
+    "sha256": "73d7c1c3039e0fca99f9daf84e5e83ae1f0ad06686063a21c460c146503cd3a6"
+  },
+  {
+    "path": "types/app/(app)/clients/page.ts",
+    "sha256": "4157bc67c64457a3597e6d79eb5672c2ab4763340787b865d93c2d95f8de11df"
+  },
+  {
+    "path": "types/app/(app)/connections/commerce/[connectionId]/diagnostics/page.ts",
+    "sha256": "e0a63a29b0060b2e2d95a641c79c7f27565389d9efc1b9e5e5b63e4265ce249d"
+  },
+  {
+    "path": "types/app/(app)/connections/commerce/[connectionId]/page.ts",
+    "sha256": "4d7abc2005be35b4fff05f3b84b46626da3d0dc83425c29f30a1f736a7700848"
+  },
+  {
+    "path": "types/app/(app)/connections/commerce/[connectionId]/readiness/page.ts",
+    "sha256": "8bd55cbd3112ef32dddac73366480779c2dda492ae76b8fb7bb1c8ca4f14c016"
+  },
+  {
+    "path": "types/app/(app)/connections/commerce/page.ts",
+    "sha256": "389ed24542b1ccfcfca527559f9e88930a3b06a8df385593c88f45ac2f683593"
+  },
+  {
+    "path": "types/app/(app)/connections/marketing/[connectionId]/page.ts",
+    "sha256": "4ec14a1c5d1a07205d3271c262c3960136140aabd82c3b3fb68072f195aed1cc"
+  },
+  {
+    "path": "types/app/(app)/connections/page.ts",
+    "sha256": "3a1d00b8848e0df1ff604a6f70871069ceb3c4aa98b4e4bcffaa5bb037da2102"
+  },
+  {
+    "path": "types/app/(app)/connections/readiness/page.ts",
+    "sha256": "10e846697a46e5cc4c04af8f4379d95f448d12500e0e845713c329b819c4a635"
+  },
+  {
+    "path": "types/app/(app)/connections/sync-runs/page.ts",
+    "sha256": "7db24bef17a453237acfc31548d0d6ac3679a9123daf2cecd5f9bb5137997d31"
+  },
+  {
+    "path": "types/app/(app)/customers/[person_id]/page.ts",
+    "sha256": "6dd0ad90ad486f7a5eaca2ac509e1e852192f60d667a739d6777c70aa41ff0a5"
+  },
+  {
+    "path": "types/app/(app)/customers/page.ts",
+    "sha256": "b1f3c511aec36deaf1954f1b8fc759968c41c6f8d2e33a6bd43a875b1714f380"
+  },
+  {
+    "path": "types/app/(app)/dashboard/chargebacks/exposure/page.ts",
+    "sha256": "66220aa2dac25df44583c1889ad0d0a5b457604214653c31821613b098546c44"
+  },
+  {
+    "path": "types/app/(app)/dashboard/chargebacks/page.ts",
+    "sha256": "33f5793669818ce33c05ed12ccefae7baa92629a95d17629f2ddbf4d9db825dd"
+  },
+  {
+    "path": "types/app/(app)/dashboard/financial-import-monitor/page.ts",
+    "sha256": "cd61bb25fca974995e45a148ba9c5bc3636f6d5c513455004249e7f7767853a7"
+  },
+  {
+    "path": "types/app/(app)/dashboard/financial-reconciliation/page.ts",
+    "sha256": "db1d67a66db51c16a2c3eef6a846d515da1c77ec04fe9a488c5ac6eb8baa9c6d"
+  },
+  {
+    "path": "types/app/(app)/dashboard/page.ts",
+    "sha256": "f2050ecea6ad9fb9e79ebfce21f34d31e7447321160acef8b7d79d366cef6219"
+  },
+  {
+    "path": "types/app/(app)/dashboard/refunds/page.ts",
+    "sha256": "ab7330c86b34eec8f058583ad8887ac4516d8b6bb77ca25cc3f78e29132684a6"
+  },
+  {
+    "path": "types/app/(app)/events/page.ts",
+    "sha256": "62728918455ad06fb1286c5fa726b966e3988b44f6aab4aec4acd12f5088ac7f"
+  },
+  {
+    "path": "types/app/(app)/integrations/page.ts",
+    "sha256": "dcbf7c4e9dbff610f9ad88b8569c7267d68535d264d07e84797ee3b636c0515a"
+  },
+  {
+    "path": "types/app/(app)/investigations/[investigationId]/page.ts",
+    "sha256": "c8cf94a71eb2461d2850697fe20834ec669bed9910ff26ae69a6a0731358ebfd"
+  },
+  {
+    "path": "types/app/(app)/investigations/page.ts",
+    "sha256": "2f650ac1c8787ae0292f6da98880f8ea7a36980285d356ad0c566737f6f663eb"
+  },
+  {
+    "path": "types/app/(app)/journeys/[tkid]/page.ts",
+    "sha256": "70b0d1f99fe8114846a51bb96867dbe9072e9e3fc15c694486e21827f5b3acf8"
+  },
+  {
+    "path": "types/app/(app)/journeys/page.ts",
+    "sha256": "a198e083cfa6703f58311a905d5e93bb734a1c5d1865c50b90baaf5e031cd52d"
+  },
+  {
+    "path": "types/app/(app)/layout.ts",
+    "sha256": "a9c1192c64fe4afd7933a786e58c65fa7a41dc01d1d539817801a721f9bbbb0c"
+  },
+  {
+    "path": "types/app/(app)/money/page.ts",
+    "sha256": "0bdf7acfd77beae09cce5eb5b014136efa96504117b85ac348a1cbbd42879eea"
+  },
+  {
+    "path": "types/app/(app)/notifications/page.ts",
+    "sha256": "b84d47d1bcc8dc108833b4fd4efeccc1bd80901bcac7d55632edf79f40124cf4"
+  },
+  {
+    "path": "types/app/(app)/offers/page.ts",
+    "sha256": "86bf0fc600b60596493cc6bd5d277b8edf99b303563046c80a4a33e8ac0ab1be"
+  },
+  {
+    "path": "types/app/(app)/operations/page.ts",
+    "sha256": "dfe5d6677f40d06b7363dc089502bdb5b31a3b736aba8b5010fe59ae3274ecc8"
+  },
+  {
+    "path": "types/app/(app)/orders/[platform_order_id]/page.ts",
+    "sha256": "41be2e40f9ffdb8532ae6aabdf626962340f551e2baa9f3f2e62cbb4d7d1b686"
+  },
+  {
+    "path": "types/app/(app)/orders/page.ts",
+    "sha256": "7b1b6da027e015ea74e79e4f310353d4c3f8e07bc2da0c8571ed27ebf8e9d547"
+  },
+  {
+    "path": "types/app/(app)/overview/page.ts",
+    "sha256": "bcc6a7538428eed5664c71fee18eadc2281830cbd054ee7b00f2904802cdbe55"
+  },
+  {
+    "path": "types/app/(app)/platform/[section]/page.ts",
+    "sha256": "955441e00d8800872b6be2160ac32ad6d9a1d3355293ef069fcd69ad36a52dde"
+  },
+  {
+    "path": "types/app/(app)/platform/clients/[accountId]/page.ts",
+    "sha256": "0d4009205bc45ba911d00a7a5060499db19ca3c799b3f66245d557f5008fa47d"
+  },
+  {
+    "path": "types/app/(app)/platform/clients/page.ts",
+    "sha256": "e3afcf46d9b103680b1f4a584715ca23ce62de3ceaceddc7b6de160222a57859"
+  },
+  {
+    "path": "types/app/(app)/platform/connectors/page.ts",
+    "sha256": "a12fe016301748e8c4e8f81b42f01c37e94c4290c3cba81f265cb604fca96c28"
+  },
+  {
+    "path": "types/app/(app)/platform/page.ts",
+    "sha256": "1f85622c0e8989255164c7fec0a6f5eb79017114ce1912c96b5903b0618bf4ab"
+  },
+  {
+    "path": "types/app/(app)/platform/users/page.ts",
+    "sha256": "6681f71ffb7956477e8bdff56ae0afa64581d1511337c2a9b16eee670ae99c19"
+  },
+  {
+    "path": "types/app/(app)/platforms/page.ts",
+    "sha256": "755d2bb0697171ddbd303621c5c9d5882b8168fe04d4408cc0114a106f135701"
+  },
+  {
+    "path": "types/app/(app)/reports/commas-attribution/page.ts",
+    "sha256": "9b774f76cdd423de16fd38094d0b4f62a840393c092219a792efd3aa369a5e1a"
+  },
+  {
+    "path": "types/app/(app)/reports/page.ts",
+    "sha256": "195fdfeaa0b5f3cef9ea917bb5d35f1697570f466e3160ddd220879cbd5511d6"
+  },
+  {
+    "path": "types/app/(app)/scrubber/page.ts",
+    "sha256": "a27641585d874372bb69136477b926232c655c6569de8f5e3e4ca83c2fc43a1c"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/[integration]/page.ts",
+    "sha256": "8a8fa947ea9a8051c65384a1acfb5f844c7b7c37db5518a445054a2625d90b97"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/everflow/page.ts",
+    "sha256": "d9cb3e6a93783cfce2be08f7c32d0673cf0128007adbbd6b9550323c1b011e65"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/gateway-wizard/page.ts",
+    "sha256": "ccce4373b98b51823c0541434549fbe963784063bf345f7e1c61f93130a6265f"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/konnektive/page.ts",
+    "sha256": "229ead15d025a18d46f027ae91162acb1b585e3e80daae13d9aacf45cabd832b"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/manual-postback/page.ts",
+    "sha256": "089a339b9b377689f0c4d42eef418f9328f310091d494c04ccf9e09c998d20bd"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/page.ts",
+    "sha256": "70d9c3bc7885862fcfe16f13d705d8b8127f0b9fee103207eb6b6d94107b8a0f"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/shopify/page.ts",
+    "sha256": "196ad50fa4b77ca503d35f08a083c7db553940bb7b4f4022ee0d9ceda5437655"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/wowboost/page.ts",
+    "sha256": "63a1040d2d68a7309199655d601a1477f6c96bedeab8bcde1bf7cb91eeadbfb8"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/wowpay/page.ts",
+    "sha256": "b57af88f4189b00c8bcf04f02032dca0489b07a518cbc56bdc5abf3ec04168aa"
+  },
+  {
+    "path": "types/app/(app)/settings/integrations/wowsuite/page.ts",
+    "sha256": "d070ddf4ff5f284e534b968a6f032bee35a7837ae99b686c58c17f3bdaafb76d"
+  },
+  {
+    "path": "types/app/(app)/settings/layout.ts",
+    "sha256": "adb9c67d0ab7cfa3c7031791614a51a0638fb73c95c6498a5f0765fd4e2535d8"
+  },
+  {
+    "path": "types/app/(app)/settings/merchant-fees/page.ts",
+    "sha256": "09dccb1ccc1c7c68ba7eef33c55a13260f1682dbc1c58be4372dacf38092b6b2"
+  },
+  {
+    "path": "types/app/(app)/settings/page.ts",
+    "sha256": "ef513e943f40325bdfe9fc6589c6002c138b500d17bb0fc0dbacc45293e60e9c"
+  },
+  {
+    "path": "types/app/(app)/settings/product-costs/page.ts",
+    "sha256": "4cb89aa852b14c511a9e25d8d4c9dcaad2c2c873a0443d801012916db0fcf418"
+  },
+  {
+    "path": "types/app/(app)/setup/page.ts",
+    "sha256": "774df194b9fc74c96b7c10ea80d02fb331f5a11d796c5a2969e242e570747f64"
+  },
+  {
+    "path": "types/app/(app)/team/page.ts",
+    "sha256": "234c631b50686e593329ed2d491523c0a13b408ee6333f42ecc6fcc7b8e865f6"
+  },
+  {
+    "path": "types/app/.well-known/oauth-protected-resource/route.ts",
+    "sha256": "ba090674cdd8cf73673b7161019ab1d679518e0332a713d21d5a685e81a36afe"
+  },
+  {
+    "path": "types/app/api/action-notifications/[...actionNotificationPath]/route.ts",
+    "sha256": "0701715f86e301156566e7fbefd74d3af42864dd73cb4daad05da9b1330d9ee4"
+  },
+  {
+    "path": "types/app/api/action-notifications/acceptance-fixtures/ws019-m4-4/[operation]/route.ts",
+    "sha256": "754eebf2b0a7bc45b5f9d0ec6a5700386bc5a3868837be54faf3a3e78bf854d8"
+  },
+  {
+    "path": "types/app/api/action-notifications/route.ts",
+    "sha256": "b5e350ae354ae997484437b1b020a476e9df9adfd6b4ac5c0605de6fb47aea13"
+  },
+  {
+    "path": "types/app/api/actions/commas/m15-stranded-deep-recovery/route.ts",
+    "sha256": "37e9b46bfcb1c55048ef1ed462d066a4d21c0bcf468e4e3b03c924137dd22c0b"
+  },
+  {
+    "path": "types/app/api/actions/commas/webhook-test-delivery/route.ts",
+    "sha256": "24b89ceabca3e9af9119ed81aa5800cc1924c17ea8860b624ba9fd6de566d36a"
+  },
+  {
+    "path": "types/app/api/actions/provider-confirm/route.ts",
+    "sha256": "68ef12b6f6c1db907d39676b04e9a8e9a08d7561cca9cd0785b8c69998774c51"
+  },
+  {
+    "path": "types/app/api/actions/provider-discovery/route.ts",
+    "sha256": "46360094efaa58aa0fecf430384982cda4ab6710def11a5f64b8cbcdb9da410f"
+  },
+  {
+    "path": "types/app/api/actions/provider-prepare/route.ts",
+    "sha256": "c22aad5583a3932ffa6dd2705d03f68c501a29fab2fbbb498f355e56be0d937d"
+  },
+  {
+    "path": "types/app/api/actions/shopify/controlled-webhook-proof/route.ts",
+    "sha256": "f7d93e4219093f9a1046fa9dfcc29e39996e06405237b765df9465b244a79815"
+  },
+  {
+    "path": "types/app/api/actions/shopify/webhook-remediation-readiness/route.ts",
+    "sha256": "65441a02bdacff9e295bd7276fdc9f3f47bf739732e8afb09dba0753216de110"
+  },
+  {
+    "path": "types/app/api/admin/edge-tenant-bindings/route.ts",
+    "sha256": "17c0892a4da248fdaea3f5c78843ae1ee7a9f6b6b4d7bdee3a0e31ca981cbed5"
+  },
+  {
+    "path": "types/app/api/audit-events/route.ts",
+    "sha256": "4bc9ca1ab2422d51b2d6c57fcba2c6adb9e524c24acb063bffd542ba70e84014"
+  },
+  {
+    "path": "types/app/api/chargebacks/[id]/route.ts",
+    "sha256": "583721de1c7a53b5a704c2ceedba03538dfae7519fc6e41cd078ab0dedf52087"
+  },
+  {
+    "path": "types/app/api/chargebacks/exposure/route.ts",
+    "sha256": "93caebea340489236c32e7461fa9b0065cf62f39b33ffe5d7e2f17433a509e6f"
+  },
+  {
+    "path": "types/app/api/chargebacks/portfolio/route.ts",
+    "sha256": "57ed5ea6401b14609af1900b5d5deb7a18dfa332ca6a42a26556276751d61c67"
+  },
+  {
+    "path": "types/app/api/chargebacks/route.ts",
+    "sha256": "1fab56747b284ba17ecff3039959cec12f679d011e5a78369c33c7db9045f9c7"
+  },
+  {
+    "path": "types/app/api/commerce/[...commercePath]/route.ts",
+    "sha256": "aaa69cb21751a07c23c84d2c4fa69dc931bea3c9508c24e7cf9199f187d632bd"
+  },
+  {
+    "path": "types/app/api/commerce/attribution-quality/route.ts",
+    "sha256": "00b4a9cb08d07cad617f0facab60861c323413196c6d2a6dcab32e82cd66c4ef"
+  },
+  {
+    "path": "types/app/api/commerce/commas/raw-evidence-audit/route.ts",
+    "sha256": "e5ac83a7e88fa5cb897614fbdcaeb59c4c2c0b2e6ee9166ffad291d6c67c63db"
+  },
+  {
+    "path": "types/app/api/commerce/connections/[connectionId]/customer-source-audit/route.ts",
+    "sha256": "a13c2656c1a1ae84072efecd40fc81762a80ccea0369717b01359e8b038c502b"
+  },
+  {
+    "path": "types/app/api/commerce/connections/[connectionId]/historical-import/route.ts",
+    "sha256": "5cbb688ae22abe29c1f1c21cf1c04131e29bead9ce77b733bf9178feef30d7a6"
+  },
+  {
+    "path": "types/app/api/commerce/connections/[connectionId]/historical-source-certification/route.ts",
+    "sha256": "20c7ae220dcb503d98a125b157b1cca65d072160808c399a6240343b2899b9dc"
+  },
+  {
+    "path": "types/app/api/commerce/connections/[connectionId]/historical-source-inventory/route.ts",
+    "sha256": "d5a8e426e8873f2688603c0fd8d658d13835f047ff52978e475236da84632d66"
+  },
+  {
+    "path": "types/app/api/commerce/connections/[connectionId]/publication/route.ts",
+    "sha256": "1a49467ad781db95e63c92864b6f067d50ce2c7e43cc50774b11ae20dcb34be0"
+  },
+  {
+    "path": "types/app/api/commerce/connections/[connectionId]/sync-now/route.ts",
+    "sha256": "9735dbc4bb6f0d75c54c276be9423a7bbee932c853e0d0e9ba8918883e9929ed"
+  },
+  {
+    "path": "types/app/api/commerce/create-push-button-system-catalog/route.ts",
+    "sha256": "a6375846710c5942909c247bfd50413b90a3f95484ef48cf156d92cb428f5937"
+  },
+  {
+    "path": "types/app/api/commerce/diagnostics-build/route.ts",
+    "sha256": "c3c9b9591887c0fdbe966d77149161bfd3e679b6908d333871fde3eb5195aec3"
+  },
+  {
+    "path": "types/app/api/commerce/normal-continuous-acceptance/route.ts",
+    "sha256": "201812958e42d6fae24d1c2b904b9f961e38bd54db3730300abcd656352ca653"
+  },
+  {
+    "path": "types/app/api/commerce/one-shot-shadow/route.ts",
+    "sha256": "81fb8acbbe9edf5fdfe50d2a4d2b829a7fb8e9113ea461a9a110ebf86b75cad4"
+  },
+  {
+    "path": "types/app/api/commerce/ordering-verification/route.ts",
+    "sha256": "5db759af007b8b711a3901c9721189aa8e292b071c6e85a3f8f522b2b05cba8c"
+  },
+  {
+    "path": "types/app/api/commerce/payment-providers/[connectionId]/route.ts",
+    "sha256": "86bc882eaa990be1889db832b38cf0b3b0f598e6525d648d78445d866825d1ac"
+  },
+  {
+    "path": "types/app/api/commerce/payment-providers/route.ts",
+    "sha256": "1acca1464a4f9f2993c4003959b45977354a5cf8e3cb76aefacb76e46d07377c"
+  },
+  {
+    "path": "types/app/api/commerce/product-mappings/approved-stem-offer/route.ts",
+    "sha256": "1c04e4f07b407cd61d3270495da727dccdc01ee654533dbe802bf59528f23489"
+  },
+  {
+    "path": "types/app/api/commerce/product-mappings/bulk/route.ts",
+    "sha256": "c423ea3ad509b47f03b00d176b17a0fbe30bac37cb836f590c80833ff8fec647"
+  },
+  {
+    "path": "types/app/api/commerce/product-mappings/route.ts",
+    "sha256": "86b642966368eeb547b993b339308ac7ef6a60f3944dd2dad48964bea6b18c8a"
+  },
+  {
+    "path": "types/app/api/commerce/recover-ordering-evidence-only/route.ts",
+    "sha256": "0e8bf1de9f503822bb73cbf9d0f13475aa9d3dbb9a1a67f8532412c7934addda"
+  },
+  {
+    "path": "types/app/api/commerce/recover-stranded-one-shot/route.ts",
+    "sha256": "e1adf4d392513ddb66d690cd8015c1836f5d5792f7cd9665d3c306baaac5a51f"
+  },
+  {
+    "path": "types/app/api/commerce/redeliver-normal-continuous-acceptance/route.ts",
+    "sha256": "098be400bff2d6786591ade6c5c831d57cbf1d036ceee463b4ed07b2334e7b72"
+  },
+  {
+    "path": "types/app/api/commerce/resume-ordering-evidence-only/route.ts",
+    "sha256": "2ed20ccf7ce907ded72f2d50c456b3efd00ac5fbac25c936435a0911534b144e"
+  },
+  {
+    "path": "types/app/api/cron/commas-scheduler/route.ts",
+    "sha256": "47fe9f452e4aab13dad0768dd65f9263b159816f57522b7fc633ac753b96d714"
+  },
+  {
+    "path": "types/app/api/cron/everflow-scheduler/route.ts",
+    "sha256": "b7eb2cde639cc6a837cb9da37025c5fdd2aaf2c7f13dcf920565d4756f73c0c3"
+  },
+  {
+    "path": "types/app/api/cron/google-ads-scheduler/route.ts",
+    "sha256": "572368fc4519c80b3362cbc3eec0d6074f0f6993720fdd846e91b627c0c1e420"
+  },
+  {
+    "path": "types/app/api/cron/next29-scheduler/route.ts",
+    "sha256": "abd6896d51bd0058b1d7c7b92445afa41f4af099f0d949d6fc56ca5a819ab2b4"
+  },
+  {
+    "path": "types/app/api/cron/payment-providers/route.ts",
+    "sha256": "aec2c37a08313541dec120fb5a7f699ba121bf35977d4848cfbf69b8a9248b47"
+  },
+  {
+    "path": "types/app/api/cron/shopify-scheduler/route.ts",
+    "sha256": "203b68659346d57431f2c46b605811ab83977d9b604fa50e362bbbebb25c335c"
+  },
+  {
+    "path": "types/app/api/customer-orders/route.ts",
+    "sha256": "e5e6ad9e6706e1de49f474e23d374b6969947e03ed120d3b37efd44ef29db0f5"
+  },
+  {
+    "path": "types/app/api/customers/[...customerPath]/route.ts",
+    "sha256": "485571d87cfd03c6be3eae33208a7abbe04dd6619c7348c356f8df698e426044"
+  },
+  {
+    "path": "types/app/api/customers/[customerId]/journeys/[journeyId]/route.ts",
+    "sha256": "3ee1d27e291ae3da224ff02d078c1c5ca66cc2496eb2b1bb71100c063595d1bc"
+  },
+  {
+    "path": "types/app/api/customers/[customerId]/route.ts",
+    "sha256": "f00c53feb1e42d71b7c4e02144f386117060efe8c8671c69ced698e660d927c1"
+  },
+  {
+    "path": "types/app/api/customers/route.ts",
+    "sha256": "e14bc0484fce363b581e860ec7242c14dc961de075939b9c2387ab121503cdb7"
+  },
+  {
+    "path": "types/app/api/edge/intelligence-v1/route.ts",
+    "sha256": "35c9b56735fc91d0ef086932b209b1844bd0226ae0de45796260f7ab950e423d"
+  },
+  {
+    "path": "types/app/api/entities/[...entityPath]/route.ts",
+    "sha256": "534eb6985e611683551f36e4b61751833b5ab0e03736fccbf1a052930b9195d3"
+  },
+  {
+    "path": "types/app/api/events/[...eventKey]/route.ts",
+    "sha256": "8c2d9476f4233df18160c891825477be1a32e9a401c7804c745966275c7d05e8"
+  },
+  {
+    "path": "types/app/api/events/route.ts",
+    "sha256": "8a3de4983fd88afacda22b9270dd5fcd9d079abbb9580bd87ab0a8e477c8dd0c"
+  },
+  {
+    "path": "types/app/api/events/stream/route.ts",
+    "sha256": "ebcd8b8bae5d6a4e70024d2239bd30530dcc24cbe9c8a9731601bf636a3e0f19"
+  },
+  {
+    "path": "types/app/api/executive-dashboard/route.ts",
+    "sha256": "e218f55bb810677ebc15a9f9500b07665ccd0fb0ce26af046062b6d8b945b90c"
+  },
+  {
+    "path": "types/app/api/financial-import-monitor/route.ts",
+    "sha256": "f64a0523791a63279b8c6d4f6381aa033ba8d2e8e3721a6ed391f2e38146c802"
+  },
+  {
+    "path": "types/app/api/financial-reconciliation/matches/route.ts",
+    "sha256": "3f39df2d6663045f6db8df9e3f3890eaa6570f90da838e37bbde8599daf334ce"
+  },
+  {
+    "path": "types/app/api/financial-reconciliation/route.ts",
+    "sha256": "9d606d7a1a8598aa385d7f7e510bdeea893a638fe75f700424ac492aa54d7ade"
+  },
+  {
+    "path": "types/app/api/gateway-classic/[operation]/route.ts",
+    "sha256": "e7d18f18202de421590b5c84aee4d04c2add95ea3f80592ad27dbc46d2b3be2e"
+  },
+  {
+    "path": "types/app/api/health/route.ts",
+    "sha256": "3f67d651b635f2bbe09b7392882f434271b4cbc629c684ab7166a52c56859ad8"
+  },
+  {
+    "path": "types/app/api/home/route.ts",
+    "sha256": "d300b4d66697dc2a5f7d1bb779aa3bec8341586dfc3e672ae4badf81c5436d9e"
+  },
+  {
+    "path": "types/app/api/identity/bootstrap/route.ts",
+    "sha256": "35931d5e87acce0e32c9c92003ccd2f34495f319d8e03c165a3b8c8528b5cb1c"
+  },
+  {
+    "path": "types/app/api/intelligence/action-history/[intentId]/route.ts",
+    "sha256": "24748126db3aa261ffb13ae1436ab5cea73afeb08c3c20bfcac97dc855c2dd44"
+  },
+  {
+    "path": "types/app/api/internal/edge-intelligence-v1-staging-proof/route.ts",
+    "sha256": "d23ed6a91b09325643add90e7a132e6dbe2143f29da03fc96a36a516806558c6"
+  },
+  {
+    "path": "types/app/api/investigations/[...investigationPath]/route.ts",
+    "sha256": "1b68a053a554726ae65a8bd984f1b4027c4f26ac6f12df04f51e4cc9fd1ec67d"
+  },
+  {
+    "path": "types/app/api/invitations/route.ts",
+    "sha256": "35f4005329c9971a1314dcea9d7f738ce85c25282c023b06469ed993a51d6b03"
+  },
+  {
+    "path": "types/app/api/mcp/route.ts",
+    "sha256": "422b4d9992496d7e891a95ff205e6e59146db6ec8619422ed518cbdb9310977c"
+  },
+  {
+    "path": "types/app/api/mission-control/financial-series/route.ts",
+    "sha256": "b335fd47779db386557f91e1c00437cf599e2c96e721ead84d7356952535a780"
+  },
+  {
+    "path": "types/app/api/mission-control/order-value/route.ts",
+    "sha256": "74a0ba69ba15bc8df8cc890a985789ca68474b113cc509b3549a6fcad006dc28"
+  },
+  {
+    "path": "types/app/api/mission-control/profitability/route.ts",
+    "sha256": "73c7c3e3e5e74fadf1cea34d0595baa532ccfcee485269e96f359283d2129d3f"
+  },
+  {
+    "path": "types/app/api/next29/connect/route.ts",
+    "sha256": "a11ec5a4635903f0cc08cb3bc35a1d1070953e15fc9fc6e201601da62084065a"
+  },
+  {
+    "path": "types/app/api/next29/live-validation/route.ts",
+    "sha256": "974d51cb879a3f73216519533816497ee7ac68576b689ecf5aa3e32bdce2b277"
+  },
+  {
+    "path": "types/app/api/next29/webhook/[connectionId]/route.ts",
+    "sha256": "bf73ea01f8a3c6cfe428ae9d55262b510d7da146326ddae09ee7aaf7d4310070"
+  },
+  {
+    "path": "types/app/api/next29/webhook-canary/[connectionId]/route.ts",
+    "sha256": "35151bc175d4e7ef02c446ec7bbdf671d404b36f764019c963ac022bf49820d0"
+  },
+  {
+    "path": "types/app/api/next29/webhook-characterize/[connectionId]/route.ts",
+    "sha256": "950805273c504bccac2f481fd5ee86677497a207ce23ba4477989ff99dce2f07"
+  },
+  {
+    "path": "types/app/api/notifications/[...notificationPath]/route.ts",
+    "sha256": "f4ad67675fd1e467e0106ef495b4c3b2ee49a0c5adf3a0bca7507b6d3c2e7ec2"
+  },
+  {
+    "path": "types/app/api/notifications/route.ts",
+    "sha256": "6ada81e1b4e514376abed0eb1ff3fd13f4142bf6843facef68bff116f169ad7e"
+  },
+  {
+    "path": "types/app/api/offers/route.ts",
+    "sha256": "ae7ebfbfbcada80a2f90b3d2a1226b9ca38dd84df5c5a97691a750a802998b03"
+  },
+  {
+    "path": "types/app/api/operations/summary/route.ts",
+    "sha256": "31c50f0b731bb1cf51cc0b36747222999cdc8ec5523a83779cd037b9fe476614"
+  },
+  {
+    "path": "types/app/api/orders/[id]/profitability/route.ts",
+    "sha256": "64b307ded5cc01d9bdba16dface774b98f8d04e09f6dca78bff43dff58116644"
+  },
+  {
+    "path": "types/app/api/platform/admin/route.ts",
+    "sha256": "03990fe1857fa9d6e13f9819b55c8640a556d6c3748d14952d8803da5187d91b"
+  },
+  {
+    "path": "types/app/api/platform/bootstrap-owner/route.ts",
+    "sha256": "2303a2cdc97064fe277aaa7b50b179bbcd0117797078327eb87334690fe8c134"
+  },
+  {
+    "path": "types/app/api/product-costs/[...path]/route.ts",
+    "sha256": "4d629c8243ad209d1e24f45e7f1b06b904c8f3363c1fd703aea887ab7b718b43"
+  },
+  {
+    "path": "types/app/api/product-costs/profitability/route.ts",
+    "sha256": "cc06c1565690208b8486d6a046c081f4f6e46b28d7bb92ecfdf24135ab07bb19"
+  },
+  {
+    "path": "types/app/api/search/route.ts",
+    "sha256": "2d5568d2bcb86f1f6d3b0b306dfa303b8e41173e55292e39aa950213d35cbc1a"
+  },
+  {
+    "path": "types/app/api/session/admin-view/route.ts",
+    "sha256": "de0764796774ce5fb88beefd50a786c0beb429e013b85820391054a7ece33fd7"
+  },
+  {
+    "path": "types/app/api/session/business-context/route.ts",
+    "sha256": "cdfa69c1d0f7f28de0ad4c003d98d6d8630e6e3f1f0169b119c1befe806f5386"
+  },
+  {
+    "path": "types/app/api/session/organization/route.ts",
+    "sha256": "2a677a1ed2a31c8637ce138081f2517f05e8eb0af935fa875eed7f6df8dd0d97"
+  },
+  {
+    "path": "types/app/api/setup-wizard/route.ts",
+    "sha256": "60f45f563e5fe29731d46421e6ce13b6789f5947e0a261d8c6918ca1b05e8288"
+  },
+  {
+    "path": "types/app/api/shopify/backfill/route.ts",
+    "sha256": "8c3478d3ebdf4ca72c1bfcca4fae4409b06850131a7ebee3ea6e15e3fad6e856"
+  },
+  {
+    "path": "types/app/api/shopify/incremental/route.ts",
+    "sha256": "5b30063e3cc7e0d9cbfbbdab89c8ac3dc2bb8823b3a971b3ad526a93af916d0e"
+  },
+  {
+    "path": "types/app/api/shopify/ingest/route.ts",
+    "sha256": "f849c0cbf457f71983801cba72ea6ed36a20897f098522e8c9113699e49f3b82"
+  },
+  {
+    "path": "types/app/api/shopify/oauth/callback/route.ts",
+    "sha256": "be26a5c84386028acef30ce6bbc582d15d5500cf9b1c2a1a26f8ec8efdcbbec4"
+  },
+  {
+    "path": "types/app/api/shopify/oauth/start/route.ts",
+    "sha256": "ef8faeaeaf730e55fb36b64ca7c66a0c4275db5ab3062d513e1c4526be266764"
+  },
+  {
+    "path": "types/app/api/shopify/smoke/route.ts",
+    "sha256": "58d3aa616e09ef9644a1e5602e232e12e0482b29d13adea9b12305433d9f8c19"
+  },
+  {
+    "path": "types/app/api/shopify/webhook-secret/route.ts",
+    "sha256": "40178ca50d13ee2ed4f4ec98bb982eeec5f8f89edd920d435fb0c1845acf587f"
+  },
+  {
+    "path": "types/app/api/shopify/webhook-subscriptions/route.ts",
+    "sha256": "6ad55a10d9ae285d4b83e5ab0a7cdd0ce6cabac8039907af20c811b548d7de6f"
+  },
+  {
+    "path": "types/app/api/staging/schema-readiness/route.ts",
+    "sha256": "79475ef0755b93881df2f00de468882ebbac5267aef1121adc51918c9455b9f0"
+  },
+  {
+    "path": "types/app/api/tkid/origins/[...originPath]/route.ts",
+    "sha256": "1ac8f19a3a3f7713c9834fd8207906f807c9f36247222c6d09c6e932641f8b3a"
+  },
+  {
+    "path": "types/app/api/tkid/sources/[...sourcePath]/route.ts",
+    "sha256": "f7a898c6ba6f18669c7c3373fac8f3b999dada416a04f8167d24a16b33458569"
+  },
+  {
+    "path": "types/app/api/webhooks/shopify/route.ts",
+    "sha256": "82bbf2b0f70394afa8b6caa6e4df5409a4f86a4c114ad28626188c6402e3fc01"
+  },
+  {
+    "path": "types/app/api/work-items/[...workItemPath]/route.ts",
+    "sha256": "9d6cce84c8c015ef70cb78ee8931805181b3ffd03a9c4765645d1baaad6fd714"
+  },
+  {
+    "path": "types/app/api/work-items/acceptance-fixtures/ws019-m4-2/route.ts",
+    "sha256": "7f10d26e26323c6b8aa68846b6366086104ff3748eb723f4c409983f673b837a"
+  },
+  {
+    "path": "types/app/api/work-items/route.ts",
+    "sha256": "f44cee8a31281e4ef1c50de2d6a7056c4ffb7fafad8151d13ca927e99709975f"
+  },
+  {
+    "path": "types/app/auth/callback/route.ts",
+    "sha256": "d42d9285129ec46370c0e26424387afbaab1320c07ca9ec184d3b2bb918b608b"
+  },
+  {
+    "path": "types/app/auth/invitation-sign-in/route.ts",
+    "sha256": "57a4da53686cd6ede21299a569f4c8c544ad5d293cb0807c6e912725d0087028"
+  },
+  {
+    "path": "types/app/auth/invitation-switch-account/route.ts",
+    "sha256": "6f83f3cb4751d9efdff0221bc49a8ef3399581dc5e0bc1c609825c87ff87dd15"
+  },
+  {
+    "path": "types/app/auth/sign-in/route.ts",
+    "sha256": "1b13734856b52d92785d1543e9abe1f5bc2a6cd870ee858680c80986ca42b692"
+  },
+  {
+    "path": "types/app/auth/sign-out/route.ts",
+    "sha256": "13bd6dbb922d30202c1ef9e7b8f1393f68ff6502eb364766a92e18570457667a"
+  },
+  {
+    "path": "types/app/auth/signed-out/page.ts",
+    "sha256": "57c1e2b6f34068c29c2ad393cf45079f4ff15005b8aa7193b429262927825760"
+  },
+  {
+    "path": "types/app/concepts/customer-workspace/page.ts",
+    "sha256": "5763ced4aba0d0ccffc1fec70449ffe0bda05983213c2ba8435649b549c0dd36"
+  },
+  {
+    "path": "types/app/concepts/mission-control/page.ts",
+    "sha256": "2e92a58f11edafa067ebe7b7638e7b08a0a22ad4b1f1c5fb6010b8f92a573817"
+  },
+  {
+    "path": "types/app/concepts/offer-workspace/page.ts",
+    "sha256": "b9a44b10758e76de70cc46cb7bec94d9ac352267187d4ea8ed91235911321a3d"
+  },
+  {
+    "path": "types/app/concepts/order-workspace/page.ts",
+    "sha256": "c9a01fcfa12769719f731acb358e6e2632abd6825fbe20724620d63d39ebde29"
+  },
+  {
+    "path": "types/app/invitations/[id]/page.ts",
+    "sha256": "74972f1a8a52157938a37276b50bda605d529fe3743b3bf5f5f790a1791670b7"
+  },
+  {
+    "path": "types/app/invitations/page.ts",
+    "sha256": "6aff5262f4a17ed9da0c6ad4133ea2ae05a497f061e0a5e1cab6be0de1b5b6b6"
+  },
+  {
+    "path": "types/app/layout.ts",
+    "sha256": "26771fa26386ac717232cade6081c0d88638a414cdd4b0f8df68902d1a1bbc5c"
+  },
+  {
+    "path": "types/app/page.ts",
+    "sha256": "6a979c0f6913451f94ad1ca8975fc456df6040161ba4fe91a4850f1912991ff5"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/advertisers/route.ts",
+    "sha256": "5ff5b44ac1c2659b7e746c151c322762dd052fe454e7cdab3bb455aa6dcac587"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/advertisers/sync/route.ts",
+    "sha256": "6e51cd608f6c72c1a80e0f4cd95f525488d883e956355e4733376d243ff415d0"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/affiliates/route.ts",
+    "sha256": "3c5f1d0713ba16c5b5c654e337f522a63d31f976e5eeba27d55a412a899d9e0e"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/affiliates/sync/route.ts",
+    "sha256": "a81d7b020e9d210598dcb667722630074b15a1f94f300053789f365cf5b645c3"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/connect/route.ts",
+    "sha256": "f6614edd7edc210d22d87522cc2efda4d93614ee6224f867869e15c84893138f"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/conversions/incremental/route.ts",
+    "sha256": "f4d87ae731bb95280f1dbc1a300f1d9217652d4b525da630f219ff312e6b8084"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/conversions/sync/route.ts",
+    "sha256": "b5f9f2a5f4ff6fb1a5a99bc96b30da91244004432aec7c72fa207c1d9d37ce23"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/offers/route.ts",
+    "sha256": "5fc8cad399b834b9fb82e786da1cb6c10419d58e700619a8c71fc256fd06d6da"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/offers/sync/route.ts",
+    "sha256": "a09d48bb44500423ac1900537a2d510d5c5f2b4a2c96f15bab1b213c75e26e4c"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/order-linkage/resolve/route.ts",
+    "sha256": "2e2d1a591b592411e92800bcee54709529dfe8667563f63550d76ae37a1217af"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/scheduler/run/route.ts",
+    "sha256": "ae0c372d3335ac980be05864f81bf1c226c58bec618d2ef946f9ef9df9d2d6f6"
+  },
+  {
+    "path": "types/app/v1/integrations/everflow/status/route.ts",
+    "sha256": "e123cd62e0e0830597ac85089995e494c058a8b9fa5099e197c45c25ca077125"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/accounts/route.ts",
+    "sha256": "560df7b20ac01ebffd6cfba49f5d10e489edb7fe570cb0cfdc656f44a6dfad28"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/oauth/callback/route.ts",
+    "sha256": "b71d85de4b6eb25b90f923e5e5741f0a6cf845c6691750b164e20b9437b71664"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/oauth/start/route.ts",
+    "sha256": "d790ddb8050352436182cfa7c73c32982757bee8bb3d2afefb5568775b7a2a5c"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/reporting-ingest/route.ts",
+    "sha256": "b2ea6a4466de98296aa75056c54dd30764d416d1262e4b1fe303b497aded8dfb"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/reporting-proof/route.ts",
+    "sha256": "1f74d231ec989f636d27f1a95fb32202eb6edf7c35e7650cfcab1cec578b828a"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/scheduler/one-shot/route.ts",
+    "sha256": "780b775811eb5b35c74edfc3feea624086c287c9c1f5af91d529a92b401c057a"
+  },
+  {
+    "path": "types/app/v1/integrations/google-ads/scheduler/run/route.ts",
+    "sha256": "876f364391bcd4f68619a14e6b36596bde553cc12bf57d0c0269156f87cca01c"
+  },
+  {
+    "path": "types/app/v1/integrations/meta/oauth/callback/route.ts",
+    "sha256": "991d89791d24c46d26ce29c08151d68d865015272d76b1571c0046989b280f69"
+  },
+  {
+    "path": "types/app/v1/integrations/meta/oauth/start/route.ts",
+    "sha256": "fb64af0d9116cd5cd26b329725ae445e73b156826ccc76a204979320ad9198ce"
+  },
+  {
+    "path": "types/cache-life.d.ts",
+    "sha256": "2552a31fad45a9ed1bde87e51b038dc0e786cd364b597162263abbf57018949b"
+  },
+  {
+    "path": "types/package.json",
+    "sha256": "e3d5a4a2d8551aa52c5a01d2a0efb2e06a2d9711b4f5c5f1d20de6e21807e2cd"
+  },
+  {
+    "path": "types/routes.d.ts",
+    "sha256": "fc4dd174ee5f9d2800aed091d2013bfdf74e9c4f1ed4d396c7cb4a787bf06675"
+  },
+  {
+    "path": "types/validator.ts",
+    "sha256": "572f85d5ef15ec5f63987a8fe6234999b346e2b2c557fe7a86e1519434d38238"
+  }
+]

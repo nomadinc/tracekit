@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: normal merchant key authenticates Query access without asserting the claimed Gateway ID
+ok 1 - normal merchant key authenticates Query access without asserting the claimed Gateway ID
+  ---
+  duration_ms: 14.682083
+  type: 'test'
+  ...
+# Subtest: identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+ok 2 - identity is stable across claimed labels and allowed host aliases; environment and key remain distinct
+  ---
+  duration_ms: 2.814334
+  type: 'test'
+  ...
+# Subtest: a provider-returned merchant mismatch never falls back to credential scope
+ok 3 - a provider-returned merchant mismatch never falls back to credential scope
+  ---
+  duration_ms: 0.914958
+  type: 'test'
+  ...
+# Subtest: profile, transaction permissions, wrong key binding and malformed key fail closed
+ok 4 - profile, transaction permissions, wrong key binding and malformed key fail closed
+  ---
+  duration_ms: 0.363708
+  type: 'test'
+  ...
+# Subtest: invalid XML, denied keys, redirects and off-host responses cannot prove access
+ok 5 - invalid XML, denied keys, redirects and off-host responses cannot prove access
+  ---
+  duration_ms: 0.747417
+  type: 'test'
+  ...
+# Subtest: Classic refund observations retain exact negative amounts, parents, event IDs and evidence
+ok 6 - Classic refund observations retain exact negative amounts, parents, event IDs and evidence
+  ---
+  duration_ms: 16.044792
+  type: 'test'
+  ...
+# Subtest: NMI-Q01: complete XML document rejects multiple roots, invalid end tags and undefined entities
+ok 7 - NMI-Q01: complete XML document rejects multiple roots, invalid end tags and undefined entities
+  ---
+  duration_ms: 0.721709
+  type: 'test'
+  ...
+# Subtest: NMI-Q01: valid empty document and predefined entities preserve Query access and Classic parsing
+ok 8 - NMI-Q01: valid empty document and predefined entities preserve Query access and Classic parsing
+  ---
+  duration_ms: 0.701416
+  type: 'test'
+  ...
+# Subtest: legacy payment controls require server admin credentials without changing authorized legacy behavior
+ok 9 - legacy payment controls require server admin credentials without changing authorized legacy behavior
+  ---
+  duration_ms: 25.437416
+  type: 'test'
+  ...
+# Subtest: P-P01 reporting owner connects despite different counterparty and payer
+ok 10 - P-P01 reporting owner connects despite different counterparty and payer
+  ---
+  duration_ms: 20.608333
+  type: 'test'
+  ...
+# Subtest: P-P01 counterparty/payer may never establish reporting ownership
+ok 11 - P-P01 counterparty/payer may never establish reporting ownership
+  ---
+  duration_ms: 0.918416
+  type: 'test'
+  ...
+# Subtest: P-P01 page ownership uses reporting envelope, not transaction counterparty
+ok 12 - P-P01 page ownership uses reporting envelope, not transaction counterparty
+  ---
+  duration_ms: 0.941
+  type: 'test'
+  ...
+# Subtest: P-P01 empty reporting account uses supported balance identity and retains connectivity
+ok 13 - P-P01 empty reporting account uses supported balance identity and retains connectivity
+  ---
+  duration_ms: 1.169958
+  type: 'test'
+  ...
+# Subtest: P-P01 foreign or malformed reporting owner never falls back to a matching payer
+ok 14 - P-P01 foreign or malformed reporting owner never falls back to a matching payer
+  ---
+  duration_ms: 1.257833
+  type: 'test'
+  ...
+# Subtest: shared adapter verifies identity and actual read permissions for empty eligible accounts
+ok 15 - shared adapter verifies identity and actual read permissions for empty eligible accounts
+  ---
+  duration_ms: 20.6145
+  type: 'test'
+  ...
+# Subtest: two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+ok 16 - two isolated tenants and two accounts each produce compatible scoped evidence and immutable replay IDs
+  ---
+  duration_ms: 5.085791
+  type: 'test'
+  ...
+# Subtest: partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+ok 17 - partial refunds, disputes and recovery carry exact shared ledger-compatible signed values
+  ---
+  duration_ms: 2.322167
+  type: 'test'
+  ...
+# Subtest: currency decimal formatting is exact; unknown denominations never become assumed monetary values
+ok 18 - currency decimal formatting is exact; unknown denominations never become assumed monetary values
+  ---
+  duration_ms: 0.473625
+  type: 'test'
+  ...
+# Subtest: missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+ok 19 - missing source, unsupported transfer and incomplete source relationship preserve raw evidence for review
+  ---
+  duration_ms: 0.793541
+  type: 'test'
+  ...
+# Subtest: permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+ok 20 - permission denial becomes unavailable capability; auth/transient failures never masquerade as success
+  ---
+  duration_ms: 3.382167
+  type: 'test'
+  ...
+# Subtest: foreign identity, wrong provider, missing scope and environment mismatch deny reads
+ok 21 - foreign identity, wrong provider, missing scope and environment mismatch deny reads
+  ---
+  duration_ms: 0.331333
+  type: 'test'
+  ...
+# Subtest: shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+ok 22 - shared cursor pins window and advances page/after; invalid windows cannot make HTTP requests
+  ---
+  duration_ms: 1.418125
+  type: 'test'
+  ...
+# Subtest: shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+ok 23 - shared evidence callback retains fetched page before enrichment fails; retry preserves event identity
+  ---
+  duration_ms: 1.011917
+  type: 'test'
+  ...
+# Subtest: failed shared evidence retention prevents source enrichment and checkpoint result
+ok 24 - failed shared evidence retention prevents source enrichment and checkpoint result
+  ---
+  duration_ms: 0.597375
+  type: 'test'
+  ...
+# Subtest: malformed financial page is retained by the shared host before rejection
+ok 25 - malformed financial page is retained by the shared host before rejection
+  ---
+  duration_ms: 0.221792
+  type: 'test'
+  ...
+# Subtest: fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+ok 26 - fractional shared cursor timestamps preserve exact half-open Stripe second boundaries
+  ---
+  duration_ms: 0.615958
+  type: 'test'
+  ...
+# Subtest: a valid fractional window with no integer second completes without a fabricated provider page
+ok 27 - a valid fractional window with no integer second completes without a fabricated provider page
+  ---
+  duration_ms: 0.125916
+  type: 'test'
+  ...
+# Subtest: actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+ok 28 - actual shared runtime accepts Stripe across two organizations and multiple merchant accounts
+  ---
+  duration_ms: 34.914083
+  type: 'test'
+  ...
+# Subtest: shared runtime leaves failed page uncommitted and recovers with identical financial identities
+ok 29 - shared runtime leaves failed page uncommitted and recovers with identical financial identities
+  ---
+  duration_ms: 3.398542
+  type: 'test'
+  ...
+# Subtest: shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+ok 30 - shared runtime retains raw Stripe evidence on source failure and recovers without duplicates
+  ---
+  duration_ms: 2.046833
+  type: 'test'
+  ...
+# Subtest: unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+ok 31 - unclaimed paused or foreign schedule never reads credentials or contacts Stripe
+  ---
+  duration_ms: 0.144375
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.821833
