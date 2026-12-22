@@ -1,0 +1,62 @@
+{
+  "observed_at": "2026-12-22T00:52:53.53519+00:00",
+  "correct_connection_owned_by_stem_labs": true,
+  "old_connection_disabled_and_foreign_tenant": true,
+  "historical_receipts": {
+    "connection": "former_destination",
+    "event_records": 2,
+    "deliveries": 6,
+    "completed_events": 1,
+    "failed_events": 1,
+    "first_utc": "2026-09-18T02:59:01.343678+00:00",
+    "last_utc": "2026-09-18T03:42:09.183+00:00"
+  },
+  "former_connection_canonical_orders": 22,
+  "correct_connection_canonical_orders": 245,
+  "canonical_orders_since_original_cutoff": 0,
+  "schedules": [
+    {
+      "active_window_end_at": null,
+      "active_window_start_at": null,
+      "enabled": true,
+      "id": "e03a8074-049b-4cda-9388-c8b670d47bff",
+      "leased": false,
+      "next_overlap_at": "2026-12-22T01:25:47.61+00:00",
+      "resource": "next29_disputes",
+      "resume_cursor_present": false,
+      "successful_through_at": "2026-12-22T00:25:47.61+00:00"
+    },
+    {
+      "active_window_end_at": "2026-12-10T15:10:47.581+00:00",
+      "active_window_start_at": "2026-12-09T14:10:47.528+00:00",
+      "enabled": true,
+      "id": "5cd312a5-8905-4fbc-a748-b79030a21e58",
+      "leased": false,
+      "next_overlap_at": "2026-12-22T00:55:47.647+00:00",
+      "resource": "next29_orders",
+      "resume_cursor_present": true,
+      "successful_through_at": "2026-12-10T14:10:47.528+00:00"
+    },
+    {
+      "active_window_end_at": null,
+      "active_window_start_at": null,
+      "enabled": true,
+      "id": "25690c9f-e251-4716-b75f-3b8f789a7a48",
+      "leased": false,
+      "next_overlap_at": "2026-12-22T01:25:47.61+00:00",
+      "resource": "next29_subscriptions",
+      "resume_cursor_present": false,
+      "successful_through_at": "2026-12-22T00:25:47.61+00:00"
+    }
+  ],
+  "recent_order_run_statuses": [
+    "failed",
+    "failed",
+    "failed",
+    "failed",
+    "failed"
+  ],
+  "runtime_rows": 0,
+  "business_mutations": 0,
+  "conclusion": "Historical delivery to the former tenant is evidenced. Historical authorization and end-user access are not established by these receipts; do not infer a breach or relocate any records."
+}

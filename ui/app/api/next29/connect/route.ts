@@ -1,3 +1,4 @@
+import { checkNext29OnboardingWebhook } from "@/lib/commerce/next29-onboarding-webhook-check";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
@@ -78,6 +79,11 @@ export async function POST(request: Request) {
         message: "29Next credentials were saved securely, but one or more read scopes could not be verified." }, 201);
     }
     try {
+      let webhook = null;
+      if (onboarding) {
+        try { webhook = await checkNext29OnboardingWebhook(resolution.session, connection.id, providerAccount.id); }
+        catch { return failure(requestId, 409, "webhook_destination_unverified", "The store is verified, but its TraceKit webhook destination could not be verified. Check the connection destination and webhook read access before completing setup."); }
+      }
       const publication = onboarding ? await bindVerifiedPublication(commercePersistenceRequest, onboarding,
         connection.id, providerAccount.id, process.env.COMMERCE_PUBLICATION_RUNTIME_REVISION || "") : null;
       return success(requestId, {
@@ -86,6 +92,7 @@ export async function POST(request: Request) {
         status: "connected",
         provider: "next29",
         publication,
+        webhook,
         message: "29Next connected and read scopes verified successfully.",
       }, 201);
     } catch {

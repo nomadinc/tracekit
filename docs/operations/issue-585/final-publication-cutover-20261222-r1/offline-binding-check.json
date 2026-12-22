@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "accepted authority.validate with canonical authority/binding hashes",
+    "accepted mutation-plan digest",
+    "exact actual hostname without weakening equality check",
+    "manifest and single-cutoff SQL binding"
+  ],
+  "synthetic_stage_hash_only": true,
+  "production_grant_created": false,
+  "database_operations": 0
+}

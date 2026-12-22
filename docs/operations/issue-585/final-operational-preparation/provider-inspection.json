@@ -1,0 +1,29 @@
+{
+  "inspection": "Existing authenticated Firefox Stem Labs dashboard, read-only; all-status Orders list sorted newest first; timezone America/New_York. Webhook102 details returned unchanged at end.",
+  "observed_date": "2026-12-22",
+  "webhook": {
+    "id": 102,
+    "active": false,
+    "events": [
+      "order.created"
+    ],
+    "api_version": "2024-04-01",
+    "last_seven_days_displayed_events": 0,
+    "recent_logs_display": "No event logs found",
+    "url_changed": false,
+    "secret_read_or_changed": false
+  },
+  "maintenance_gap": {
+    "original_cutoff_utc": "2026-12-21T21:12:27Z",
+    "unimported_candidates_observed": 2,
+    "displayed_created_times_utc_minute_precision": [
+      "2026-12-21T22:36Z",
+      "2026-12-22T00:28Z"
+    ],
+    "preceding_visible_order_time_utc_minute_precision": "2026-12-21T17:22Z",
+    "source_verification_status": "NOT_YET_CANONICAL_OR_QUALIFIED",
+    "in_frozen_cohort": false,
+    "historical_publication_authorized": false,
+    "caveat": "Refresh provider count before execution; new orders may arrive. These are candidates, not verified non-test publication eligibility. Canonical zero is not upstream zero. Preserve Orders cursor for automatic catch-up; pre-cutoff records require qualified historical authority."
+  }
+}

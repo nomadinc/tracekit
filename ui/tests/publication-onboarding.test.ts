@@ -71,6 +71,7 @@ test("two real connect handlers bind isolated tenants without preseeded routes; 
   if(name.endsWith("/evidence-store"))return {MemoryCommerceEvidenceStore:class {}};
   if(name.endsWith("/provider-verifier"))return {CommerceProviderConnectionVerifier:class {}};
   if(name.endsWith("/next29-verifier"))return {normalizeNext29Store:()=> "fixture-store",serializeNext29ConnectionCredential:()=> "synthetic-only"};
+  if(name.endsWith("/next29-onboarding-webhook-check"))return {checkNext29OnboardingWebhook:async()=>({state:"not_configured",registrationVerified:false})};
   if(name.endsWith("/publication-onboarding"))return {publicationOnboardingScope,bindVerifiedPublication};
   if(name.endsWith("/supabase-control-repository"))return {commercePersistenceRequest:f.request};
   throw Error(name);

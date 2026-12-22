@@ -1,0 +1,19 @@
+{
+  "changed_source_sha256": {
+    "ui/lib/commerce/next29-webhook-ownership.ts": "aa632f612d162d478903c92b94615420cc8fb0b09d6a1836c8e26b2ec0344233",
+    "ui/lib/commerce/next29-onboarding-webhook-check.ts": "99b6c7082e79c918cb93eb708d1cdae6210e8e639bb47a9f48f75225485a6541",
+    "ui/app/api/next29/connect/route.ts": "c6b224c08669f5e93ab274517ae7df8d34099951f6630d3ce9d6e989ddb779d4",
+    "ui/app/api/commerce/connections/[connectionId]/publication/route.ts": "d9c38e964a051d5bfa4f64333063cc6d0c52aecaa28b3f384d337e293a07108e",
+    "ui/tests/next29-webhook-ownership.test.ts": "d648c0343ba25690fd00d7e4b16b58bb513ba2ddf35379b8e632b7a48bffe4ad",
+    "ui/tests/publication-onboarding.test.ts": "e46da24f4acf7ead96522c9518d748681c27b63c5ea4862027de56ca81e098d5"
+  },
+  "focused_tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "strict_verifier_typecheck_exit": 0,
+  "full_repository_typecheck_exit": 2,
+  "changed_path_type_diagnostics": 0,
+  "staged_candidate_unchanged": true,
+  "new_guard_deployed": false
+}

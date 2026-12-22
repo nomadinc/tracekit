@@ -1,3 +1,4 @@
+import { checkNext29OnboardingWebhook } from "@/lib/commerce/next29-onboarding-webhook-check";
 import { NextResponse } from "next/server";
 import { resolveApplicationSession } from "@/lib/identity/application-session";
 import { requirePermission } from "@/lib/identity/authorization-gateway";
@@ -38,7 +39,12 @@ export async function POST(request: Request, context: {params: Promise<{connecti
     if ((provider==="shopify" && body.financialPurpose==="sales") || (provider==="next29" && body.financialPurpose==="fulfillment")) return NextResponse.json({ok:false,code:"unsupported_financial_source",message:"This financial-source configuration has no supported guarded publication path. No workspace or sales authority was changed."},{status:422});
     const scope=publicationOnboardingScope(session,{businessContextId:body.businessContextId,importFrom:body.importFrom,requestId,financialPurpose:body.financialPurpose});
     if (typeof body.providerAccountId!=="string") throw new Error("invalid_request");
+    let webhook = null;
+    if (provider === "next29") {
+      try { webhook = await checkNext29OnboardingWebhook(session,connectionId,body.providerAccountId); }
+      catch { return NextResponse.json({ok:false,code:"webhook_destination_unverified",message:"The TraceKit webhook destination could not be verified. Check its connection destination and webhook read access before completing setup."},{status:409}); }
+    }
     const publication=await bindVerifiedPublication(commercePersistenceRequest,scope,connectionId,body.providerAccountId,process.env.COMMERCE_PUBLICATION_RUNTIME_REVISION || "");
-    return NextResponse.json({ok:true,publication});
+    return NextResponse.json({ok:true,publication,webhook});
   } catch { return NextResponse.json({ok:false,message:"Workspace setup could not complete. Check the selected workspace, store and import date."},{status:409}); }
 }
