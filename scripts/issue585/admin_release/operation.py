@@ -15,7 +15,8 @@ def plan_digest(context,cohort_bytes):
  return sha(canonical({'contract':CONTRACT,'scope':SCOPE,'cohort_sha256':sha(cohort_bytes),
   'authority_sha256':context['grant']['authority_sha256'],'forward_from':context['authority']['forward_from'],
   'execution_sql_sha256':context['authority']['execution_sql_sha256'],
-  'publication_transitions':476,'capture_records':475,'lock_mode':'candidate-row'}))
+  'publication_transitions':476,'capture_records':475,'lock_mode':'candidate-row',
+  'transaction_plan_cache_mode':'force_generic_plan'}))
 
 def check_deadline(context,deadline):
  if Path(context['binding']['stop_path']).exists():raise Denied('STOP_PRESENT')
@@ -104,7 +105,7 @@ def execute(db,context,kernel,custody,ledger,cohort_bytes,deadline,preflight,pri
    if prior is None:raise Denied('PRIOR_CUSTODY_REQUIRED')
    result=kernel.rollback(session,prior,custody,g['receipt_sha256'],mode='candidate-row',commit=True)
   elif action=='publish':
-   db.sql("BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='10s'; SET LOCAL idle_in_transaction_session_timeout='15s'")
+   db.sql("BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='10s'; SET LOCAL idle_in_transaction_session_timeout='15s'; SET LOCAL plan_cache_mode='force_generic_plan'")
    gate.start();kernel.lock_sources(db,guards,'candidate-row');preflight(db);check_deadline(context,deadline)
    db.sql('SET LOCAL tracekit.issue585.authority_sha256='+kernel.literal(g['authority_sha256']))
    db.sql('CREATE TEMP TABLE issue585_guard ON COMMIT DROP AS SELECT value g FROM jsonb_array_elements('+kernel.literal(kernel.encoded(guards).decode())+'::jsonb)')
