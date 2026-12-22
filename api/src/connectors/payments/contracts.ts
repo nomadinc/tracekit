@@ -1,4 +1,4 @@
-/** Existing commerce host boundary. accountId is TraceKit's account; externalAccountId is the merchant. */
+/** Existing host boundary. externalAccountId is a provider merchant ID or an explicitly credential-scoped access identity; assurance is never inferred from a label. */
 export type PaymentProvider = "paypal" | "nmi" | "stripe";
 export type PaymentScope = Readonly<{
   accountId: string; organizationId: string; connectionId: string;
@@ -9,6 +9,11 @@ export type PaymentCapability = "payments" | "refunds" | "fees" | "chargebacks";
 export type PaymentVerification = {
   externalAccountId: string; capabilities: PaymentCapability[];
   unavailable: PaymentCapability[];
+  /** Access assurance is distinct from a provider-verified merchant identity. */
+  ownershipState?: "merchant_verified" | "credential_scoped";
+  claimedExternalAccountId?: string;
+  observedExternalAccountId?: string;
+  identityMethod?: "provider_profile" | "merchant_query_access";
 };
 export type PaymentCursor = { from: string; to: string; page: number; after: string | null };
 /** Observations are reconciliation evidence. They NEVER recognize sales revenue. */

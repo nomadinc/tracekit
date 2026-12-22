@@ -67,6 +67,9 @@ try:
  proof=sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-payment-proof.sql').read_text())
  manifest['payment_proof']=json.loads(proof)
  (receipt/'payment-proof.json').write_text(json.dumps(manifest['payment_proof'],indent=2)+'\n')
+ if (source/'supabase/migrations/20261222154713_nmi_merchant_key_access_binding.sql').exists():
+  manifest['nmi_access_proof']=json.loads(sql('SET ROLE postgres; SET search_path=public,extensions;\n'+(Path(__file__).parent/'full-schema-nmi-proof.sql').read_text()))
+  (receipt/'nmi-access-proof.json').write_text(json.dumps(manifest['nmi_access_proof'],indent=2)+'\n')
 except Exception as e:
  manifest['status']='FAIL';manifest['error']=str(e);print(str(e),flush=True)
 finally:

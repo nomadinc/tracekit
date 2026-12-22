@@ -64,6 +64,7 @@ async function database() {
     CREATE VIEW tracekit_financial_published_orders AS SELECT * FROM platform_orders WHERE false;`);
   await db.exec(table(commerce, "commerce_source_mappings"));
   await db.exec(file("20261222144054_payment_canonical_evidence_links.sql"));
+  await db.exec(file("20261222154713_nmi_merchant_key_access_binding.sql"));
   return db;
 }
 async function tenant(db: Awaited<ReturnType<typeof database>>) {
@@ -81,7 +82,7 @@ async function tenant(db: Awaited<ReturnType<typeof database>>) {
 type Tenant = Awaited<ReturnType<typeof tenant>>;
 const encrypted = { keyId: "synthetic", version: 1, iv: "\\x" + "11".repeat(12), ciphertext: "\\x" + "22".repeat(32) };
 async function onboard(db: Awaited<ReturnType<typeof database>>, t: Tenant, provider: string, external: string, request = randomUUID()) {
-  const result = await db.query<{ value: any }>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,$7,'live','Synthetic merchant',$8,'2026-01-01T00:00:00Z',$9,$10) AS value", [t.actor, t.identity, t.membership, t.organization, t.context, request, provider, external, { supported: ["payments"], unavailable: ["fees", "chargebacks"] }, encrypted]);
+  const result = await db.query<{ value: any }>("SELECT payment_onboard_connection($1,$2,$3,$4,$5,$6,$7,'live','Synthetic merchant',$8,'2026-01-01T00:00:00Z',$9,$10) AS value", [t.actor, t.identity, t.membership, t.organization, t.context, request, provider, external, { supported: ["payments"], unavailable: ["fees", "chargebacks"], ...(provider === "nmi" ? { ownership_state: "merchant_verified", identity_method: "provider_profile" } : {}) }, encrypted]);
   return result.rows[0].value;
 }
 async function schedule(db: Awaited<ReturnType<typeof database>>, connection: string) {
@@ -229,9 +230,10 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
     }
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM commerce_provider_credentials")).rows[0].n, 12);
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE event_type='sale'")).rows[0].n, 0);
-    // Documented NMI profile without an immutable ID fails before an onboarding transaction.
+    // Standard NMI profiles can authenticate access but cannot verify a merchant Gateway ID.
     const nmi = nmiPaymentAdapter(async () => new Response("<nm_response><merchant><company>Synthetic company</company></merchant></nm_response>"));
-    await assert.rejects(nmi.verify(JSON.stringify({ securityKey: "synthetic" }), "caller-label", "live"), /nmi_merchant_identity_unavailable/);
+    const scoped = await nmi.verify(JSON.stringify({ securityKey: "synthetic" }), "caller-label", "live");
+    assert.equal(scoped.ownershipState, "credential_scoped"); assert.match(scoped.externalAccountId, /^provisional:nmi-key:[a-f0-9]{64}$/); assert.equal(scoped.claimedExternalAccountId, "caller-label");
   } finally { await db.close(); }
 });
 
@@ -382,5 +384,99 @@ test("provider visibility delay is covered by replay without changing Stripe or 
       assert.equal(Date.parse(cursor.from),at.getTime()-(provider==='paypal'?4:1)*3600000);
       if (provider==='paypal') assert.ok(Date.parse(cursor.from)<at.getTime()-3*3600000,'late-visible PayPal transaction stays in automatic replay');
     }
+  } finally { await db.close(); }
+});
+
+
+test("standard NMI private keys use isolated access bindings, automatic reads and strict financial holds", async () => {
+  const db = await database();
+  try {
+    const a = await tenant(db), b = await tenant(db);
+    const request: PaymentRequest = async (path, init) => {
+      if (path.startsWith("rpc/")) {
+        const name = path.slice(4), body = JSON.parse(String(init?.body));
+        assert.match(name, /^payment_[a-z_]+$/);
+        const keys = Object.keys(body); keys.forEach(key => assert.match(key, /^p_[a-z_]+$/));
+        const result = await db.query<{ value: any }>(`SELECT ${name}(${keys.map((key, i) => `${key}=>$${i + 1}`).join(",")}) AS value`, Object.values(body));
+        return result.rows[0].value === null ? [] : [result.rows[0].value];
+      }
+      assert.ok(path.startsWith("commerce_provider_credentials?"));
+      const params = new URLSearchParams(path.split("?")[1]);
+      const result = await db.query<Record<string, unknown>>("SELECT encryption_key_id,encryption_version,secret_iv,secret_ciphertext FROM commerce_provider_credentials WHERE id=$1 AND organization_id=$2 AND connection_id=$3 AND revoked_at IS NULL", [params.get("id")!.slice(3), params.get("organization_id")!.slice(3), params.get("connection_id")!.slice(3)]);
+      // PostgREST bytea wire representation, rather than PGlite's Uint8Array.
+      const bytea = (value: unknown) => typeof value === "string" ? value : "\\x" + Buffer.from(value as Uint8Array).toString("hex");
+      return result.rows.map(row => ({ ...row, secret_iv: bytea(row.secret_iv), secret_ciphertext: bytea(row.secret_ciphertext) }));
+    };
+    const store: CommerceEvidenceStore = {
+      async putImmutable(input) { const hash = createHash("sha256").update(input.payload).digest("hex"); return { storageBackend: "test_memory", storageReference: `commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/payment_page/${hash}`, contentType: input.contentType, payloadHash: hash, byteSize: input.payload.byteLength }; },
+      async getAuthorized() { return null; }, async markErased() {}, async verifyHash() { return true; },
+    };
+    const key = { id: "synthetic-key", bytes: new Uint8Array(32).fill(7) };
+    const session = (t: Tenant) => ({ user: { id: t.actor, status: "active" }, externalWorkosUserId: t.identity,
+      activeAccount: { id: t.account }, activeOrganization: { id: t.organization, accountId: t.account },
+      availableOrganizations: [{ id: t.organization, accountId: t.account }], membership: { id: t.membership, status: "active", organizationId: t.organization },
+      effectivePermissions: ["connectors.manage", "connectors.view", "imports.manage", "financials.reconcile"],
+      accessibleBusinessContexts: [{ id: t.context, organizationId: t.organization }], assurance: { impersonated: false } } as unknown as TraceKitSessionContext);
+
+    const keys = new Map<string, string>(); let fresh = false;
+    const transport: typeof fetch = async (_url, init) => {
+      const params = new URLSearchParams(String(init?.body)), securityKey = params.get("security_key") || "";
+      if (!keys.has(securityKey)) return new Response("<nm_response><error_response>Denied</error_response></nm_response>");
+      if (params.get("report_type") === "profile") return new Response("<nm_response><merchant><company>Same display label</company><time_zone>UTC</time_zone></merchant></nm_response>");
+      if (params.get("result_limit") === "1") return new Response("<nm_response></nm_response>");
+      return new Response(`<nm_response><transaction><transaction_id>${fresh ? "fresh-fact" : "same-fact"}</transaction_id><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><date>${params.get("start_date")!.slice(0,8)}120000</date><amount>${keys.get(securityKey)}</amount><response_code>100</response_code></action></transaction></nm_response>`);
+    };
+    const adapter = nmiPaymentAdapter(transport), connections: {t:Tenant;id:string;secret:string;claimed:string}[] = [];
+    const connect = (t: Tenant, secret: string, claimed: string, confirmed = true) => onboardPaymentProvider(session(t), {provider:"nmi",environment:"live",displayName:"Customer merchant",externalAccountId:claimed,businessContextId:t.context,importFrom:"2026-12-01",setupRequestId:randomUUID(),secret:JSON.stringify({securityKey:secret}),merchantOwnershipConfirmed:confirmed}, {request,adapters:{nmi:adapter},key});
+    for (const t of [a,b]) for (const n of [1,2]) {
+      const secret = `synthetic-${t.organization}-${n}`, claimed = String(1000+n); keys.set(secret, t===a?"10.25":"20.50");
+      const c=await connect(t,secret,claimed); connections.push({t,id:c.connectionId,secret,claimed});
+      const row=(await db.query<{external_account_id:string;metadata:any}>("SELECT c.external_account_id,pa.metadata FROM commerce_provider_connections c JOIN commerce_provider_accounts pa ON pa.connection_id=c.id WHERE c.id=$1",[c.connectionId])).rows[0];
+      assert.match(row.external_account_id,/^provisional:nmi-key:[a-f0-9]{64}$/);assert.equal(row.external_account_id.startsWith("provisional:"),true,"existing framework must recognize this account as unverified");assert.equal(row.metadata.payment_claimed_external_id,claimed);assert.equal(row.metadata.payment_ownership_state,"credential_scoped");
+      assert.equal(row.metadata.payment_merchant_confirmation,true);
+    }
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_account_bindings WHERE external_account_id IN('1001','1002')")).rows[0].n,0,'a claimed Gateway ID never reserves or verifies merchant ownership');
+    await assert.rejects(connect(b,connections[0].secret,"different_claim"),/payment_ownership_conflict/);
+    await assert.rejects(connect(a,connections[0].secret,"different_claim"),/payment_existing_account_held/);
+    const before=(await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_credentials")).rows[0].n;
+    keys.set("unconfirmed","1.00");await assert.rejects(connect(a,"unconfirmed","9998",false),/nmi_merchant_confirmation_required/);
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM commerce_provider_credentials")).rows[0].n,before);
+    await assert.rejects(onboardPaymentProvider(session(a), {provider:"nmi",environment:"live",displayName:"Missing assurance",externalAccountId:"5555",businessContextId:a.context,importFrom:"2026-12-01",setupRequestId:randomUUID(),secret:"synthetic",merchantOwnershipConfirmed:true}, {request,adapters:{nmi:{verify:async()=>({externalAccountId:"5555",capabilities:[],unavailable:[]}),readPage:async()=>({observations:[],evidence:{},next:null})}},key}),/nmi_identity_assurance_unavailable/);
+    keys.set("contender-one","1.00");keys.set("contender-two","1.00");
+    const competing = await Promise.allSettled([connect(a,"contender-one","9999"),connect(a,"contender-two","9999")]);
+    assert.equal(competing.filter(value=>value.status==='fulfilled').length,1,'one pending connection per claimed merchant within a tenant');
+    const legacy = await onboard(db,a,"nmi","77777");
+    await db.query("UPDATE commerce_provider_connections SET metadata='{}' WHERE id=$1",[legacy.connectionId]);
+    const legacyBefore=JSON.stringify((await db.query("SELECT * FROM commerce_provider_connections WHERE id=$1",[legacy.connectionId])).rows);
+    keys.set("cannot-adopt-legacy","1.00");await assert.rejects(connect(b,"cannot-adopt-legacy","77777"),/payment_existing_account_held/);
+    assert.equal(JSON.stringify((await db.query("SELECT * FROM commerce_provider_connections WHERE id=$1",[legacy.connectionId])).rows),legacyBefore);
+    const baseHost=paymentRuntimeHost({request,evidence:store,key,workerId:"nmi-access-proof"});const leases = new Map<string,any>();
+    const host = {...baseHost,claim:async(id:string)=>{const lease=await baseHost.claim(id);if(lease)leases.set(id,lease);return lease;}};
+    const ids=await Promise.all(connections.map(c=>schedule(db,c.id)));
+    const results=await Promise.all(ids.map(id=>runPaymentSchedule(id,{nmi:adapter},host)));assert.ok(results.every(value=>value.state==='completed'));
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM payment_transactions WHERE qualification='review_required'")).rows[0].n,4);
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM conversions")).rows[0].n,0);
+    for(const id of ids) await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1",[id,JSON.stringify(leases.get(id).cursor)]);
+    await Promise.all(ids.map(id=>runPaymentSchedule(id,{nmi:adapter},host)));
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM payment_transactions")).rows[0].n,4);
+    fresh=true;
+    for(const id of ids){const previous=leases.get(id).cursor;await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1",[id,JSON.stringify({...previous,from:previous.to,to:new Date(Date.parse(previous.to)+86400000).toISOString()})]);}
+    await Promise.all(ids.map(id=>runPaymentSchedule(id,{nmi:adapter},host)));
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM payment_transactions WHERE qualification='review_required'")).rows[0].n,8);
+    const firstClaim=connections[0];
+    const correct=(t:Tenant,id:string,gateway:string,confirmed=true)=>db.query("SELECT payment_update_nmi_claim($1,$2,$3,$4,$5,$6,$7,$8)",[t.actor,t.identity,t.membership,t.organization,t.context,id,gateway,confirmed]);
+    await assert.rejects(correct(b,firstClaim.id,"2000"),/payment_scope_denied/);
+    await assert.rejects(correct(a,firstClaim.id,"77777"),/payment_existing_account_held/);
+    await assert.rejects(correct(a,firstClaim.id,"2000",false),/nmi_merchant_confirmation_required/);
+    await correct(a,firstClaim.id,"2000");
+    const corrected=(await db.query<{metadata:any}>("SELECT metadata FROM commerce_provider_accounts WHERE connection_id=$1",[firstClaim.id])).rows[0].metadata;
+    assert.equal(corrected.payment_claimed_external_id,"2000");assert.equal(corrected.payment_ownership_state,"credential_scoped");
+    const first=connections[0], observation=(await db.query<{id:string}>("SELECT id FROM payment_transactions WHERE connection_id=$1 LIMIT 1",[first.id])).rows[0].id;
+    await assert.rejects(db.query("SELECT payment_link_canonical_event($1,$2,$3,$4,$5,$6,$7,$8,'merchant confirmation is not merchant identity proof')",[first.t.actor,first.t.identity,first.t.membership,first.t.organization,first.t.context,first.id,observation,randomUUID()]),/payment_reconciliation_scope_denied/);
+    // Even a caller presenting qualified rows cannot bypass the database hold.
+    await db.query("UPDATE commerce_sync_schedules SET next_overlap_at=now() WHERE id=$1",[ids[0]]);
+    const lease=await claim(db,ids[0]);await commit(db,lease,[row('forged-qualification')]);
+    assert.equal((await db.query<{qualification:string}>("SELECT qualification FROM payment_transactions WHERE source_event_id='forged-qualification'")).rows[0].qualification,"review_required");
+    assert.equal((await db.query<{n:number}>("SELECT count(*)::int n FROM conversions")).rows[0].n,0);
   } finally { await db.close(); }
 });
