@@ -230,19 +230,57 @@ export async function persistNext29Payments(request: FinancialRequest, accountId
     for (const key of ["fee_amount","net_amount","feeAmount","netAmount","financialEvidence","financial_completeness"]) if (Object.prototype.hasOwnProperty.call(tx,key)) throw failure();
     opaque(tx.providerTransactionId);
     const eventType = tx.type || "transaction"; opaque(eventType);
+    // A provider reference can name both a debit and its refund. It is not an
+    // event identifier. Qualify that exact parent/child pair before using a
+    // scoped event reference; leave all existing stored identities unchanged.
+    const shared = tx.externalId === null ? [] : input.expansion.transactions.filter(t => t.externalId === tx.externalId);
+    let externalRecordId = tx.externalId;
+    if (shared.length > 1) {
+      const debit=shared.find(t=>t.type==="debit"), refund=shared.find(t=>t.type==="refund");
+      if(shared.length!==2 || !debit || !refund || debit.providerTransactionId===refund.providerTransactionId ||
+          refund.parentTransactionId!==debit.providerTransactionId || debit.status!=="succeeded" || refund.status!=="succeeded" ||
+          !debit.currency || debit.currency!==refund.currency) throw failure();
+      opaque(tx.externalId);
+      const payload=await (retained??=retainedOrder(request,input,order,evidence));
+      const authoritative=expandNext29Order(payload).transactions;
+      for(const event of shared) {
+        const matches=authoritative.filter(t=>t.providerTransactionId===event.providerTransactionId && t.type===event.type);
+        if(matches.length!==1 || JSON.stringify(matches[0])!==JSON.stringify(event)) throw failure();
+      }
+      const peers:Row[]=[];
+      for(const field of ["external_record_id","raw_json->>provider_external_id"]) {
+        const rows=await request(`payment_transactions?${filters({platform:"next29",account_id:accountId,[field]:tx.externalId})}&select=${projection("payment_transactions")}&limit=3`);
+        if(rows.length>2) throw failure();
+        for(const row of rows) if(!peers.some(p=>p.id===row.id)) peers.push(row);
+      }
+      for(const row of peers) {
+        const raw=object(row.raw_json), event=shared.find(t=>t.providerTransactionId===row.transaction_id && t.type===row.event_type);
+        exactRepresentation("payment_transactions",row);
+        if(!event || !uuid.test(String(row.id)) || row.platform!=="next29" || row.account_id!==accountId || row.workspace_id!==input.organizationId ||
+            row.matched_platform_order_id!==order.platform_order_id || row.order_id!==(order.order_id??order.provider_order_id) ||
+            row.parent_transaction_id!==event.parentTransactionId || row.currency!==event.currency || decimal(row.amount)!==decimal(event.amount)) throw failure();
+        const eventReference="next29:event:"+createHash("sha256").update(JSON.stringify([accountId,input.organizationId,input.connectionId,input.providerAccountId,event.providerTransactionId,event.type])).digest("hex");
+        if((row.external_record_id!==tx.externalId && !(row.external_record_id===eventReference && raw.provider_external_id===tx.externalId)) ||
+            (Object.hasOwn(raw,"provider_external_id") && raw.provider_external_id!==tx.externalId)) throw failure();
+        for(const [key,value] of Object.entries({organization_id:input.organizationId,connection_id:input.connectionId,provider_account_id:input.providerAccountId,canonical_order_id:input.canonicalOrderId,source_mapping_id:input.sourceMappingId})) if(raw[key]!==value) throw failure();
+        await priorEvidence(request,input,order,raw.evidence_id);
+      }
+      externalRecordId="next29:event:"+createHash("sha256").update(JSON.stringify([accountId,input.organizationId,input.connectionId,input.providerAccountId,tx.providerTransactionId,eventType])).digest("hex");
+    }
     const eventKey = {platform:"next29",account_id:accountId,transaction_id:tx.providerTransactionId,event_type:eventType};
     const key = {...eventKey,workspace_id:input.organizationId};
     const provenance = {organization_id:input.organizationId,connection_id:input.connectionId,provider_account_id:input.providerAccountId,canonical_order_id:input.canonicalOrderId};
     let legacy=false;
     const guards = {...key,external_record_id:tx.externalId,matched_platform_order_id:order.platform_order_id,...Object.fromEntries(Object.entries({...provenance,source_mapping_id:input.sourceMappingId}).map(([k,v]) => [`raw_json->>${k}`,v]))};
-    const body = {...key,parent_transaction_id:tx.parentTransactionId,order_id:order.order_id ?? order.provider_order_id,status:tx.status,amount:tx.amount,currency:tx.currency,payment_method:tx.paymentMethod,processor:tx.gatewayName,transaction_ts:tx.occurredAt,external_record_id:tx.externalId,transaction_event_code:tx.type,transaction_updated_at:tx.occurredAt,matched_platform_order_id:order.platform_order_id,
+    const body = {...key,parent_transaction_id:tx.parentTransactionId,order_id:order.order_id ?? order.provider_order_id,status:tx.status,amount:tx.amount,currency:tx.currency,payment_method:tx.paymentMethod,processor:tx.gatewayName,transaction_ts:tx.occurredAt,external_record_id:externalRecordId,transaction_event_code:tx.type,transaction_updated_at:tx.occurredAt,matched_platform_order_id:order.platform_order_id,
       fee_amount:null,net_amount:null,
-      raw_json:{provider:"next29",...provenance,evidence_id:input.evidenceId,source_mapping_id:input.sourceMappingId,financial_completeness:{fee:"unavailable",net:"unavailable"},network_transaction_id:tx.networkTransactionId,auth_code_present:Boolean(tx.authCode),is_disputed:tx.isDisputed,is_external:tx.isExternal,is_test:tx.isTest}};
+      raw_json:{provider:"next29",...provenance,evidence_id:input.evidenceId,source_mapping_id:input.sourceMappingId,...(shared.length>1?{provider_external_id:tx.externalId}:{}),financial_completeness:{fee:"unavailable",net:"unavailable"},network_transaction_id:tx.networkTransactionId,auth_code_present:Boolean(tx.authCode),is_disputed:tx.isDisputed,is_external:tx.isExternal,is_test:tx.isTest}};
     await persist(request,"payment_transactions",eventKey,body,async row => {
       if (!uuid.test(String(row.id))) throw failure();
       for (const [k,v] of Object.entries(key)) if (row[k] !== v) throw failure();
       const raw = object(row.raw_json);
-      if (row.external_record_id !== tx.externalId || row.matched_platform_order_id !== order.platform_order_id ||
+      if ((row.external_record_id !== tx.externalId && !(shared.length>1 && row.external_record_id===externalRecordId && raw.provider_external_id===tx.externalId)) ||
+          (Object.hasOwn(raw,"provider_external_id") && raw.provider_external_id!==tx.externalId) || row.matched_platform_order_id !== order.platform_order_id ||
           row.order_id !== body.order_id || row.parent_transaction_id !== tx.parentTransactionId) throw failure();
       const lineageKeys=[...Object.keys(provenance),"source_mapping_id","evidence_id"];
       if (lineageKeys.every(k=>!Object.hasOwn(raw,k))) {
@@ -269,6 +307,7 @@ export async function persistNext29Payments(request: FinancialRequest, accountId
       // Defaults belong to INSERT only. Preserve fee/net and enriched JSON (including
       // its original financial provenance/completeness) verbatim on missing-evidence replay.
       const {fee_amount:_fee,net_amount:_net,raw_json:_raw,...update}=body;
+      (update as Row).external_record_id=existing.external_record_id;
       if (legacy) (update as Row).raw_json={...object(existing.raw_json),...body.raw_json};
       if (tx.amount===null) delete (update as Row).amount;
       if (tx.currency===null) delete (update as Row).currency;
@@ -278,7 +317,7 @@ export async function persistNext29Payments(request: FinancialRequest, accountId
         guards[field]=field==="raw_json" && existing[field]!==null ? JSON.stringify(existing[field]) : existing[field];
       }
       return {body:update,guards};
-    },()=>legacy ? {...key,external_record_id:tx.externalId,matched_platform_order_id:order.platform_order_id,
-      ...Object.fromEntries([...Object.keys(provenance),"source_mapping_id","evidence_id"].map(k=>[`raw_json->>${k}`,null]))} : guards);
+    },existing=>legacy ? {...key,external_record_id:existing.external_record_id,matched_platform_order_id:order.platform_order_id,
+      ...Object.fromEntries([...Object.keys(provenance),"source_mapping_id","evidence_id"].map(k=>[`raw_json->>${k}`,null]))} : {...guards,external_record_id:existing.external_record_id});
   }
 }

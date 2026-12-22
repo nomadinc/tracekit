@@ -1,0 +1,22 @@
+{
+  "proofs": [
+    {
+      "after_forward_cutoff": true,
+      "authority_sha256": "409bac02fb5ee5973df60f85138c8d194b60772e14bcf232078dd10d41fe1836",
+      "created_at": "2026-12-22T05:00:13.640841+00:00",
+      "exact_tenant_scope": true,
+      "forward_from": "2026-12-22T02:18:13+00:00",
+      "historical": false,
+      "no_historical_approval": true,
+      "non_test": true,
+      "order_id": 1588041,
+      "order_ts": "2026-12-22T05:00:05.789+00:00",
+      "retained_evidence_metadata": true,
+      "source_lineage_matches": true,
+      "source_run_mode": "historical_backfill",
+      "source_run_status": "completed",
+      "sync_type": "orders"
+    }
+  ],
+  "utc": "2026-12-22T12:11:24.424706+00:00"
+}

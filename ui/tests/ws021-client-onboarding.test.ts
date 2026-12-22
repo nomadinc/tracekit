@@ -117,14 +117,15 @@ async function session() {
   const m=await row("select m.*,r.role_key from tracekit_memberships m join tracekit_roles r on r.id=m.role_id where m.id=$1",[membership]);
   const member:any={id:m.id,userId:m.user_id,organizationId:m.organization_id,accountId:m.account_id,role:m.role_key,status:m.status,effectiveFrom:m.effective_from.toISOString(),effectiveUntil:null};
   const overrides=(await db.query("select capability,effect from tracekit_permission_overrides where membership_id=$1",[membership])).rows;
-  return {user:{id:customer,status:"active"},externalWorkosUserId:"fixture-customer",membership:member,activeAccount:{id:id(102)},activeOrganization:{id:nh},availableOrganizations:[{id:nh}],effectivePermissions:Array.from(resolveEffectivePermissions(member,overrides))} as any;
+  const contexts=(await db.query("select b.id,b.organization_id,b.account_id from tracekit_business_context_access a join tracekit_business_contexts b on b.id=a.business_context_id and b.organization_id=a.organization_id where a.membership_id=$1 and a.status='active' and b.status='active'",[membership])).rows;
+  return {user:{id:customer,status:"active"},externalWorkosUserId:"fixture-customer",membership:member,activeAccount:{id:id(102)},activeOrganization:{id:nh,accountId:id(102)},availableOrganizations:[{id:nh,accountId:id(102)}],activeBusinessContextId:contexts[0]?.id??null,accessibleBusinessContexts:contexts.map((c:any)=>({id:c.id,organizationId:c.organization_id,accountId:c.account_id})),permissionOverrides:overrides.map((o:any)=>({capability:o.capability,effect:o.effect,organizationId:nh})),assurance:{impersonated:false},effectivePermissions:Array.from(resolveEffectivePermissions(member,overrides))} as any;
 }
 test("database-derived customer permissions drive actual Orders route/redaction and tenant denial", async () => {
   const s=await session(); assert.ok(s.effectivePermissions.includes("orders.view"));
   assert.equal(s.effectivePermissions.includes("financials.view"),false);
   assert.equal(s.effectivePermissions.includes("orders.view_financials"),false);
   const calls:string[]=[];
-  const proxy=createScopedCoreProxy({resolveSession:async()=>({kind:"authenticated",session:await session()}),apiBaseUrl:()=>"https://core.example.test",adminSecret:()=>"fixture",fetch:async(input)=>{calls.push(String(input));return Response.json({ok:true,orders:[{order:{id:"fixture-order",gross_amount:25}}]});}});
+  const proxy=createScopedCoreProxy({resolveSession:async()=>({kind:"authenticated",session:await session()}),apiBaseUrl:()=>"https://core.example.test",adminSecret:()=>"fixture",fetch:async(input)=>{calls.push(String(input));return Response.json({ok:true,organization_id:nh,business_context_id:context,workspace_id:context,orders:[{order:{id:"fixture-order",gross_amount:25,organization_id:nh,business_context_id:context,workspace_id:context}}]});}});
   // Compile and execute the unchanged production route with only its network/session
   // boundary injected. This exercises its real gross_amount redaction, not a copy.
   const compiled=ts.transpileModule(sql("../app/api/customer-orders/route.ts"),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
@@ -137,7 +138,9 @@ test("database-derived customer permissions drive actual Orders route/redaction 
   const response=await mod.exports.GET(new Request("https://ui.example.test/api/customer-orders"));
   assert.equal(response.status,200); const body=await response.json();
   assert.equal(body.orders[0].order.gross_amount,undefined);
-  assert.equal(new URL(calls[0]).searchParams.get("workspace_id"),nh);
+  assert.equal(new URL(calls[0]).searchParams.get("workspace_id"),context);
+  assert.equal(new URL(calls[0]).searchParams.get("organization_id"),nh);
+  assert.equal(new URL(calls[0]).searchParams.get("business_context_id"),context);
   for(const hint of [`workspace_id=${foreign}`,"workspace_id=default",`workspace_id=${nh}&workspace_id=${foreign}`]){
     const denied=await mod.exports.GET(new Request(`https://ui.example.test/api/customer-orders?${hint}`));assert.equal(denied.status,404);
   }

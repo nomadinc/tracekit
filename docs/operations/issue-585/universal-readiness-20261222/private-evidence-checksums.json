@@ -1,0 +1,12 @@
+{
+  "custody": "Owner-private local receipts; no customer payloads or credentials in repository",
+  "production_mutations": 0,
+  "sha256": {
+    "catalog.private.json": "0e6e099b8eaf8b3a5c6d6731826cbb1d0fb9e4597f1184534c098962914aed00",
+    "final-health-snapshot.private.json": "ff350c5bf06e3468a4e161679ae605083ebde5b9973a13309897733b47b253a4",
+    "final-publication-candidates.private.json": "9dda865328476cc985ce61533051ad961ab3d9d766cbd18f986a3df0627ed349",
+    "automatic-forward-proof.private.json": "d540c3b3739ef99f3087efb927e4d8a86e2e4d650f66ae9b6d08cfaab9ba66d5",
+    "financial-offline-replay-with-indexes.json": "4757cb2963063bf83fc23f9fedf32587822897a86e3ab18d502356b4a73aa4af",
+    "report-period-totals.private.json": "4de664ca776a58f90983ab6f9cf394581f8970ed1c75d1d6d408a08b6586d5ff"
+  }
+}

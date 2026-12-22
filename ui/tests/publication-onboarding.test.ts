@@ -6,6 +6,7 @@ import {createStemBetaFixture} from "./helpers/stem-beta-native";
 import {publicationOnboardingScope,bindVerifiedPublication} from "../lib/commerce/publication-onboarding";
 import {publishCompletedNext29Order} from "../lib/commerce/next29-order-publication";
 import {next29IncrementalWindow} from "../../api/src/connectors/next29/incremental-runtime";
+import {verifyNext29WebhookOwnership} from "../lib/commerce/next29-webhook-ownership";
 const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
 const revision="b".repeat(40);
 const sql=(name:string)=>readFile(new URL("../../supabase/migrations/"+name,import.meta.url),"utf8");
@@ -71,7 +72,15 @@ test("two real connect handlers bind isolated tenants without preseeded routes; 
   if(name.endsWith("/evidence-store"))return {MemoryCommerceEvidenceStore:class {}};
   if(name.endsWith("/provider-verifier"))return {CommerceProviderConnectionVerifier:class {}};
   if(name.endsWith("/next29-verifier"))return {normalizeNext29Store:()=> "fixture-store",serializeNext29ConnectionCredential:()=> "synthetic-only"};
-  if(name.endsWith("/next29-onboarding-webhook-check"))return {checkNext29OnboardingWebhook:async()=>({state:"not_configured",registrationVerified:false})};
+  if(name.endsWith("/next29-onboarding-webhook-check"))return {checkNext29OnboardingWebhook:async()=>{
+   const store=active===f.tenants[0]?"fixture-store":"tenant-b-store";
+   return verifyNext29WebhookOwnership({scope:{accountId:active.account,organizationId:active.org},connectionId:active.conn,providerAccountId:active.store,credential:{store,accessToken:"synthetic-only",apiVersion:"2024-04-01"},request:async path=>{
+    const u=new URL(path,"https://fixture.invalid"),eq=(key:string)=>u.searchParams.get(key)?.replace(/^eq\./,"");
+    if(u.pathname==="/commerce_provider_connections")return (await f.db.query("select * from commerce_provider_connections where id=$1 and account_id=$2 and organization_id=$3 and provider=$4 and status=$5",[eq("id"),eq("account_id"),eq("organization_id"),eq("provider"),eq("status")])).rows;
+    if(u.pathname==="/commerce_provider_accounts")return (await f.db.query("select * from commerce_provider_accounts where id=$1 and connection_id=$2 and organization_id=$3 and status=$4",[eq("id"),eq("connection_id"),eq("organization_id"),eq("status")])).rows;
+    throw Error("Unexpected ownership read");
+   },fetchImpl:async(url,init)=>{assert.equal(String(url),`https://${store}.29next.store/api/admin/webhooks/`);assert.equal(init?.method,"GET");assert.equal(init?.redirect,"error");return Response.json({results:[{target:`https://app.trace-kit.io/api/next29/webhook/${active.conn}`,events:["order.created"],active:true}],next:null});}});
+  }};
   if(name.endsWith("/publication-onboarding"))return {publicationOnboardingScope,bindVerifiedPublication};
   if(name.endsWith("/supabase-control-repository"))return {commercePersistenceRequest:f.request};
   throw Error(name);

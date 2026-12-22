@@ -1,0 +1,11 @@
+{
+  "actual_mitch_session_acceptance": false,
+  "customers": 156,
+  "financial_order_inventory": 159,
+  "mitch_explicit_financial_denial": false,
+  "mitch_memberships_in_scope": 1,
+  "orders": 159,
+  "period_currency_buckets": 39,
+  "private_period_totals_sha256": "8115396f46849ca51b41f0bbcf326b35a5dd95161a7cec9b895235306c26a64e",
+  "utc": "2026-12-22T12:09:46.39174+00:00"
+}

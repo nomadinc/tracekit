@@ -383,3 +383,54 @@ test("legacy reconciliation handles independent accounts with identical provider
  const rows=(await f.db.query<any>('select * from payment_transactions order by account_id')).rows;assert.equal(rows.length,2);for(const row of rows)assert.equal(row.raw_json.organization_id,row.workspace_id);
  const before=structuredClone(rows);await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,second));assert.deepEqual((await f.db.query('select * from payment_transactions order by account_id')).rows,before);
 });
+
+async function sharedReferenceFixture(t:{after(fn:()=>Promise<void>):void}) {
+ const f=await fixture(t),envelope=JSON.parse(new TextDecoder().decode(f.bytes));
+ envelope.payload.transactions=[
+  {id:'debit-event',type:'debit',status:'succeeded',amount:'10',currency:'USD',external_id:'shared-provider-reference',date_created:'2026-10-01T00:00:00Z'},
+  {id:'refund-event',parent_id:'debit-event',type:'refund',status:'succeeded',amount:'1',currency:'USD',external_id:'shared-provider-reference',date_created:'2026-10-02T00:00:00Z'},
+ ];
+ const bytes=new TextEncoder().encode(JSON.stringify(envelope)),hash=createHash('sha256').update(bytes).digest('hex');
+ const ref=`commerce-evidence/${f.input.organizationId}/${f.input.connectionId}/${f.input.providerAccountId}/next29_order/${hash}`;
+ f.evidenceBlobs.set(ref,bytes);await f.db.query('update commerce_evidence_records set payload_hash=$1,storage_reference=$2 where id=$3',[hash,ref,f.input.evidenceId]);await f.db.query('update commerce_source_mappings set payload_hash=$1 where id=$2',[hash,f.input.sourceMappingId]);
+ f.input.expansion=expandNext29Order(envelope.payload);
+ return {...f,sharedBytes:bytes};
+}
+
+test('parent-linked debit/refund sharing one provider reference retain two exact events and replay idempotently',async t=>{
+ const f=await sharedReferenceFixture(t);
+ await persistNext29Payments(f.request,f.accountId,f.input);await persistNext29Payments(f.request,f.accountId,f.input);
+ const rows=(await f.db.query<any>('select * from payment_transactions order by event_type')).rows;
+ assert.equal(rows.length,2);assert.equal(new Set(rows.map(r=>r.external_record_id)).size,2);
+ for(const row of rows){assert.match(row.external_record_id,/^next29:event:[a-f0-9]{64}$/);assert.equal(row.raw_json.provider_external_id,'shared-provider-reference');assert.equal(row.raw_json.canonical_order_id,f.input.canonicalOrderId);}
+ assert.deepEqual(rows.map(r=>r.event_type),['debit','refund']);assert.deepEqual(rows.map(r=>r.amount),[10,1]);
+});
+
+test('legacy refund keeps its original external identity and principal while missing parent debit is added',async t=>{
+ const f=await sharedReferenceFixture(t);
+ const refundOnly={...f.input,expansion:{...f.input.expansion,transactions:[f.input.expansion.transactions[1]]}};
+ await persistNext29Payments(f.request,f.accountId,refundOnly);
+ const before=(await f.db.query<any>('select * from payment_transactions')).rows[0];assert.equal(before.external_record_id,'shared-provider-reference');
+ await persistNext29Payments(f.request,f.accountId,f.input);await persistNext29Payments(f.request,f.accountId,f.input);
+ const rows=(await f.db.query<any>('select * from payment_transactions order by event_type')).rows;assert.equal(rows.length,2);
+ const refund=rows.find(r=>r.event_type==='refund');assert.equal(refund.id,before.id);assert.equal(refund.external_record_id,before.external_record_id);assert.equal(refund.amount,before.amount);assert.deepEqual(refund.raw_json,before.raw_json);
+});
+
+test('shared external reference cannot adopt a different canonical order or foreign lineage',async t=>{
+ for(const field of ['canonical_order_id','organization_id']){
+  const f=await sharedReferenceFixture(t),refundOnly={...f.input,expansion:{...f.input.expansion,transactions:[f.input.expansion.transactions[1]]}};
+  await persistNext29Payments(f.request,f.accountId,refundOnly);await f.db.query(`update payment_transactions set raw_json=jsonb_set(raw_json,'{${field}}',to_jsonb($1::text))`,[randomUUID()]);
+  const before=(await f.db.query('select * from payment_transactions')).rows;
+  await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));assert.deepEqual((await f.db.query('select * from payment_transactions')).rows,before);
+ }
+});
+
+test('shared references require exact retained bytes and a genuine provider parent relationship',async t=>{
+ for(const defect of ['missing-proof','forged-parent','extra-event']){
+  const f=await sharedReferenceFixture(t);
+  if(defect==='missing-proof')f.request.readEvidence=async()=>null;
+  if(defect==='forged-parent')f.input.expansion.transactions[1].parentTransactionId='unrelated';
+  if(defect==='extra-event')f.input.expansion.transactions.push({...f.input.expansion.transactions[1],providerTransactionId:'extra'});
+  await assert.rejects(()=>persistNext29Payments(f.request,f.accountId,f.input));assert.equal((await f.db.query<any>('select count(*)::int n from payment_transactions')).rows[0].n,0);
+ }
+});
