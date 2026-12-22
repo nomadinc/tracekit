@@ -1,0 +1,52 @@
+{
+  "id": "issue585-universal-ui-release-r2",
+  "status": "PREPARATION_ONLY_OWNER_AUTHORIZATION_REQUIRED",
+  "source_commit": "f8bc5d4dec90f94a0610fc0b7585baf36fed2cb7",
+  "independent_acceptance": "WS-022 F-P01/F-P02/R-P01 successor acceptance required",
+  "window": {
+    "start": "actual recorded owner approval UTC",
+    "duration_seconds": 7200
+  },
+  "operator": "Anthony/nomadinc, existing Vercel identity anthony-6363; read-only CLI whoami and connected serving readback PASS; no new credentials or permissions",
+  "project": "prj_vHEklwWR4NABtKnmlasXrDNbudfH",
+  "team": "team_QFcd7GbqA7MfBH9bPM0kAqG9",
+  "operations": {
+    "create_protected_production_target_staged_ui": 1,
+    "assign_domains_during_create": false,
+    "promote_exact_created_ready_verified_ui": 1,
+    "conditional_ui_only_rollback_to": "dpl_Fo86Bahptp3ecgAcLPyBxwK3Un5L"
+  },
+  "preserve": {
+    "core_version": "1e7faf50-ae89-44c6-97b6-2496b7059d7d",
+    "all_existing_permissions": true,
+    "all_existing_secrets": true,
+    "all_five_cron_definitions": true,
+    "all_schedule_control_lease_cursor_states": true,
+    "webhook_102": true,
+    "historical_publication": true,
+    "STOP": true
+  },
+  "prohibited": [
+    "Core deployments or traffic changes",
+    "database DDL/DML including onboarding POSTs",
+    "holds or schedule/connection pause changes",
+    "historical replay or rollback",
+    "provider registration mutations",
+    "permission or credential changes",
+    "global environment/protection/ignore/Git setting edits",
+    "WorkOS callback changes",
+    "merge"
+  ],
+  "guards": [
+    "fresh exact source/tree and serving target readback",
+    "existing effective configuration compatible",
+    "production-target stage without alias assignment",
+    "readback new deployment source and READY protection",
+    "no production ingress/cron mutation used as test",
+    "promote only same verified immutable stage",
+    "stop on drift, failure, denial or uncertainty; no blind retry",
+    "preserve provider and private evidence; reconcile uncertain stage/promotion/rollback before any new mutation"
+  ],
+  "configuration_execution": "NOT_AUTHORIZED_BY_THIS_REQUEST; owner role/import-floor selections bind normal UI submissions separately",
+  "supersedes_prepared_request": "issue585-universal-ui-release-r1 (a625 AMEND; DO NOT EXECUTE)"
+}
