@@ -52,6 +52,8 @@ async function database() {
     CREATE FUNCTION commerce_schedule_permitted(p_organization_id uuid,p_connection_id uuid) RETURNS boolean LANGUAGE sql AS $$ SELECT coalesce((SELECT activation_state='enabled' FROM tracekit_production_controls WHERE organization_id=p_organization_id AND capability='commerce_scheduler'),false) AND NOT EXISTS(SELECT 1 FROM commerce_connection_pauses WHERE connection_id=p_connection_id AND organization_id=p_organization_id AND paused) $$;`);
   await db.exec(file("20260929052158_ws016_m5_provider_account_bindings.sql"));
   await db.exec(table(file("001_tracekit_core_ledger.sql"), "payment_transactions").replace("create table public.", "create table ").replace("create table payment_transactions", "create table public.payment_transactions"));
+  // Real compatibility column from 014: new writes must never fall back to default.
+  await db.exec("ALTER TABLE payment_transactions ADD workspace_id text NOT NULL DEFAULT 'default';");
   await db.exec(file("20261222122632_shared_payment_provider_readiness.sql"));
   return db;
 }
@@ -115,8 +117,9 @@ test("atomic shared onboarding, tenant denial, multiple accounts, replay, leases
     assert.equal(JSON.stringify((await db.query("SELECT * FROM commerce_provider_connections WHERE id=$1", [legacy.connectionId])).rows), before);
     for (const connection of connections.slice(1)) {
       const id = await schedule(db, connection.connectionId);
-      const [first, competing] = await Promise.all([claim(db, id, "first"), claim(db, id, "competing")]);
-      assert.ok(first); assert.equal(competing, null);
+      const claims = await Promise.all([claim(db, id, "first"), claim(db, id, "competing")]);
+      assert.equal(claims.filter(Boolean).length, 1);
+      const first = claims.find(Boolean)!;
       const competingCommits = await Promise.allSettled([commit(db, first), commit(db, first)]);
       assert.equal(competingCommits.filter(result => result.status === "fulfilled").length, 1);
       await assert.rejects(commit(db, first), /payment_lease_or_checkpoint_conflict/);
@@ -127,10 +130,11 @@ test("atomic shared onboarding, tenant denial, multiple accounts, replay, leases
       await db.query("UPDATE commerce_sync_schedules SET resume_cursor=$2,next_overlap_at=now() WHERE id=$1", [id, JSON.stringify(first.cursor)]);
       const changed = await claim(db, id);
       await assert.rejects(commit(db, changed, [row("overlap-1", "99.00")]), /payment_financial_fact_conflict/);
-      assert.equal((await db.query<{ amount: string }>("SELECT amount FROM payment_transactions WHERE connection_id=$1", [connection.connectionId])).rows[0].amount, "25.00");
+      assert.equal((await db.query<{ amount: string }>("SELECT amount::text AS amount FROM payment_transactions WHERE connection_id=$1", [connection.connectionId])).rows[0].amount, "25.00");
     }
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 11);
     assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE event_type='sale'")).rows[0].n, 0);
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions WHERE workspace_id IS DISTINCT FROM organization_id::text")).rows[0].n, 0);
     const denied = await schedule(db, connections[1].connectionId);
     await db.query("UPDATE commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,next_overlap_at=now(),payment_attempts=4 WHERE id=$1", [denied]);
     assert.equal(await claim(db, denied), null);
@@ -155,7 +159,8 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
       const params = new URLSearchParams(path.split("?")[1]);
       const result = await db.query<Record<string, unknown>>("SELECT encryption_key_id,encryption_version,secret_iv,secret_ciphertext FROM commerce_provider_credentials WHERE id=$1 AND organization_id=$2 AND connection_id=$3 AND revoked_at IS NULL", [params.get("id")!.slice(3), params.get("organization_id")!.slice(3), params.get("connection_id")!.slice(3)]);
       // PostgREST bytea wire representation, rather than PGlite's Uint8Array.
-      return result.rows.map(row => ({ ...row, secret_iv: "\\x" + Buffer.from(row.secret_iv as Uint8Array).toString("hex"), secret_ciphertext: "\\x" + Buffer.from(row.secret_ciphertext as Uint8Array).toString("hex") }));
+      const bytea = (value: unknown) => typeof value === "string" ? value : "\\x" + Buffer.from(value as Uint8Array).toString("hex");
+      return result.rows.map(row => ({ ...row, secret_iv: bytea(row.secret_iv), secret_ciphertext: bytea(row.secret_ciphertext) }));
     };
     const store: CommerceEvidenceStore = {
       async putImmutable(input) { const hash = createHash("sha256").update(input.payload).digest("hex"); return { storageBackend: "test_memory", storageReference: `commerce-evidence/${input.organizationId}/${input.connectionId}/${input.providerAccountId}/payment_page/${hash}`, contentType: input.contentType, payloadHash: hash, byteSize: input.payload.byteLength }; },
@@ -199,5 +204,51 @@ test("all three adapters use the same encrypted onboarding, scheduled host and a
     // Documented NMI profile without an immutable ID fails before an onboarding transaction.
     const nmi = nmiPaymentAdapter(async () => new Response("<nm_response><merchant><company>Synthetic company</company></merchant></nm_response>"));
     await assert.rejects(nmi.verify(JSON.stringify({ securityKey: "synthetic" }), "caller-label", "live"), /nmi_merchant_identity_unavailable/);
+  } finally { await db.close(); }
+});
+
+test("twelve legacy connections remain unchanged; browser RLS, controls and revoked credentials fail closed", async () => {
+  const db = await database();
+  try {
+    const legacy = await tenant(db), fresh = await tenant(db);
+    await db.exec("CREATE TABLE integrations_credentials(platform text PRIMARY KEY,password_ciphertext text); CREATE TABLE integrations_settings(platform text PRIMARY KEY,auto_import_enabled boolean);");
+    await db.query("INSERT INTO integrations_settings VALUES('paypal',false)");
+    for (let index = 0; index < 12; index++) {
+      const provider = index === 0 ? "paypal" : "nmi", external = `legacy-${index}`, connection = randomUUID(), account = randomUUID();
+      const status = index > 7 ? "degraded" : "connected";
+      await db.query("INSERT INTO commerce_provider_connections(id,account_id,organization_id,provider,display_name,environment,status,external_account_id) VALUES($1,$2,$3,$4,$5,'production',$6,$5)", [connection, legacy.account, legacy.organization, provider, external, status]);
+      await db.query("INSERT INTO commerce_provider_accounts(id,connection_id,organization_id,provider_account_external_id,status) VALUES($1,$2,$3,$4,$5)", [account, connection, legacy.organization, external, status === "connected" ? "active" : "degraded"]);
+      await db.query("INSERT INTO commerce_provider_account_bindings(provider,external_account_id,account_id,organization_id,connection_id,provider_account_id) VALUES($1,$2,$3,$4,$5,$6)", [provider, external, legacy.account, legacy.organization, connection, account]);
+      await db.query("INSERT INTO integrations_credentials VALUES($1,'synthetic-encrypted-history')", [index === 0 ? "paypal" : `nmi:${external}`]);
+    }
+    const snapshot = async () => JSON.stringify((await db.query(`SELECT jsonb_build_object(
+      'connections',(SELECT jsonb_agg(to_jsonb(c) ORDER BY c.id) FROM commerce_provider_connections c WHERE organization_id='${legacy.organization}'),
+      'accounts',(SELECT jsonb_agg(to_jsonb(a) ORDER BY a.id) FROM commerce_provider_accounts a WHERE organization_id='${legacy.organization}'),
+      'bindings',(SELECT jsonb_agg(to_jsonb(b) ORDER BY b.id) FROM commerce_provider_account_bindings b WHERE organization_id='${legacy.organization}'),
+      'settings',(SELECT jsonb_agg(to_jsonb(s)) FROM integrations_settings s),
+      'credentials',(SELECT jsonb_agg(to_jsonb(k) ORDER BY k.platform) FROM integrations_credentials k)) AS value`)).rows);
+    const before = await snapshot();
+    for (let index = 0; index < 12; index++) await assert.rejects(onboard(db, legacy, index === 0 ? "paypal" : "nmi", `legacy-${index}`), /payment_existing_account_held/);
+    const connection = await onboard(db, fresh, "stripe", "acct_synthetic_new");
+    const id = await schedule(db, connection.connectionId), lease = await claim(db, id);
+    await db.query("UPDATE commerce_provider_credentials SET revoked_at=now() WHERE id=$1", [lease.credentialId]);
+    await assert.rejects(commit(db, lease), /payment_binding_or_credential_changed/);
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 0);
+    // A separate new account proves pause/resume never bypasses the existing org control.
+    const second = await onboard(db, fresh, "paypal", "synthetic-management");
+    await commit(db, await claim(db, await schedule(db, second.connectionId)));
+    const manage = (t: Tenant, action: string) => db.query("SELECT payment_manage_connection($1,$2,$3,$4,$5,$6,$7)", [t.actor, t.identity, t.membership, t.organization, t.context, second.connectionId, action]);
+    await assert.rejects(manage(legacy, "pause"), /payment_management_denied/);
+    await manage(fresh, "pause");
+    assert.equal(await claim(db, await schedule(db, second.connectionId)), null);
+    await db.query("UPDATE tracekit_production_controls SET activation_state='disabled' WHERE organization_id=$1", [fresh.organization]);
+    await assert.rejects(manage(fresh, "resume"), /payment_schedule_held/);
+    assert.equal(await snapshot(), before);
+    // Existing browser grants can still read legacy unscoped rows, never new scoped observations.
+    await db.query("INSERT INTO payment_transactions(platform,account_id,transaction_id,event_type) VALUES('paypal','legacy','legacy-event','payment')");
+    await db.exec("GRANT SELECT ON payment_transactions TO authenticated; SET ROLE authenticated;");
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 1);
+    await db.exec("RESET ROLE;");
+    assert.equal((await db.query<{ n: number }>("SELECT count(*)::int AS n FROM payment_transactions")).rows[0].n, 2);
   } finally { await db.close(); }
 });

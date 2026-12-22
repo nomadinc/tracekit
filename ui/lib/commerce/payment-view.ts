@@ -30,7 +30,7 @@ export async function paymentConnectionView(session: TraceKitSessionContext, con
   let observations: Record<string, unknown>[] = [];
   if (session.effectivePermissions.includes("financials.view")) {
     requirePermission(session, "financials.view");
-    observations = await request(`payment_transactions?organization_id=eq.${org}&connection_id=eq.${id}&provider_account_id=eq.${encodeURIComponent(String(a.id))}&business_context_id=eq.${encodeURIComponent(String(metadata.payment_context_id))}&select=source_event_id,event_type,amount,currency,transaction_ts,qualification,match_status&order=created_at.desc&limit=100`);
+    observations = await request(`payment_transactions?organization_id=eq.${org}&connection_id=eq.${id}&provider_account_id=eq.${encodeURIComponent(String(a.id))}&business_context_id=eq.${encodeURIComponent(String(metadata.payment_context_id))}&select=source_event_id,event_type,amount::text,currency,transaction_ts,qualification,match_status&order=created_at.desc&limit=100`);
   }
   return { connectionId, provider: String(c.provider), businessContextId: String(metadata.payment_context_id), health, observations,
     financialAuthority: "reconciliation_only", salesRevenue: false, economicProjection: "unavailable", attempts: Number(s.payment_attempts || 0) };

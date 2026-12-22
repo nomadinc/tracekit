@@ -10,7 +10,15 @@ import { commercePersistenceRequest } from "./supabase-control-repository";
 import { SupabaseCommerceEvidenceStore } from "./supabase-evidence-store";
 import { paymentRuntimeHost } from "./payment-host-core";
 
-export const paymentAdapters: Partial<Record<PaymentProvider, PaymentProviderAdapter>> = { paypal: paypalPaymentAdapter(), nmi: nmiPaymentAdapter(), stripe: new StripePaymentAdapter() };
+function pacedTransport(): typeof fetch {
+  let tail = Promise.resolve(), next = 0;
+  return async (input, init) => {
+    const turn = tail.then(async () => { const delay = Math.max(0, next - Date.now()); if (delay) await new Promise(resolve => setTimeout(resolve, delay)); next = Date.now() + 200; });
+    tail = turn.catch(() => {}); await turn;
+    return fetch(input, init);
+  };
+}
+export const paymentAdapters: Partial<Record<PaymentProvider, PaymentProviderAdapter>> = { paypal: paypalPaymentAdapter(pacedTransport()), nmi: nmiPaymentAdapter(pacedTransport()), stripe: new StripePaymentAdapter({ transport: pacedTransport() }) };
 export function paymentEncryptionKey() {
   const id = process.env.COMMERCE_CREDENTIALS_KEY_ID || "";
   if (!id) throw new Error("payment_encryption_unavailable");
@@ -18,8 +26,6 @@ export function paymentEncryptionKey() {
 }
 export async function runDuePaymentSchedules() {
   const host = paymentRuntimeHost({ request: commercePersistenceRequest, evidence: new SupabaseCommerceEvidenceStore(), key: paymentEncryptionKey(), workerId: `payment:${randomUUID()}` });
-  const rows = await commercePersistenceRequest(`commerce_sync_schedules?resource=eq.payment_transactions&enabled=eq.true&activation_state=eq.enabled&next_overlap_at=lte.${encodeURIComponent(new Date().toISOString())}&select=id&order=next_overlap_at.asc&limit=3`);
-  const results = [];
-  for (const row of rows) results.push(await runPaymentSchedule(String(row.id), paymentAdapters, host));
-  return results;
+  const rows = await commercePersistenceRequest(`commerce_sync_schedules?resource=eq.payment_transactions&enabled=eq.true&activation_state=eq.enabled&payment_attempts=lt.4&next_overlap_at=lte.${encodeURIComponent(new Date().toISOString())}&select=id&order=next_overlap_at.asc&limit=12`);
+  return Promise.all(rows.map(row => runPaymentSchedule(String(row.id), paymentAdapters, host)));
 }

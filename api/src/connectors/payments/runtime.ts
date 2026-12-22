@@ -1,11 +1,11 @@
-import { paymentScopeKey, type PaymentCursor, type PaymentPage, type PaymentProvider, type PaymentProviderAdapter, type PaymentScope } from "./contracts.ts";
+import { paymentScopeKey, type PaymentCursor, type PaymentPage, type PaymentProvider, type PaymentProviderAdapter, type PaymentScope, type PaymentVerification } from "./contracts.ts";
 
 export type PaymentLease = { scheduleId: string; runId: string; leaseOwner: string; credentialId: string; scope: PaymentScope; cursor: PaymentCursor };
 export interface PaymentRuntimeHost {
   claim(scheduleId: string): Promise<PaymentLease | null>;
   credential(lease: PaymentLease): Promise<string>;
   retain(lease: PaymentLease, evidence: unknown): Promise<{ storageReference: string; payloadHash: string; byteSize: number }>;
-  commit(lease: PaymentLease, page: PaymentPage, evidence: { storageReference: string; payloadHash: string; byteSize: number }): Promise<unknown>;
+  commit(lease: PaymentLease, page: PaymentPage, evidence: { storageReference: string; payloadHash: string; byteSize: number }, verification?: PaymentVerification): Promise<unknown>;
   fail(lease: PaymentLease, code: string): Promise<void>;
 }
 export function validatePaymentCursor(cursor: PaymentCursor) {
@@ -46,7 +46,7 @@ export async function runPaymentSchedule(scheduleId: string, adapters: Partial<R
     // Retain evidence before validation/normalization commit. A bad page cannot advance a cursor.
     const evidence = await host.retain(lease, page.evidence);
     validatePaymentPage(page, lease.cursor);
-    await host.commit(lease, page, evidence);
+    await host.commit(lease, page, evidence, verification);
     return { state: "completed" as const, records: page.observations.length, hasMore: Boolean(page.next) };
   } catch (error) {
     const code = error instanceof Error && /^[a-z][a-z0-9_]{0,79}$/.test(error.message) ? error.message : "payment_sync_failed";

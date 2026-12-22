@@ -81,7 +81,7 @@ BEGIN
   SELECT * INTO pa FROM public.commerce_provider_accounts WHERE id=b.provider_account_id AND connection_id=c.id AND organization_id=p_org FOR UPDATE;
   -- Never adopt, rotate, rebind or resume an existing legacy/disabled account implicitly.
   IF c.metadata->>'payment_onboarding_version' IS DISTINCT FROM '1' OR pa.metadata->>'payment_context_id' IS DISTINCT FROM p_context
-   OR pa.metadata->>'payment_import_from' IS DISTINCT FROM p_import_from::text OR c.status<>'connected'
+   OR (pa.metadata->>'payment_import_from')::timestamptz IS DISTINCT FROM p_import_from OR c.status<>'connected'
    OR pa.status<>'active' THEN RAISE EXCEPTION 'payment_existing_account_held' USING ERRCODE='42501'; END IF;
   RETURN jsonb_build_object('connectionId',c.id,'providerAccountId',pa.id,'reused',true);
  END IF;
@@ -144,7 +144,7 @@ BEGIN
  'environment',CASE WHEN c.environment='production' THEN 'live' ELSE 'sandbox' END));
 END $$;
 
-CREATE FUNCTION public.payment_commit_page(p_schedule uuid,p_owner text,p_run uuid,p_credential uuid,p_expected jsonb,p_next jsonb,p_evidence jsonb,p_rows jsonb)
+CREATE FUNCTION public.payment_commit_page(p_schedule uuid,p_owner text,p_run uuid,p_credential uuid,p_expected jsonb,p_next jsonb,p_evidence jsonb,p_rows jsonb,p_verification jsonb DEFAULT NULL)
 RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
 DECLARE s public.commerce_sync_schedules%ROWTYPE; c public.commerce_provider_connections%ROWTYPE; pa public.commerce_provider_accounts%ROWTYPE;
  item jsonb; existing public.payment_transactions%ROWTYPE; evidence_uuid uuid; inserted_count integer:=0; updated_count integer:=0; context_id text;
@@ -185,15 +185,20 @@ BEGIN
   OR (item->>'currency' IS NOT NULL AND item->>'currency'!~'^[A-Z]{3}$')
   OR (item->>'qualification'='processor_evidence' AND (item->>'amount' IS NULL OR item->>'currency' IS NULL OR item->>'occurredAt' IS NULL OR item->>'kind'='unavailable'))
   THEN RAISE EXCEPTION 'payment_observation_invalid' USING ERRCODE='22023'; END IF;
-  INSERT INTO public.payment_transactions(platform,account_id,transaction_id,event_type,source_event_id,organization_id,connection_id,provider_account_id,business_context_id,
+  INSERT INTO public.payment_transactions(workspace_id,platform,account_id,transaction_id,event_type,source_event_id,organization_id,connection_id,provider_account_id,business_context_id,
   parent_transaction_id,amount,currency,transaction_ts,raw_json,financial_fingerprint,evidence_id,qualification,match_status)
-  VALUES(c.provider,'payment:'||pa.id::text,item->>'sourceEventId',item->>'kind',item->>'sourceEventId',c.organization_id,c.id,pa.id,context_id,
+  VALUES(c.organization_id::text,c.provider,'payment:'||pa.id::text,item->>'sourceEventId',item->>'kind',item->>'sourceEventId',c.organization_id,c.id,pa.id,context_id,
   item->>'parentTransactionId',(item->>'amount')::numeric,item->>'currency',(item->>'occurredAt')::timestamptz,
   jsonb_build_object('provider_transaction_id',item->>'transactionId','salesRevenue',false),item->>'fingerprint',evidence_uuid,item->>'qualification','unmatched')
   ON CONFLICT(organization_id,connection_id,provider_account_id,source_event_id) WHERE organization_id IS NOT NULL AND source_event_id IS NOT NULL DO NOTHING;
   IF FOUND THEN inserted_count:=inserted_count+1; ELSE
    SELECT * INTO existing FROM public.payment_transactions WHERE organization_id=c.organization_id AND connection_id=c.id AND provider_account_id=pa.id AND source_event_id=item->>'sourceEventId';
-   IF existing.qualification='review_required' AND existing.amount IS NULL AND item->>'qualification'='processor_evidence' THEN
+   IF existing.qualification='review_required' AND item->>'qualification'='processor_evidence'
+    AND (existing.amount IS NULL OR existing.amount=(item->>'amount')::numeric)
+    AND (existing.currency IS NULL OR existing.currency=item->>'currency')
+    AND (existing.transaction_ts IS NULL OR existing.transaction_ts=(item->>'occurredAt')::timestamptz)
+    AND (existing.parent_transaction_id IS NULL OR existing.parent_transaction_id IS NOT DISTINCT FROM item->>'parentTransactionId')
+    AND existing.raw_json->>'provider_transaction_id'=item->>'transactionId' THEN
     UPDATE public.payment_transactions SET event_type=item->>'kind',parent_transaction_id=item->>'parentTransactionId',amount=(item->>'amount')::numeric,
     currency=item->>'currency',transaction_ts=(item->>'occurredAt')::timestamptz,financial_fingerprint=item->>'fingerprint',evidence_id=evidence_uuid,qualification='processor_evidence' WHERE id=existing.id;
     updated_count:=updated_count+1;
@@ -201,7 +206,13 @@ BEGIN
   END IF;
  END LOOP;
  -- This path records processor evidence only. No conversions/sales or rollup writes.
+ IF p_verification IS NOT NULL THEN
+  IF jsonb_typeof(p_verification->'supported') IS DISTINCT FROM 'array' OR jsonb_typeof(p_verification->'unavailable') IS DISTINCT FROM 'array'
+  OR NOT public.financial_reconciliation_metadata_is_safe(p_verification) THEN RAISE EXCEPTION 'payment_capabilities_invalid'; END IF;
+  UPDATE public.commerce_provider_connections SET capabilities=p_verification,last_success_at=clock_timestamp(),last_error_code=NULL WHERE id=c.id AND organization_id=c.organization_id;
+ END IF;
  UPDATE public.commerce_sync_runs SET status='completed',completed_at=clock_timestamp(),pages_completed=1,
+ warnings_count=(SELECT count(*) FROM jsonb_array_elements(p_rows) v WHERE v->>'qualification'='review_required'),
  records_seen=jsonb_array_length(p_rows),records_created=inserted_count,records_updated=updated_count,records_unchanged=jsonb_array_length(p_rows)-inserted_count-updated_count WHERE id=p_run;
  UPDATE public.commerce_sync_schedules SET lease_owner=NULL,lease_expires_at=NULL,last_completed_at=clock_timestamp(),last_error_code=NULL,payment_attempts=0,
  successful_through_at=CASE WHEN p_next IS NULL OR p_next='null'::jsonb THEN greatest(successful_through_at,(p_expected->>'to')::timestamptz) ELSE successful_through_at END,
@@ -277,11 +288,11 @@ END $$;
 
 REVOKE ALL ON FUNCTION public.payment_require_actor(uuid,text,uuid,uuid,text,text),
  public.payment_onboard_connection(uuid,text,uuid,uuid,text,uuid,text,text,text,text,timestamptz,jsonb,jsonb),
- public.payment_claim_schedule(uuid,text,timestamptz),public.payment_commit_page(uuid,text,uuid,uuid,jsonb,jsonb,jsonb,jsonb),
+ public.payment_claim_schedule(uuid,text,timestamptz),public.payment_commit_page(uuid,text,uuid,uuid,jsonb,jsonb,jsonb,jsonb,jsonb),
  public.payment_retain_evidence(uuid,text,uuid,jsonb),public.payment_manage_connection(uuid,text,uuid,uuid,text,uuid,text),
  public.payment_fail_page(uuid,text,uuid,text) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.payment_require_actor(uuid,text,uuid,uuid,text,text),
  public.payment_onboard_connection(uuid,text,uuid,uuid,text,uuid,text,text,text,text,timestamptz,jsonb,jsonb),
- public.payment_claim_schedule(uuid,text,timestamptz),public.payment_commit_page(uuid,text,uuid,uuid,jsonb,jsonb,jsonb,jsonb),
+ public.payment_claim_schedule(uuid,text,timestamptz),public.payment_commit_page(uuid,text,uuid,uuid,jsonb,jsonb,jsonb,jsonb,jsonb),
  public.payment_retain_evidence(uuid,text,uuid,jsonb),public.payment_manage_connection(uuid,text,uuid,uuid,text,uuid,text),
  public.payment_fail_page(uuid,text,uuid,text) TO service_role;

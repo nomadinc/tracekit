@@ -24,7 +24,7 @@ export function paymentRuntimeHost(deps: { request: PaymentRequest; evidence: Co
       await rpc("payment_retain_evidence", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_evidence: stored });
       return stored;
     },
-    async commit(lease, page, evidence) {
+    async commit(lease, page, evidence, verification) {
       const rows = await Promise.all(page.observations.map(async row => ({
         sourceEventId: row.sourceEventId, transactionId: row.transactionId, parentTransactionId: row.parentTransactionId,
         kind: row.kind, amount: row.amount, currency: row.currency, occurredAt: row.occurredAt,
@@ -32,7 +32,8 @@ export function paymentRuntimeHost(deps: { request: PaymentRequest; evidence: Co
         fingerprint: await sha256Hex(new TextEncoder().encode(JSON.stringify([row.sourceEventId, row.transactionId, row.parentTransactionId, row.kind, row.amount, row.currency, row.occurredAt]))),
       })));
       return rpc("payment_commit_page", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_credential: lease.credentialId,
-        p_expected: lease.cursor, p_next: page.next, p_evidence: evidence, p_rows: rows });
+        p_expected: lease.cursor, p_next: page.next, p_evidence: evidence, p_rows: rows,
+        p_verification: verification ? { supported: verification.capabilities, unavailable: verification.unavailable } : null });
     },
     async fail(lease, code) { await rpc("payment_fail_page", { p_schedule: lease.scheduleId, p_owner: lease.leaseOwner, p_run: lease.runId, p_code: code }); },
   };

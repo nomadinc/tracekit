@@ -58,6 +58,7 @@ export const PROVIDER_CATALOG = [
   { provider: "shopify", name: "Shopify", availability: "available" },
   { provider: "checkoutchamp", name: "Checkout Champ", availability: "available" },
   { provider: "paypal", name: "PayPal", availability: "available" },
+  { provider: "stripe", name: "Stripe", availability: "available" },
   { provider: "nmi", name: "NMI", availability: "available" },
   { provider: "wowboost", name: "WowBoost", availability: "available" },
   { provider: "woocommerce", name: "WooCommerce", availability: "coming_soon" },
