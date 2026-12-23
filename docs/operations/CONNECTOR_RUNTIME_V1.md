@@ -255,3 +255,7 @@ where id = '295502cf-d247-4de1-8175-1395bfbfe899';
 4. Start the replacement WowBoost runtime job.
 
 Do not deploy from Codex automatically without an explicit release request.
+
+## Mandatory future lifecycle requirement — automated historical onboarding
+
+Apply [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) to supported connector/runtime evolution. Reuse durable bounded job primitives and transactional checkpoints; discover legacy work without adopting incompatible old cursor formats, preserve verified per-connection scope, overlap forward ingestion, qualify canonical output and hold ambiguity. Preserve leases, idempotency, rate limits, fair scheduling, STOP/pause and UNKNOWN reconciliation. This is a requirement for the shared successor, not a claim that the historical runtime described above already supports every connector.

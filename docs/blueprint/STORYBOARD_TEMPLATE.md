@@ -199,3 +199,7 @@ For provider-integration experiences, incorporate the applicable [Five-Day Conne
 ## Reporting performance acceptance
 
 For a reporting or data-access experience, specify applicable [RPAS](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) criteria, ordinary interactions, expected supported windows/dimensions, representative account volumes, timing instrumentation and cold/warm/concurrent workloads. Define correct qualified rendered results and p95 <=5s ordinary-report acceptance with no request reaching the current 20s financial client deadline. Include actual pre/post client timing and scope in release criteria.
+
+## Automated historical onboarding acceptance
+
+For account, connector and data-dependent experiences, specify applicable [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) gates, the same automatic initial and legacy recovery journey, authorized historical coverage, user-facing progress, held/excluded and error states, fresh data and permission-projected outcomes. No assumption of an already-populated account or fabricated empty/ready state. Include verification of resumption, continuous sync and actual client outcomes in release criteria.

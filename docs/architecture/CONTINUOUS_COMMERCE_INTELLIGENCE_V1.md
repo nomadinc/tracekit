@@ -62,3 +62,7 @@ The worker honors `X-RateLimit-Remaining`, reset diagnostics, `Retry-After`, bou
 Credentials decrypt only inside the server worker. Browser roles cannot read the continuous state, schedules, dependencies, freshness, candidates, or raw Evidence tables. Diagnostics contain no PII, credentials, raw payloads, signatures, or storage references.
 
 Future TKID/browser Journey Evidence can enter as another versioned source dependency (Journey/session/checkout/order/charge/funnel/offer/consent/descriptor/confirmation/support/access identifiers and events). The Commerce scan and source identity model do not require redesign when that separately approved source arrives.
+
+## Mandatory successor lifecycle
+
+Apply [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) when extending this runtime beyond its documented shadow boundary. Historical import/catch-up and forward synchronization must run as one resumable authorized lifecycle for eligible new and legacy accounts, with verified scope, durable coverage and overlap, qualified publication, bounded fairness and truthful readiness. Preserve this document's historical activation holds; no new live scope or production operation is authorized.

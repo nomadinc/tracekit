@@ -202,3 +202,10 @@ Reviewers should evaluate the experience against approved product intent, the [O
 
 - [ ] For any release, pin [RPAS](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md), document RP-01–04 scope/dispositions and demonstrate the applicable benchmark, including five-second p95 ordinary reporting target and existing 20-second hard client deadline.
 - [ ] Preserve qualified metrics, isolation and freshness at small and large account scale; prove actual rendered results in matching normal-client pre/post sessions for production-affecting release. Unverified applicable gate blocks readiness; use genuine non-applicability only.
+
+## Mandatory automated historical onboarding
+
+- [ ] Pin [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md); record AHO-01–06 dispositions and applicable scope/evidence.
+- [ ] New and existing eligible accounts automatically reach scoped historical and current data, without per-client code or manual repair; legacy/partial state resumes and complete accounts remain unchanged.
+- [ ] Show requested/available/completed history, progress, excluded/held reasons, freshness and actual initial-import/sync/dashboard status; preserve permission projection and finance qualification.
+- [ ] Verify durable recovery, no loss/duplicates, continued ingestion and RPAS performance; actual client and natural new-data acceptance before live readiness.

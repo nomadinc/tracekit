@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.9
+Version: 1.10
 Status: Living Document
 
 ## Purpose
@@ -71,6 +71,10 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.10
+
+- Mandatory automated historical onboarding for all eligible existing and future clients (AHOS v1.0, UAAS v1.2); shared automatic import, recovery and qualified publication with continuous sync, explicit historical coverage, and customer-visible status. Routine onboarding must not be a new development project.
 
 ### 1.9
 
@@ -596,6 +600,8 @@ Connected → Initial Import Complete → Automatic Sync Enabled → Dashboard R
 TraceKit should always show where a connector is in this lifecycle and what, if anything, the customer must do next.
 
 Onboarding must establish verified tenant/provider ownership and authorized Business Context bindings before publication, safely handle existing accounts and prove that eligible new records reach the actual client view automatically. A successful connection or administrator-only view is not sufficient to claim Dashboard Ready.
+
+The [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) is mandatory. After authorized setup, the shared product automatically imports and reconciles permitted history, publishes eligible records, catches up with live ingestion and keeps the connection synchronized. The same process discovers and repairs eligible legacy onboarding gaps and leaves complete accounts unchanged. Users see actual coverage, progress, freshness and actionable exclusions—not a manual database repair workflow. Preserve provider limits, verified financial authority, tenant isolation, consent and existing controls. No unsupported or ambiguous records are silently published.
 
 ## Bringing the Business to Life
 

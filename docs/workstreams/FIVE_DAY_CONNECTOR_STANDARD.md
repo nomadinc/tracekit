@@ -1,6 +1,6 @@
 # Five-Day Connector Delivery Standard (FDCS)
 
-Version: 1.0
+Version: 1.1
 Owner directive: 2026-12-22
 Status: mandatory delivery target and planning standard for all relevant TraceKit workstreams.
 
@@ -42,7 +42,11 @@ Where a shared capability is genuinely missing, add the smallest reusable improv
 - Canonical immutable evidence, provider-scoped identity and deduplication, normalization, financial-source authority, consistent reporting and qualified reconciliation.
 - End-to-end onboarding, multiple accounts per provider, supported existing/legacy account configurations, cross-tenant negative tests, representative workload and observable automatic new-record visibility.
 
-Apply the [Universal Account Acceptance Standard (UAAS v1.1)](UNIVERSAL_ACCOUNT_ACCEPTANCE.md). The five-day target does not waive tenant isolation, financial correctness, authorization, existing controls, required review or real client acceptance. Reuse valid previous evidence, keep independent review focused on the changed boundary, and avoid unrelated review cycles. Unsupported functionality remains explicitly unavailable. No production changes, live credentials, live imports, provider mutations, deploys, STOP changes or cohort expansion are authorized by this standard.
+Apply the [Universal Account Acceptance Standard (UAAS v1.2)](UNIVERSAL_ACCOUNT_ACCEPTANCE.md). The five-day target does not waive tenant isolation, financial correctness, authorization, existing controls, required review or real client acceptance. Reuse valid previous evidence, keep independent review focused on the changed boundary, and avoid unrelated review cycles. Unsupported functionality remains explicitly unavailable. No production changes, live credentials, live imports, provider mutations, deploys, STOP changes or cohort expansion are authorized by this standard.
+
+## Automated historical onboarding — required shared capability
+
+All supported connectors must implement the [Automated Historical Onboarding Standard (AHOS v1.0)](AUTOMATED_HISTORICAL_ONBOARDING.md), including existing-account discovery, automatic authorized historical import/qualification/publication, forward catch-up and recovery. Existing supported connections must use the routine product flow rather than start a new engineering cycle. Include the pinned AHOS revision and AHO-01–06 dispositions in handoffs. Provider limits and unresolved financial/ownership status remain explicit; no new authority is implied.
 
 ## Exceptions and accountability
 
@@ -60,7 +64,7 @@ Internal gaps (manual binding, missing reusable adapter support, weak test harne
 
 ## Required handoff
 
-- Provider / use case / workstream / exact candidate and policy revisions (FDCS + UAAS).
+- Provider / use case / workstream / exact candidate and policy revisions (FDCS + UAAS + AHOS + RPAS as applicable).
 - Requested and qualified-intake timestamps; target date; time to each observed outcome.
 - Reusable services and provider-specific delta; supported account types and limits.
 - Applicable UAAS gate outcomes, focused tests and evidence provenance.

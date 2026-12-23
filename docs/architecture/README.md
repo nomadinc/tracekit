@@ -114,3 +114,7 @@ The [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STA
 ## Reporting performance
 
 [RPAS v1.0](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) is mandatory for reporting and shared read-path services. Scope and aggregate safely; avoid unnecessary rows, unbounded retrieval and sequential/N+1 bottlenecks. Prove representative scale, end-to-end latency, canonical correctness and tenant/ingestion preservation. This requirement applies to all release gates, including future campaign/sub-ID and Intelligence reporting.
+
+## Automated historical onboarding
+
+[Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) governs the shared account/connection lifecycle. Connect verified authorized contexts, discover existing gaps, plan permitted history and forward overlap, enqueue bounded durable jobs, reconcile and publish only qualified evidence, and continuously synchronize. Use common runtime, identity, ledger and publication services with provider-specific adapters, truthful status and exact recovery. Preserve active ingestion, pause/STOP, consent and RPAS; no tenant-specific pipelines or unrestricted privileged recovery. Implementation and activation require separate acceptance.

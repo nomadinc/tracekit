@@ -593,3 +593,17 @@ Issue #585's accepted HEAD correction eliminated unnecessary payload rows, but a
 ### Status
 
 Approved owner documentation directive. Technical enforcement, remediation and production execution are not authorized by this decision alone.
+
+## 2026-12-23 — Automated Historical Onboarding for All Eligible Accounts
+
+### Decision
+
+Mandatory [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) under UAAS v1.2. Existing eligible accounts and future authorized connections use one shared, automatic historical import, reconciliation, qualified publication and continuously synchronized lifecycle. Detect missing/partial legacy onboarding; preserve complete and paused configurations. Clients must not need a routine engineering project or per-account database repair.
+
+### Context and impact
+
+Stem Labs demonstrated the cost of special-case publication. NH Discounts is the immediate existing-account validation; its history must be qualified rather than assumed eligible. All connectors, Core/data, UI, release, review and automation instructions inherit AHOS, with bounded history, durable recovery, accurate status, financial authority and RPAS preservation. Adoption starts at the next handoff; no implementation or production execution is implied.
+
+### Status
+
+Approved product requirement; runtime implementation and live acceptance pending.
