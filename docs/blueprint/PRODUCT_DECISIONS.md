@@ -575,3 +575,7 @@ Add [the traffic-source and sub-ID economics specification](../architecture/TRAF
 ### Status
 
 Owner-directed planned functionality; deferred. Prioritize current releases; no production authorization.
+
+## 2026-12-23 — Provider-level attribution without browser Journey dependency
+
+Owner-directed clarification to [traffic-source economics and consent-aware attribution](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md): Mandatory 29Next/Everflow order/conversion-level attribution whenever independently verified and permitted, independent of browser Journeys; accepted/declined/no-decision/withdrawn CMP test matrix in authorized isolated environment, actual provider field population and no optional consent bypass; retain authorized financial totals and truthful unknown attribution. Preserve the existing shared ledger, source authority, exact joins and tenant/context permissions. No live test or production mutation is authorized by this decision. Deferred under #588.

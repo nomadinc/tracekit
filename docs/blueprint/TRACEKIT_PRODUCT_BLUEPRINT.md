@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.7
+Version: 1.8
 Status: Living Document
 
 ## Purpose
@@ -71,6 +71,10 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.8
+
+- Mandatory qualified 29Next/Everflow attribution without a TraceKit Journey, and consent-accepted/declined provider behavior verification.
 
 ### 1.7
 
@@ -1024,4 +1028,4 @@ Status: Planned.
 
 [Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) — [backlog issue #588](https://github.com/nomadinc/tracekit/issues/588). 29Next first: authorized account/store/campaign drill-down, automatic discovery, and direct client Mission Control campaign comparison and time-series views for sales revenue, refunds, chargebacks, actual affiliate payouts, COGS and net revenue, with order-incidence and amount-based refund/chargeback percentages and qualified contribution profit/margin comparisons. Reuse canonical reporting, separate payout from accrued commission, distinguish commerce from acquisition campaigns, and reconcile without duplication. Missing evidence remains explicitly unavailable/unassigned. Start only after current Customers/Orders/Mission Control and payment-provider tasks are completed or the owner explicitly reprioritizes. This is planned product intent, not implemented functionality or release authority.
 
-[Traffic Source and Sub-ID Economics, Intelligence and Consent-Aware Attribution](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) — planned extension to #588. Mission Control must filter by source/network/affiliate and configured sub-ID, compare AOV and qualified economics and allow Intelligence to graph the identical scope. Consent-aware attribution must retain authorized commerce accounting independently of optional journey evidence, reject consent bypass and report unknown attribution/coverage. Read-only decision support, not automatic traffic blocking. Deferred with the current release-first sequence.
+[Traffic Source and Sub-ID Economics, Intelligence and Consent-Aware Attribution](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) — planned extension to #588. Mission Control must filter by source/network/affiliate and configured sub-ID, compare AOV and qualified economics and allow Intelligence to graph the identical scope. Consent-aware attribution must retain authorized commerce accounting independently of optional journey evidence, reject consent bypass and report unknown attribution/coverage. Mandatory use of lawful and verified 29Next order and Everflow conversion attribution independent of browser Journey presence, with actual consent-accepted/declined behavior tests. Read-only decision support, not automatic traffic blocking. Deferred with the current release-first sequence.

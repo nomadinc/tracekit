@@ -133,3 +133,5 @@ Status: Hidden from customer-facing v1 UI.
 - WowPay can be removed or repurposed later after a dependency review.
 
 - [Traffic source, affiliate and sub-ID economics, Intelligence and consent-aware attribution](TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md), part of deferred #588. Specify AOV and full financial comparisons, shared read-only Intelligence charts, consent-aware ingestion separation, permitted attribution evidence and coverage. Requires scoped tenant/consent negative tests and approved privacy policy before live instrumentation. No active assignment or production change.
+
+  - Provider attribution acceptance: Mandatory 29Next/Everflow order/conversion-level attribution whenever independently verified and permitted, independent of browser Journeys; accepted/declined/no-decision/withdrawn CMP test matrix in authorized isolated environment, actual provider field population and no optional consent bypass; retain authorized financial totals and truthful unknown attribution. See sections 3.1–3.2 of the linked specification. No production test authorization.

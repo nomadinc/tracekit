@@ -454,3 +454,7 @@ The [Commerce Hierarchy and Campaign Performance specification](COMMERCE_HIERARC
 ## 49. Planned Traffic Source and Sub-ID Economics
 
 [Traffic Source and Sub-ID Economics, Intelligence and Consent-Aware Attribution](TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) is the deferred #588 companion for financial drill-down and parity between Mission Control and TraceKit Intelligence. Maintain separate verified acquisition dimensions, authoritative commerce facts, purpose-bound consent/attribution evidence, truthful unknown coverage and no duplicated economics. Do not infer a journey or attribution from otherwise authorized accounting data. No automatic source actions or provider writes.
+
+### 49.1 Provider attribution without Journey dependency
+
+Mandatory 29Next/Everflow order/conversion-level attribution whenever independently verified and permitted, independent of browser Journeys; accepted/declined/no-decision/withdrawn CMP test matrix in authorized isolated environment, actual provider field population and no optional consent bypass; retain authorized financial totals and truthful unknown attribution. Reuse existing adapters and require scoped, deterministic reconciliation; no canonical revenue from duplicate processor/conversion observations. See [required provider field and test matrix](TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md#31-mandatory-provider-level-attribution--29next-and-everflow-first). Deferred only.
