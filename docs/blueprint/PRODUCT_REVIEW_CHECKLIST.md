@@ -1,6 +1,6 @@
 # TraceKit Product Review Checklist
 
-Version: 1.0
+Version: 1.2
 Status: Living Document
 
 ## Purpose
@@ -174,6 +174,12 @@ Reviewers should evaluate the experience against approved product intent, the [O
 
 ## 22. Production Readiness
 
+- [ ] For connector-related work, has the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) been applied, with recorded intake, milestone evidence, actual readiness, source-specific exceptions and next steps? A time target does not substitute for a passing acceptance gate.
+
+- [ ] Has every applicable [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) gate been evidenced (or explicitly marked not applicable with rationale)?
+- [ ] Do new, legacy and already-correct eligible account experiences work through shared configuration, with multi-tenant separation and no customer-specific workaround?
+- [ ] Are actual client-session, automated ingestion and reporting checks complete for any claimed functional production readiness?
+
 - [ ] Has the storyboard been approved?
 - [ ] Has the interactive concept been reviewed against this checklist?
 - [ ] Are future enhancements clearly separated from Version 1 scope?
@@ -191,3 +197,15 @@ Reviewers should evaluate the experience against approved product intent, the [O
   - [ ] Approved with Revisions
   - [ ] Return to Storyboard
   - [ ] Reject Concept
+
+## Mandatory reporting performance
+
+- [ ] For any release, pin [RPAS](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md), document RP-01–04 scope/dispositions and demonstrate the applicable benchmark, including five-second p95 ordinary reporting target and existing 20-second hard client deadline.
+- [ ] Preserve qualified metrics, isolation and freshness at small and large account scale; prove actual rendered results in matching normal-client pre/post sessions for production-affecting release. Unverified applicable gate blocks readiness; use genuine non-applicability only.
+
+## Mandatory automated historical onboarding
+
+- [ ] Pin [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md); record AHO-01–06 dispositions and applicable scope/evidence.
+- [ ] New and existing eligible accounts automatically reach scoped historical and current data, without per-client code or manual repair; legacy/partial state resumes and complete accounts remain unchanged.
+- [ ] Show requested/available/completed history, progress, excluded/held reasons, freshness and actual initial-import/sync/dashboard status; preserve permission projection and finance qualification.
+- [ ] Verify durable recovery, no loss/duplicates, continued ingestion and RPAS performance; actual client and natural new-data acceptance before live readiness.

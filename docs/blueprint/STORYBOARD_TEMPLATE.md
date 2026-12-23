@@ -191,3 +191,15 @@ Record approved decisions and link to the [Product Decision Log](PRODUCT_DECISIO
 ## Acceptance Criteria
 
 Define the conditions that must be true before the concept can be approved for production implementation. Criteria must cover product behavior, terminology, Evidence, accessibility, trust, and the Primary Question.
+
+Include the applicable [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) gates in the acceptance criteria. Describe supported account configurations, existing-account compatibility, ownership and permissions, empty/partial/unsupported states, automation and the observable client-facing outcome. Record justified non-applicability rather than silently omitting gates.
+
+For provider-integration experiences, incorporate the applicable [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) into planning and acceptance: reusable onboarding, supported capabilities, observable automated data readiness, milestone evidence, realistic limits and documented exceptions.
+
+## Reporting performance acceptance
+
+For a reporting or data-access experience, specify applicable [RPAS](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) criteria, ordinary interactions, expected supported windows/dimensions, representative account volumes, timing instrumentation and cold/warm/concurrent workloads. Define correct qualified rendered results and p95 <=5s ordinary-report acceptance with no request reaching the current 20s financial client deadline. Include actual pre/post client timing and scope in release criteria.
+
+## Automated historical onboarding acceptance
+
+For account, connector and data-dependent experiences, specify applicable [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) gates, the same automatic initial and legacy recovery journey, authorized historical coverage, user-facing progress, held/excluded and error states, fresh data and permission-projected outcomes. No assumption of an already-populated account or fabricated empty/ready state. Include verification of resumption, continuous sync and actual client outcomes in release criteria.

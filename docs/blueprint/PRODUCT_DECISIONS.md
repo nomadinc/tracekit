@@ -507,3 +507,103 @@ TraceKit should reflect how performance marketers and business owners operate: t
 ### Status
 
 Approved.
+
+## 2026-12-22 — Universal Account Acceptance Is Mandatory
+
+### Decision
+
+All current and future TraceKit workstreams must apply the [Universal Account Acceptance Standard (UAAS)](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md). Fix customer incidents at the shared platform root cause and verify supported new and existing account configurations rather than implementing account-specific fixes.
+
+### Context
+
+Successful connection, ingestion or offline source review alone does not establish usable client data, correct Business Context binding or reliable ongoing ingestion for every eligible account.
+
+### Rationale
+
+TraceKit is a multi-tenant product. Shared configuration, automated onboarding, tenant isolation, truthful financial reporting, scalable health checks and proportional multi-tenant regression evidence are necessary to deliver its connect-once/sync-continuously promise.
+
+### Impact
+
+The Blueprint, architecture, Codex Playbook, storyboard/review templates, Development Master, implementation, independent review and release handoffs must reference UAAS and record applicable gates. Previously accepted evidence may be reused; no production authority or unsupported capability is granted.
+
+### Status
+
+Approved by the TraceKit owner, 2026-12-22.
+
+## 2026-12-22 — Five-Day Connector Delivery Is a Product Standard
+
+### Decision
+
+Adopt the [Five-Day Connector Delivery Standard (FDCS)](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) for all eligible new API-based source integrations. Target functional production readiness within five elapsed calendar days of qualified intake; deliver sooner when ready. Use Stripe as the first measured benchmark.
+
+### Context
+
+Performance-marketing customers use diverse CRMs, payment gateways, networks, advertising platforms and fulfillment systems. New integrations cannot routinely require lengthy bespoke development.
+
+### Rationale
+
+A shared provider adapter contract, reusable services, tenant-scoped onboarding, measured milestones and focused acceptance make integrations repeatable and scalable without compromising financial trust.
+
+### Impact
+
+All relevant workstreams must include the pinned standard, milestones, reusable architecture, UAAS dispositions, internal delays vs genuine provider exceptions and actual readiness evidence in their assignments and handoffs. This is a target, not a guarantee or production authorization.
+
+### Status
+
+Approved by the TraceKit owner, 2026-12-22.
+
+## 2026-12-22 — Commerce Hierarchy and Campaign-Level Mission Control
+
+### Decision
+
+Plan [Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) with 29Next as the first provider. Client Mission Control must show each authorized campaign's sales revenue, refunds, chargebacks, actual affiliate payouts, COGS and net revenue, with order-incidence and amount-based refund/chargeback percentages and qualified contribution profit/margin comparisons as comparable summaries and trend graphs; drill from an authorized entire business through connected account, store and commerce campaign.
+
+### Context and rationale
+
+One account can cover several stores/campaigns. Discover and retain verified dimensions using shared ingestion, distinguish commerce from acquisition campaigns, map to business/Offer scope separately, and reconcile canonical financial totals without duplicates. Never infer payouts from commission accrual or unknown mappings. Equivalent provider capabilities should use the same reusable reporting dimensions.
+
+### Impact and status
+
+Owner-directed **planned / deferred** initiative, tracked in [TraceKit #588](https://github.com/nomadinc/tracekit/issues/588). No implementation, deployment or historical replay authorization. Begin only after the current Customers/Orders/Mission Control and PayPal/NMI/Stripe tasks are complete or explicitly reprioritized. Preserve UAAS, FDCS and mandatory applicable release acceptance.
+
+## 2026-12-23 — Traffic-source and sub-ID profitability, Intelligence and consent-aware attribution
+
+### Decision
+
+Add [the traffic-source and sub-ID economics specification](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) to the deferred #588 initiative. Within authorized Mission Control scope, clients filter by traffic source/network, affiliate or equivalent ID, and sub-ID slot/value; compare AOV, qualified financial metrics and chargeback/refund rates, and request equivalent Intelligence charts. Maintain shared canonical data, tenant/context isolation, freshness and cohort/coverage caveats. Preserve authorized operational commerce reporting when optional behavioral journeys cannot be collected. No consent bypass, invented attribution, automatic traffic shutdown or premature live tracking. Obtain policy/compliance review and verify actual CMP/SDK/edge/backend/outbound enforcement before activation.
+
+### Status
+
+Owner-directed planned functionality; deferred. Prioritize current releases; no production authorization.
+
+## 2026-12-23 — Provider-level attribution without browser Journey dependency
+
+Owner-directed clarification to [traffic-source economics and consent-aware attribution](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md): Mandatory 29Next/Everflow order/conversion-level attribution whenever independently verified and permitted, independent of browser Journeys; accepted/declined/no-decision/withdrawn CMP test matrix in authorized isolated environment, actual provider field population and no optional consent bypass; retain authorized financial totals and truthful unknown attribution. Preserve the existing shared ledger, source authority, exact joins and tenant/context permissions. No live test or production mutation is authorized by this decision. Deferred under #588.
+
+## 2026-12-23 — Mandatory scalable reporting performance
+
+### Decision
+
+Adopt [Reporting Performance Acceptance Standard (RPAS v1.0)](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) as mandatory under UAAS v1.1 for current and future workstreams/releases. Ordinary reporting p95 <=5 seconds; no ordinary report may hit the existing 20-second financial UI deadline. Require representative small, growth and large workloads and actual client pre/post qualified results, including financial correctness, isolation and uninterrupted normal ingestion.
+
+### Context and rationale
+
+Issue #585's accepted HEAD correction eliminated unnecessary payload rows, but an actual Stem Labs report exceeded the client deadline (server 25.238s). The observed published-order/evidence reads and sequential reporting retrieval need scoped diagnostics; response timing alone does not prove root cause. Shared measured scalability must replace repeated speculative deployments and customer-specific fixes.
+
+### Status
+
+Approved owner documentation directive. Technical enforcement, remediation and production execution are not authorized by this decision alone.
+
+## 2026-12-23 — Automated Historical Onboarding for All Eligible Accounts
+
+### Decision
+
+Mandatory [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) under UAAS v1.2. Existing eligible accounts and future authorized connections use one shared, automatic historical import, reconciliation, qualified publication and continuously synchronized lifecycle. Detect missing/partial legacy onboarding; preserve complete and paused configurations. Clients must not need a routine engineering project or per-account database repair.
+
+### Context and impact
+
+Stem Labs demonstrated the cost of special-case publication. NH Discounts is the immediate existing-account validation; its history must be qualified rather than assumed eligible. All connectors, Core/data, UI, release, review and automation instructions inherit AHOS, with bounded history, durable recovery, accurate status, financial authority and RPAS preservation. Adoption starts at the next handoff; no implementation or production execution is implied.
+
+### Status
+
+Approved product requirement; runtime implementation and live acceptance pending.

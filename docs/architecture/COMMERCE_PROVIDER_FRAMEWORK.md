@@ -9,6 +9,8 @@ This document defines the reusable boundary through which commerce-platform data
 
 The framework is provider-neutral. Commas is the first implementation target and the first concrete mapping example. Shopify, Checkout Champ, Konnektive, WooCommerce, Next29, and Sticky.io must be able to implement the same contract without changing Workspace product types or UI behavior.
 
+New provider work should reuse this framework under the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md). Extend shared capabilities only where a demonstrated provider need cannot be met by the existing contract. Preserve UAAS, verified financial authority, immutable evidence and tenant isolation; record measurable readiness and genuine exceptions.
+
 The permanent flow is:
 
 ```text
@@ -444,3 +446,19 @@ The following require provider documentation, safe sample responses, or implemen
 - Read-model freshness objectives and high-volume backfill thresholds.
 
 Until resolved, adapters report unsupported or review-required states. They do not infer production truth from naming, row order, or display metadata alone.
+
+## 48. Planned Commerce Hierarchy and Campaign Reporting
+
+The [Commerce Hierarchy and Campaign Performance specification](COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) defines the next provider-neutral reporting refinement, beginning with verified 29Next account/store/commerce-campaign dimensions. Reuse the provider account, source mapping, evidence, financial ledger, authorization and Mission Control read models; do not assume a strict hierarchy without provider proof, confuse acquisition campaign with commerce campaign, or treat a store as a permission grant. Preserve unknown mappings, original financial event authority and reconciliation to whole-business totals without duplication. Required client-level campaign graph series: sales revenue, refunds, chargebacks, actual affiliate payouts (not inferred from commissions), COGS and net revenue; comparative refund/chargeback percentages and qualified contribution profit/margin. Derive metrics from canonical evidence and calculate rates from qualified matching numerators and denominators. It is deferred in [#588](https://github.com/nomadinc/tracekit/issues/588) until existing release work is complete; not an implemented capability.
+
+## 49. Planned Traffic Source and Sub-ID Economics
+
+[Traffic Source and Sub-ID Economics, Intelligence and Consent-Aware Attribution](TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) is the deferred #588 companion for financial drill-down and parity between Mission Control and TraceKit Intelligence. Maintain separate verified acquisition dimensions, authoritative commerce facts, purpose-bound consent/attribution evidence, truthful unknown coverage and no duplicated economics. Do not infer a journey or attribution from otherwise authorized accounting data. No automatic source actions or provider writes.
+
+### 49.1 Provider attribution without Journey dependency
+
+Mandatory 29Next/Everflow order/conversion-level attribution whenever independently verified and permitted, independent of browser Journeys; accepted/declined/no-decision/withdrawn CMP test matrix in authorized isolated environment, actual provider field population and no optional consent bypass; retain authorized financial totals and truthful unknown attribution. Reuse existing adapters and require scoped, deterministic reconciliation; no canonical revenue from duplicate processor/conversion observations. See [required provider field and test matrix](TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md#31-mandatory-provider-level-attribution--29next-and-everflow-first). Deferred only.
+
+## Mandatory automated historical onboarding
+
+[Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) extends the permanent shared provider lifecycle (including sections 30 and 44). Following authorized connection, enqueue configured bounded history and fill eligible legacy gaps automatically; verify financial role, context and evidence eligibility before canonical publication. Use durable scoped jobs and forward overlap, preserve existing authority/paused state, no-op correct accounts, maintain normal incremental sync and surface coverage/held reasons. All providers inherit the AHO-01–06 acceptance matrix; capabilities and history limits remain provider-specific. No manual per-account routine or broader production authority.

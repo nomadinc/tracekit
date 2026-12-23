@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.2
+Version: 1.10
 Status: Living Document
 
 ## Purpose
@@ -14,6 +14,8 @@ Architecture documents define how the system works.
 The Product Blueprint defines what we are building and why.
 
 If implementation conflicts with an approved Product Blueprint decision, the conflict must be surfaced and resolved before further implementation.
+
+All TraceKit work is governed by the [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md). Every supported feature and correction must work across eligible existing and future accounts, with verified tenant separation, reusable configuration and evidence of the customer outcome.
 
 ## Product Pyramid
 
@@ -69,6 +71,38 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.10
+
+- Mandatory automated historical onboarding for all eligible existing and future clients (AHOS v1.0, UAAS v1.2); shared automatic import, recovery and qualified publication with continuous sync, explicit historical coverage, and customer-visible status. Routine onboarding must not be a new development project.
+
+### 1.9
+
+- Mandatory reporting performance and scalable workload acceptance for every future production-affecting release under RPAS v1.0 and UAAS v1.1. Ordinary reporting p95 <=5 seconds and no ordinary report reaching the existing 20-second client deadline; actual qualified client results before and after promotion.
+
+### 1.8
+
+- Mandatory qualified 29Next/Everflow attribution without a TraceKit Journey, and consent-accepted/declined provider behavior verification.
+
+### 1.7
+
+- Planned traffic-source, affiliate and sub-ID economics drill-down, TraceKit Intelligence comparison graphs, and consent-aware attribution/financial continuity.
+
+### 1.6
+
+- Owner-directed campaign profitability requirements: net revenue, COGS, refund/chargeback percentages and qualified contribution profit/margin comparisons.
+
+### 1.5
+
+- Planned universal commerce hierarchy and client Mission Control campaign performance reporting (29Next first)
+
+### 1.4
+
+- Five-Day Connector Delivery Standard and measured integration readiness target
+
+### 1.3
+
+- Universal Account Acceptance Standard and scalable account lifecycle requirement
 
 ### 1.2
 
@@ -189,6 +223,10 @@ TraceKit must answer:
 8. Trust is earned through transparency.
 9. Users should never have to guess what needs attention.
 10. Product decisions should strengthen the story behind every dollar.
+11. Build once for all eligible accounts. Automate onboarding, continuous sync and recovery through shared services; do not require routine custom code or manual database repair for each customer.
+12. Integrate suitable documented APIs rapidly. Target functional production readiness within five elapsed calendar days of qualified intake, using shared provider adapters and the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md).
+
+13. Make timely qualified reporting a product requirement. Apply the [Reporting Performance Acceptance Standard](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) across supported accounts, providers and future reporting dimensions; performance cannot come at the expense of financial accuracy, verified scope or normal ingestion.
 
 ## Success Definition
 
@@ -560,6 +598,10 @@ Connection is only the beginning. Connector onboarding ends when the lifecycle i
 Connected → Initial Import Complete → Automatic Sync Enabled → Dashboard Ready
 
 TraceKit should always show where a connector is in this lifecycle and what, if anything, the customer must do next.
+
+Onboarding must establish verified tenant/provider ownership and authorized Business Context bindings before publication, safely handle existing accounts and prove that eligible new records reach the actual client view automatically. A successful connection or administrator-only view is not sufficient to claim Dashboard Ready.
+
+The [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) is mandatory. After authorized setup, the shared product automatically imports and reconciles permitted history, publishes eligible records, catches up with live ingestion and keeps the connection synchronized. The same process discovers and repairs eligible legacy onboarding gaps and leaves complete accounts unchanged. Users see actual coverage, progress, freshness and actionable exclusions—not a manual database repair workflow. Preserve provider limits, verified financial authority, tenant isolation, consent and existing controls. No unsupported or ambiguous records are silently published.
 
 ## Bringing the Business to Life
 
@@ -993,3 +1035,9 @@ Status: Planned.
 # Chapter 10 — Product Roadmap
 
 Status: Planned.
+
+## Next planned commerce reporting initiative
+
+[Universal Commerce Hierarchy and Campaign Performance](../architecture/COMMERCE_HIERARCHY_CAMPAIGN_REPORTING.md) — [backlog issue #588](https://github.com/nomadinc/tracekit/issues/588). 29Next first: authorized account/store/campaign drill-down, automatic discovery, and direct client Mission Control campaign comparison and time-series views for sales revenue, refunds, chargebacks, actual affiliate payouts, COGS and net revenue, with order-incidence and amount-based refund/chargeback percentages and qualified contribution profit/margin comparisons. Reuse canonical reporting, separate payout from accrued commission, distinguish commerce from acquisition campaigns, and reconcile without duplication. Missing evidence remains explicitly unavailable/unassigned. Start only after current Customers/Orders/Mission Control and payment-provider tasks are completed or the owner explicitly reprioritizes. This is planned product intent, not implemented functionality or release authority.
+
+[Traffic Source and Sub-ID Economics, Intelligence and Consent-Aware Attribution](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) — planned extension to #588. Mission Control must filter by source/network/affiliate and configured sub-ID, compare AOV and qualified economics and allow Intelligence to graph the identical scope. Consent-aware attribution must retain authorized commerce accounting independently of optional journey evidence, reject consent bypass and report unknown attribution/coverage. Mandatory use of lawful and verified 29Next order and Everflow conversion attribution independent of browser Journey presence, with actual consent-accepted/declined behavior tests. Read-only decision support, not automatic traffic blocking. Deferred with the current release-first sequence.

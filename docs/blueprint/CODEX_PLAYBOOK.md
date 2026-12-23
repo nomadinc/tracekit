@@ -26,7 +26,10 @@ Before architecture or product work, Codex must read the documents relevant to t
 - [Profit Engine Specification](../architecture/PROFIT_ENGINE_SPEC_V1.md)
 - [Executive Dashboard Validation](../architecture/EXECUTIVE_DASHBOARD_VALIDATION.md)
 - [Connector Backlog](../architecture/CONNECTOR_BACKLOG.md)
+- [Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) — mandatory shared historical lifecycle, legacy recovery and applicable acceptance
 - Relevant storyboard documents, when they exist
+- [Universal Account Acceptance Standard (UAAS)](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) — mandatory for every workstream and handoff
+- [Five-Day Connector Delivery Standard (FDCS)](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) — mandatory for relevant provider integration and onboarding assignments
 
 Product intent is governed by the Product Blueprint. Architecture documents govern how approved intent is implemented. Any conflict must be surfaced before implementation continues.
 
@@ -84,6 +87,10 @@ Use “page” only when discussing routing or implementation.
 
 ## Core Engineering Rules
 
+For connector work, time-box feasibility, reuse shared services and record the five-day delivery milestones, qualified intake, exact acceptance evidence and blockers under FDCS. Provider-specific differences are adapter configuration/code, not a new product pipeline. Do not bypass required safety controls or introduce an unnecessary architecture rewrite to meet a deadline.
+
+Apply UAAS before implementation. Each assignment and review must record UAC-01–UAC-08 with evidence or justified non-applicability. Use shared account configuration and backend services, prove affected new and legacy account behavior across separate tenants, protect financial authority and automatic ingestion, and distinguish offline source acceptance from actual client readiness. Reuse previously valid evidence; do not expand unrelated review or production scope.
+
 - Preserve existing architecture unless a confirmed defect requires change.
 - Reuse existing importers, queues, helpers, and canonical models.
 - Do not create parallel pipelines without explicit approval.
@@ -134,3 +141,11 @@ Tests and build checks should be proportional to the work. Documentation-only ch
 - Modify only approved files.
 - Avoid broad refactors during narrow bug fixes.
 - Keep documentation and tests aligned with behavior.
+
+## Mandatory reporting performance and release evidence
+
+Before planning/reviewing any release, load [RPAS v1.0](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) alongside UAAS v1.2. Include representative workload, p95 <=5s ordinary reporting, existing 20s client deadline, exact baseline/candidate timing, applicable RP-01–04 dispositions and actual client pre/post evidence. Fail closed, diagnose measured bottlenecks before speculative fixes, and reuse unchanged evidence. Include RPAS in the mandatory release receipt and require separately authorized automated enforcement; never treat documentation or a server HTTP 200 as acceptance.
+
+## Automated historical onboarding acceptance
+
+Before planning connector, data, publication, account or release work, pin AHOS and record AHO-01–06 applicability, actual history and forward coverage, reusable automation, legacy/no-op cases, source authority and recovery. Apply the exact same product lifecycle to existing and future eligible accounts. Fail closed on applicable missing evidence; no new tenant-specific scripts, manual DB repairs or blanket historical grants. Reuse accepted unchanged evidence; preserve RPAS and real client outcomes.

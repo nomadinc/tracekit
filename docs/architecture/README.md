@@ -28,6 +28,8 @@ to source records and immutable events.
 No dashboard metric, reconciliation decision, attribution result, profit value,
 or Journey conclusion should exist without evidence that can be inspected.
 
+The [Universal Account Acceptance Standard](../workstreams/UNIVERSAL_ACCOUNT_ACCEPTANCE.md) governs every shared service and integration change. Resolve authorized tenant and Business Context consistently, configure supported source roles explicitly, support new and legacy accounts, and prove idempotent end-to-end ingestion, financial correctness, scale and isolation as applicable. Avoid customer-specific pipelines and routine manual repairs.
+
 ## Service Architecture
 
 TraceKit business behavior should live in shared services. The UI, REST API,
@@ -104,3 +106,15 @@ current codebase.
 When implementation differs from these specifications, future work should either
 move implementation toward the specification or update these documents through an
 intentional architecture review.
+
+## Connector Delivery Standard
+
+The [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) targets production readiness for qualified API sources within five days. Reuse the canonical services and provider adapter boundary defined here, with provider-specific mappings only for genuine differences. Validate applicable UAAS and existing release controls; never exchange correctness or tenant isolation for speed.
+
+## Reporting performance
+
+[RPAS v1.0](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) is mandatory for reporting and shared read-path services. Scope and aggregate safely; avoid unnecessary rows, unbounded retrieval and sequential/N+1 bottlenecks. Prove representative scale, end-to-end latency, canonical correctness and tenant/ingestion preservation. This requirement applies to all release gates, including future campaign/sub-ID and Intelligence reporting.
+
+## Automated historical onboarding
+
+[Automated Historical Onboarding Standard (AHOS v1.0)](../workstreams/AUTOMATED_HISTORICAL_ONBOARDING.md) governs the shared account/connection lifecycle. Connect verified authorized contexts, discover existing gaps, plan permitted history and forward overlap, enqueue bounded durable jobs, reconcile and publish only qualified evidence, and continuously synchronize. Use common runtime, identity, ledger and publication services with provider-specific adapters, truthful status and exact recovery. Preserve active ingestion, pause/STOP, consent and RPAS; no tenant-specific pipelines or unrestricted privileged recovery. Implementation and activation require separate acceptance.
