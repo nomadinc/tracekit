@@ -110,3 +110,7 @@ intentional architecture review.
 ## Connector Delivery Standard
 
 The [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md) targets production readiness for qualified API sources within five days. Reuse the canonical services and provider adapter boundary defined here, with provider-specific mappings only for genuine differences. Validate applicable UAAS and existing release controls; never exchange correctness or tenant isolation for speed.
+
+## Reporting performance
+
+[RPAS v1.0](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) is mandatory for reporting and shared read-path services. Scope and aggregate safely; avoid unnecessary rows, unbounded retrieval and sequential/N+1 bottlenecks. Prove representative scale, end-to-end latency, canonical correctness and tenant/ingestion preservation. This requirement applies to all release gates, including future campaign/sub-ID and Intelligence reporting.

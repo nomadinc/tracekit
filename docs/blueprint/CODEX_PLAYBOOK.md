@@ -140,3 +140,7 @@ Tests and build checks should be proportional to the work. Documentation-only ch
 - Modify only approved files.
 - Avoid broad refactors during narrow bug fixes.
 - Keep documentation and tests aligned with behavior.
+
+## Mandatory reporting performance and release evidence
+
+Before planning/reviewing any release, load [RPAS v1.0](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) alongside UAAS v1.1. Include representative workload, p95 <=5s ordinary reporting, existing 20s client deadline, exact baseline/candidate timing, applicable RP-01–04 dispositions and actual client pre/post evidence. Fail closed, diagnose measured bottlenecks before speculative fixes, and reuse unchanged evidence. Include RPAS in the mandatory release receipt and require separately authorized automated enforcement; never treat documentation or a server HTTP 200 as acceptance.

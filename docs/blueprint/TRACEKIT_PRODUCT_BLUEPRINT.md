@@ -1,6 +1,6 @@
 # TraceKit Product Blueprint
 
-Version: 1.8
+Version: 1.9
 Status: Living Document
 
 ## Purpose
@@ -71,6 +71,10 @@ The first Blueprint foundation milestone establishes:
 - Accessibility principles
 
 ## Version History
+
+### 1.9
+
+- Mandatory reporting performance and scalable workload acceptance for every future production-affecting release under RPAS v1.0 and UAAS v1.1. Ordinary reporting p95 <=5 seconds and no ordinary report reaching the existing 20-second client deadline; actual qualified client results before and after promotion.
 
 ### 1.8
 
@@ -217,6 +221,8 @@ TraceKit must answer:
 10. Product decisions should strengthen the story behind every dollar.
 11. Build once for all eligible accounts. Automate onboarding, continuous sync and recovery through shared services; do not require routine custom code or manual database repair for each customer.
 12. Integrate suitable documented APIs rapidly. Target functional production readiness within five elapsed calendar days of qualified intake, using shared provider adapters and the [Five-Day Connector Delivery Standard](../workstreams/FIVE_DAY_CONNECTOR_STANDARD.md).
+
+13. Make timely qualified reporting a product requirement. Apply the [Reporting Performance Acceptance Standard](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) across supported accounts, providers and future reporting dimensions; performance cannot come at the expense of financial accuracy, verified scope or normal ingestion.
 
 ## Success Definition
 

@@ -579,3 +579,17 @@ Owner-directed planned functionality; deferred. Prioritize current releases; no 
 ## 2026-12-23 — Provider-level attribution without browser Journey dependency
 
 Owner-directed clarification to [traffic-source economics and consent-aware attribution](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md): Mandatory 29Next/Everflow order/conversion-level attribution whenever independently verified and permitted, independent of browser Journeys; accepted/declined/no-decision/withdrawn CMP test matrix in authorized isolated environment, actual provider field population and no optional consent bypass; retain authorized financial totals and truthful unknown attribution. Preserve the existing shared ledger, source authority, exact joins and tenant/context permissions. No live test or production mutation is authorized by this decision. Deferred under #588.
+
+## 2026-12-23 — Mandatory scalable reporting performance
+
+### Decision
+
+Adopt [Reporting Performance Acceptance Standard (RPAS v1.0)](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md) as mandatory under UAAS v1.1 for current and future workstreams/releases. Ordinary reporting p95 <=5 seconds; no ordinary report may hit the existing 20-second financial UI deadline. Require representative small, growth and large workloads and actual client pre/post qualified results, including financial correctness, isolation and uninterrupted normal ingestion.
+
+### Context and rationale
+
+Issue #585's accepted HEAD correction eliminated unnecessary payload rows, but an actual Stem Labs report exceeded the client deadline (server 25.238s). The observed published-order/evidence reads and sequential reporting retrieval need scoped diagnostics; response timing alone does not prove root cause. Shared measured scalability must replace repeated speculative deployments and customer-specific fixes.
+
+### Status
+
+Approved owner documentation directive. Technical enforcement, remediation and production execution are not authorized by this decision alone.

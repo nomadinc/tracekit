@@ -1,7 +1,7 @@
 # Universal Account Acceptance Standard (UAAS)
 
-Version: 1.0
-Owner decision: 2026-12-22
+Version: 1.1
+Owner decision: 2026-12-22; reporting performance addition: 2026-12-23
 Status: mandatory for all new TraceKit work and the next change to existing work.
 
 ## Purpose and scope
@@ -22,6 +22,10 @@ This standard applies to every current and future workstream, human or automated
 | UAC-06 | Continuous, resilient operation. Verify an eligible new event/order flows from the configured provider through authenticated ingress or scheduled sync to the correct authorized client-facing surface automatically. Maintain durable progress, idempotency, replay handling, bounded retries and known/UNKNOWN distinction. Preserve normal ingestion and existing authorized controls; never blindly retry an uncertain mutation. | End-to-end fresh event plus backfill/catch-up, repeated delivery, interrupted sync/recovery and no duplicate canonical keys. For live claims, actual authorized provider/client evidence is separate from synthetic tests. |
 | UAC-07 | Operational scale and health. For affected paths, define measurable workload, freshness, latency and error budgets appropriate to the supported account population; exercise representative larger datasets and concurrent tenants; avoid per-customer manual procedures or unbounded work. Surface missing bindings, wrong destinations, stale/failed sync, publication lag, exceptions and reconciliation gaps to the appropriate authorized operator. | Relevant load/latency and health-check tests; observable actionable failure; explicit unsupported limits and recovery instructions, no credentials/PII in shared receipts. |
 | UAC-08 | Safe release and customer outcome. Show compatibility of relevant schema, Core, UI, connectors and deployment configuration, verification under normal client permissions, migration/rollback and noninterference where applicable. Separate source acceptance, staging, production deployment, live data reconciliation and actual client acceptance; do not claim one proves another. | Exact candidate identity, relevant test results and provenance, pre/post verification, release/rollback plan, and actual client/eligible live ingestion evidence if claiming production readiness. Preserve explicit approval and STOP controls. |
+
+## Mandatory reporting performance (UAC-05, UAC-07, UAC-08)
+
+Apply the [Reporting Performance Acceptance Standard (RPAS v1.0)](REPORTING_PERFORMANCE_ACCEPTANCE.md) to every production-affecting release and current/future assignment. Ordinary reporting p95 must be at most five seconds on representative small, growth and large account workloads, with no ordinary request reaching the existing 20-second financial UI deadline. Verify actual rendered qualified results under two authorized client memberships before and after promotion, including matching immutable UI/Core/schema and scope, period, filters, currency, timing and normal ingestion. An applicable FAIL or NOT VERIFIED blocks the affected promotion or release-complete claim; a justified documentation-only non-applicability or reuse of valid unchanged benchmark evidence does not waive live gates. Record RP-01–04 dispositions, pinned standard and benchmark/pre/post timing evidence. No timeout increase to conceal latency or financial/security/freshness compromise. Automation enforcement must be separately implemented and verified.
 
 ## Minimum regression matrix
 
@@ -50,6 +54,7 @@ For work already underway, adopt the standard at the next handoff without reopen
 - Shared approach and affected account types:
 - New/legacy/already-correct account and tenant-isolation matrix:
 - UAC-01 through UAC-08: disposition, rationale, evidence for each:
+- RPAS revision, RP-01 through RP-04 dispositions, applicable workload/baseline and candidate latency, errors, scale and pre/post rendered-result evidence:
 - Relevant tests, results, execution provenance and known limitations:
 - Operational/rollout impact, explicit permissions and recovery:
 - Remaining live validation and/or time-bounded owner exceptions:

@@ -42,7 +42,7 @@ Where a shared capability is genuinely missing, add the smallest reusable improv
 - Canonical immutable evidence, provider-scoped identity and deduplication, normalization, financial-source authority, consistent reporting and qualified reconciliation.
 - End-to-end onboarding, multiple accounts per provider, supported existing/legacy account configurations, cross-tenant negative tests, representative workload and observable automatic new-record visibility.
 
-Apply the [Universal Account Acceptance Standard (UAAS v1.0)](UNIVERSAL_ACCOUNT_ACCEPTANCE.md). The five-day target does not waive tenant isolation, financial correctness, authorization, existing controls, required review or real client acceptance. Reuse valid previous evidence, keep independent review focused on the changed boundary, and avoid unrelated review cycles. Unsupported functionality remains explicitly unavailable. No production changes, live credentials, live imports, provider mutations, deploys, STOP changes or cohort expansion are authorized by this standard.
+Apply the [Universal Account Acceptance Standard (UAAS v1.1)](UNIVERSAL_ACCOUNT_ACCEPTANCE.md). The five-day target does not waive tenant isolation, financial correctness, authorization, existing controls, required review or real client acceptance. Reuse valid previous evidence, keep independent review focused on the changed boundary, and avoid unrelated review cycles. Unsupported functionality remains explicitly unavailable. No production changes, live credentials, live imports, provider mutations, deploys, STOP changes or cohort expansion are authorized by this standard.
 
 ## Exceptions and accountability
 
@@ -69,3 +69,5 @@ Internal gaps (manual binding, missing reusable adapter support, weak test harne
 - Explicit production authorization and rollout/recovery status, if applicable.
 
 Treat faster onboarding as a product capability. Documentation sets the standard; measured connector deliveries prove it.
+
+New and existing connectors also inherit mandatory [RPAS v1.0](REPORTING_PERFORMANCE_ACCEPTANCE.md) for applicable reports, ingestion-overlap and scale. Include its pinned revision and RP-01–04 dispositions in the handoff; five-day targets cannot waive qualified end-to-end reporting latency, actual client acceptance or safety.

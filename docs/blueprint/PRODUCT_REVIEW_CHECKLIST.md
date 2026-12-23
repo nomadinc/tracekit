@@ -197,3 +197,8 @@ Reviewers should evaluate the experience against approved product intent, the [O
   - [ ] Approved with Revisions
   - [ ] Return to Storyboard
   - [ ] Reject Concept
+
+## Mandatory reporting performance
+
+- [ ] For any release, pin [RPAS](../workstreams/REPORTING_PERFORMANCE_ACCEPTANCE.md), document RP-01–04 scope/dispositions and demonstrate the applicable benchmark, including five-second p95 ordinary reporting target and existing 20-second hard client deadline.
+- [ ] Preserve qualified metrics, isolation and freshness at small and large account scale; prove actual rendered results in matching normal-client pre/post sessions for production-affecting release. Unverified applicable gate blocks readiness; use genuine non-applicability only.
