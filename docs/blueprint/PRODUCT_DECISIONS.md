@@ -565,3 +565,13 @@ One account can cover several stores/campaigns. Discover and retain verified dim
 ### Impact and status
 
 Owner-directed **planned / deferred** initiative, tracked in [TraceKit #588](https://github.com/nomadinc/tracekit/issues/588). No implementation, deployment or historical replay authorization. Begin only after the current Customers/Orders/Mission Control and PayPal/NMI/Stripe tasks are complete or explicitly reprioritized. Preserve UAAS, FDCS and mandatory applicable release acceptance.
+
+## 2026-12-23 — Traffic-source and sub-ID profitability, Intelligence and consent-aware attribution
+
+### Decision
+
+Add [the traffic-source and sub-ID economics specification](../architecture/TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md) to the deferred #588 initiative. Within authorized Mission Control scope, clients filter by traffic source/network, affiliate or equivalent ID, and sub-ID slot/value; compare AOV, qualified financial metrics and chargeback/refund rates, and request equivalent Intelligence charts. Maintain shared canonical data, tenant/context isolation, freshness and cohort/coverage caveats. Preserve authorized operational commerce reporting when optional behavioral journeys cannot be collected. No consent bypass, invented attribution, automatic traffic shutdown or premature live tracking. Obtain policy/compliance review and verify actual CMP/SDK/edge/backend/outbound enforcement before activation.
+
+### Status
+
+Owner-directed planned functionality; deferred. Prioritize current releases; no production authorization.

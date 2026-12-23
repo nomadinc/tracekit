@@ -131,3 +131,5 @@ Status: Hidden from customer-facing v1 UI.
 - Backend routes remain temporarily.
 - WowPay is not an authoritative Executive Dashboard commerce source.
 - WowPay can be removed or repurposed later after a dependency review.
+
+- [Traffic source, affiliate and sub-ID economics, Intelligence and consent-aware attribution](TRAFFIC_SOURCE_SUBID_CONSENT_REPORTING.md), part of deferred #588. Specify AOV and full financial comparisons, shared read-only Intelligence charts, consent-aware ingestion separation, permitted attribution evidence and coverage. Requires scoped tenant/consent negative tests and approved privacy policy before live instrumentation. No active assignment or production change.
